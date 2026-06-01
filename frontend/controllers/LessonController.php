@@ -67,7 +67,7 @@ class LessonController extends Controller
         // 3. OR are due for review (next_review_at <= current timestamp AND level < 5)
         $words = Word::find()
             ->innerJoin('{{%course_word}}', '{{%word}}.id = {{%course_word}}.word_id')
-            ->leftJoin('user_word_progress', '{{%word}}.id = {{%user_word_progress}}.word_id AND {{%user_word_progress}}.user_id = :user_id', [':user_id' => $userId])
+            ->leftJoin('user_word_progress', '{{%word}}.id = {{%user_word_progress}}.word_id AND {{%user_word_progress}}.user_id = :user_id AND {{%user_word_progress}}.course_id = :course_id', [':user_id' => $userId, ':course_id' => $course_id])
             ->where(['{{%course_word}}.course_id' => $course_id])
             ->andWhere(['or',
                 ['{{%user_word_progress}}.id' => null],
@@ -97,13 +97,14 @@ class LessonController extends Controller
         Yii::$app->response->format = Response::FORMAT_JSON;
 
         $wordId = Yii::$app->request->post('word_id');
+        $courseId = Yii::$app->request->post('course_id');
         $isCorrect = (bool) Yii::$app->request->post('is_correct');
         $isFast = (bool) Yii::$app->request->post('is_fast', true);
 
-        if (!$wordId) {
+        if (!$wordId || !$courseId) {
             return [
                 'success' => false,
-                'message' => 'Missing word ID parameter.',
+                'message' => 'Missing word ID or course ID parameter.',
             ];
         }
 
@@ -115,11 +116,12 @@ class LessonController extends Controller
         $userId = Yii::$app->user->id;
 
         // Find or create progress record
-        $progress = UserWordProgress::findOne(['user_id' => $userId, 'word_id' => $wordId]);
+        $progress = UserWordProgress::findOne(['user_id' => $userId, 'word_id' => $wordId, 'course_id' => $courseId]);
         if (!$progress) {
             $progress = new UserWordProgress();
             $progress->user_id = $userId;
             $progress->word_id = $wordId;
+            $progress->course_id = $courseId;
             $progress->level = 1; // Default starting level
         }
 

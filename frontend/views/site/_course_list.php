@@ -23,6 +23,8 @@ use yii\helpers\Url;
                     $levels = $stat['levels'];
                     $dueCount = $stat['dueCount'];
                     
+                    $unit = ($course->category === 'Giao tiếp & Công sở' || stripos($course->title, 'giao tiếp') !== false) ? 'câu' : 'từ';
+                    
                     // Find max level count to scale the chart bars. 
                     $maxCount = max($levels);
                     $maxCount = $maxCount < 10 ? 10 : $maxCount; // ensure some height even if small
@@ -47,7 +49,7 @@ use yii\helpers\Url;
                                 if ($count == 0) $heightPercent = 3;
                         ?>
                             <div class="flex flex-col items-center justify-end w-full h-full group">
-                                <span class="font-bold text-xs sm:text-sm mb-2 <?= $count > 0 ? 'text-on-surface' : 'text-transparent' ?>"><?= $count ?> từ</span>
+                                <span class="font-bold text-xs sm:text-sm mb-2 <?= $count > 0 ? 'text-on-surface' : 'text-transparent' ?>"><?= $count ?> <?= $unit ?></span>
                                 <div class="w-full max-w-[48px] <?= $colors[$i] ?> rounded-t-xl transition-all duration-700 ease-out" style="height: <?= $heightPercent ?>%;"></div>
                             </div>
                         <?php endfor; ?>
@@ -65,7 +67,7 @@ use yii\helpers\Url;
                     <!-- Due Count & Action -->
                     <div class="text-center w-full mt-auto">
                         <p class="font-headline-sm text-[22px] font-bold text-on-surface mb-8">
-                            Chuẩn bị ôn tập: <span class="text-[#F68B1F]"><?= $dueCount ?></span> từ
+                            Chuẩn bị ôn tập: <span class="text-[#F68B1F]"><?= $dueCount ?></span> <?= $unit ?>
                         </p>
                         
                         <a href="<?= Url::to(['/lesson/index', 'course_id' => $course->id]) ?>" class="inline-block bg-[#39B54A] text-white font-bold text-[20px] py-4 px-12 rounded-full hover:bg-[#32a342] shadow-[0_4px_0_#278635] hover:translate-y-0.5 hover:shadow-[0_2px_0_#278635] active:translate-y-1 active:shadow-none transition-all duration-150" style="text-decoration: none;">

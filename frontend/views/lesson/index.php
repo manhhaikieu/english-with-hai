@@ -873,8 +873,8 @@ $this->registerCss("
         // Listen to enter key response
         input.onkeypress = (e) => {
             if (e.key === 'Enter' && !isAnswered) {
-                const answer = input.value.trim().toLowerCase();
-                const correct = data.word.trim().toLowerCase();
+                const answer = input.value.trim().toLowerCase().replace(/[.,!?'"]/g, '');
+                const correct = data.word.trim().toLowerCase().replace(/[.,!?'"]/g, '');
                 
                 isAnswered = true;
                 clearInterval(timerInterval);
@@ -1008,6 +1008,7 @@ $this->registerCss("
         formData.append("word_id", activeWord.id);
         formData.append("is_correct", isCorrect ? 1 : 0);
         formData.append("is_fast", isFast ? 1 : 0);
+        formData.append("course_id", "<?= $course->id ?>");
         formData.append("<?= Yii::$app->request->csrfParam ?>", "<?= Yii::$app->request->csrfToken ?>");
         
         fetch("<?= yii\helpers\Url::to(['lesson/review']) ?>", {

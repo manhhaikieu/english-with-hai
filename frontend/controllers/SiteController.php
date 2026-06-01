@@ -94,23 +94,21 @@ class SiteController extends Controller
             $stats = [];
             for ($i = 1; $i <= 5; $i++) {
                 $count = \common\models\UserWordProgress::find()
-                    ->innerJoin('{{%course_word}}', '{{%user_word_progress}}.word_id = {{%course_word}}.word_id')
                     ->where([
-                        '{{%user_word_progress}}.user_id' => $userId, 
-                        '{{%user_word_progress}}.level' => $i,
-                        '{{%course_word}}.course_id' => $course->id
+                        'user_id' => $userId, 
+                        'level' => $i,
+                        'course_id' => $course->id
                     ])
                     ->count();
                 $stats[$i] = (int)$count;
             }
             
             $dueCount = \common\models\UserWordProgress::find()
-                ->innerJoin('{{%course_word}}', '{{%user_word_progress}}.word_id = {{%course_word}}.word_id')
                 ->where([
-                    '{{%user_word_progress}}.user_id' => $userId, 
-                    '{{%course_word}}.course_id' => $course->id
+                    'user_id' => $userId, 
+                    'course_id' => $course->id
                 ])
-                ->andWhere(['<=', '{{%user_word_progress}}.next_review_at', time()])
+                ->andWhere(['<=', 'next_review_at', time()])
                 ->count();
                 
             $courseStats[$course->id] = [

@@ -12,6 +12,7 @@ use yii\db\ActiveRecord;
  * @property int $id
  * @property int $user_id
  * @property int $word_id
+ * @property int $course_id
  * @property int $level
  * @property int|null $last_reviewed_at
  * @property int|null $next_review_at
@@ -19,6 +20,7 @@ use yii\db\ActiveRecord;
  *
  * @property User $user
  * @property Word $word
+ * @property Course $course
  */
 class UserWordProgress extends ActiveRecord
 {
@@ -36,13 +38,14 @@ class UserWordProgress extends ActiveRecord
     public function rules()
     {
         return [
-            [['user_id', 'word_id'], 'required'],
-            [['user_id', 'word_id', 'level', 'last_reviewed_at', 'next_review_at'], 'integer'],
+            [['user_id', 'word_id', 'course_id'], 'required'],
+            [['user_id', 'word_id', 'course_id', 'level', 'last_reviewed_at', 'next_review_at'], 'integer'],
             [['history'], 'string'],
             [['level'], 'default', 'value' => 1],
-            [['user_id', 'word_id'], 'unique', 'targetAttribute' => ['user_id', 'word_id']],
+            [['user_id', 'word_id', 'course_id'], 'unique', 'targetAttribute' => ['user_id', 'word_id', 'course_id']],
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['user_id' => 'id']],
             [['word_id'], 'exist', 'skipOnError' => true, 'targetClass' => Word::class, 'targetAttribute' => ['word_id' => 'id']],
+            [['course_id'], 'exist', 'skipOnError' => true, 'targetClass' => Course::class, 'targetAttribute' => ['course_id' => 'id']],
         ];
     }
 
@@ -55,6 +58,7 @@ class UserWordProgress extends ActiveRecord
             'id' => 'ID',
             'user_id' => 'User ID',
             'word_id' => 'Word ID',
+            'course_id' => 'Course ID',
             'level' => 'Level',
             'last_reviewed_at' => 'Last Reviewed At',
             'next_review_at' => 'Next Review At',
@@ -80,6 +84,16 @@ class UserWordProgress extends ActiveRecord
     public function getWord()
     {
         return $this->hasOne(Word::class, ['id' => 'word_id']);
+    }
+
+    /**
+     * Gets query for [[Course]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCourse()
+    {
+        return $this->hasOne(Course::class, ['id' => 'course_id']);
     }
 
     /**

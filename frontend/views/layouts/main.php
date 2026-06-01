@@ -234,6 +234,7 @@ AppAsset::register($this);
         
         $categoryConfig = [
             'Tiếng Anh cơ bản' => ['icon' => '📘'],
+            'Tiếng Trung cơ bản' => ['icon' => '🏮'],
             'Giao tiếp & Công sở' => ['icon' => '💼'],
             'Tiếng Anh chuyên ngành' => ['icon' => '💻'],
             'Luyện thi chứng chỉ' => ['icon' => '🎓'],

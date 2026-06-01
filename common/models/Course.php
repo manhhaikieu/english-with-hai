@@ -93,6 +93,9 @@ class Course extends ActiveRecord
         if (strpos($title, 'giao tiếp') !== false || strpos($title, 'công sở') !== false) {
             return 'Giao tiếp & Công sở';
         }
+        if (strpos($title, 'tiếng trung') !== false) {
+            return 'Tiếng Trung cơ bản';
+        }
         return 'Luyện thi chứng chỉ';
     }
 }

@@ -36,6 +36,10 @@ $this->registerCssFile('https://fonts.googleapis.com/css2?family=Material+Symbol
             'icon' => 'menu_book', 
             'desc' => 'Hệ thống bài học từ vựng cốt lõi thiết lập nền tảng ngôn ngữ vững chắc.'
         ],
+        'Tiếng Trung cơ bản' => [
+            'icon' => 'language', 
+            'desc' => 'Hệ thống từ vựng tiếng Trung căn bản dành cho người mới bắt đầu.'
+        ],
         'Giao tiếp & Công sở' => [
             'icon' => 'work', 
             'desc' => 'Tự tin đàm thoại đời sống và thăng tiến vượt bậc trong môi trường làm việc.'
@@ -102,7 +106,7 @@ $this->registerCssFile('https://fonts.googleapis.com/css2?family=Material+Symbol
                                 
                                 <div class="absolute bottom-4 left-4 bg-surface/95 backdrop-blur text-text-main px-3 py-1.5 rounded-full font-label-bold text-xs flex items-center gap-1.5 shadow-sm">
                                     <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">book</span>
-                                    <span><?= $totalWords ?> từ vựng</span>
+                                    <span><?= $totalWords ?> <?= ($catName === 'Giao tiếp & Công sở') ? 'câu' : 'từ vựng' ?></span>
                                 </div>
                             </div>
                             

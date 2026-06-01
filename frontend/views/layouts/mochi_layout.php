@@ -169,6 +169,7 @@ $currentRoute = Yii::$app->controller->route;
         }
         $categoryConfig = [
             'Tiếng Anh cơ bản' => ['icon' => '📘'],
+            'Tiếng Trung cơ bản' => ['icon' => '🏮'],
             'Giao tiếp & Công sở' => ['icon' => '💼'],
             'Tiếng Anh chuyên ngành' => ['icon' => '💻'],
             'Luyện thi chứng chỉ' => ['icon' => '🎓'],
@@ -181,7 +182,7 @@ $currentRoute = Yii::$app->controller->route;
             $html .= 'Khóa Học <span class="material-symbols-outlined text-sm">expand_more</span></a>';
             
             // Dropdown Menu
-            $html .= '<div class="absolute top-full left-0 mt-3 w-64 bg-surface rounded-2xl shadow-mochi border border-border-soft opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 overflow-hidden">';
+            $html .= '<div class="absolute top-full left-0 mt-3 w-max min-w-[16rem] bg-surface rounded-2xl shadow-mochi border border-border-soft opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 overflow-hidden whitespace-nowrap">';
             $html .= '<div class="py-2">';
             
             foreach ($categoryConfig as $catName => $conf) {
