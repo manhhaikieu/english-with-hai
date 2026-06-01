@@ -8,6 +8,7 @@ use Yii;
 use yii\base\InvalidArgumentException;
 use yii\web\BadRequestHttpException;
 use yii\web\Controller;
+use yii\web\UploadedFile;
 use yii\filters\VerbFilter;
 use yii\filters\AccessControl;
 use common\models\LoginForm;
@@ -78,22 +79,6 @@ class SiteController extends Controller
 
         $userId = Yii::$app->user->id;
         
-        // Fetch level counts
-        $levelCounts = [];
-        for ($i = 1; $i <= 5; $i++) {
-            $levelCounts[$i] = \common\models\UserWordProgress::find()
-                ->where(['user_id' => $userId, 'level' => $i])
-                ->count();
-        }
-        
-        // Fetch recent words
-        $recentWords = \common\models\UserWordProgress::find()
-            ->with('word') // Make sure word relation exists
-            ->where(['user_id' => $userId])
-            ->orderBy(['last_reviewed_at' => SORT_DESC])
-            ->limit(5)
-            ->all();
-            
         // Find if user has a learning course
         $learningCourseIds = \common\models\UserCourse::find()
             ->select('course_id')
@@ -104,11 +89,96 @@ class SiteController extends Controller
             ->where(['id' => $learningCourseIds])
             ->all();
 
+        $courseStats = [];
+        foreach ($learningCourses as $course) {
+            $stats = [];
+            for ($i = 1; $i <= 5; $i++) {
+                $count = \common\models\UserWordProgress::find()
+                    ->innerJoin('{{%course_word}}', '{{%user_word_progress}}.word_id = {{%course_word}}.word_id')
+                    ->where([
+                        '{{%user_word_progress}}.user_id' => $userId, 
+                        '{{%user_word_progress}}.level' => $i,
+                        '{{%course_word}}.course_id' => $course->id
+                    ])
+                    ->count();
+                $stats[$i] = (int)$count;
+            }
+            
+            $dueCount = \common\models\UserWordProgress::find()
+                ->innerJoin('{{%course_word}}', '{{%user_word_progress}}.word_id = {{%course_word}}.word_id')
+                ->where([
+                    '{{%user_word_progress}}.user_id' => $userId, 
+                    '{{%course_word}}.course_id' => $course->id
+                ])
+                ->andWhere(['<=', '{{%user_word_progress}}.next_review_at', time()])
+                ->count();
+                
+            $courseStats[$course->id] = [
+                'course' => $course,
+                'levels' => $stats,
+                'dueCount' => (int)$dueCount
+            ];
+        }
+
+        // Calculate total learned words and streak
+        $totalLearnedWords = \common\models\UserWordProgress::find()
+            ->where(['user_id' => $userId])
+            ->count();
+        
+        $streakDays = 0; // TODO: Implement streak logic
+
         return $this->render('index', [
-            'levelCounts' => $levelCounts,
-            'recentWords' => $recentWords,
-            'learningCourses' => $learningCourses,
+            'courseStats' => $courseStats,
+            'totalLearnedWords' => (int)$totalLearnedWords,
+            'streakDays' => $streakDays,
         ]);
+    }
+
+    /**
+     * Updates user profile
+     *
+     * @return mixed
+     */
+    public function actionUpdateProfile()
+    {
+        if (Yii::$app->user->isGuest) {
+            return $this->goHome();
+        }
+
+        $user = Yii::$app->user->identity;
+        $request = Yii::$app->request;
+
+        if ($request->isPost) {
+            $user->username = $request->post('username', $user->username);
+            $user->email = $request->post('email', $user->email);
+            $user->phone = $request->post('phone', $user->phone);
+            
+            $password = $request->post('password');
+            if (!empty($password)) {
+                $user->setPassword($password);
+                $user->generateAuthKey();
+            }
+
+            $avatarFile = UploadedFile::getInstanceByName('avatar');
+            if ($avatarFile) {
+                $uploadDir = Yii::getAlias('@frontend/web/uploads/avatars');
+                if (!is_dir($uploadDir)) {
+                    \yii\helpers\FileHelper::createDirectory($uploadDir);
+                }
+                $fileName = $user->id . '_' . time() . '.' . $avatarFile->extension;
+                if ($avatarFile->saveAs($uploadDir . '/' . $fileName)) {
+                    $user->avatar = '/uploads/avatars/' . $fileName;
+                }
+            }
+
+            if ($user->save()) {
+                Yii::$app->session->setFlash('success', 'Đã cập nhật thông tin thành công.');
+            } else {
+                Yii::$app->session->setFlash('error', 'Cập nhật thất bại. Vui lòng kiểm tra lại thông tin.');
+            }
+        }
+
+        return $this->redirect(Yii::$app->request->referrer ?: Yii::$app->homeUrl);
     }
 
     /**

@@ -7,8 +7,7 @@ use backend\assets\AppAsset;
 use common\widgets\Alert;
 use yii\bootstrap5\Breadcrumbs;
 use yii\bootstrap5\Html;
-use yii\bootstrap5\Nav;
-use yii\bootstrap5\NavBar;
+use yii\helpers\Url;
 
 AppAsset::register($this);
 ?>
@@ -20,62 +19,96 @@ AppAsset::register($this);
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <?php $this->registerCsrfMetaTags() ?>
     <title><?= Html::encode($this->title) ?></title>
+    <!-- Fonts and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
     <?php $this->head() ?>
 </head>
-<body class="d-flex flex-column h-100">
+<body>
 <?php $this->beginBody() ?>
 
-<header>
-    <?php
-    NavBar::begin([
-        'brandLabel' => Yii::$app->name,
-        'brandUrl' => Yii::$app->homeUrl,
-        'options' => [
-            'class' => 'navbar navbar-expand-md navbar-dark bg-dark fixed-top',
-        ],
-    ]);
-    $menuItems = [
-        ['label' => 'Home', 'url' => ['/site/index']],
-    ];
-    if (Yii::$app->user->isGuest) {
-        $menuItems[] = ['label' => 'Login', 'url' => ['/site/login']];
-    }     
-    echo Nav::widget([
-        'options' => ['class' => 'navbar-nav me-auto mb-2 mb-md-0'],
-        'items' => $menuItems,
-    ]);
-    if (Yii::$app->user->isGuest) {
-        echo Html::tag('div',Html::a('Login',['/site/login'],['class' => ['btn btn-link login text-decoration-none']]),['class' => ['d-flex']]);
-    } else {
-        echo Html::beginForm(['/site/logout'], 'post', ['class' => 'd-flex'])
-            . Html::submitButton(
-                'Logout (' . Yii::$app->user->identity->username . ')',
-                ['class' => 'btn btn-link logout text-decoration-none']
-            )
-            . Html::endForm();
-    }
-    NavBar::end();
-    ?>
-</header>
+<?php if (!Yii::$app->user->isGuest): ?>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="brand">
+            CONCEPT
+        </div>
+        
+        <div class="menu-label mt-3">Menu</div>
+        
+        <a href="<?= Url::to(['/site/index']) ?>" class="nav-link <?= Yii::$app->controller->id == 'site' ? 'active' : '' ?>">
+            <span class="material-symbols-outlined">dashboard</span>
+            Dashboard
+        </a>
+        <a href="<?= Url::to(['/user/index']) ?>" class="nav-link <?= Yii::$app->controller->id == 'user' ? 'active' : '' ?>">
+            <span class="material-symbols-outlined">group</span>
+            Users
+        </a>
+        <a href="<?= Url::to(['/course/index']) ?>" class="nav-link <?= Yii::$app->controller->id == 'course' ? 'active' : '' ?>">
+            <span class="material-symbols-outlined">school</span>
+            Courses
+        </a>
+        <a href="<?= Url::to(['/word/index']) ?>" class="nav-link <?= Yii::$app->controller->id == 'word' ? 'active' : '' ?>">
+            <span class="material-symbols-outlined">menu_book</span>
+            Words
+        </a>
+        <a href="<?= Url::to(['/user-course/index']) ?>" class="nav-link <?= Yii::$app->controller->id == 'user-course' ? 'active' : '' ?>">
+            <span class="material-symbols-outlined">collections_bookmark</span>
+            User Courses
+        </a>
+        <a href="<?= Url::to(['/user-word-progress/index']) ?>" class="nav-link <?= Yii::$app->controller->id == 'user-word-progress' ? 'active' : '' ?>">
+            <span class="material-symbols-outlined">monitoring</span>
+            User Progress
+        </a>
+        
+        <div class="menu-label mt-4">Account</div>
+        <?= Html::beginForm(['/site/logout'], 'post', ['class' => 'm-0 p-0']) ?>
+            <button type="submit" class="nav-link bg-transparent border-0 w-100 text-start" style="cursor:pointer">
+                <span class="material-symbols-outlined text-danger">logout</span>
+                Logout
+            </button>
+        <?= Html::endForm() ?>
+    </div>
 
-<main role="main" class="flex-shrink-0">
-    <div class="container">
-        <?= Breadcrumbs::widget([
-            'links' => isset($this->params['breadcrumbs']) ? $this->params['breadcrumbs'] : [],
-        ]) ?>
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+        <!-- Topbar -->
+        <div class="topbar">
+            <div class="topbar-left">
+                <span class="text-concept-blue fw-bold fs-4">CONCEPT</span>
+            </div>
+            <div class="topbar-right d-flex align-items-center gap-4">
+                <input type="text" class="search-box" placeholder="Search..">
+                <span class="material-symbols-outlined text-muted" style="cursor:pointer;">notifications</span>
+                <span class="material-symbols-outlined text-muted" style="cursor:pointer;">grid_view</span>
+                <div class="user-profile">
+                    <?php if (Yii::$app->user->identity->avatar): ?>
+                        <img src="<?= Html::encode(Yii::$app->user->identity->avatar) ?>" alt="User Avatar">
+                    <?php else: ?>
+                        <img src="https://ui-avatars.com/api/?name=<?= urlencode(Yii::$app->user->identity->username) ?>&background=007bff&color=fff" alt="User Avatar">
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <?= Breadcrumbs::widget([
+                'links' => isset($this->params['breadcrumbs']) ? $this->params['breadcrumbs'] : [],
+            ]) ?>
+            <?= Alert::widget() ?>
+            <?= $content ?>
+        </div>
+    </div>
+<?php else: ?>
+    <!-- Login layout (No sidebar) -->
+    <div class="container-fluid p-0">
         <?= Alert::widget() ?>
         <?= $content ?>
     </div>
-</main>
-
-<footer class="footer mt-auto py-3 text-muted">
-    <div class="container">
-        <p class="float-start">&copy; <?= Html::encode(Yii::$app->name) ?> <?= date('Y') ?></p>
-        <p class="float-end"><?= Yii::powered() ?></p>
-    </div>
-</footer>
+<?php endif; ?>
 
 <?php $this->endBody() ?>
 </body>
 </html>
-<?php $this->endPage();
+<?php $this->endPage(); ?>

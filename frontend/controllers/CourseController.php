@@ -24,11 +24,11 @@ class CourseController extends Controller
                 'class' => AccessControl::class,
                 'rules' => [
                     [
-                        'actions' => ['index', 'view'],
+                        'actions' => ['index'],
                         'allow' => true,
                     ],
                     [
-                        'actions' => ['enroll'],
+                        'actions' => ['enroll', 'enrolled'],
                         'allow' => true,
                         'roles' => ['@'], // Only logged-in users can enroll
                     ],
@@ -42,37 +42,45 @@ class CourseController extends Controller
      * 
      * @return string
      */
-    public function actionIndex()
+    public function actionIndex($category = null)
     {
-        $courses = Course::find()->all();
+        $allCourses = Course::find()->all();
+        $courses = [];
+        
+        foreach ($allCourses as $c) {
+            if ($category === null || $c->getCategory() === $category) {
+                $courses[] = $c;
+            }
+        }
 
         return $this->render('index', [
             'courses' => $courses,
+            'activeCategory' => $category,
         ]);
     }
 
     /**
-     * Displays a single Course model for registration.
-     * @param int $id
-     * @return mixed
-     * @throws \yii\web\NotFoundHttpException if the model cannot be found
+     * Displays courses the user is enrolled in.
+     * @return string
      */
-    public function actionView($id)
+    public function actionEnrolled()
     {
-        $course = Course::findOne($id);
-        if (!$course) {
-            throw new \yii\web\NotFoundHttpException('The requested course does not exist.');
-        }
+        $userId = Yii::$app->user->id;
         
-        $isEnrolled = \common\models\UserCourse::find()
-            ->where(['user_id' => Yii::$app->user->id, 'course_id' => $id])
-            ->exists();
+        $enrolledCourseIds = \common\models\UserCourse::find()
+            ->select('course_id')
+            ->where(['user_id' => $userId])
+            ->column();
+            
+        $courses = Course::find()->where(['id' => $enrolledCourseIds])->all();
 
-        return $this->render('view', [
-            'course' => $course,
-            'isEnrolled' => $isEnrolled,
+        return $this->render('index', [
+            'courses' => $courses,
+            'activeCategory' => 'Khóa học đã đăng ký',
         ]);
     }
+
+
 
     /**
      * Enrolls the current user into the course.
@@ -97,6 +105,6 @@ class CourseController extends Controller
         }
 
         Yii::$app->session->setFlash('success', 'Bạn đã đăng ký khóa học thành công!');
-        return $this->redirect(['/lesson/index', 'course_id' => $id]);
+        return $this->redirect(['/course/enrolled']);
     }
 }

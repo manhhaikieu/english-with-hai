@@ -2,11 +2,12 @@
 
 /** @var yii\web\View $this */
 /** @var common\models\Course[] $courses */
+/** @var string|null $activeCategory */
 
 use yii\helpers\Html;
 use yii\helpers\Url;
 
-$this->title = 'Lộ Trình Khóa Học - MochiLearn';
+$this->title = $activeCategory ? Html::encode($activeCategory) . ' - MochiLearn' : 'Lộ Trình Khóa Học - MochiLearn';
 
 // Register Google Icons
 $this->registerCssFile('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
@@ -15,7 +16,7 @@ $this->registerCssFile('https://fonts.googleapis.com/css2?family=Material+Symbol
 <div class="max-w-container-max mx-auto px-gutter py-12">
     <!-- Main header selection -->
     <div class="text-center mb-16 max-w-2xl mx-auto">
-        <h1 class="font-headline-lg text-headline-lg text-on-surface mb-4 tracking-tight">Lộ Trình Khóa Học</h1>
+        <h1 class="font-headline-lg text-headline-lg text-on-surface mb-4 tracking-tight"><?= $activeCategory ? Html::encode($activeCategory) : 'Lộ Trình Khóa Học' ?></h1>
         <p class="font-body-lg text-body-lg text-text-muted">
             Chọn mục tiêu từ vựng của bạn để kích hoạt hệ thống nhắc nhở thông minh <strong class="text-primary font-bold">Thời Điểm Vàng (SRS)</strong>, tối ưu ghi nhớ dài hạn.
         </p>
@@ -122,23 +123,23 @@ $this->registerCssFile('https://fonts.googleapis.com/css2?family=Material+Symbol
                                 <!-- SRS Progress Panel -->
                                 <div class="bg-surface-container-lowest rounded-2xl p-4 border border-border-soft/50 mb-6">
                                     <div class="flex justify-between gap-2 mb-4">
-                                        <div class="flex flex-col items-center justify-center bg-level-5/10 rounded-lg py-2 px-1 flex-1 border border-level-5/20">
-                                            <div class="flex items-center gap-1 text-level-5 font-bold text-[9px] uppercase tracking-wider mb-1">
-                                                <span class="material-symbols-outlined text-[11px]" style="font-variation-settings: 'FILL' 1;">task_alt</span> Thuộc
+                                        <div class="flex flex-col items-center justify-center bg-emerald-50 rounded-md py-1.5 px-2 flex-1 border border-emerald-200">
+                                            <div class="flex items-center gap-0.5 text-emerald-700 font-bold text-[9px] uppercase tracking-wide mb-0.5 whitespace-nowrap">
+                                                <span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">task_alt</span> Thuộc
                                             </div>
-                                            <span class="font-bold text-base text-level-5"><?= $memorizedCount ?></span>
+                                            <span class="font-bold text-base text-emerald-700"><?= $memorizedCount ?></span>
                                         </div>
-                                        <div class="flex flex-col items-center justify-center bg-level-3/10 rounded-lg py-2 px-1 flex-1 border border-level-3/20">
-                                            <div class="flex items-center gap-1 text-level-3 font-bold text-[9px] uppercase tracking-wider mb-1">
-                                                <span class="material-symbols-outlined text-[11px]" style="font-variation-settings: 'FILL' 1;">hourglass_bottom</span> Đang học
+                                        <div class="flex flex-col items-center justify-center bg-amber-50 rounded-md py-1.5 px-2 flex-1 border border-amber-200">
+                                            <div class="flex items-center gap-0.5 text-amber-700 font-bold text-[9px] uppercase tracking-wide mb-0.5 whitespace-nowrap">
+                                                <span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">hourglass_bottom</span> Đang học
                                             </div>
-                                            <span class="font-bold text-base text-level-3"><?= $learningCount ?></span>
+                                            <span class="font-bold text-base text-amber-700"><?= $learningCount ?></span>
                                         </div>
-                                        <div class="flex flex-col items-center justify-center bg-surface-variant/50 rounded-lg py-2 px-1 flex-1 border border-border-soft">
-                                            <div class="flex items-center gap-1 text-text-muted font-bold text-[9px] uppercase tracking-wider mb-1">
-                                                <span class="material-symbols-outlined text-[11px]" style="font-variation-settings: 'FILL' 1;">radio_button_unchecked</span> Chưa học
+                                        <div class="flex flex-col items-center justify-center bg-slate-50 rounded-md py-1.5 px-2 flex-1 border border-slate-200">
+                                            <div class="flex items-center gap-0.5 text-slate-700 font-bold text-[9px] uppercase tracking-wide mb-0.5 whitespace-nowrap">
+                                                <span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">radio_button_unchecked</span> Chưa học
                                             </div>
-                                            <span class="font-bold text-base text-text-muted"><?= $notLearnedCount ?></span>
+                                            <span class="font-bold text-base text-slate-700"><?= $notLearnedCount ?></span>
                                         </div>
                                     </div>
                                     
@@ -150,10 +151,17 @@ $this->registerCssFile('https://fonts.googleapis.com/css2?family=Material+Symbol
                                 </div>
                                 <?php endif; ?>
                                 
-                                <a href="<?= Url::to(['course/view', 'id' => $course->id]) ?>" class="w-full bg-primary-container text-on-primary-container font-label-bold text-label-bold py-3.5 rounded-xl hover:bg-primary hover:text-on-primary hover:shadow-md active:scale-95 transition-all duration-200 flex items-center justify-center gap-2" style="text-decoration: none;">
-                                    Xem chi tiết
-                                    <span class="material-symbols-outlined text-lg">arrow_forward</span>
-                                </a>
+                                <?php if ($isEnrolled): ?>
+                                    <a href="<?= Url::to(['/lesson/index', 'course_id' => $course->id]) ?>" class="w-full bg-primary text-on-primary font-label-bold text-label-bold py-3.5 rounded-xl hover:brightness-105 shadow-sm hover:shadow-md active:scale-95 transition-all duration-200 flex items-center justify-center gap-2" style="text-decoration: none;">
+                                        HỌC NGAY
+                                        <span class="material-symbols-outlined text-lg">play_arrow</span>
+                                    </a>
+                                <?php else: ?>
+                                    <a href="javascript:void(0);" onclick="var code = prompt('Vui lòng nhập mã đăng ký khoá học:'); if(code === 'kieumanhhai') { window.location.href='<?= Url::to(['course/enroll', 'id' => $course->id]) ?>'; } else if (code !== null) { alert('Mã code không chính xác!'); }" class="w-full bg-primary-container text-on-primary-container font-label-bold text-label-bold py-3.5 rounded-xl hover:bg-primary hover:text-on-primary hover:shadow-md active:scale-95 transition-all duration-200 flex items-center justify-center gap-2" style="text-decoration: none;">
+                                        ĐĂNG KÝ KHOÁ HỌC
+                                        <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                                    </a>
+                                <?php endif; ?>
                             </div>
                         </div>
                     <?php endforeach; ?>

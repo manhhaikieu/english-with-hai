@@ -1,90 +1,149 @@
-main > .container {
-    padding: 70px 15px 20px;
+/* Custom Admin Dashboard CSS */
+body {
+    background-color: #f4f7f6;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    overflow-x: hidden;
 }
 
-.footer {
-    background-color: #f5f5f5;
-    font-size: .9em;
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #1a1a2e; /* Dark blue/purple */
+    color: #fff;
+    z-index: 1000;
+    transition: all 0.3s;
+}
+
+.sidebar .brand {
     height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #007bff; /* Bright blue concept logo */
+    background-color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
 }
 
-.footer > .container {
-    padding-right: 15px;
-    padding-left: 15px;
+.sidebar .menu-label {
+    padding: 15px 20px 5px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
 }
 
-.not-set {
-    color: #c55;
-    font-style: italic;
-}
-
-/* add sorting icons to gridview sort links */
-a.asc:after, a.desc:after {
-    content: '';
-    left: 3px;
-    display: inline-block;
-    width: 0;
-    height: 0;
-    border: solid 5px transparent;
-    margin: 4px 4px 2px 4px;
-    background: transparent;
-}
-
-a.asc:after {
-    border-bottom: solid 7px #212529;
-    border-top-width: 0;
-}
-
-a.desc:after {
-    border-top: solid 7px #212529;
-    border-bottom-width: 0;
-}
-
-.grid-view th,
-.grid-view td:last-child {
-    white-space: nowrap;
-}
-
-.grid-view .filters input,
-.grid-view .filters select {
-    min-width: 50px;
-}
-
-.hint-block {
-    display: block;
-    margin-top: 5px;
-    color: #999;
-}
-
-.error-summary {
-    color: #a94442;
-    background: #fdf7f7;
-    border-left: 3px solid #eed3d7;
-    padding: 10px 20px;
-    margin: 0 0 15px 0;
-}
-
-/* align the logout "link" (button in form) of the navbar */
-.nav li > form > button.logout {
-    padding-top: 7px;
-    color: rgba(255, 255, 255, 0.5);
-}
-
-@media(max-width:767px) {
-    .nav li > form > button.logout {
-        display:block;
-        text-align: left;
-        width: 100%;
-        padding: 10px 0;
-    }
-}
-
-.nav > li > form > button.logout:focus,
-.nav > li > form > button.logout:hover {
+.sidebar .nav-link {
+    color: rgba(255,255,255,0.7);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.2s;
     text-decoration: none;
-    color: rgba(255, 255, 255, 0.75);
+    font-size: 14px;
 }
 
-.nav > li > form > button.logout:focus {
+.sidebar .nav-link:hover, .sidebar .nav-link.active {
+    color: #fff;
+    background-color: rgba(255,255,255,0.05);
+    border-left: 4px solid #007bff;
+    padding-left: 16px;
+}
+
+.sidebar .nav-link i, .sidebar .nav-link .material-symbols-outlined {
+    font-size: 20px;
+    width: 24px;
+    text-align: center;
+}
+
+/* Main Content Wrapper */
+.main-wrapper {
+    margin-left: 250px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Topbar */
+.topbar {
+    height: 60px;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    z-index: 999;
+}
+
+.topbar .search-box {
+    background-color: #f4f7f6;
+    border: 1px solid #e1e5eb;
+    border-radius: 6px;
+    padding: 8px 15px;
+    width: 300px;
     outline: none;
+    font-size: 14px;
+}
+
+.topbar .user-profile img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Content Area */
+.content-area {
+    padding: 24px;
+    flex-grow: 1;
+}
+
+/* Cards */
+.admin-card {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    border: none;
+    margin-bottom: 24px;
+    padding: 24px;
+}
+
+/* Utilities */
+.text-concept-blue { color: #007bff; }
+.text-concept-red { color: #ff4757; }
+.text-concept-purple { color: #a55eea; }
+.text-concept-yellow { color: #ffa502; }
+
+.bg-concept-blue-light { background-color: rgba(0,123,255,0.1); }
+.bg-concept-red-light { background-color: rgba(255,71,87,0.1); }
+.bg-concept-purple-light { background-color: rgba(165,94,234,0.1); }
+.bg-concept-yellow-light { background-color: rgba(255,165,2,0.1); }
+
+.icon-circle {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Gridview overrides for Yii2 */
+.grid-view { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+.grid-view th { white-space: nowrap; border-top: none; }
+.grid-view td:last-child { white-space: nowrap; }
+
+/* Keep login site centered */
+.site-login {
+    margin-left: -250px; /* offset sidebar if not logged in */
 }

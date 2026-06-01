@@ -8,6 +8,10 @@ use yii\filters\VerbFilter;
 use yii\filters\AccessControl;
 use yii\web\Controller;
 use yii\web\Response;
+use common\models\User;
+use common\models\Course;
+use common\models\Word;
+use common\models\UserCourse;
 
 /**
  * Site controller
@@ -62,7 +66,17 @@ class SiteController extends Controller
      */
     public function actionIndex()
     {
-        return $this->render('index');
+        $totalUsers = User::find()->count();
+        $totalCourses = Course::find()->count();
+        $totalWords = Word::find()->count();
+        $totalEnrollments = UserCourse::find()->count();
+
+        return $this->render('index', [
+            'totalUsers' => $totalUsers,
+            'totalCourses' => $totalCourses,
+            'totalWords' => $totalWords,
+            'totalEnrollments' => $totalEnrollments,
+        ]);
     }
 
     /**

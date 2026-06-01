@@ -21,6 +21,8 @@ use yii\web\IdentityInterface;
  * @property int $status
  * @property int $created_at
  * @property int $updated_at
+ * @property string|null $phone
+ * @property string|null $avatar
  * @property string $password write-only password
  */
 class User extends ActiveRecord implements IdentityInterface
@@ -54,6 +56,8 @@ class User extends ActiveRecord implements IdentityInterface
         return [
             ['status', 'default', 'value' => self::STATUS_INACTIVE],
             ['status', 'in', 'range' => [self::STATUS_ACTIVE, self::STATUS_INACTIVE, self::STATUS_DELETED]],
+            ['phone', 'string', 'max' => 20],
+            ['avatar', 'string', 'max' => 255],
         ];
     }
 

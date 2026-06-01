@@ -186,11 +186,8 @@ $currentRoute = Yii::$app->controller->route;
             
             foreach ($categoryConfig as $catName => $conf) {
                 if (isset($groupedCourses[$catName])) {
-                    $html .= '<div class="px-5 py-3 font-bold text-sm text-primary uppercase tracking-wider bg-surface-variant/30 border-b border-border-soft/50 flex items-center gap-2">' . $conf['icon'] . ' ' . $catName . '</div>';
-                    foreach ($groupedCourses[$catName] as $c) {
-                        $courseUrl = Url::to(['/course/view', 'id' => $c->id]);
-                        $html .= '<a href="' . $courseUrl . '" class="block px-5 py-3 font-body-md text-text-main hover:bg-primary-container hover:text-on-primary-container transition-colors" style="text-decoration: none;">' . Html::encode($c->title) . '</a>';
-                    }
+                    $catUrl = Url::to(['/course/index', 'category' => $catName]);
+                    $html .= '<a href="' . $catUrl . '" class="block px-5 py-4 font-bold text-sm text-text-main hover:text-primary hover:bg-surface-variant/50 uppercase tracking-wider border-b border-border-soft/50 flex items-center gap-2 transition-colors" style="text-decoration: none;">' . $conf['icon'] . ' ' . $catName . '</a>';
                 }
             }
             
@@ -203,10 +200,12 @@ $currentRoute = Yii::$app->controller->route;
             <?php if ($isGuest): ?>
                 <a class="text-on-surface-variant font-medium relative font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="<?= Url::to(['/site/index']) ?>">Trang Chủ</a>
                 <?= $renderCourseDropdown($currentRoute == 'course/index') ?>
+                <a class="<?= $currentRoute == 'course/enrolled' ? 'text-primary font-bold relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-primary' : 'text-on-surface-variant font-medium relative' ?> font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="<?= Url::to(['/course/enrolled']) ?>">Khóa Học Đã Đăng Ký</a>
                 <a class="text-on-surface-variant font-medium relative font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="#">Giới Thiệu</a>
             <?php else: ?>
                 <a class="<?= $currentRoute == 'site/index' ? 'text-primary font-bold relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-primary' : 'text-on-surface-variant font-medium relative' ?> font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="<?= Url::to(['/site/index']) ?>">Dashboard</a>
                 <?= $renderCourseDropdown($currentRoute == 'course/index') ?>
+                <a class="<?= $currentRoute == 'course/enrolled' ? 'text-primary font-bold relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-primary' : 'text-on-surface-variant font-medium relative' ?> font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="<?= Url::to(['/course/enrolled']) ?>">Khóa Học Đã Đăng Ký</a>
                 <a class="text-on-surface-variant font-medium relative font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="#">Bảng Xếp Hạng</a>
             <?php endif; ?>
         </nav>
@@ -215,11 +214,12 @@ $currentRoute = Yii::$app->controller->route;
             <?php if ($isGuest): ?>
                 <a href="<?= Url::to(['/site/login']) ?>" class="hidden md:flex bg-primary-container text-on-primary-container px-4 py-2 rounded-full font-label-bold text-label-bold hover:shadow-md active:scale-95 transition-all duration-200" style="text-decoration: none;">Đăng nhập</a>
             <?php else: ?>
-                <a href="#" class="active:scale-95 transition-transform text-primary hover:bg-surface-variant p-2 rounded-full flex items-center justify-center" style="text-decoration: none;" title="Tài khoản">
-                    <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 0;">account_circle</span>
-                </a>
-                <a href="<?= Url::to(['/site/logout']) ?>" data-method="post" class="active:scale-95 transition-transform text-primary hover:bg-surface-variant p-2 rounded-full flex items-center justify-center" title="Đăng xuất" style="text-decoration: none;">
-                    <span class="material-symbols-outlined text-3xl">logout</span>
+                <a href="#" onclick="document.getElementById('user-info-modal').classList.remove('hidden'); document.getElementById('user-info-modal').classList.add('flex'); return false;" class="active:scale-95 transition-transform text-primary hover:bg-surface-variant p-2 rounded-full flex items-center justify-center" style="text-decoration: none;" title="Tài khoản">
+                    <?php if (Yii::$app->user->identity->avatar): ?>
+                        <img src="<?= yii\helpers\Html::encode(Yii::$app->user->identity->avatar) ?>" alt="Avatar" class="w-8 h-8 rounded-full object-cover">
+                    <?php else: ?>
+                        <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 0;">account_circle</span>
+                    <?php endif; ?>
                 </a>
             <?php endif; ?>
         </div>
@@ -227,6 +227,85 @@ $currentRoute = Yii::$app->controller->route;
 </header>
 
 <?= $content ?>
+
+<?php if (!$isGuest): ?>
+<!-- User Info Modal -->
+<div id="user-info-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/50 backdrop-blur-sm transition-all duration-300">
+    <div class="bg-white rounded-3xl p-8 w-full max-w-sm shadow-xl relative animate-fade-in-up">
+        <!-- Close button -->
+        <button onclick="document.getElementById('user-info-modal').classList.add('hidden'); document.getElementById('user-info-modal').classList.remove('flex');" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 p-2 rounded-full hover:bg-gray-100 transition-colors">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+        
+        <?php 
+            $user = Yii::$app->user->identity; 
+            $successFlash = Yii::$app->session->getFlash('success');
+            $errorFlash = Yii::$app->session->getFlash('error');
+        ?>
+
+        <?php if ($successFlash): ?>
+            <div class="mb-4 p-3 bg-green-100 text-green-700 rounded-xl text-center font-medium"><?= Html::encode($successFlash) ?></div>
+        <?php endif; ?>
+        <?php if ($errorFlash): ?>
+            <div class="mb-4 p-3 bg-red-100 text-red-700 rounded-xl text-center font-medium"><?= Html::encode($errorFlash) ?></div>
+        <?php endif; ?>
+
+        <?= yii\helpers\Html::beginForm(['/site/update-profile'], 'post', ['class' => 'space-y-4', 'enctype' => 'multipart/form-data']) ?>
+            <div class="flex flex-col items-center mt-2 mb-2">
+                <label for="avatar-upload" class="relative w-24 h-24 bg-primary-container text-primary rounded-full flex items-center justify-center mb-3 shadow-md overflow-hidden cursor-pointer group ring-4 ring-white transition-transform hover:scale-105 active:scale-95">
+                    <?php if ($user->avatar): ?>
+                        <img src="<?= yii\helpers\Html::encode($user->avatar) ?>" alt="Avatar" class="w-full h-full object-cover" id="avatar-preview">
+                    <?php else: ?>
+                        <span id="avatar-icon" class="material-symbols-outlined text-5xl" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+                        <img src="" alt="Avatar" class="w-full h-full object-cover hidden" id="avatar-preview">
+                    <?php endif; ?>
+                    
+                    <!-- Hover Overlay -->
+                    <div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="material-symbols-outlined text-white text-3xl">photo_camera</span>
+                    </div>
+                </label>
+                <input id="avatar-upload" type="file" name="avatar" accept="image/*" class="hidden" onchange="if(this.files[0]) { const reader = new FileReader(); reader.onload = function(e) { document.getElementById('avatar-preview').src = e.target.result; document.getElementById('avatar-preview').classList.remove('hidden'); const icon = document.getElementById('avatar-icon'); if(icon) icon.classList.add('hidden'); }; reader.readAsDataURL(this.files[0]); }">
+                <h3 class="text-xl font-bold text-on-surface">Cập nhật thông tin</h3>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-bold text-gray-700 mb-1">Tên hiển thị</label>
+                <input type="text" name="username" value="<?= Html::encode($user->username) ?>" class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" required>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-bold text-gray-700 mb-1">Email</label>
+                <input type="email" name="email" value="<?= Html::encode($user->email) ?>" class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" required>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-bold text-gray-700 mb-1">Số điện thoại</label>
+                <input type="text" name="phone" value="<?= Html::encode($user->phone ?? '') ?>" class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all">
+            </div>
+            
+            <div>
+                <label class="block text-sm font-bold text-gray-700 mb-1">Mật khẩu mới (để trống nếu không đổi)</label>
+                <input type="password" name="password" class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all">
+            </div>
+
+            <div class="pt-2">
+                <button type="submit" class="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-on-primary font-bold py-3 px-4 rounded-xl transition-colors shadow-sm">
+                    <span class="material-symbols-outlined">save</span>
+                    Lưu thay đổi
+                </button>
+            </div>
+        <?= Html::endForm() ?>
+
+        <div class="mt-4 border-t border-gray-100 pt-4">
+            <a href="<?= Url::to(['/site/logout']) ?>" data-method="post" class="w-full flex items-center justify-center gap-2 bg-[#FEE2E2] hover:bg-[#FECACA] text-[#DC2626] font-bold py-3 px-4 rounded-xl transition-colors" style="text-decoration: none;">
+                <span class="material-symbols-outlined">logout</span>
+                Đăng xuất
+            </a>
+        </div>
+    </div>
+</div>
+<?php endif; ?>
 
 <?php $this->endBody() ?>
 </body>
