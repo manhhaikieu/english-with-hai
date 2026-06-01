@@ -1,0 +1,142 @@
+<?php
+
+namespace frontend\controllers;
+
+use Yii;
+use yii\web\Controller;
+use yii\filters\AccessControl;
+use yii\filters\VerbFilter;
+use yii\web\Response;
+use yii\web\NotFoundHttpException;
+use common\models\Word;
+use common\models\UserWordProgress;
+
+/**
+ * LessonController handles the vocabulary review session and SRS updates.
+ */
+class LessonController extends Controller
+{
+    /**
+     * {@inheritdoc}
+     */
+    public function behaviors()
+    {
+        return [
+            'access' => [
+                'class' => AccessControl::class,
+                'rules' => [
+                    [
+                        'actions' => ['index', 'review'],
+                        'allow' => true,
+                        'roles' => ['@'], // Only logged-in users can learn
+                    ],
+                ],
+            ],
+            'verbs' => [
+                'class' => VerbFilter::class,
+                'actions' => [
+                    'review' => ['post'],
+                ],
+            ],
+        ];
+    }
+
+    /**
+     * Renders the interactive Flashcard review page.
+     * Displays words that are due for review or new words.
+     * 
+     * @return string
+     */
+    public function actionIndex()
+    {
+        $userId = Yii::$app->user->id;
+        $now = time();
+
+        // Get words that:
+        // 1. Have never been learned by this user (no progress record yet)
+        // 2. OR are due for review (next_review_at <= current timestamp)
+        $words = Word::find()
+            ->leftJoin('user_word_progress', '{{%word}}.id = {{%user_word_progress}}.word_id AND {{%user_word_progress}}.user_id = :user_id', [':user_id' => $userId])
+            ->where(['or',
+                ['{{%user_word_progress}}.id' => null],
+                ['<=', '{{%user_word_progress}}.next_review_at', $now]
+            ])
+            ->limit(15) // Limit words per session to prevent mental fatigue
+            ->all();
+
+        return $this->render('index', [
+            'words' => $words,
+        ]);
+    }
+
+    /**
+     * Handles the learning progress update after a card is answered.
+     * Accessible only via POST and returns JSON.
+     * 
+     * @return array
+     * @throws NotFoundHttpException if word not found
+     */
+    public function actionReview()
+    {
+        Yii::$app->response->format = Response::FORMAT_JSON;
+
+        $wordId = Yii::$app->request->post('word_id');
+        $isCorrect = (bool) Yii::$app->request->post('is_correct');
+
+        if (!$wordId) {
+            return [
+                'success' => false,
+                'message' => 'Missing word ID parameter.',
+            ];
+        }
+
+        $word = Word::findOne($wordId);
+        if (!$word) {
+            throw new NotFoundHttpException('Word not found.');
+        }
+
+        $userId = Yii::$app->user->id;
+
+        // Find or create progress record
+        $progress = UserWordProgress::findOne(['user_id' => $userId, 'word_id' => $wordId]);
+        if (!$progress) {
+            $progress = new UserWordProgress();
+            $progress->user_id = $userId;
+            $progress->word_id = $wordId;
+            $progress->level = 1; // Default starting level
+        }
+
+        $oldLevel = $progress->level;
+
+        // Use the SrsService component to calculate next scheduling details
+        /** @var \common\components\SrsService $srsService */
+        $srsService = Yii::$app->srs;
+        $srsData = $srsService->calculateNextReview($oldLevel, $isCorrect);
+
+        // Update progress details
+        $progress->level = $srsData['level'];
+        $progress->last_reviewed_at = time();
+        $progress->next_review_at = $srsData['next_review_at'];
+        
+        // Log to history log
+        $progress->appendHistory($isCorrect, $oldLevel, $progress->level, $progress->next_review_at);
+
+        if ($progress->save()) {
+            return [
+                'success' => true,
+                'word_id' => $wordId,
+                'old_level' => $oldLevel,
+                'new_level' => $progress->level,
+                'next_review_at' => $progress->next_review_at,
+                'next_review_readable' => Yii::$app->formatter->asDatetime($progress->next_review_at),
+                'message' => $isCorrect ? 'Tuyệt vời! Cấp độ ghi nhớ đã tăng.' : 'Đừng nản chí! Học lại từ đầu nhé.',
+            ];
+        }
+
+        return [
+            'success' => false,
+            'errors' => $progress->getErrors(),
+            'message' => 'Failed to save learning progress.',
+        ];
+    }
+}
