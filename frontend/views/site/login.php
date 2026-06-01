@@ -16,8 +16,8 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
 $this->registerCss("
     body {
         font-family: 'Inter', sans-serif;
-        background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%) !important;
-        color: #f1f5f9;
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%) !important;
+        color: #0f172a;
         min-height: 100vh;
         display: flex;
         align-items: center;
@@ -38,12 +38,12 @@ $this->registerCss("
         width: 100%;
         max-width: 440px;
         padding: 40px;
-        background: rgba(30, 41, 59, 0.4);
+        background: rgba(255, 255, 255, 0.7);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
         border-radius: 28px;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
         margin: 20px;
         animation: loginFadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
     }
@@ -69,7 +69,7 @@ $this->registerCss("
         color: #ffffff;
         font-size: 28px;
         font-weight: 700;
-        box-shadow: 0 8px 20px rgba(129, 140, 248, 0.3);
+        box-shadow: 0 8px 20px rgba(129, 140, 248, 0.2);
         margin-bottom: 15px;
     }
     
@@ -79,13 +79,11 @@ $this->registerCss("
         font-weight: 700;
         text-align: center;
         margin-bottom: 8px;
-        background: linear-gradient(to right, #ffffff, #cbd5e1);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
+        color: #0f172a;
     }
     
     .login-subtitle {
-        color: #94a3b8;
+        color: #475569;
         font-size: 14px;
         text-align: center;
         margin-bottom: 30px;
@@ -95,17 +93,17 @@ $this->registerCss("
     /* Styled Form Inputs */
     .form-label {
         font-size: 13px;
-        font-weight: 500;
-        color: #94a3b8;
+        font-weight: 600;
+        color: #475569;
         margin-bottom: 6px;
         text-transform: uppercase;
         letter-spacing: 0.5px;
     }
     
     .form-control {
-        background: rgba(15, 23, 42, 0.6) !important;
-        border: 1px solid rgba(255, 255, 255, 0.08) !important;
-        color: #ffffff !important;
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #0f172a !important;
         border-radius: 14px !important;
         padding: 12px 18px !important;
         font-size: 15px !important;
@@ -114,7 +112,7 @@ $this->registerCss("
     
     .form-control:focus {
         border-color: #818cf8 !important;
-        box-shadow: 0 0 12px rgba(129, 140, 248, 0.25) !important;
+        box-shadow: 0 0 12px rgba(129, 140, 248, 0.15) !important;
         outline: none !important;
     }
     
@@ -141,13 +139,13 @@ $this->registerCss("
     }
     
     .password-toggle-icon:hover {
-        color: #ffffff;
+        color: #0f172a;
     }
     
     /* Checkbox styling */
     .form-check-input {
-        background-color: rgba(15, 23, 42, 0.6) !important;
-        border: 1px solid rgba(255, 255, 255, 0.15) !important;
+        background-color: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
         border-radius: 6px !important;
         width: 18px !important;
         height: 18px !important;
@@ -162,14 +160,14 @@ $this->registerCss("
     
     .form-check-label {
         font-size: 14px;
-        color: #cbd5e1;
+        color: #334155;
         cursor: pointer;
         padding-left: 6px;
     }
     
     .invalid-feedback {
         font-size: 13px;
-        color: #f87171 !important;
+        color: #ef4444 !important;
         margin-top: 5px;
     }
     
@@ -183,14 +181,14 @@ $this->registerCss("
         font-weight: 600 !important;
         width: 100% !important;
         margin-top: 15px !important;
-        box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3) !important;
+        box-shadow: 0 8px 20px rgba(99, 102, 241, 0.2) !important;
         transition: all 0.3s ease !important;
         cursor: pointer;
     }
     
     .btn-login:hover {
         transform: translateY(-2px) !important;
-        box-shadow: 0 12px 25px rgba(99, 102, 241, 0.4) !important;
+        box-shadow: 0 12px 25px rgba(99, 102, 241, 0.3) !important;
     }
     
     .btn-login:active {
@@ -201,18 +199,18 @@ $this->registerCss("
         text-align: center;
         margin-top: 25px;
         font-size: 14px;
-        color: #94a3b8;
+        color: #475569;
     }
     
     .login-footer-links a {
-        color: #818cf8;
+        color: #4f46e5;
         text-decoration: none;
-        font-weight: 500;
+        font-weight: 600;
         transition: color 0.2s ease;
     }
     
     .login-footer-links a:hover {
-        color: #a78bfa;
+        color: #6366f1;
         text-decoration: underline;
     }
 ");
@@ -255,7 +253,7 @@ $this->registerCss("
                 'labelOptions' => ['class' => 'form-check-label']
             ])->label(false) ?>
             
-            <a href="<?= yii\helpers\Url::to(['site/request-password-reset']) ?>" style="font-size: 13px; color: #818cf8; text-decoration: none;">Quên mật khẩu?</a>
+            <a href="<?= yii\helpers\Url::to(['site/request-password-reset']) ?>" style="font-size: 13px; color: #4f46e5; text-decoration: none; font-weight: 500;">Quên mật khẩu?</a>
         </div>
 
         <div class="form-group">
