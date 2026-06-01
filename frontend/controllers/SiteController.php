@@ -75,10 +75,24 @@ class SiteController extends Controller
      */
     public function actionIndex()
     {
-        if (Yii::$app->user->isGuest) {
-            return $this->redirect(['site/login']);
+        $learningCourses = [];
+        
+        if (!Yii::$app->user->isGuest) {
+            $userId = Yii::$app->user->id;
+            
+            $learningCourseIds = \common\models\UserCourse::find()
+                ->select('course_id')
+                ->where(['user_id' => $userId])
+                ->column();
+                
+            $learningCourses = \common\models\Course::find()
+                ->where(['id' => $learningCourseIds])
+                ->all();
         }
-        return $this->redirect(['course/index']);
+
+        return $this->render('index', [
+            'learningCourses' => $learningCourses,
+        ]);
     }
 
     /**

@@ -219,8 +219,7 @@ $this->registerCss("
 
 <div class="login-container">
     <div class="login-logo">
-        <div class="logo-icon">H</div>
-        <h1 class="login-title">English with Hai</h1>
+        <?= Html::img('@web/images/logo.jpg', ['alt' => 'English with Hai', 'style' => 'height: 80px; margin-bottom: 15px; border-radius: 12px;']) ?>
         <p class="login-subtitle">Chào mừng bạn quay lại! Hãy đăng nhập để tiếp tục.</p>
     </div>
 

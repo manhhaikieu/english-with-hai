@@ -22,11 +22,12 @@ AppAsset::register($this);
     <title><?= Html::encode($this->title) ?></title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/jpeg" href="<?= Yii::getAlias('@web/images/logo.jpg') ?>">
     <?php $this->head() ?>
     <style>
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Be Vietnam Pro', sans-serif;
             background-color: #f8fafc;
             background-image: 
                 radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
@@ -36,7 +37,7 @@ AppAsset::register($this);
             background-attachment: fixed;
             color: #0f172a;
             min-height: 100vh;
-            padding-top: 86px !important;
+            padding-top: 120px !important;
             position: relative;
         }
         body::before {
@@ -61,12 +62,10 @@ AppAsset::register($this);
             transition: all 0.3s ease;
         }
         .navbar-custom .navbar-brand {
-            font-family: 'Outfit', sans-serif;
-            font-weight: 700;
-            font-size: 22px;
-            background: linear-gradient(to right, #4f46e5, #818cf8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            padding-top: 0;
+            padding-bottom: 0;
+            display: flex;
+            align-items: center;
         }
         .navbar-custom .nav-link {
             color: #475569 !important;
@@ -80,6 +79,20 @@ AppAsset::register($this);
         .navbar-custom .nav-link:hover, .navbar-custom .nav-link.active {
             color: #4f46e5 !important;
             background: rgba(99, 102, 241, 0.06);
+        }
+        .navbar-logged-in .nav-link {
+            color: #4b5563 !important;
+            font-weight: 600 !important;
+            font-size: 15px !important;
+            padding: 8px 12px !important;
+            margin: 0 8px !important;
+            border-radius: 0 !important;
+            border-bottom: 2px solid transparent !important;
+            background: transparent !important;
+        }
+        .navbar-logged-in .nav-link:hover, .navbar-logged-in .nav-link.active {
+            color: #1d4ed8 !important;
+            border-bottom-color: #1d4ed8 !important;
         }
         .navbar-custom .logout-btn {
             background: rgba(239, 68, 68, 0.06) !important;
@@ -141,6 +154,50 @@ AppAsset::register($this);
             border-top: 1px solid rgba(99, 102, 241, 0.08) !important;
             margin: 6px 0 !important;
         }
+        
+        /* Nested dropdown CSS */
+        .dropdown-submenu-container {
+            position: relative;
+        }
+        .dropdown-submenu-container > a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .dropdown-submenu-container > a::after {
+            content: "";
+            display: inline-block;
+            margin-left: 0.255em;
+            vertical-align: 0.255em;
+            border-top: 0.3em solid transparent;
+            border-right: 0;
+            border-bottom: 0.3em solid transparent;
+            border-left: 0.3em solid;
+            margin-top: 2px;
+        }
+        /* Override default caret on items inside nav */
+        .dropdown-submenu-container > a.dropdown-toggle::after {
+            border-top: 0.3em solid transparent;
+            border-right: 0;
+            border-bottom: 0.3em solid transparent;
+            border-left: 0.3em solid;
+        }
+        .dropdown-submenu-container > .dropdown-menu {
+            top: 0;
+            left: 100%;
+            margin-top: -8px;
+            margin-left: 2px;
+            display: none;
+            opacity: 0;
+            transform: translateY(0) translateX(10px);
+        }
+        .dropdown-submenu-container:hover > .dropdown-menu {
+            display: block;
+            opacity: 1;
+            transform: translateY(0) translateX(0);
+            animation: none; /* override default animation */
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
     </style>
 </head>
 <body class="d-flex flex-column h-100">
@@ -148,11 +205,14 @@ AppAsset::register($this);
 
 <header>
     <?php
+    $isGuest = Yii::$app->user->isGuest;
+    
     NavBar::begin([
-        'brandLabel' => 'English with Hai',
+        'brandLabel' => Html::img('@web/images/logo.jpg', ['alt' => Yii::$app->name, 'style' => 'height: 70px; border-radius: 8px;']),
         'brandUrl' => Yii::$app->homeUrl,
         'options' => [
-            'class' => 'navbar navbar-expand-md navbar-light navbar-custom fixed-top',
+            'class' => 'navbar navbar-expand-md navbar-light navbar-custom fixed-top' . ($isGuest ? '' : ' navbar-logged-in'),
+            'style' => $isGuest ? '' : 'padding: 12px 40px !important; border-bottom: 1px solid #e5e7eb !important; background: #ffffff !important;',
         ],
     ]);
     
@@ -160,7 +220,7 @@ AppAsset::register($this);
         ['label' => 'Trang Chủ', 'url' => ['/site/index']],
     ];
     
-    if (!Yii::$app->user->isGuest) {
+    if (!$isGuest) {
         $courses = \common\models\Course::find()->all();
         
         // Group courses by their category
@@ -172,7 +232,6 @@ AppAsset::register($this);
 
         $courseDropdownItems = [];
         
-        // Custom icons and order for categories
         $categoryConfig = [
             'Tiếng Anh cơ bản' => ['icon' => '📘'],
             'Giao tiếp & Công sở' => ['icon' => '💼'],
@@ -180,40 +239,28 @@ AppAsset::register($this);
             'Luyện thi chứng chỉ' => ['icon' => '🎓'],
         ];
 
-        $isFirst = true;
         foreach ($categoryConfig as $catName => $conf) {
             if (isset($groupedCourses[$catName])) {
-                if (!$isFirst) {
-                    $courseDropdownItems[] = '-'; // Divider between categories
-                }
-                $isFirst = false;
-                
-                // Add a bold dropdown header
-                $courseDropdownItems[] = [
-                    'label' => $conf['icon'] . ' ' . $catName,
-                    'options' => [
-                        'class' => 'dropdown-header', 
-                        'style' => 'font-weight: 700; color: #1e1b4b; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; padding-top: 6px; padding-bottom: 4px; opacity: 0.8;'
-                    ],
-                ];
-                
-                // Add courses of this category
+                $subItems = [];
                 foreach ($groupedCourses[$catName] as $c) {
-                    $courseDropdownItems[] = [
+                    $subItems[] = [
                         'label' => $c->title,
-                        'url' => ['/lesson/index', 'course_id' => $c->id],
-                        'linkOptions' => ['style' => 'padding-left: 28px;'],
+                        'url' => ['/course/view', 'id' => $c->id],
                     ];
                 }
+                $courseDropdownItems[] = [
+                    'label' => $conf['icon'] . ' ' . $catName,
+                    'items' => $subItems,
+                    'options' => ['class' => 'dropdown-submenu-container'],
+                ];
             }
         }
         
-        // General catalog link at the bottom
         $courseDropdownItems[] = '-';
         $courseDropdownItems[] = [
             'label' => 'Tất Cả Khóa Học',
             'url' => ['/course/index'],
-            'linkOptions' => ['style' => 'font-weight: 600; color: #4f46e5; margin-top: 4px;'],
+            'linkOptions' => ['style' => 'font-weight: 600; color: #4f46e5; margin-top: 4px; text-align: center;'],
         ];
 
         $menuItems[] = [
@@ -225,7 +272,7 @@ AppAsset::register($this);
     $menuItems[] = ['label' => 'Giới Thiệu', 'url' => ['/site/about']];
     $menuItems[] = ['label' => 'Liên Hệ', 'url' => ['/site/contact']];
 
-    if (Yii::$app->user->isGuest) {
+    if ($isGuest) {
         $menuItems[] = ['label' => 'Đăng Ký', 'url' => ['/site/signup']];
     }
 
@@ -234,16 +281,23 @@ AppAsset::register($this);
         'items' => $menuItems,
     ]);
     
-    if (Yii::$app->user->isGuest) {
+    if ($isGuest) {
         echo Html::tag('div', Html::a('Đăng Nhập', ['/site/login'], ['class' => 'login-btn']), ['class' => 'd-flex']);
     } else {
-        echo Html::beginForm(['/site/logout'], 'post', ['class' => 'd-flex'])
+        // Right side for logged in
+        echo '<div class="d-flex align-items-center ms-auto">';
+        echo '<a href="#" class="text-decoration-none me-4" style="color: #1d4ed8; font-size: 20px;"><i class="fa-regular fa-bell"></i></a>';
+        echo '<img src="https://placehold.co/100x100/e2e8f0/475569?text=User" alt="User" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; margin-right: 12px;">';
+        
+        echo Html::beginForm(['/site/logout'], 'post', ['class' => 'd-flex m-0 p-0'])
             . Html::submitButton(
                 'Đăng Xuất (' . Yii::$app->user->identity->username . ')',
-                ['class' => 'btn btn-link logout logout-btn text-decoration-none']
+                ['class' => 'btn btn-link p-0 text-decoration-none', 'style' => 'font-weight: 600; color: #1d4ed8; font-size: 15px; border: none; background: transparent; box-shadow: none;']
             )
             . Html::endForm();
+        echo '</div>';
     }
+    
     NavBar::end();
     ?>
 </header>

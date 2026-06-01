@@ -358,8 +358,8 @@ $this->registerCss("
                                 </div>
                             </div>
                             
-                            <a href="<?= yii\helpers\Url::to(['lesson/index', 'course_id' => $course->id]) ?>" class="btn-study">
-                                Học Ngay <i class="fa-solid fa-arrow-right-long"></i>
+                            <a href="<?= yii\helpers\Url::to(['course/view', 'id' => $course->id]) ?>" class="btn-study">
+                                Xem chi tiết <i class="fa-solid fa-arrow-right-long"></i>
                             </a>
                         </div>
                     </div>
