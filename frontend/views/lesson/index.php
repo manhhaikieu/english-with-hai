@@ -755,7 +755,7 @@ $this->registerCss("
         document.getElementById("studyView").style.display = "none";
         document.getElementById("quizView").style.display = "flex";
         document.getElementById("btnStartQuiz").style.display = "none";
-        document.getElementById("timerContainer").style.display = "block";
+        document.getElementById("timerContainer").style.display = "none"; // Disabled by user request
         
         // Choose a random quiz type: 
         // 1: Chọn nghĩa đúng (Multiple choice definition)
@@ -954,37 +954,8 @@ $this->registerCss("
 
     // JS Timer countdown loop
     function startQuizTimer(seconds, onTimeout) {
+        // Disabled timer upon user request to allow unlimited time
         clearInterval(timerInterval);
-        timeLeft = seconds;
-        totalTime = seconds;
-        
-        const progressFill = document.getElementById("timerProgressFill");
-        if (progressFill) {
-            progressFill.style.width = "100%";
-            progressFill.style.backgroundColor = "#10b981"; // Emerald green
-        }
-        
-        timerInterval = setInterval(() => {
-            timeLeft -= 0.1;
-            if (timeLeft <= 0) {
-                timeLeft = 0;
-                clearInterval(timerInterval);
-                if (!isAnswered) {
-                    isAnswered = true;
-                    onTimeout();
-                }
-            }
-            
-            if (progressFill) {
-                const percent = (timeLeft / totalTime) * 100;
-                progressFill.style.width = percent + "%";
-                if (percent < 30) {
-                    progressFill.style.backgroundColor = "#ef4444"; // Red alarm
-                } else if (percent < 60) {
-                    progressFill.style.backgroundColor = "#f59e0b"; // Amber warning
-                }
-            }
-        }, 100);
     }
 
     // Handle posting SRS grades to database controller
@@ -1088,20 +1059,63 @@ $this->registerCss("
     }
 
     function speakWord(text, audioUrl) {
+        // Clean text: remove anything in parentheses (like pinyin or translations)
+        let cleanText = text.replace(/\s*\([^)]*\)/g, '').trim();
+        
         if (audioUrl) {
             const player = document.getElementById("srsAudioPlayer");
             player.src = audioUrl;
-            player.play().catch(e => fallbackSpeak(text));
+            player.play().catch(e => playGoogleTTS(cleanText));
         } else {
-            fallbackSpeak(text);
+            playGoogleTTS(cleanText);
         }
     }
 
-    function fallbackSpeak(text) {
+    function playGoogleTTS(text) {
+        // Detect if text contains Chinese characters
+        const isChinese = /[\u4e00-\u9fa5]/.test(text);
+        const lang = isChinese ? 'zh-CN' : 'en';
+        
+        // Use Google Translate TTS (tw-ob client allows direct audio play)
+        const googleTtsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=${lang}&client=tw-ob&q=${encodeURIComponent(text)}`;
+        
+        const player = document.getElementById("srsAudioPlayer");
+        player.src = googleTtsUrl;
+        player.play().catch(e => {
+            console.error("Google TTS failed, falling back to browser TTS", e);
+            fallbackSpeak(text, isChinese);
+        });
+    }
+
+    function fallbackSpeak(text, isChinese) {
         if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            
             const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = 'en-US';
-            utterance.rate = 0.9;
+            utterance.rate = 0.85; 
+            utterance.pitch = 1.0;
+            
+            const voices = window.speechSynthesis.getVoices();
+            
+            if (isChinese) {
+                utterance.lang = 'zh-CN';
+                if (voices.length > 0) {
+                    const zhVoice = voices.find(v => v.lang.includes('zh') || v.lang.includes('cmn'));
+                    if (zhVoice) utterance.voice = zhVoice;
+                }
+            } else {
+                utterance.lang = 'en-US';
+                if (voices.length > 0) {
+                    const premiumVoice = voices.find(v => v.name.includes('Google US English') || v.name.includes('Samantha') || (v.lang === 'en-US' && v.localService === false));
+                    if (premiumVoice) {
+                        utterance.voice = premiumVoice;
+                    } else {
+                        const enVoice = voices.find(v => v.lang.includes('en-US'));
+                        if (enVoice) utterance.voice = enVoice;
+                    }
+                }
+            }
+            
             window.speechSynthesis.speak(utterance);
         }
     }
