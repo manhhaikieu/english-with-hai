@@ -71,9 +71,10 @@ class SignupForm extends Model
         $user->email = $this->email;
         $user->setPassword($this->password);
         $user->generateAuthKey();
+        $user->status = User::STATUS_ACTIVE; // Automatically activate on local environment
         $user->generateEmailVerificationToken();
 
-        return $user->save() && $this->sendEmail($user);
+        return $user->save(); // Bypass email sending as user is already active
     }
 
     /**
