@@ -6,280 +6,80 @@
 
 use yii\bootstrap5\Html;
 use yii\bootstrap5\ActiveForm;
+use yii\helpers\Url;
 
 $this->title = 'Đăng Nhập';
-
-// Register Google Fonts and CSS for premium look
-$this->registerCssFile('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
-$this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
-
-$this->registerCss("
-    body {
-        font-family: 'Inter', sans-serif;
-        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%) !important;
-        color: #0f172a;
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    
-    header, footer {
-        display: none !important; /* Hide standard headers/footers for immersive login experience */
-    }
-    
-    .container {
-        max-width: 100% !important;
-        padding: 0 !important;
-        margin: 0 !important;
-    }
-    
-    .login-container {
-        width: 100%;
-        max-width: 440px;
-        padding: 40px;
-        background: rgba(255, 255, 255, 0.7);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border-radius: 28px;
-        border: 1px solid rgba(255, 255, 255, 0.6);
-        box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
-        margin: 20px;
-        animation: loginFadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-    }
-    
-    @keyframes loginFadeIn {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-    
-    .login-logo {
-        text-align: center;
-        margin-bottom: 30px;
-    }
-    
-    .logo-icon {
-        width: 64px;
-        height: 64px;
-        background: linear-gradient(135deg, #818cf8 0%, #a78bfa 100%);
-        border-radius: 18px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        color: #ffffff;
-        font-size: 28px;
-        font-weight: 700;
-        box-shadow: 0 8px 20px rgba(129, 140, 248, 0.2);
-        margin-bottom: 15px;
-    }
-    
-    .login-title {
-        font-family: 'Outfit', sans-serif;
-        font-size: 28px;
-        font-weight: 700;
-        text-align: center;
-        margin-bottom: 8px;
-        color: #0f172a;
-    }
-    
-    .login-subtitle {
-        color: #475569;
-        font-size: 14px;
-        text-align: center;
-        margin-bottom: 30px;
-        font-weight: 400;
-    }
-    
-    /* Styled Form Inputs */
-    .form-label {
-        font-size: 13px;
-        font-weight: 600;
-        color: #475569;
-        margin-bottom: 6px;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-    
-    .form-control {
-        background: #ffffff !important;
-        border: 1px solid #cbd5e1 !important;
-        color: #0f172a !important;
-        border-radius: 14px !important;
-        padding: 12px 18px !important;
-        font-size: 15px !important;
-        transition: all 0.3s ease !important;
-    }
-    
-    .form-control:focus {
-        border-color: #818cf8 !important;
-        box-shadow: 0 0 12px rgba(129, 140, 248, 0.15) !important;
-        outline: none !important;
-    }
-    
-    /* Password input relative container */
-    .password-input-wrapper {
-        position: relative;
-        width: 100%;
-    }
-    
-    .password-input-wrapper .form-control {
-        padding-right: 48px !important;
-    }
-    
-    .password-toggle-icon {
-        position: absolute;
-        right: 18px;
-        top: 50%;
-        transform: translateY(-50%);
-        cursor: pointer;
-        color: #64748b;
-        font-size: 16px;
-        transition: color 0.2s ease;
-        z-index: 10;
-    }
-    
-    .password-toggle-icon:hover {
-        color: #0f172a;
-    }
-    
-    /* Checkbox styling */
-    .form-check-input {
-        background-color: #ffffff !important;
-        border: 1px solid #cbd5e1 !important;
-        border-radius: 6px !important;
-        width: 18px !important;
-        height: 18px !important;
-        margin-top: 3px !important;
-        cursor: pointer;
-    }
-    
-    .form-check-input:checked {
-        background-color: #818cf8 !important;
-        border-color: #818cf8 !important;
-    }
-    
-    .form-check-label {
-        font-size: 14px;
-        color: #334155;
-        cursor: pointer;
-        padding-left: 6px;
-    }
-    
-    .invalid-feedback {
-        font-size: 13px;
-        color: #ef4444 !important;
-        margin-top: 5px;
-    }
-    
-    .btn-login {
-        background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
-        border: none !important;
-        color: #ffffff !important;
-        padding: 14px 20px !important;
-        border-radius: 14px !important;
-        font-size: 16px !important;
-        font-weight: 600 !important;
-        width: 100% !important;
-        margin-top: 15px !important;
-        box-shadow: 0 8px 20px rgba(99, 102, 241, 0.2) !important;
-        transition: all 0.3s ease !important;
-        cursor: pointer;
-    }
-    
-    .btn-login:hover {
-        transform: translateY(-2px) !important;
-        box-shadow: 0 12px 25px rgba(99, 102, 241, 0.3) !important;
-    }
-    
-    .btn-login:active {
-        transform: translateY(0) !important;
-    }
-    
-    .login-footer-links {
-        text-align: center;
-        margin-top: 25px;
-        font-size: 14px;
-        color: #475569;
-    }
-    
-    .login-footer-links a {
-        color: #4f46e5;
-        text-decoration: none;
-        font-weight: 600;
-        transition: color 0.2s ease;
-    }
-    
-    .login-footer-links a:hover {
-        color: #6366f1;
-        text-decoration: underline;
-    }
-");
-
 ?>
 
-<div class="login-container">
-    <div class="login-logo">
-        <?= Html::img('@web/images/logo.jpg', ['alt' => 'English with Hai', 'style' => 'height: 80px; margin-bottom: 15px; border-radius: 12px;']) ?>
-        <p class="login-subtitle">Chào mừng bạn quay lại! Hãy đăng nhập để tiếp tục.</p>
-    </div>
-
-    <?php $form = ActiveForm::begin([
-        'id' => 'login-form',
-        'fieldConfig' => [
-            'template' => "{label}\n{input}\n{error}",
-            'labelOptions' => ['class' => 'form-label'],
-            'errorOptions' => ['class' => 'invalid-feedback'],
-        ],
-    ]); ?>
-
-        <?= $form->field($model, 'username')->textInput([
-            'autofocus' => true, 
-            'placeholder' => 'Nhập tên tài khoản của bạn',
-            'class' => 'form-control'
-        ])->label('Tên đăng nhập') ?>
-
-        <?= $form->field($model, 'password', [
-            'template' => "{label}\n<div class='password-input-wrapper'>{input}<i id='password-toggle-btn' class='fa-solid fa-eye password-toggle-icon' onclick='togglePasswordVisibility(\"loginform-password\", \"password-toggle-btn\")'></i></div>\n{error}"
-        ])->passwordInput([
-            'placeholder' => 'Nhập mật khẩu',
-            'class' => 'form-control',
-            'id' => 'loginform-password'
-        ])->label('Mật khẩu') ?>
-
-        <div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0;">
-            <?= $form->field($model, 'rememberMe')->checkbox([
-                'class' => 'form-check-input',
-                'labelOptions' => ['class' => 'form-check-label']
-            ])->label(false) ?>
-            
-            <a href="<?= yii\helpers\Url::to(['site/request-password-reset']) ?>" style="font-size: 13px; color: #4f46e5; text-decoration: none; font-weight: 500;">Quên mật khẩu?</a>
+<div class="flex-1 flex flex-col items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="w-full max-w-md bg-surface rounded-[2rem] p-8 md:p-10 shadow-mochi border border-white/50">
+        
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary-container text-primary mb-4 shadow-sm">
+                <span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">waving_hand</span>
+            </div>
+            <h1 class="font-headline-md text-headline-md text-on-surface mb-2">Chào mừng trở lại!</h1>
+            <p class="font-body-md text-body-md text-text-muted">Vui lòng đăng nhập để tiếp tục hành trình học tập.</p>
         </div>
 
-        <div class="form-group">
-            <?= Html::submitButton('Đăng Nhập', ['class' => 'btn-login', 'name' => 'login-button']) ?>
+        <?php $form = ActiveForm::begin([
+            'id' => 'login-form',
+            'fieldConfig' => [
+                'template' => "<div class=\"mb-5\">\n{label}\n{input}\n{error}\n</div>",
+                'labelOptions' => ['class' => 'block font-label-bold text-label-bold text-text-main mb-2'],
+                'inputOptions' => ['class' => 'w-full px-4 py-3 rounded-xl border border-border-soft bg-surface-container-lowest focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-body-md'],
+                'errorOptions' => ['class' => 'text-error text-sm mt-1 font-medium'],
+            ],
+        ]); ?>
+
+            <?= $form->field($model, 'username')->textInput(['autofocus' => true, 'placeholder' => 'Nhập tên đăng nhập'])->label('Tên Đăng Nhập') ?>
+
+            <?= $form->field($model, 'password', [
+                'template' => "<div class=\"mb-5\">\n{label}\n<div class=\"relative\">{input}\n<button type=\"button\" id=\"togglePassword\" class=\"absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-primary transition-colors focus:outline-none\"><span class=\"material-symbols-outlined\" id=\"toggleIcon\">visibility</span></button></div>\n{error}\n</div>"
+            ])->passwordInput(['placeholder' => 'Nhập mật khẩu', 'id' => 'passwordInput'])->label('Mật Khẩu') ?>
+
+            <div class="flex items-center justify-between mb-6">
+                <?= $form->field($model, 'rememberMe', [
+                    'template' => "<div class=\"flex items-center gap-2\">\n{input}\n{label}\n</div>",
+                ])->checkbox([
+                    'class' => 'w-5 h-5 rounded border-border-soft text-primary focus:ring-primary',
+                    'labelOptions' => ['class' => 'font-body-md text-text-main cursor-pointer select-none']
+                ], false)->label('Ghi nhớ đăng nhập') ?>
+
+                <a href="<?= Url::to(['site/request-password-reset']) ?>" class="font-label-bold text-sm text-primary hover:text-on-primary-container transition-colors" style="text-decoration: none;">Quên mật khẩu?</a>
+            </div>
+
+            <div class="mt-6">
+                <?= Html::submitButton('Đăng Nhập', ['class' => 'w-full bg-primary text-on-primary font-label-bold text-label-bold py-4 rounded-xl hover:shadow-lg active:scale-95 transition-all duration-200', 'name' => 'login-button']) ?>
+            </div>
+
+        <?php ActiveForm::end(); ?>
+
+        <div class="mt-8 text-center">
+            <p class="font-body-md text-text-muted">
+                Chưa có tài khoản? 
+                <a href="<?= Url::to(['site/signup']) ?>" class="font-label-bold text-primary hover:text-on-primary-container transition-colors" style="text-decoration: none;">Đăng ký ngay</a>
+            </p>
         </div>
-
-    <?php ActiveForm::end(); ?>
-
-    <div class="login-footer-links">
-        Chưa có tài khoản? <?= Html::a('Đăng ký ngay', ['site/signup']) ?>
     </div>
 </div>
 
 <script>
-    function togglePasswordVisibility(inputId, iconId) {
-        const input = document.getElementById(inputId);
-        const icon = document.getElementById(iconId);
-        if (input && icon) {
-            if (input.type === "password") {
-                input.type = "text";
-                icon.classList.remove("fa-eye");
-                icon.classList.add("fa-eye-slash");
-            } else {
-                input.type = "password";
-                icon.classList.remove("fa-eye-slash");
-                icon.classList.add("fa-eye");
-            }
+    document.addEventListener('DOMContentLoaded', function() {
+        const toggleBtn = document.getElementById('togglePassword');
+        const input = document.getElementById('passwordInput');
+        const icon = document.getElementById('toggleIcon');
+        
+        if(toggleBtn && input && icon) {
+            toggleBtn.addEventListener('click', function() {
+                if(input.type === 'password') {
+                    input.type = 'text';
+                    icon.textContent = 'visibility_off';
+                } else {
+                    input.type = 'password';
+                    icon.textContent = 'visibility';
+                }
+            });
         }
-    }
+    });
 </script>

@@ -12,6 +12,8 @@ use common\models\Course;
  */
 class CourseController extends Controller
 {
+    public $layout = 'mochi_layout';
+    
     /**
      * {@inheritdoc}
      */
@@ -22,9 +24,13 @@ class CourseController extends Controller
                 'class' => AccessControl::class,
                 'rules' => [
                     [
-                        'actions' => ['index', 'view', 'enroll'],
+                        'actions' => ['index', 'view'],
                         'allow' => true,
-                        'roles' => ['@'], // Only logged-in users can select courses
+                    ],
+                    [
+                        'actions' => ['enroll'],
+                        'allow' => true,
+                        'roles' => ['@'], // Only logged-in users can enroll
                     ],
                 ],
             ],

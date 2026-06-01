@@ -2,250 +2,149 @@
 
 /** @var yii\web\View $this */
 /** @var common\models\Course[] $learningCourses */
+/** @var array $levelCounts */
+/** @var common\models\UserWordProgress[] $recentWords */
 
 use yii\helpers\Url;
 use yii\helpers\Html;
 
-$this->title = Yii::$app->user->isGuest ? Yii::t('app', 'Home - Explore language potential') : Yii::t('app', 'Home - My Courses');
+$this->title = 'MochiLearn Dashboard';
 
-// Register Google Fonts and FontAwesome
-$this->registerCssFile('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
-$this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+// Calculate total words and percentages for the bars
+$totalWordsProgress = array_sum($levelCounts);
+$levelPercentages = [];
+for ($i = 1; $i <= 5; $i++) {
+    $levelPercentages[$i] = $totalWordsProgress > 0 ? round(($levelCounts[$i] / $totalWordsProgress) * 100) : 0;
+}
+
+// Find a course to link to for Golden Time
+$firstCourse = !empty($learningCourses) ? $learningCourses[0] : null;
+$studyUrl = $firstCourse ? Url::to(['/lesson/index', 'course_id' => $firstCourse->id]) : Url::to(['/course/index']);
 
 ?>
 
-<?php if (Yii::$app->user->isGuest): ?>
-    <div class="landing-page">
-        <!-- Hero Section -->
-        <div class="landing-section hero-section">
-            <div class="hero-content">
-                <h1 class="hero-title font-outfit"><?= Yii::t('app', 'Master a new language every day') ?></h1>
-                <p class="hero-desc"><?= Yii::t('app', 'Smart, fun and effective learning method with a community of millions of learners. Explore your language potential today.') ?></p>
-                <a href="<?= Url::to(['site/signup']) ?>" class="btn-primary">
-                    <?= Yii::t('app', 'Start now for free') ?> <i class="fa-solid fa-arrow-right"></i>
-                </a>
+<!-- Main Content -->
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-gutter pt-8 md:pt-12 flex flex-col gap-section-gap">
+    <!-- Golden Time Hero Notification -->
+    <section class="relative bg-primary-container rounded-[2.5rem] p-8 md:p-12 shadow-mochi overflow-hidden flex flex-col md:flex-row items-center gap-8 border border-white/50">
+        <!-- Decorative Background Blob -->
+        <div class="absolute -top-24 -right-24 w-64 h-64 bg-white opacity-20 rounded-full blur-3xl"></div>
+        <div class="flex-1 space-y-6 z-10">
+            <div class="inline-flex items-center gap-2 bg-white/40 px-4 py-2 rounded-full font-label-bold text-label-bold text-on-primary-container">
+                <span class="material-symbols-outlined text-xl">timer</span>
+                Golden Time
             </div>
-            <div class="hero-image">
-                <!-- Fallback to a placeholder matching the illustration vibe -->
-                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Students learning together">
-            </div>
+            <h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-primary-container">
+                Thời điểm vàng đã đến!<br/>Hãy ôn tập ngay.
+            </h1>
+            <p class="font-body-lg text-body-lg text-on-secondary-container max-w-md">
+                Thuật toán lặp lại ngắt quãng (Spaced Repetition) chỉ ra rằng việc ôn tập ngay bây giờ sẽ giúp bạn ghi nhớ tối đa.
+            </p>
+            <a href="<?= $studyUrl ?>" class="bg-primary text-on-primary font-label-bold text-label-bold px-8 py-4 rounded-full shadow-lg hover:shadow-xl active:scale-95 transition-all duration-200 flex items-center gap-2 inline-flex" style="text-decoration: none;">
+                <span class="material-symbols-outlined">play_arrow</span>
+                Start Review Session
+            </a>
         </div>
+        <div class="w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden shadow-mochi border-4 border-white z-10 flex-shrink-0 bg-surface flex items-center justify-center">
+            <img alt="Cute Mascot" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSnz-IwKZ6hY6ze6_BmjiAqPty4tIOAKgmtpoB0SoJ57jaVz0ampGASXsyR4Wid8SsYZLMUepKTqUYxBcnaAFly763Cihyum02TGRZn-ku5SfbIia0LAnUIe3eZIZomUN7iD71LH4WnRhQQNe18weutS7Hsy8j7PK73CK1c2OnGRuZyVakuuf6KmYiBLS6J9Wvxn1PilK0YA61XyVF_-tm2MNoR6a8uWii3wSnvabqlOrXir8bUsFmpq7AOW1IPp8joSvpQ6j0yAM3"/>
+        </div>
+    </section>
 
-        <!-- Featured Languages -->
-        <div class="landing-section">
-            <div class="section-header">
-                <h2 class="section-title font-outfit"><?= Yii::t('app', 'Featured Languages') ?></h2>
-                <p class="section-subtitle"><?= Yii::t('app', 'Choose a language and start your journey') ?></p>
+    <!-- Bento Grid Layout -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Memory Status Chart (Spans 2 columns on desktop) -->
+        <div class="lg:col-span-2 bg-surface rounded-xl p-6 md:p-8 shadow-mochi flex flex-col gap-6">
+            <div class="flex justify-between items-end">
+                <div>
+                    <h2 class="font-headline-md text-headline-md text-primary">Memory Status</h2>
+                    <p class="font-body-md text-body-md text-text-muted mt-1">Trạng thái ghi nhớ 5 cấp độ của bạn.</p>
+                </div>
+                <span class="material-symbols-outlined text-primary text-3xl opacity-50">bar_chart</span>
             </div>
             
-            <div class="languages-grid">
-                <div class="lang-card-main">
-                    <i class="fa-solid fa-language"></i>
-                    <h3 class="font-outfit"><?= Yii::t('app', 'English') ?></h3>
-                    <p><?= Yii::t('app', '12.5M learners') ?></p>
-                </div>
-                
-                <div class="lang-subgrid">
-                    <div class="lang-card-small">
-                        <img src="https://flagcdn.com/w80/jp.png" alt="Japan" class="lang-flag">
-                        <div class="lang-info">
-                            <h4 class="font-outfit"><?= Yii::t('app', 'Japanese') ?></h4>
-                            <p><?= Yii::t('app', '5.2M learners') ?></p>
-                        </div>
+            <div class="flex flex-col gap-4 mt-4">
+                <?php
+                $levels = [
+                    5 => 'level-5',
+                    4 => 'level-4',
+                    3 => 'level-3',
+                    2 => 'level-2',
+                    1 => 'level-1'
+                ];
+                foreach ($levels as $lvl => $colorClass): 
+                ?>
+                <div class="flex items-center gap-4 group">
+                    <div class="w-24 font-label-bold text-label-bold text-text-main flex items-center gap-2">
+                        <div class="w-3 h-3 rounded-full bg-<?= $colorClass ?>"></div>
+                        Level <?= $lvl ?>
                     </div>
-                    <div class="lang-card-small">
-                        <img src="https://flagcdn.com/w80/kr.png" alt="Korea" class="lang-flag">
-                        <div class="lang-info">
-                            <h4 class="font-outfit"><?= Yii::t('app', 'Korean') ?></h4>
-                            <p><?= Yii::t('app', '3.8M learners') ?></p>
-                        </div>
+                    <div class="flex-1 h-4 bg-surface-variant rounded-full overflow-hidden">
+                        <div class="h-full bg-<?= $colorClass ?> rounded-full transition-all duration-1000 w-[<?= $levelPercentages[$lvl] ?>%] group-hover:opacity-80"></div>
                     </div>
-                    <div class="lang-card-small">
-                        <img src="https://flagcdn.com/w80/cn.png" alt="China" class="lang-flag">
-                        <div class="lang-info">
-                            <h4 class="font-outfit"><?= Yii::t('app', 'Chinese') ?></h4>
-                            <p><?= Yii::t('app', '8.1M learners') ?></p>
-                        </div>
-                    </div>
-                    <div class="lang-card-small">
-                        <img src="https://flagcdn.com/w80/fr.png" alt="France" class="lang-flag">
-                        <div class="lang-info">
-                            <h4 class="font-outfit"><?= Yii::t('app', 'French') ?></h4>
-                            <p><?= Yii::t('app', '2.5M learners') ?></p>
-                        </div>
+                    <div class="w-12 text-right font-label-bold text-label-bold text-text-muted">
+                        <?= $levelCounts[$lvl] ?>
                     </div>
                 </div>
-            </div>
-        </div>
-
-        <!-- Features -->
-        <div class="landing-section">
-            <div class="section-header">
-                <h2 class="section-title font-outfit"><?= Yii::t('app', 'Why choose English with Hai?') ?></h2>
-            </div>
-            
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon icon-blue"><i class="fa-solid fa-gamepad"></i></div>
-                    <h3 class="feature-title font-outfit"><?= Yii::t('app', 'Learn through games') ?></h3>
-                    <p class="feature-desc"><?= Yii::t('app', 'Turn learning into fun challenges, helping you stay motivated and remember longer.') ?></p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon icon-green"><i class="fa-solid fa-headset"></i></div>
-                    <h3 class="feature-title font-outfit"><?= Yii::t('app', 'Native teachers') ?></h3>
-                    <p class="feature-desc"><?= Yii::t('app', 'Practice standard pronunciation and communicate naturally with thousands of experienced native teachers.') ?></p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon icon-orange"><i class="fa-solid fa-route"></i></div>
-                    <h3 class="feature-title font-outfit"><?= Yii::t('app', 'Personalized roadmap') ?></h3>
-                    <p class="feature-desc"><?= Yii::t('app', 'Smart AI system automatically adjusts lessons to suit your level and goals.') ?></p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Testimonials -->
-        <div class="testimonials-wrap">
-            <div class="landing-section" style="padding-top: 0; padding-bottom: 0;">
-                <div class="section-header">
-                    <h2 class="section-title font-outfit"><?= Yii::t('app', 'What do our learners say about us?') ?></h2>
-                </div>
-                
-                <div class="testimonials-grid">
-                    <div class="testimonial-card">
-                        <div class="quote-mark">"</div>
-                        <p class="testimonial-text"><?= Yii::t('app', '"English with Hai really changed the way I learn English. The games are very engaging, I don\'t feel like I \'have to\' learn."') ?></p>
-                        <div class="testimonial-author">
-                            <img src="https://i.pravatar.cc/150?img=5" alt="Minh Trang" class="author-avatar">
-                            <div class="author-info">
-                                <h5 class="font-outfit">Minh Trang</h5>
-                                <p><?= Yii::t('app', 'University student') ?></p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="testimonial-card">
-                        <div class="quote-mark">"</div>
-                        <p class="testimonial-text"><?= Yii::t('app', '"The learning path is very clear. I was confident in basic Japanese communication after only 3 months of using the app every day."') ?></p>
-                        <div class="testimonial-author">
-                            <img src="https://i.pravatar.cc/150?img=11" alt="Hoàng Nam" class="author-avatar">
-                            <div class="author-info">
-                                <h5 class="font-outfit">Hoàng Nam</h5>
-                                <p><?= Yii::t('app', 'Software engineer') ?></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- CTA Section -->
-        <div class="cta-section">
-            <div class="cta-box">
-                <h2 class="cta-title font-outfit"><?= Yii::t('app', 'Ready to start your journey?') ?></h2>
-                <p class="cta-desc"><?= Yii::t('app', 'Sign up today to get a 7-day free trial of all premium courses.') ?></p>
-                <a href="<?= Url::to(['site/signup']) ?>" class="btn-primary" style="padding: 18px 40px; font-size: 18px;">
-                    <?= Yii::t('app', 'Create a free account') ?>
-                </a>
-            </div>
-        </div>
-    </div>
-
-<?php else: ?>
-    <!-- LOGGED IN VIEW -->
-    <div class="course-page-container">
-        <div class="dashboard-header">
-            <h1 class="dashboard-title">Tiếp tục hành trình chinh phục ngôn ngữ</h1>
-            <p class="dashboard-subtitle">Chào mừng bạn trở lại! Hãy hoàn thành mục tiêu hôm nay nhé.</p>
-        </div>
-
-        <?php if (empty($learningCourses)): ?>
-            <div class="empty-state" style="margin-bottom: 60px;">
-                <i class="fa-solid fa-seedling empty-icon"></i>
-                <h3 class="font-outfit mb-3"><?= Yii::t('app', 'You haven\'t started any courses yet!') ?></h3>
-                <p class="text-muted mb-4"><?= Yii::t('app', 'Choose a course that fits your goals to start building vocabulary and activate the smart reminder system.') ?></p>
-                <a href="<?= Url::to(['course/index']) ?>" class="new-btn-study d-inline-flex align-items-center justify-content-center" style="width: auto; padding: 12px 30px;">
-                    <i class="fa-solid fa-compass me-2"></i> <?= Yii::t('app', 'Explore courses') ?>
-                </a>
-            </div>
-        <?php else: ?>
-            <div class="new-course-grid">
-                <?php foreach ($learningCourses as $course): ?>
-                    <?php 
-                        $totalWords = (int) $course->getWords()->count();
-                        $userId = Yii::$app->user->id;
-                        
-                        $progressQuery = (new \yii\db\Query())
-                            ->from('{{%user_word_progress}}')
-                            ->innerJoin('{{%course_word}}', '{{%user_word_progress}}.word_id = {{%course_word}}.word_id')
-                            ->where(['{{%course_word}}.course_id' => $course->id, '{{%user_word_progress}}.user_id' => $userId]);
-                            
-                        $memorizedCount = (int) (clone $progressQuery)->andWhere(['{{%user_word_progress}}.level' => 5])->count();
-                        $unmemorizedCount = max(0, $totalWords - $memorizedCount);
-                        
-                        $imgSrc = !empty($course->image) ? htmlspecialchars($course->image) : 'https://placehold.co/400x200/f3f4f6/a1a1aa?text=' . urlencode($course->title);
-                    ?>
-                    <div class="new-course-card">
-                        <img class="new-course-image" src="<?= $imgSrc ?>" alt="<?= htmlspecialchars($course->title) ?>" onerror="this.src='https://placehold.co/400x200/f3f4f6/a1a1aa?text=Course';">
-                        <div class="new-course-content">
-                            <h2 class="new-course-title"><?= htmlspecialchars($course->title) ?></h2>
-                            
-                            <div class="stats-panel" style="margin-bottom: 24px;">
-                                <div class="stat-item">
-                                    <span class="stat-label"><i class="fa-solid fa-book" style="color: #6366f1;"></i> <?= Yii::t('app', 'Total words') ?></span>
-                                    <span class="stat-value"><?= $totalWords ?></span>
-                                </div>
-                                <div class="stat-item">
-                                    <span class="stat-label"><i class="fa-solid fa-circle-check" style="color: #10b981;"></i> <?= Yii::t('app', 'Memorized') ?></span>
-                                    <span class="stat-value learned"><?= $memorizedCount ?></span>
-                                </div>
-                                <div class="stat-item">
-                                    <span class="stat-label"><i class="fa-solid fa-circle-minus" style="color: #ef4444;"></i> <?= Yii::t('app', 'Not memorized') ?></span>
-                                    <span class="stat-value unlearned"><?= $unmemorizedCount ?></span>
-                                </div>
-                            </div>
-                            
-                            <a href="<?= Url::to(['lesson/index', 'course_id' => $course->id]) ?>" class="new-btn-study" style="border-radius: 12px; font-size: 16px;">
-                                Học Ngay <i class="fa-solid fa-play" style="margin-left: 6px; font-size: 14px;"></i>
-                            </a>
-                        </div>
-                    </div>
                 <?php endforeach; ?>
             </div>
-        <?php endif; ?>
+        </div>
 
-        <!-- Suggestions Section -->
-        <div class="suggestions-header">
-            <h2 class="suggestions-title">Gợi ý cho bạn</h2>
-            <a href="#" class="suggestions-view-all">Xem tất cả</a>
-        </div>
-        
-        <div class="suggestions-grid">
-            <div class="suggestion-card card-blue">
-                <div class="suggestion-icon">
-                    <i class="fa-solid fa-brain"></i>
-                </div>
-                <div class="suggestion-info">
-                    <h4>Phương pháp Memory Palace</h4>
-                    <p>Luyện ghi nhớ 100 từ mỗi ngày</p>
-                </div>
+        <!-- Recent Words List -->
+        <div class="bg-surface rounded-xl p-6 md:p-8 shadow-mochi flex flex-col h-full max-h-[400px]">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="font-headline-md text-headline-md text-primary">Recent Words</h2>
+                <a href="<?= Url::to(['/course/index']) ?>" class="text-primary hover:text-on-primary-container font-label-bold text-label-bold transition-colors" style="text-decoration: none;">View All</a>
             </div>
-            <div class="suggestion-card card-green">
-                <div class="suggestion-icon">
-                    <i class="fa-solid fa-headset"></i>
-                </div>
-                <div class="suggestion-info">
-                    <h4>Luyện nói AI (Shadowing)</h4>
-                    <p>Sửa phát âm chuẩn bản xứ</p>
-                </div>
-            </div>
-            <div class="suggestion-card card-gray">
-                <div class="suggestion-icon">
-                    <i class="fa-solid fa-users"></i>
-                </div>
-                <div class="suggestion-info">
-                    <h4>Cộng đồng học thuật</h4>
-                    <p>Giao lưu với 50.000+ học viên</p>
-                </div>
+            
+            <div class="flex-1 overflow-y-auto pr-2 space-y-3 custom-scrollbar">
+                <?php if (empty($recentWords)): ?>
+                    <p class="text-text-muted text-center italic mt-4">Bạn chưa học từ vựng nào.</p>
+                <?php else: ?>
+                    <?php foreach ($recentWords as $uw): ?>
+                    <div class="bg-surface-container-lowest border border-border-soft rounded-xl p-4 flex justify-between items-center hover:border-primary-container transition-colors cursor-pointer group shadow-sm hover:shadow-mochi-hover">
+                        <div>
+                            <div class="font-label-bold text-label-bold text-text-main group-hover:text-primary transition-colors">
+                                <?= Html::encode($uw->word->word) ?>
+                            </div>
+                            <div class="font-label-sm text-label-sm text-text-muted mt-1">
+                                <?= Html::encode($uw->word->definition) ?>
+                            </div>
+                        </div>
+                        <div class="w-8 h-8 rounded-full bg-level-<?= $uw->level ?> flex items-center justify-center text-white font-label-sm shadow-sm">
+                            L<?= $uw->level ?>
+                        </div>
+                    </div>
+                    <?php endforeach; ?>
+                <?php endif; ?>
             </div>
         </div>
-    </div>
-<?php endif; ?>
+    </section>
+
+    <!-- Bottom padding for FAB -->
+    <div class="h-24 md:h-12"></div>
+</main>
+
+<!-- Golden Time FAB Trigger (Fixed bottom right) -->
+<a href="<?= $studyUrl ?>" aria-label="Start Golden Time Review" class="fixed bottom-24 md:bottom-8 right-4 md:right-8 w-16 h-16 bg-primary-container text-on-primary-container rounded-full shadow-lg flex items-center justify-center z-40 animate-pulse-soft hover:scale-105 active:scale-95 transition-transform" style="text-decoration: none;">
+    <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</a>
+
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden bg-surface shadow-[0_-10px_30px_rgba(0,0,0,0.05)] w-full rounded-t-xl fixed bottom-0 z-50 flex justify-around items-center px-4 py-2">
+    <a href="<?= Url::to(['/site/index']) ?>" class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl p-2 w-16 active:scale-90 transition-all duration-150" style="text-decoration: none;">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+        <span class="font-label-sm text-label-sm mt-1">Home</span>
+    </a>
+    <a href="<?= Url::to(['/course/index']) ?>" class="flex flex-col items-center justify-center text-on-surface-variant p-2 w-16 hover:bg-surface-variant rounded-xl active:scale-90 transition-all duration-150" style="text-decoration: none;">
+        <span class="material-symbols-outlined">school</span>
+        <span class="font-label-sm text-label-sm mt-1">Learn</span>
+    </a>
+    <a href="#" class="flex flex-col items-center justify-center text-on-surface-variant p-2 w-16 hover:bg-surface-variant rounded-xl active:scale-90 transition-all duration-150" style="text-decoration: none;">
+        <span class="material-symbols-outlined">leaderboard</span>
+        <span class="font-label-sm text-label-sm mt-1">Rank</span>
+    </a>
+    <a href="#" class="flex flex-col items-center justify-center text-on-surface-variant p-2 w-16 hover:bg-surface-variant rounded-xl active:scale-90 transition-all duration-150" style="text-decoration: none;">
+        <span class="material-symbols-outlined">person</span>
+        <span class="font-label-sm text-label-sm mt-1">Profile</span>
+    </a>
+</nav>

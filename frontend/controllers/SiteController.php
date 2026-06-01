@@ -68,29 +68,45 @@ class SiteController extends Controller
         ];
     }
 
-    /**
-     * Displays homepage.
-     *
-     * @return mixed
-     */
     public function actionIndex()
     {
-        $learningCourses = [];
+        $this->layout = 'mochi_layout';
         
-        if (!Yii::$app->user->isGuest) {
-            $userId = Yii::$app->user->id;
-            
-            $learningCourseIds = \common\models\UserCourse::find()
-                ->select('course_id')
-                ->where(['user_id' => $userId])
-                ->column();
-                
-            $learningCourses = \common\models\Course::find()
-                ->where(['id' => $learningCourseIds])
-                ->all();
+        if (Yii::$app->user->isGuest) {
+            return $this->render('landing');
         }
 
+        $userId = Yii::$app->user->id;
+        
+        // Fetch level counts
+        $levelCounts = [];
+        for ($i = 1; $i <= 5; $i++) {
+            $levelCounts[$i] = \common\models\UserWordProgress::find()
+                ->where(['user_id' => $userId, 'level' => $i])
+                ->count();
+        }
+        
+        // Fetch recent words
+        $recentWords = \common\models\UserWordProgress::find()
+            ->with('word') // Make sure word relation exists
+            ->where(['user_id' => $userId])
+            ->orderBy(['last_reviewed_at' => SORT_DESC])
+            ->limit(5)
+            ->all();
+            
+        // Find if user has a learning course
+        $learningCourseIds = \common\models\UserCourse::find()
+            ->select('course_id')
+            ->where(['user_id' => $userId])
+            ->column();
+
+        $learningCourses = \common\models\Course::find()
+            ->where(['id' => $learningCourseIds])
+            ->all();
+
         return $this->render('index', [
+            'levelCounts' => $levelCounts,
+            'recentWords' => $recentWords,
             'learningCourses' => $learningCourses,
         ]);
     }
@@ -102,6 +118,8 @@ class SiteController extends Controller
      */
     public function actionLogin()
     {
+        $this->layout = 'mochi_layout';
+        
         if (!Yii::$app->user->isGuest) {
             return $this->goHome();
         }
@@ -170,6 +188,8 @@ class SiteController extends Controller
      */
     public function actionSignup()
     {
+        $this->layout = 'mochi_layout';
+        
         $model = new SignupForm();
         if ($model->load(Yii::$app->request->post()) && $model->signup()) {
             Yii::$app->session->setFlash('success', 'Thank you for registration. Please check your inbox for verification email.');
