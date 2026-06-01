@@ -76,4 +76,23 @@ class Course extends ActiveRecord
         return $this->hasMany(Word::class, ['id' => 'word_id'])
             ->viaTable('{{%course_word}}', ['course_id' => 'id']);
     }
+
+    /**
+     * Returns the dynamic category group for the course.
+     * @return string
+     */
+    public function getCategory()
+    {
+        $title = mb_strtolower($this->title, 'UTF-8');
+        if (strpos($title, 'từ vựng cơ bản') !== false || strpos($title, 'tiếng anh cơ bản') !== false) {
+            return 'Tiếng Anh cơ bản';
+        }
+        if (strpos($title, 'chuyên ngành') !== false) {
+            return 'Tiếng Anh chuyên ngành';
+        }
+        if (strpos($title, 'giao tiếp') !== false || strpos($title, 'công sở') !== false) {
+            return 'Giao tiếp & Công sở';
+        }
+        return 'Luyện thi chứng chỉ';
+    }
 }

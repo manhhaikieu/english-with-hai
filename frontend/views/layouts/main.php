@@ -20,14 +20,43 @@ AppAsset::register($this);
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <?php $this->registerCsrfMetaTags() ?>
     <title><?= Html::encode($this->title) ?></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
     <?php $this->head() ?>
     <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+                radial-gradient(at 50% 0%, rgba(139, 92, 246, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.08) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(99, 102, 241, 0.06) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: #0f172a;
+            min-height: 100vh;
+            padding-top: 86px !important;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(99, 102, 241, 0.04) 1px, transparent 0);
+            background-size: 24px 24px;
+            pointer-events: none;
+            z-index: -1;
+        }
         .navbar-custom {
-            background: rgba(255, 255, 255, 0.85) !important;
-            backdrop-filter: blur(12px) !important;
-            -webkit-backdrop-filter: blur(12px) !important;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03) !important;
+            background: rgba(255, 255, 255, 0.75) !important;
+            backdrop-filter: blur(16px) !important;
+            -webkit-backdrop-filter: blur(16px) !important;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.08) !important;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02) !important;
             padding: 12px 24px !important;
             transition: all 0.3s ease;
         }
@@ -82,8 +111,35 @@ AppAsset::register($this);
             transform: translateY(-1px);
             box-shadow: 0 6px 15px rgba(99, 102, 241, 0.25);
         }
-        body {
-            padding-top: 76px !important;
+        .dropdown-menu {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(16px) !important;
+            -webkit-backdrop-filter: blur(16px) !important;
+            border: 1px solid rgba(99, 102, 241, 0.08) !important;
+            border-radius: 14px !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08) !important;
+            padding: 8px !important;
+            animation: dropdownFadeIn 0.25s ease-out forwards;
+        }
+        @keyframes dropdownFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .dropdown-item {
+            color: #475569 !important;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 16px !important;
+            border-radius: 8px !important;
+            transition: all 0.2s ease;
+        }
+        .dropdown-item:hover {
+            background: rgba(99, 102, 241, 0.06) !important;
+            color: #4f46e5 !important;
+        }
+        .dropdown-divider {
+            border-top: 1px solid rgba(99, 102, 241, 0.08) !important;
+            margin: 6px 0 !important;
         }
     </style>
 </head>
@@ -105,7 +161,65 @@ AppAsset::register($this);
     ];
     
     if (!Yii::$app->user->isGuest) {
-        $menuItems[] = ['label' => 'Khóa Học', 'url' => ['/course/index']];
+        $courses = \common\models\Course::find()->all();
+        
+        // Group courses by their category
+        $groupedCourses = [];
+        foreach ($courses as $c) {
+            $cat = $c->getCategory();
+            $groupedCourses[$cat][] = $c;
+        }
+
+        $courseDropdownItems = [];
+        
+        // Custom icons and order for categories
+        $categoryConfig = [
+            'Tiếng Anh cơ bản' => ['icon' => '📘'],
+            'Giao tiếp & Công sở' => ['icon' => '💼'],
+            'Tiếng Anh chuyên ngành' => ['icon' => '💻'],
+            'Luyện thi chứng chỉ' => ['icon' => '🎓'],
+        ];
+
+        $isFirst = true;
+        foreach ($categoryConfig as $catName => $conf) {
+            if (isset($groupedCourses[$catName])) {
+                if (!$isFirst) {
+                    $courseDropdownItems[] = '-'; // Divider between categories
+                }
+                $isFirst = false;
+                
+                // Add a bold dropdown header
+                $courseDropdownItems[] = [
+                    'label' => $conf['icon'] . ' ' . $catName,
+                    'options' => [
+                        'class' => 'dropdown-header', 
+                        'style' => 'font-weight: 700; color: #1e1b4b; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; padding-top: 6px; padding-bottom: 4px; opacity: 0.8;'
+                    ],
+                ];
+                
+                // Add courses of this category
+                foreach ($groupedCourses[$catName] as $c) {
+                    $courseDropdownItems[] = [
+                        'label' => $c->title,
+                        'url' => ['/lesson/index', 'course_id' => $c->id],
+                        'linkOptions' => ['style' => 'padding-left: 28px;'],
+                    ];
+                }
+            }
+        }
+        
+        // General catalog link at the bottom
+        $courseDropdownItems[] = '-';
+        $courseDropdownItems[] = [
+            'label' => 'Tất Cả Khóa Học',
+            'url' => ['/course/index'],
+            'linkOptions' => ['style' => 'font-weight: 600; color: #4f46e5; margin-top: 4px;'],
+        ];
+
+        $menuItems[] = [
+            'label' => 'Khóa Học',
+            'items' => $courseDropdownItems,
+        ];
     }
     
     $menuItems[] = ['label' => 'Giới Thiệu', 'url' => ['/site/about']];

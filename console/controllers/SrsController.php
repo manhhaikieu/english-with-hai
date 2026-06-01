@@ -51,15 +51,31 @@ class SrsController extends Controller
             // Query Free Dictionary API
             $apiUrl = "https://api.dictionaryapi.dev/api/v2/entries/en/" . rawurlencode(strtolower($word));
             
-            $ch = curl_init();
-            curl_setopt($ch, CURLOPT_URL, $apiUrl);
-            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-            curl_setopt($ch, CURLOPT_TIMEOUT, 10);
-            curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)');
-            
-            $response = curl_exec($ch);
-            $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-            curl_close($ch);
+            $retryCount = 0;
+            $maxRetries = 3;
+            $isDone = false;
+            $response = null;
+            $httpCode = 0;
+
+            while ($retryCount < $maxRetries && !$isDone) {
+                $ch = curl_init();
+                curl_setopt($ch, CURLOPT_URL, $apiUrl);
+                curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+                curl_setopt($ch, CURLOPT_TIMEOUT, 10);
+                curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)');
+                
+                $response = curl_exec($ch);
+                $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+                curl_close($ch);
+
+                if ($httpCode === 429) {
+                    $retryCount++;
+                    $this->stdout("[Rate Limit 429] Thử lại sau 4 giây (lần {$retryCount}/{$maxRetries})...\n", Console::FG_YELLOW);
+                    sleep(4);
+                } else {
+                    $isDone = true;
+                }
+            }
 
             if ($httpCode === 200 && !empty($response)) {
                 $data = json_decode($response, true);
@@ -119,8 +135,9 @@ class SrsController extends Controller
                 $failCount++;
             }
 
-            // Respect API rate limits, small sleep interval
-            usleep(200000); // 0.2s
+            // Respect API rate limits, dynamic spacing
+            usleep(350000); // 0.35s sleep to be safer against rate-limiting
+
         }
 
         $this->stdout("\n-----------------------------------------\n", Console::FG_CYAN);

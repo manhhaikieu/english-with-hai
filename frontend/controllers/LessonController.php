@@ -64,14 +64,17 @@ class LessonController extends Controller
         // Get words that:
         // 1. Belong to this course
         // 2. Have never been learned by this user (no progress record yet)
-        // 3. OR are due for review (next_review_at <= current timestamp)
+        // 3. OR are due for review (next_review_at <= current timestamp AND level < 5)
         $words = Word::find()
             ->innerJoin('{{%course_word}}', '{{%word}}.id = {{%course_word}}.word_id')
             ->leftJoin('user_word_progress', '{{%word}}.id = {{%user_word_progress}}.word_id AND {{%user_word_progress}}.user_id = :user_id', [':user_id' => $userId])
             ->where(['{{%course_word}}.course_id' => $course_id])
             ->andWhere(['or',
                 ['{{%user_word_progress}}.id' => null],
-                ['<=', '{{%user_word_progress}}.next_review_at', $now]
+                ['and',
+                    ['<=', '{{%user_word_progress}}.next_review_at', $now],
+                    ['<', '{{%user_word_progress}}.level', 5]
+                ]
             ])
             ->limit(15) // Limit words per session to prevent mental fatigue
             ->all();
@@ -95,6 +98,7 @@ class LessonController extends Controller
 
         $wordId = Yii::$app->request->post('word_id');
         $isCorrect = (bool) Yii::$app->request->post('is_correct');
+        $isFast = (bool) Yii::$app->request->post('is_fast', true);
 
         if (!$wordId) {
             return [
@@ -124,7 +128,7 @@ class LessonController extends Controller
         // Use the SrsService component to calculate next scheduling details
         /** @var \common\components\SrsService $srsService */
         $srsService = Yii::$app->srs;
-        $srsData = $srsService->calculateNextReview($oldLevel, $isCorrect);
+        $srsData = $srsService->calculateNextReview($oldLevel, $isCorrect, $isFast);
 
         // Update progress details
         $progress->level = $srsData['level'];
@@ -142,7 +146,9 @@ class LessonController extends Controller
                 'new_level' => $progress->level,
                 'next_review_at' => $progress->next_review_at,
                 'next_review_readable' => Yii::$app->formatter->asDatetime($progress->next_review_at),
-                'message' => $isCorrect ? 'Tuyệt vời! Cấp độ ghi nhớ đã tăng.' : 'Đừng nản chí! Học lại từ đầu nhé.',
+                'message' => $isCorrect 
+                    ? ($isFast ? 'Tuyệt vời! Bạn thuộc rất nhanh, cấp độ tăng!' : 'Nhớ đúng rồi! Nhưng hãy cố gắng phản xạ nhanh hơn nhé.') 
+                    : 'Đừng nản chí! Ôn lại kỹ hơn từ này nhé.',
             ];
         }
 
