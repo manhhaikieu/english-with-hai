@@ -47,17 +47,29 @@ class LessonController extends Controller
      * 
      * @return string
      */
-    public function actionIndex()
+    public function actionIndex($course_id = null)
     {
+        if ($course_id === null) {
+            return $this->redirect(['course/index']);
+        }
+
+        $course = \common\models\Course::findOne($course_id);
+        if (!$course) {
+            throw new NotFoundHttpException('Khóa học không tồn tại.');
+        }
+
         $userId = Yii::$app->user->id;
         $now = time();
 
         // Get words that:
-        // 1. Have never been learned by this user (no progress record yet)
-        // 2. OR are due for review (next_review_at <= current timestamp)
+        // 1. Belong to this course
+        // 2. Have never been learned by this user (no progress record yet)
+        // 3. OR are due for review (next_review_at <= current timestamp)
         $words = Word::find()
+            ->innerJoin('{{%course_word}}', '{{%word}}.id = {{%course_word}}.word_id')
             ->leftJoin('user_word_progress', '{{%word}}.id = {{%user_word_progress}}.word_id AND {{%user_word_progress}}.user_id = :user_id', [':user_id' => $userId])
-            ->where(['or',
+            ->where(['{{%course_word}}.course_id' => $course_id])
+            ->andWhere(['or',
                 ['{{%user_word_progress}}.id' => null],
                 ['<=', '{{%user_word_progress}}.next_review_at', $now]
             ])
@@ -66,6 +78,7 @@ class LessonController extends Controller
 
         return $this->render('index', [
             'words' => $words,
+            'course' => $course,
         ]);
     }
 

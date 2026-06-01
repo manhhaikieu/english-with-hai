@@ -83,4 +83,15 @@ class Word extends ActiveRecord
     {
         return $this->hasMany(UserWordProgress::class, ['word_id' => 'id']);
     }
+
+    /**
+     * Gets query for [[Courses]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCourses()
+    {
+        return $this->hasMany(Course::class, ['id' => 'course_id'])
+            ->viaTable('{{%course_word}}', ['word_id' => 'id']);
+    }
 }

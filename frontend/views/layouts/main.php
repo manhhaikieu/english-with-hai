@@ -21,6 +21,71 @@ AppAsset::register($this);
     <?php $this->registerCsrfMetaTags() ?>
     <title><?= Html::encode($this->title) ?></title>
     <?php $this->head() ?>
+    <style>
+        .navbar-custom {
+            background: rgba(255, 255, 255, 0.85) !important;
+            backdrop-filter: blur(12px) !important;
+            -webkit-backdrop-filter: blur(12px) !important;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03) !important;
+            padding: 12px 24px !important;
+            transition: all 0.3s ease;
+        }
+        .navbar-custom .navbar-brand {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            background: linear-gradient(to right, #4f46e5, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .navbar-custom .nav-link {
+            color: #475569 !important;
+            font-weight: 500;
+            font-size: 15px;
+            padding: 6px 16px !important;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            margin: 0 2px;
+        }
+        .navbar-custom .nav-link:hover, .navbar-custom .nav-link.active {
+            color: #4f46e5 !important;
+            background: rgba(99, 102, 241, 0.06);
+        }
+        .navbar-custom .logout-btn {
+            background: rgba(239, 68, 68, 0.06) !important;
+            color: #ef4444 !important;
+            border: 1px solid rgba(239, 68, 68, 0.15) !important;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 8px 16px !important;
+            border-radius: 10px !important;
+            transition: all 0.2s ease;
+        }
+        .navbar-custom .logout-btn:hover {
+            background: #ef4444 !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+        }
+        .navbar-custom .login-btn {
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+            color: #ffffff !important;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 8px 18px !important;
+            border-radius: 10px !important;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+            transition: all 0.2s ease;
+            text-decoration: none !important;
+        }
+        .navbar-custom .login-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(99, 102, 241, 0.25);
+        }
+        body {
+            padding-top: 76px !important;
+        }
+    </style>
 </head>
 <body class="d-flex flex-column h-100">
 <?php $this->beginBody() ?>
@@ -28,32 +93,40 @@ AppAsset::register($this);
 <header>
     <?php
     NavBar::begin([
-        'brandLabel' => Yii::$app->name,
+        'brandLabel' => 'English with Hai',
         'brandUrl' => Yii::$app->homeUrl,
         'options' => [
-            'class' => 'navbar navbar-expand-md navbar-dark bg-dark fixed-top',
+            'class' => 'navbar navbar-expand-md navbar-light navbar-custom fixed-top',
         ],
     ]);
+    
     $menuItems = [
-        ['label' => 'Home', 'url' => ['/site/index']],
-        ['label' => 'About', 'url' => ['/site/about']],
-        ['label' => 'Contact', 'url' => ['/site/contact']],
+        ['label' => 'Trang Chủ', 'url' => ['/site/index']],
     ];
+    
+    if (!Yii::$app->user->isGuest) {
+        $menuItems[] = ['label' => 'Khóa Học', 'url' => ['/course/index']];
+    }
+    
+    $menuItems[] = ['label' => 'Giới Thiệu', 'url' => ['/site/about']];
+    $menuItems[] = ['label' => 'Liên Hệ', 'url' => ['/site/contact']];
+
     if (Yii::$app->user->isGuest) {
-        $menuItems[] = ['label' => 'Signup', 'url' => ['/site/signup']];
+        $menuItems[] = ['label' => 'Đăng Ký', 'url' => ['/site/signup']];
     }
 
     echo Nav::widget([
         'options' => ['class' => 'navbar-nav me-auto mb-2 mb-md-0'],
         'items' => $menuItems,
     ]);
+    
     if (Yii::$app->user->isGuest) {
-        echo Html::tag('div',Html::a('Login',['/site/login'],['class' => ['btn btn-link login text-decoration-none']]),['class' => ['d-flex']]);
+        echo Html::tag('div', Html::a('Đăng Nhập', ['/site/login'], ['class' => 'login-btn']), ['class' => 'd-flex']);
     } else {
         echo Html::beginForm(['/site/logout'], 'post', ['class' => 'd-flex'])
             . Html::submitButton(
-                'Logout (' . Yii::$app->user->identity->username . ')',
-                ['class' => 'btn btn-link logout text-decoration-none']
+                'Đăng Xuất (' . Yii::$app->user->identity->username . ')',
+                ['class' => 'btn btn-link logout logout-btn text-decoration-none']
             )
             . Html::endForm();
     }

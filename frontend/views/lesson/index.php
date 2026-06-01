@@ -2,8 +2,9 @@
 
 /** @var yii\web\View $this */
 /** @var common\models\Word[] $words */
+/** @var common\models\Course $course */
 
-$this->title = 'Học Từ Vựng - Thời Điểm Vàng (SRS)';
+$this->title = 'Khóa Học: ' . $course->title . ' - Thời Điểm Vàng (SRS)';
 
 // Register Google Fonts and FontAwesome for premium design
 $this->registerCssFile('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
@@ -398,14 +399,14 @@ $this->registerCss("
             <div class="finish-icon"><i class="fa-solid fa-circle-check"></i></div>
             <h2 class="finish-title">Tuyệt Vời!</h2>
             <p class="finish-desc">Hiện tại bạn đã ôn tập hết toàn bộ từ vựng đến hạn. <br>Hãy quay lại khi hệ thống kích hoạt thông báo "Thời Điểm Vàng" ôn tập tiếp theo nhé!</p>
-            <a href="<?= Yii::$app->homeUrl ?>" class="btn-restart">
-                <i class="fa-solid fa-house"></i> Quay về Trang chủ
+            <a href="<?= yii\helpers\Url::to(['course/index']) ?>" class="btn-restart">
+                <i class="fa-solid fa-list"></i> Chọn Khóa Học Khác
             </a>
         </div>
     <?php else: ?>
         <!-- Header session progress -->
         <div class="srs-header">
-            <h1 class="srs-title font-outfit">Học Từ Vựng (SRS)</h1>
+            <h1 class="srs-title font-outfit"><?= htmlspecialchars($course->title) ?></h1>
             <div class="progress-bar-container">
                 <div id="progressBar" class="progress-bar-fill"></div>
             </div>
@@ -472,8 +473,8 @@ $this->registerCss("
             <div class="finish-icon"><i class="fa-solid fa-circle-check"></i></div>
             <h2 class="finish-title">Hoàn Thành Phiên Học!</h2>
             <p id="finishDetailText" class="finish-desc"></p>
-            <a href="<?= Yii::$app->homeUrl ?>" class="btn-restart">
-                <i class="fa-solid fa-house"></i> Quay về Trang chủ
+            <a href="<?= yii\helpers\Url::to(['course/index']) ?>" class="btn-restart">
+                <i class="fa-solid fa-list"></i> Chọn Khóa Học Khác
             </a>
         </div>
     <?php endif; ?>
