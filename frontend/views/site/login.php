@@ -11,6 +11,7 @@ $this->title = 'Đăng Nhập';
 
 // Register Google Fonts and CSS for premium look
 $this->registerCssFile('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+$this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
 
 $this->registerCss("
     body {
@@ -117,6 +118,32 @@ $this->registerCss("
         outline: none !important;
     }
     
+    /* Password input relative container */
+    .password-input-wrapper {
+        position: relative;
+        width: 100%;
+    }
+    
+    .password-input-wrapper .form-control {
+        padding-right: 48px !important;
+    }
+    
+    .password-toggle-icon {
+        position: absolute;
+        right: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        color: #64748b;
+        font-size: 16px;
+        transition: color 0.2s ease;
+        z-index: 10;
+    }
+    
+    .password-toggle-icon:hover {
+        color: #ffffff;
+    }
+    
     /* Checkbox styling */
     .form-check-input {
         background-color: rgba(15, 23, 42, 0.6) !important;
@@ -214,9 +241,12 @@ $this->registerCss("
             'class' => 'form-control'
         ])->label('Tên đăng nhập') ?>
 
-        <?= $form->field($model, 'password')->passwordInput([
+        <?= $form->field($model, 'password', [
+            'template' => "{label}\n<div class='password-input-wrapper'>{input}<i id='password-toggle-btn' class='fa-solid fa-eye password-toggle-icon' onclick='togglePasswordVisibility(\"loginform-password\", \"password-toggle-btn\")'></i></div>\n{error}"
+        ])->passwordInput([
             'placeholder' => 'Nhập mật khẩu',
-            'class' => 'form-control'
+            'class' => 'form-control',
+            'id' => 'loginform-password'
         ])->label('Mật khẩu') ?>
 
         <div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0;">
@@ -238,3 +268,21 @@ $this->registerCss("
         Chưa có tài khoản? <?= Html::a('Đăng ký ngay', ['site/signup']) ?>
     </div>
 </div>
+
+<script>
+    function togglePasswordVisibility(inputId, iconId) {
+        const input = document.getElementById(inputId);
+        const icon = document.getElementById(iconId);
+        if (input && icon) {
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash");
+            } else {
+                input.type = "password";
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
+            }
+        }
+    }
+</script>

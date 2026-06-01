@@ -14,6 +14,7 @@ class SignupForm extends Model
     public $username;
     public $email;
     public $password;
+    public $password_confirm;
 
 
     /**
@@ -35,6 +36,22 @@ class SignupForm extends Model
 
             ['password', 'required'],
             ['password', 'string', 'min' => Yii::$app->params['user.passwordMinLength']],
+
+            ['password_confirm', 'required'],
+            ['password_confirm', 'compare', 'compareAttribute' => 'password', 'message' => 'Mật khẩu xác nhận không khớp.'],
+        ];
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function attributeLabels()
+    {
+        return [
+            'username' => 'Tên đăng nhập',
+            'email' => 'Địa chỉ Email',
+            'password' => 'Mật khẩu',
+            'password_confirm' => 'Xác nhận mật khẩu',
         ];
     }
 
