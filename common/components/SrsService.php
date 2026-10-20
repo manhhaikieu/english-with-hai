@@ -11,11 +11,11 @@ use yii\base\Component;
 class SrsService extends Component
 {
     // Interval periods in seconds
-    public const INTERVAL_LEVEL_1 = 300;         // 5 minutes (for incorrect re-learn)
-    public const INTERVAL_LEVEL_2 = 1800;        // 30 minutes (Level 1 -> 2)
-    public const INTERVAL_LEVEL_3 = 43200;       // 12 hours (Level 2 -> 3)
-    public const INTERVAL_LEVEL_4 = 86400;       // 24 hours / 1 day (Level 3 -> 4)
-    public const INTERVAL_LEVEL_5 = 345600;      // 4 days (Level 4 -> 5, fully memorized)
+    public const INTERVAL_LEVEL_1 = 300;          // 5 minutes (for incorrect re-learn)
+    public const INTERVAL_LEVEL_2 = 86400;        // 1 day
+    public const INTERVAL_LEVEL_3 = 604800;       // 7 days
+    public const INTERVAL_LEVEL_4 = 2592000;      // 30 days
+    public const INTERVAL_LEVEL_5 = 15552000;     // 180 days
 
     /**
      * Map levels to their respective review intervals in seconds.
@@ -31,34 +31,53 @@ class SrsService extends Component
 
     /**
      * Calculate the next review level and scheduled review timestamp.
-     * 
-     * @param int $currentLevel The user's current level for this word (1-5)
+     *
+     * @param int  $currentLevel The user's current level for this word (1-5)
      * @param bool $isCorrect Whether the user answered correctly
      * @param bool $isFast Whether the user answered quickly
      * @return array Contains 'level' and 'next_review_at'
      */
-    public function calculateNextReview(int $currentLevel, bool $isCorrect, bool $isFast = true): array
-    {
+    public function calculateNextReview(
+        int   $currentLevel,
+        bool  $isCorrect,
+        bool  $isFast = true,
+        float $easeFactor = 2.5,
+        int   $previousIntervalDays = 0,
+        int   $correctStreak = 0
+    ): array {
+        $currentLevel = max(1, min(5, $currentLevel));
+        $easeFactor   = max(1.3, min(3.0, $easeFactor));
+
         if ($isCorrect) {
-            if ($isFast) {
-                // Correct and Fast: Increase level by 1
-                $nextLevel = min(5, $currentLevel + 1);
-            } else {
-                // Correct but Slow: Keep the same level (no promotion, but scheduled again)
-                $nextLevel = $currentLevel;
+            $nextLevel = min(5, $currentLevel + 1);
+            $correctStreak++;
+            $easeFactor += $isFast ? 0.10 : -0.14;
+            $easeFactor = max(1.3, min(3.0, $easeFactor));
+
+            $baseInterval       = $this->intervals[$nextLevel] ?? self::INTERVAL_LEVEL_1;
+            $adaptiveMultiplier = $easeFactor / 2.5;
+            $interval           = (int)round($baseInterval * $adaptiveMultiplier);
+
+            // Never shorten a successful interval for a word that is already established.
+            if ($previousIntervalDays > 0) {
+                $interval = max($interval, ($previousIntervalDays + 1) * 86400);
             }
         } else {
-            // Incorrect: Immediately drops to Level 1
-            $nextLevel = 1;
+            // A lapse returns the word to the short relearning queue.
+            $nextLevel     = 1;
+            $correctStreak = 0;
+            $easeFactor    = max(1.3, $easeFactor - 0.20);
+            $interval      = self::INTERVAL_LEVEL_1;
         }
 
-        $interval = $this->intervals[$nextLevel] ?? self::INTERVAL_LEVEL_1;
         $nextReviewAt = time() + $interval;
 
         return [
-            'level' => $nextLevel,
+            'level'          => $nextLevel,
             'next_review_at' => $nextReviewAt,
+            'interval_days'  => $interval >= 86400 ? (int)round($interval / 86400) : 0,
+            'ease_factor'    => round($easeFactor, 2),
+            'correct_streak' => $correctStreak,
         ];
     }
 }
-

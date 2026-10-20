@@ -34,11 +34,13 @@ class SrsController extends Controller
 
         $total = count($words);
         if ($total === 0) {
-            $this->stdout("Tất cả từ vựng trong cơ sở dữ liệu đã đầy đủ phiên âm và phát âm!\n", Console::FG_GREEN);
+            $this->stdout(Yii::t('app', 'All words in the database already have phonetics and audio.') . PHP_EOL, Console::FG_GREEN);
             return self::EXIT_CODE_NORMAL;
         }
 
-        $this->stdout("Bắt đầu đồng bộ hóa cho {$total} từ vựng từ Dictionary API...\n", Console::FG_CYAN);
+        $this->stdout(Yii::t('app', 'Starting synchronization of {total} words from the Dictionary API...', [
+            'total' => $total,
+        ]) . PHP_EOL, Console::FG_CYAN);
         
         $successCount = 0;
         $failCount = 0;
@@ -46,7 +48,11 @@ class SrsController extends Controller
         foreach ($words as $index => $wordModel) {
             $word = trim($wordModel->word);
             $num = $index + 1;
-            $this->stdout("[{$num}/{$total}] Đang xử lý từ: {$word}... ");
+            $this->stdout(Yii::t('app', '[{current}/{total}] Processing word: {word}...', [
+                'current' => $num,
+                'total' => $total,
+                'word' => $word,
+            ]) . ' ');
 
             // Query Free Dictionary API
             $apiUrl = "https://api.dictionaryapi.dev/api/v2/entries/en/" . rawurlencode(strtolower($word));
@@ -70,7 +76,10 @@ class SrsController extends Controller
 
                 if ($httpCode === 429) {
                     $retryCount++;
-                    $this->stdout("[Rate Limit 429] Thử lại sau 4 giây (lần {$retryCount}/{$maxRetries})...\n", Console::FG_YELLOW);
+                    $this->stdout(Yii::t('app', '[Rate Limit 429] Retrying in 4 seconds ({retry}/{max})...', [
+                        'retry' => $retryCount,
+                        'max' => $maxRetries,
+                    ]) . PHP_EOL, Console::FG_YELLOW);
                     sleep(4);
                 } else {
                     $isDone = true;
@@ -117,21 +126,28 @@ class SrsController extends Controller
                     }
 
                     if ($wordModel->save()) {
-                        $this->stdout("Thành công! [PhI: " . ($phonetic ? "/$phonetic/" : "N/A") . ", Audio: " . ($audio ? "Có" : "Không") . "]\n", Console::FG_GREEN);
+                        $this->stdout(Yii::t('app', 'Success! [Phonetic: {phonetic}, Audio: {audio}]', [
+                            'phonetic' => $phonetic ? "/$phonetic/" : 'N/A',
+                            'audio' => $audio ? Yii::t('app', 'Yes') : Yii::t('app', 'No'),
+                        ]) . PHP_EOL, Console::FG_GREEN);
                         $successCount++;
                     } else {
-                        $this->stdout("Lỗi lưu DB: " . json_encode($wordModel->errors) . "\n", Console::FG_RED);
+                        $this->stdout(Yii::t('app', 'Database save error: {errors}', [
+                            'errors' => json_encode($wordModel->errors),
+                        ]) . PHP_EOL, Console::FG_RED);
                         $failCount++;
                     }
                 } else {
-                    $this->stdout("Không tìm thấy cấu trúc dữ liệu phù hợp.\n", Console::FG_YELLOW);
+                    $this->stdout(Yii::t('app', 'No suitable data structure was found.') . PHP_EOL, Console::FG_YELLOW);
                     $failCount++;
                 }
             } elseif ($httpCode === 404) {
-                $this->stdout("Không tìm thấy từ này trên Từ điển API.\n", Console::FG_YELLOW);
+                $this->stdout(Yii::t('app', 'The word was not found in the Dictionary API.') . PHP_EOL, Console::FG_YELLOW);
                 $failCount++;
             } else {
-                $this->stdout("Lỗi kết nối API (HTTP {$httpCode}).\n", Console::FG_RED);
+                $this->stdout(Yii::t('app', 'API connection error (HTTP {code}).', [
+                    'code' => $httpCode,
+                ]) . PHP_EOL, Console::FG_RED);
                 $failCount++;
             }
 
@@ -141,9 +157,9 @@ class SrsController extends Controller
         }
 
         $this->stdout("\n-----------------------------------------\n", Console::FG_CYAN);
-        $this->stdout("Hoàn tất quá trình đồng bộ!\n", Console::FG_CYAN);
-        $this->stdout("Thành công: {$successCount} từ.\n", Console::FG_GREEN);
-        $this->stdout("Thất bại/Không đồng bộ được: {$failCount} từ.\n", Console::FG_YELLOW);
+        $this->stdout(Yii::t('app', 'Synchronization completed!') . PHP_EOL, Console::FG_CYAN);
+        $this->stdout(Yii::t('app', 'Successful: {count} words.', ['count' => $successCount]) . PHP_EOL, Console::FG_GREEN);
+        $this->stdout(Yii::t('app', 'Failed or not synchronized: {count} words.', ['count' => $failCount]) . PHP_EOL, Console::FG_YELLOW);
 
         return self::EXIT_CODE_NORMAL;
     }

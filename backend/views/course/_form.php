@@ -18,9 +18,13 @@ use yii\widgets\ActiveForm;
 
     <?= $form->field($model, 'image')->textInput(['maxlength' => true]) ?>
 
-    <?= $form->field($model, 'created_at')->textInput() ?>
-
-    <?= $form->field($model, 'updated_at')->textInput() ?>
+    <?= $form->field($model, 'enrollment_code')->passwordInput([
+            'maxlength'    => true,
+            'autocomplete' => 'new-password',
+            'placeholder'  => $model->requiresEnrollmentCode()
+                    ? Yii::t('app', 'Leave blank to keep the current code')
+                    : Yii::t('app', 'Leave blank if the course is free'),
+    ])->hint(Yii::t('app', 'The code is hashed before storage; the original code is never stored.')) ?>
 
     <div class="form-group">
         <?= Html::submitButton('Save', ['class' => 'btn btn-success']) ?>

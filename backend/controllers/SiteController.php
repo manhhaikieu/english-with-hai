@@ -28,18 +28,27 @@ class SiteController extends Controller
                 'class' => AccessControl::class,
                 'rules' => [
                     [
-                        'actions' => ['login', 'error'],
-                        'allow' => true,
+                        'actions' => ['error'],
+                        'allow'   => true,
                     ],
                     [
-                        'actions' => ['logout', 'index'],
-                        'allow' => true,
-                        'roles' => ['@'],
+                        'actions' => ['login'],
+                        'allow'   => true,
+                        'roles'   => ['?'],
+                    ],
+                    [
+                        'actions'       => ['logout', 'index'],
+                        'allow'         => true,
+                        'roles'         => ['@'],
+                        'matchCallback' => static function () {
+                            return !Yii::$app->user->isGuest
+                                   && Yii::$app->user->identity->isAdmin();
+                        },
                     ],
                 ],
             ],
-            'verbs' => [
-                'class' => VerbFilter::class,
+            'verbs'  => [
+                'class'   => VerbFilter::class,
                 'actions' => [
                     'logout' => ['post'],
                 ],
@@ -66,15 +75,15 @@ class SiteController extends Controller
      */
     public function actionIndex()
     {
-        $totalUsers = User::find()->count();
-        $totalCourses = Course::find()->count();
-        $totalWords = Word::find()->count();
+        $totalUsers       = User::find()->count();
+        $totalCourses     = Course::find()->count();
+        $totalWords       = Word::find()->count();
         $totalEnrollments = UserCourse::find()->count();
 
         return $this->render('index', [
-            'totalUsers' => $totalUsers,
-            'totalCourses' => $totalCourses,
-            'totalWords' => $totalWords,
+            'totalUsers'       => $totalUsers,
+            'totalCourses'     => $totalCourses,
+            'totalWords'       => $totalWords,
             'totalEnrollments' => $totalEnrollments,
         ]);
     }
@@ -94,7 +103,15 @@ class SiteController extends Controller
 
         $model = new LoginForm();
         if ($model->load(Yii::$app->request->post()) && $model->login()) {
-            return $this->goBack();
+            if (Yii::$app->user->identity->isAdmin()) {
+                return $this->goBack();
+            }
+
+            Yii::$app->user->logout();
+            $model->addError(
+                'password',
+                Yii::t('app', 'This account does not have administrator privileges.')
+            );
         }
 
         $model->password = '';

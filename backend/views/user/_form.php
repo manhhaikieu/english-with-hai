@@ -14,7 +14,13 @@ use yii\widgets\ActiveForm;
 
     <?= $form->field($model, 'phone')->textInput(['maxlength' => true]) ?>
 
-    <?= $form->field($model, 'status')->textInput() ?>
+    <?= $form->field($model, 'status')->dropDownList([
+            \common\models\User::STATUS_ACTIVE   => Yii::t('app', 'Active'),
+            \common\models\User::STATUS_INACTIVE => Yii::t('app', 'Unverified'),
+            \common\models\User::STATUS_DELETED  => Yii::t('app', 'Locked'),
+    ]) ?>
+
+    <?= $form->field($model, 'is_admin')->checkbox() ?>
 
     <?= $form->field($model, 'avatar')->textInput(['maxlength' => true]) ?>
 

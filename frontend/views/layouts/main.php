@@ -217,7 +217,7 @@ AppAsset::register($this);
     ]);
     
     $menuItems = [
-        ['label' => 'Trang Chủ', 'url' => ['/site/index']],
+        ['label' => Yii::t('app', 'Home'), 'url' => ['/site/index']],
     ];
     
     if (!$isGuest) {
@@ -233,11 +233,11 @@ AppAsset::register($this);
         $courseDropdownItems = [];
         
         $categoryConfig = [
-            'Tiếng Anh cơ bản' => ['icon' => '📘'],
-            'Tiếng Trung cơ bản' => ['icon' => '🏮'],
-            'Giao tiếp & Công sở' => ['icon' => '💼'],
-            'Tiếng Anh chuyên ngành' => ['icon' => '💻'],
-            'Luyện thi chứng chỉ' => ['icon' => '🎓'],
+            \common\models\Course::CATEGORY_BASIC_ENGLISH => ['icon' => '📘'],
+            \common\models\Course::CATEGORY_BASIC_CHINESE => ['icon' => '🏮'],
+            \common\models\Course::CATEGORY_COMMUNICATION => ['icon' => '💼'],
+            \common\models\Course::CATEGORY_SPECIALIZED_ENGLISH => ['icon' => '💻'],
+            \common\models\Course::CATEGORY_EXAM_PREPARATION => ['icon' => '🎓'],
         ];
 
         foreach ($categoryConfig as $catName => $conf) {
@@ -250,7 +250,7 @@ AppAsset::register($this);
                     ];
                 }
                 $courseDropdownItems[] = [
-                    'label' => $conf['icon'] . ' ' . $catName,
+                    'label' => $conf['icon'] . ' ' . Yii::t('app', $catName),
                     'items' => $subItems,
                     'options' => ['class' => 'dropdown-submenu-container'],
                 ];
@@ -259,22 +259,22 @@ AppAsset::register($this);
         
         $courseDropdownItems[] = '-';
         $courseDropdownItems[] = [
-            'label' => 'Tất Cả Khóa Học',
+            'label' => Yii::t('app', 'All Courses'),
             'url' => ['/course/index'],
             'linkOptions' => ['style' => 'font-weight: 600; color: #4f46e5; margin-top: 4px; text-align: center;'],
         ];
 
         $menuItems[] = [
-            'label' => 'Khóa Học',
+            'label' => Yii::t('app', 'Courses'),
             'items' => $courseDropdownItems,
         ];
     }
     
-    $menuItems[] = ['label' => 'Giới Thiệu', 'url' => ['/site/about']];
-    $menuItems[] = ['label' => 'Liên Hệ', 'url' => ['/site/contact']];
+    $menuItems[] = ['label' => Yii::t('app', 'About'), 'url' => ['/site/about']];
+    $menuItems[] = ['label' => Yii::t('app', 'Contact'), 'url' => ['/site/contact']];
 
     if ($isGuest) {
-        $menuItems[] = ['label' => 'Đăng Ký', 'url' => ['/site/signup']];
+        $menuItems[] = ['label' => Yii::t('app', 'Sign Up'), 'url' => ['/site/signup']];
     }
 
     echo Nav::widget([
@@ -283,7 +283,7 @@ AppAsset::register($this);
     ]);
     
     if ($isGuest) {
-        echo Html::tag('div', Html::a('Đăng Nhập', ['/site/login'], ['class' => 'login-btn']), ['class' => 'd-flex']);
+        echo Html::tag('div', Html::a(Yii::t('app', 'Login'), ['/site/login'], ['class' => 'login-btn']), ['class' => 'd-flex']);
     } else {
         // Right side for logged in
         echo '<div class="d-flex align-items-center ms-auto">';
@@ -292,7 +292,7 @@ AppAsset::register($this);
         
         echo Html::beginForm(['/site/logout'], 'post', ['class' => 'd-flex m-0 p-0'])
             . Html::submitButton(
-                'Đăng Xuất (' . Yii::$app->user->identity->username . ')',
+                Yii::t('app', 'Logout ({username})', ['username' => Yii::$app->user->identity->username]),
                 ['class' => 'btn btn-link p-0 text-decoration-none', 'style' => 'font-weight: 600; color: #1d4ed8; font-size: 15px; border: none; background: transparent; box-shadow: none;']
             )
             . Html::endForm();

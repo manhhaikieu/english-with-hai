@@ -17,6 +17,10 @@ use yii\db\ActiveRecord;
  * @property int|null $last_reviewed_at
  * @property int|null $next_review_at
  * @property string|null $history
+ * @property float $ease_factor
+ * @property int $interval_days
+ * @property int $correct_streak
+ * @property int $lapse_count
  *
  * @property User $user
  * @property Word $word
@@ -39,9 +43,13 @@ class UserWordProgress extends ActiveRecord
     {
         return [
             [['user_id', 'word_id', 'course_id'], 'required'],
-            [['user_id', 'word_id', 'course_id', 'level', 'last_reviewed_at', 'next_review_at'], 'integer'],
+            [['user_id', 'word_id', 'course_id', 'level', 'last_reviewed_at', 'next_review_at', 'interval_days', 'correct_streak', 'lapse_count'], 'integer'],
+            ['level', 'in', 'range' => [1, 2, 3, 4, 5]],
+            ['ease_factor', 'number', 'min' => 1.3, 'max' => 3.0],
             [['history'], 'string'],
             [['level'], 'default', 'value' => 1],
+            ['ease_factor', 'default', 'value' => 2.5],
+            [['interval_days', 'correct_streak', 'lapse_count'], 'default', 'value' => 0],
             [['user_id', 'word_id', 'course_id'], 'unique', 'targetAttribute' => ['user_id', 'word_id', 'course_id']],
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['user_id' => 'id']],
             [['word_id'], 'exist', 'skipOnError' => true, 'targetClass' => Word::class, 'targetAttribute' => ['word_id' => 'id']],
@@ -126,6 +134,8 @@ class UserWordProgress extends ActiveRecord
             'new_level' => $newLevel,
             'next_review_at' => $nextReviewAt,
         ];
+        // Detailed events live in review_log; keep this compatibility snapshot bounded.
+        $history = array_slice($history, -100);
         $this->history = json_encode($history, JSON_UNESCAPED_UNICODE);
     }
 }

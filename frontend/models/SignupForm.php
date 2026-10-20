@@ -38,7 +38,7 @@ class SignupForm extends Model
             ['password', 'string', 'min' => Yii::$app->params['user.passwordMinLength']],
 
             ['password_confirm', 'required'],
-            ['password_confirm', 'compare', 'compareAttribute' => 'password', 'message' => 'Mật khẩu xác nhận không khớp.'],
+            ['password_confirm', 'compare', 'compareAttribute' => 'password', 'message' => Yii::t('app', 'Password confirmation does not match.')],
         ];
     }
 
@@ -48,10 +48,10 @@ class SignupForm extends Model
     public function attributeLabels()
     {
         return [
-            'username' => 'Tên đăng nhập',
-            'email' => 'Địa chỉ Email',
-            'password' => 'Mật khẩu',
-            'password_confirm' => 'Xác nhận mật khẩu',
+            'username' => Yii::t('app', 'Username'),
+            'email' => Yii::t('app', 'Email address'),
+            'password' => Yii::t('app', 'Password'),
+            'password_confirm' => Yii::t('app', 'Confirm password'),
         ];
     }
 
@@ -71,10 +71,10 @@ class SignupForm extends Model
         $user->email = $this->email;
         $user->setPassword($this->password);
         $user->generateAuthKey();
-        $user->status = User::STATUS_ACTIVE; // Automatically activate on local environment
+        $user->status = User::STATUS_INACTIVE;
         $user->generateEmailVerificationToken();
 
-        return $user->save(); // Bypass email sending as user is already active
+        return $user->save() && $this->sendEmail($user);
     }
 
     /**

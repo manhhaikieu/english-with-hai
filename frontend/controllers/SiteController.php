@@ -8,7 +8,6 @@ use Yii;
 use yii\base\InvalidArgumentException;
 use yii\web\BadRequestHttpException;
 use yii\web\Controller;
-use yii\web\UploadedFile;
 use yii\filters\VerbFilter;
 use yii\filters\AccessControl;
 use common\models\LoginForm;
@@ -16,13 +15,15 @@ use frontend\models\PasswordResetRequestForm;
 use frontend\models\ResetPasswordForm;
 use frontend\models\SignupForm;
 use frontend\models\ContactForm;
+use frontend\models\DashboardViewModel;
+use frontend\models\ProfileForm;
 
 /**
  * Site controller
  */
 class SiteController extends Controller
 {
-    /**
+    /**@return array{access: array{class: \class-string, only: array{0: string, 1: string, 2: string}, rules: array{0: array{actions: array{0: string}, allow: true, roles: array{0: string}}, 1: array{actions: array{0: string, 1: string}, allow: true, roles: array{0: string}}}}, verbs: array{class: \class-string, actions: array{logout: array{0: string}, update-profile: array{0: string}}}}
      * {@inheritdoc}
      */
     public function behaviors()
@@ -30,7 +31,7 @@ class SiteController extends Controller
         return [
             'access' => [
                 'class' => AccessControl::class,
-                'only' => ['logout', 'signup'],
+                'only' => ['logout', 'signup', 'update-profile'],
                 'rules' => [
                     [
                         'actions' => ['signup'],
@@ -38,7 +39,7 @@ class SiteController extends Controller
                         'roles' => ['?'],
                     ],
                     [
-                        'actions' => ['logout'],
+                        'actions' => ['logout', 'update-profile'],
                         'allow' => true,
                         'roles' => ['@'],
                     ],
@@ -48,6 +49,7 @@ class SiteController extends Controller
                 'class' => VerbFilter::class,
                 'actions' => [
                     'logout' => ['post'],
+                    'update-profile' => ['post'],
                 ],
             ],
         ];
@@ -69,6 +71,9 @@ class SiteController extends Controller
         ];
     }
 
+    /**
+     * @return string
+     */
     public function actionIndex()
     {
         $this->layout = 'mochi_layout';
@@ -77,59 +82,9 @@ class SiteController extends Controller
             return $this->render('landing');
         }
 
-        $userId = Yii::$app->user->id;
-        
-        // Find if user has a learning course
-        $learningCourseIds = \common\models\UserCourse::find()
-            ->select('course_id')
-            ->where(['user_id' => $userId])
-            ->column();
+        $dashboard = new DashboardViewModel((int) Yii::$app->user->id);
 
-        $learningCourses = \common\models\Course::find()
-            ->where(['id' => $learningCourseIds])
-            ->all();
-
-        $courseStats = [];
-        foreach ($learningCourses as $course) {
-            $stats = [];
-            for ($i = 1; $i <= 5; $i++) {
-                $count = \common\models\UserWordProgress::find()
-                    ->where([
-                        'user_id' => $userId, 
-                        'level' => $i,
-                        'course_id' => $course->id
-                    ])
-                    ->count();
-                $stats[$i] = (int)$count;
-            }
-            
-            $dueCount = \common\models\UserWordProgress::find()
-                ->where([
-                    'user_id' => $userId, 
-                    'course_id' => $course->id
-                ])
-                ->andWhere(['<=', 'next_review_at', time()])
-                ->count();
-                
-            $courseStats[$course->id] = [
-                'course' => $course,
-                'levels' => $stats,
-                'dueCount' => (int)$dueCount
-            ];
-        }
-
-        // Calculate total learned words and streak
-        $totalLearnedWords = \common\models\UserWordProgress::find()
-            ->where(['user_id' => $userId])
-            ->count();
-        
-        $streakDays = 0; // TODO: Implement streak logic
-
-        return $this->render('index', [
-            'courseStats' => $courseStats,
-            'totalLearnedWords' => (int)$totalLearnedWords,
-            'streakDays' => $streakDays,
-        ]);
+        return $this->render('index', $dashboard->getViewData());
     }
 
     /**
@@ -139,41 +94,16 @@ class SiteController extends Controller
      */
     public function actionUpdateProfile()
     {
-        if (Yii::$app->user->isGuest) {
-            return $this->goHome();
-        }
-
         $user = Yii::$app->user->identity;
-        $request = Yii::$app->request;
+        $model = new ProfileForm($user);
+        $model->load(Yii::$app->request->post(), '');
+        $model->avatar = \yii\web\UploadedFile::getInstanceByName('avatar');
 
-        if ($request->isPost) {
-            $user->username = $request->post('username', $user->username);
-            $user->email = $request->post('email', $user->email);
-            $user->phone = $request->post('phone', $user->phone);
-            
-            $password = $request->post('password');
-            if (!empty($password)) {
-                $user->setPassword($password);
-                $user->generateAuthKey();
-            }
-
-            $avatarFile = UploadedFile::getInstanceByName('avatar');
-            if ($avatarFile) {
-                $uploadDir = Yii::getAlias('@frontend/web/uploads/avatars');
-                if (!is_dir($uploadDir)) {
-                    \yii\helpers\FileHelper::createDirectory($uploadDir);
-                }
-                $fileName = $user->id . '_' . time() . '.' . $avatarFile->extension;
-                if ($avatarFile->saveAs($uploadDir . '/' . $fileName)) {
-                    $user->avatar = '/uploads/avatars/' . $fileName;
-                }
-            }
-
-            if ($user->save()) {
-                Yii::$app->session->setFlash('success', 'Đã cập nhật thông tin thành công.');
-            } else {
-                Yii::$app->session->setFlash('error', 'Cập nhật thất bại. Vui lòng kiểm tra lại thông tin.');
-            }
+        if ($model->save()) {
+            Yii::$app->session->setFlash('success', Yii::t('app', 'Profile updated successfully.'));
+        } else {
+            $message = implode(' ', $model->getFirstErrors());
+            Yii::$app->session->setFlash('error', $message ?: Yii::t('app', 'Update failed. Please check your information.'));
         }
 
         return $this->redirect(Yii::$app->request->referrer ?: Yii::$app->homeUrl);
@@ -260,7 +190,7 @@ class SiteController extends Controller
         
         $model = new SignupForm();
         if ($model->load(Yii::$app->request->post()) && $model->signup()) {
-            Yii::$app->session->setFlash('success', 'Thank you for registration. Please check your inbox for verification email.');
+            Yii::$app->session->setFlash('success', Yii::t('app', 'Registration successful. Please check your email to verify your account.'));
             return $this->goHome();
         }
 
@@ -333,7 +263,7 @@ class SiteController extends Controller
             throw new BadRequestHttpException($e->getMessage());
         }
         if ($model->verifyEmail()) {
-            Yii::$app->session->setFlash('success', 'Your email has been confirmed!');
+            Yii::$app->session->setFlash('success', Yii::t('app', 'Your email has been verified!'));
             return $this->goHome();
         }
 
@@ -351,7 +281,7 @@ class SiteController extends Controller
         $model = new ResendVerificationEmailForm();
         if ($model->load(Yii::$app->request->post()) && $model->validate()) {
             if ($model->sendEmail()) {
-                Yii::$app->session->setFlash('success', 'Check your email for further instructions.');
+                Yii::$app->session->setFlash('success', Yii::t('app', 'Please check your email to continue.'));
                 return $this->goHome();
             }
             Yii::$app->session->setFlash('error', 'Sorry, we are unable to resend verification email for the provided email address.');

@@ -19,6 +19,7 @@ use yii\web\IdentityInterface;
  * @property string $email
  * @property string $auth_key
  * @property int $status
+ * @property bool $is_admin
  * @property int $created_at
  * @property int $updated_at
  * @property string|null $phone
@@ -54,11 +55,29 @@ class User extends ActiveRecord implements IdentityInterface
     public function rules()
     {
         return [
+            ['username', 'trim'],
+            [['username', 'email'], 'required'],
+            ['username', 'string', 'min' => 2, 'max' => 255],
+            ['username', 'unique'],
+            ['email', 'trim'],
+            ['email', 'email'],
+            ['email', 'string', 'max' => 255],
+            ['email', 'unique'],
             ['status', 'default', 'value' => self::STATUS_INACTIVE],
             ['status', 'in', 'range' => [self::STATUS_ACTIVE, self::STATUS_INACTIVE, self::STATUS_DELETED]],
+            ['is_admin', 'default', 'value' => false],
+            ['is_admin', 'boolean'],
             ['phone', 'string', 'max' => 20],
             ['avatar', 'string', 'max' => 255],
         ];
+    }
+
+    /**
+     * @return bool
+     */
+    public function isAdmin(): bool
+    {
+        return (bool) $this->is_admin;
     }
 
     /**

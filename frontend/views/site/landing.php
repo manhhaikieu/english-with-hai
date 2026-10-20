@@ -1,4 +1,5 @@
 <?php
+use yii\helpers\Html;
 use yii\helpers\Url;
 ?>
 <main class="flex-grow flex flex-col items-center w-full px-margin-mobile md:px-gutter max-w-container-max mx-auto py-section-gap gap-section-gap">
@@ -9,13 +10,13 @@ use yii\helpers\Url;
                 Spaced Repetition System
             </div>
             <h1 class="font-display-xl text-display-xl text-on-background">
-                Học từ mới thần tốc với <span class="text-primary">Golden Time</span>
+                <?= Html::encode(Yii::t('app', 'Learn new words faster with')) ?> <span class="text-primary">Golden Time</span>
             </h1>
             <p class="font-body-lg text-body-lg text-text-muted max-w-lg">
-                Thuật toán thông minh tính toán thời điểm vàng để bạn ôn tập. Ghi nhớ lâu hơn, học ít hơn. Trải nghiệm phương pháp học tập không áp lực, hiệu quả cao.
+                <?= Html::encode(Yii::t('app', 'A smart algorithm calculates the golden time for your reviews. Remember longer, study less, and learn effectively without pressure.')) ?>
             </p>
             <a href="<?= Url::to(['/site/signup']) ?>" class="bg-primary-container text-on-primary-container font-label-bold text-label-bold px-8 py-4 rounded-full text-lg mochi-shadow-hover flex items-center gap-2" style="text-decoration: none;">
-                Bắt đầu ngay
+                <?= Html::encode(Yii::t('app', 'Get started')) ?>
                 <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">arrow_forward</span>
             </a>
         </div>
@@ -28,8 +29,8 @@ use yii\helpers\Url;
     <!-- How it Works -->
     <section class="w-full flex flex-col items-center gap-12">
         <div class="text-center max-w-2xl">
-            <h2 class="font-headline-lg text-headline-lg text-on-background mb-4">Phương pháp học tập khoa học</h2>
-            <p class="font-body-md text-body-md text-text-muted">Chỉ cần 3 bước đơn giản để làm chủ từ vựng</p>
+            <h2 class="font-headline-lg text-headline-lg text-on-background mb-4"><?= Html::encode(Yii::t('app', 'A science-based learning method')) ?></h2>
+            <p class="font-body-md text-body-md text-text-muted"><?= Html::encode(Yii::t('app', 'Master vocabulary in just 3 simple steps')) ?></p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
             <div class="bg-surface-container-lowest rounded-DEFAULT p-8 mochi-shadow flex flex-col items-center text-center gap-4 relative overflow-hidden group">
@@ -37,34 +38,34 @@ use yii\helpers\Url;
                 <div class="w-16 h-16 bg-level-1/20 text-level-1 rounded-full flex items-center justify-center mb-2 z-10">
                     <span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
                 </div>
-                <h3 class="font-headline-md text-headline-md text-on-background z-10">1. Học từ mới</h3>
-                <p class="font-body-md text-body-md text-text-muted z-10">Tiếp xúc với từ vựng qua flashcard thông minh, thiết kế tối giản giúp tập trung cao độ.</p>
+                <h3 class="font-headline-md text-headline-md text-on-background z-10"><?= Html::encode(Yii::t('app', '1. Learn new words')) ?></h3>
+                <p class="font-body-md text-body-md text-text-muted z-10"><?= Html::encode(Yii::t('app', 'Learn vocabulary with smart flashcards and a focused, minimalist design.')) ?></p>
             </div>
             <div class="bg-surface-container-lowest rounded-DEFAULT p-8 mochi-shadow flex flex-col items-center text-center gap-4 relative overflow-hidden group">
                 <div class="absolute -right-4 -top-4 w-24 h-24 bg-level-3/10 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
                 <div class="w-16 h-16 bg-level-3/20 text-on-primary-fixed-variant rounded-full flex items-center justify-center mb-2 z-10">
                     <span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">memory</span>
                 </div>
-                <h3 class="font-headline-md text-headline-md text-on-background z-10">2. Thuật toán tính toán</h3>
-                <p class="font-body-md text-body-md text-text-muted z-10">Hệ thống phân tích lịch sử học tập của bạn để dự đoán chính xác thời điểm bạn sắp quên từ.</p>
+                <h3 class="font-headline-md text-headline-md text-on-background z-10"><?= Html::encode(Yii::t('app', '2. Smart scheduling')) ?></h3>
+                <p class="font-body-md text-body-md text-text-muted z-10"><?= Html::encode(Yii::t('app', 'The system analyzes your learning history to predict when you are about to forget a word.')) ?></p>
             </div>
             <div class="bg-surface-container-lowest rounded-DEFAULT p-8 mochi-shadow flex flex-col items-center text-center gap-4 relative overflow-hidden group">
                 <div class="absolute -right-4 -top-4 w-24 h-24 bg-level-5/10 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
                 <div class="w-16 h-16 bg-level-5/20 text-level-5 rounded-full flex items-center justify-center mb-2 z-10">
                     <span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">alarm_on</span>
                 </div>
-                <h3 class="font-headline-md text-headline-md text-on-background z-10">3. Thời điểm vàng</h3>
-                <p class="font-body-md text-body-md text-text-muted z-10">Nhắc nhở ôn tập đúng lúc (Golden Time) - giúp chuyển từ vựng vào trí nhớ dài hạn hiệu quả nhất.</p>
+                <h3 class="font-headline-md text-headline-md text-on-background z-10"><?= Html::encode(Yii::t('app', '3. Golden Time')) ?></h3>
+                <p class="font-body-md text-body-md text-text-muted z-10"><?= Html::encode(Yii::t('app', 'Timely Golden Time reviews help move vocabulary into long-term memory.')) ?></p>
             </div>
         </div>
     </section>
 
     <!-- Bottom CTA -->
     <section class="w-full bg-surface-container-low rounded-xl p-12 text-center flex flex-col items-center gap-6 mt-8">
-        <h2 class="font-headline-lg text-headline-lg text-on-background">Sẵn sàng để ghi nhớ tốt hơn?</h2>
-        <p class="font-body-md text-body-md text-text-muted max-w-md">Hàng ngàn người dùng đã cải thiện vốn từ vựng của họ với MochiLearn.</p>
+        <h2 class="font-headline-lg text-headline-lg text-on-background"><?= Html::encode(Yii::t('app', 'Ready to remember more?')) ?></h2>
+        <p class="font-body-md text-body-md text-text-muted max-w-md"><?= Html::encode(Yii::t('app', 'Thousands of learners have improved their vocabulary with MochiLearn.')) ?></p>
         <a href="<?= Url::to(['/site/signup']) ?>" class="bg-primary-container text-on-primary-container font-label-bold text-label-bold px-8 py-4 rounded-full text-lg mochi-shadow-hover mt-4" style="text-decoration: none;">
-            Tạo tài khoản miễn phí
+            <?= Html::encode(Yii::t('app', 'Create a free account')) ?>
         </a>
     </section>
 </main>

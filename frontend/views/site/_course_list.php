@@ -11,9 +11,9 @@ use yii\helpers\Url;
     <?php if (empty($courseStats)): ?>
         <div class="bg-surface rounded-3xl p-10 shadow-mochi text-center border border-border-soft flex flex-col items-center justify-center min-h-[300px]">
             <span class="material-symbols-outlined text-6xl text-border-soft mb-4">school</span>
-            <h2 class="font-headline-md text-on-surface mb-2 font-bold text-2xl">Bạn chưa đăng ký khóa học nào</h2>
-            <p class="font-body-lg text-text-muted mb-8">Hãy chọn một khóa học để bắt đầu hành trình chinh phục từ vựng nhé!</p>
-            <a href="<?= Url::to(['/course/index']) ?>" class="bg-primary text-on-primary font-bold text-lg py-4 px-10 rounded-full shadow-sm hover:shadow-md active:scale-95 transition-all inline-block" style="text-decoration: none;">Khám phá ngay</a>
+            <h2 class="font-headline-md text-on-surface mb-2 font-bold text-2xl"><?= Html::encode(Yii::t('app', 'You have not enrolled in any courses yet')) ?></h2>
+            <p class="font-body-lg text-text-muted mb-8"><?= Html::encode(Yii::t('app', 'Choose a course to begin your vocabulary journey!')) ?></p>
+            <a href="<?= Url::to(['/course/index']) ?>" class="bg-primary text-on-primary font-bold text-lg py-4 px-10 rounded-full shadow-sm hover:shadow-md active:scale-95 transition-all inline-block" style="text-decoration: none;"><?= Html::encode(Yii::t('app', 'Explore now')) ?></a>
         </div>
     <?php else: ?>
         <div class="flex flex-wrap justify-center gap-6">
@@ -23,7 +23,9 @@ use yii\helpers\Url;
                     $levels = $stat['levels'];
                     $dueCount = $stat['dueCount'];
                     
-                    $unit = ($course->category === 'Giao tiếp & Công sở' || stripos($course->title, 'giao tiếp') !== false) ? 'câu' : 'từ';
+                    $unit = $course->category === \common\models\Course::CATEGORY_COMMUNICATION
+                        ? Yii::t('app', 'sentences')
+                        : Yii::t('app', 'words');
                     
                     // Find max level count to scale the chart bars. 
                     $maxCount = max($levels);
@@ -67,11 +69,11 @@ use yii\helpers\Url;
                     <!-- Due Count & Action -->
                     <div class="text-center w-full mt-auto">
                         <p class="font-headline-sm text-[22px] font-bold text-on-surface mb-8">
-                            Chuẩn bị ôn tập: <span class="text-[#F68B1F]"><?= $dueCount ?></span> <?= $unit ?>
+                            <?= Html::encode(Yii::t('app', 'Ready to review:')) ?> <span class="text-[#F68B1F]"><?= $dueCount ?></span> <?= Html::encode($unit) ?>
                         </p>
                         
                         <a href="<?= Url::to(['/lesson/index', 'course_id' => $course->id]) ?>" class="inline-block bg-[#39B54A] text-white font-bold text-[20px] py-4 px-12 rounded-full hover:bg-[#32a342] shadow-[0_4px_0_#278635] hover:translate-y-0.5 hover:shadow-[0_2px_0_#278635] active:translate-y-1 active:shadow-none transition-all duration-150" style="text-decoration: none;">
-                            Ôn tập ngay
+                            <?= Html::encode(Yii::t('app', 'Review now')) ?>
                         </a>
                     </div>
                 </div>

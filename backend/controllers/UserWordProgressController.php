@@ -4,14 +4,13 @@ namespace backend\controllers;
 
 use common\models\UserWordProgress;
 use backend\models\UserWordProgressSearch;
-use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
 
 /**
  * UserWordProgressController implements the CRUD actions for UserWordProgress model.
  */
-class UserWordProgressController extends Controller
+class UserWordProgressController extends AdminController
 {
     /**
      * @inheritDoc

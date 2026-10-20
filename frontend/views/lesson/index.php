@@ -3,8 +3,14 @@
 /** @var yii\web\View $this */
 /** @var common\models\Word[] $words */
 /** @var common\models\Course $course */
+/** @var array $progressLevels */
 
-$this->title = 'Khóa Học: ' . $course->title . ' - Kiểm Tra Thời Điểm Vàng (SRS)';
+use yii\helpers\Html;
+use yii\helpers\Json;
+
+$this->title = Yii::t('app', 'Course: {course} - Golden Time Review (SRS)', [
+    'course' => $course->title,
+]);
 
 // Register Google Fonts and FontAwesome for premium design
 $this->registerCssFile('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
@@ -522,16 +528,16 @@ $this->registerCss("
         <!-- Already caught up screen -->
         <div class="finish-screen" style="display: block;">
             <div class="finish-icon"><i class="fa-solid fa-circle-check"></i></div>
-            <h2 class="finish-title">Tuyệt Vời!</h2>
-            <p class="finish-desc">Hiện tại bạn đã ôn tập hết toàn bộ từ vựng đến hạn. <br>Hãy quay lại khi hệ thống kích hoạt thông báo "Thời Điểm Vàng" ôn tập tiếp theo nhé!</p>
+            <h2 class="finish-title"><?= Html::encode(Yii::t('app', 'Excellent!')) ?></h2>
+            <p class="finish-desc"><?= Html::encode(Yii::t('app', 'You have reviewed all vocabulary currently due.')) ?> <br><?= Html::encode(Yii::t('app', 'Come back when the next Golden Time review is ready!')) ?></p>
             <a href="<?= yii\helpers\Url::to(['course/index']) ?>" class="btn-restart">
-                <i class="fa-solid fa-list"></i> Chọn Khóa Học Khác
+                <i class="fa-solid fa-list"></i> <?= Html::encode(Yii::t('app', 'Choose Another Course')) ?>
             </a>
         </div>
     <?php else: ?>
         <!-- Header session progress -->
         <div class="srs-header">
-            <h1 class="srs-title font-outfit"><?= htmlspecialchars($course->title) ?></h1>
+            <h1 class="srs-title font-outfit"><?= Html::encode($course->title) ?></h1>
             <div class="progress-bar-container">
                 <div id="progressBar" class="progress-bar-fill"></div>
             </div>
@@ -563,7 +569,7 @@ $this->registerCss("
                                 <h2 id="cardWord" class="word-text font-outfit"></h2>
                                 <span id="cardPhonetic" class="word-phonetic"></span>
                                 <div class="flip-hint">
-                                    <i class="fa-solid fa-rotate"></i> Nhấp chuột để xem nghĩa từ
+                                    <i class="fa-solid fa-rotate"></i> <?= Html::encode(Yii::t('app', 'Click to view the definition')) ?>
                                 </div>
                             </div>
                             
@@ -575,7 +581,7 @@ $this->registerCss("
                                     <p id="cardExampleTranslation" class="word-example-translation"></p>
                                 </div>
                                 <div class="flip-hint">
-                                    <i class="fa-solid fa-rotate"></i> Nhấp chuột để quay lại mặt trước
+                                    <i class="fa-solid fa-rotate"></i> <?= Html::encode(Yii::t('app', 'Click to return to the front')) ?>
                                 </div>
                             </div>
                         </div>
@@ -596,13 +602,13 @@ $this->registerCss("
                         </button>
                     </div>
 
-                    <!-- Answer Options (Grid for trắc nghiệm) -->
+                    <!-- Answer options grid -->
                     <div id="quizOptionsGrid" class="quiz-options-grid"></div>
 
                     <!-- Type Word Input field (For typing quiz) -->
                     <div id="quizTypeContainer" class="quiz-input-container" style="display: none;">
-                        <input id="quizInputField" type="text" class="quiz-input-field" placeholder="Nhập từ tiếng Anh tương ứng..." autocomplete="off">
-                        <p class="quiz-input-hint">Nhập đúng chính tả từ và nhấn phím Enter để trả lời.</p>
+                        <input id="quizInputField" type="text" class="quiz-input-field" placeholder="<?= Html::encode(Yii::t('app', 'Enter the corresponding English word...')) ?>" autocomplete="off">
+                        <p class="quiz-input-hint"><?= Html::encode(Yii::t('app', 'Type the correct spelling and press Enter to answer.')) ?></p>
                     </div>
                 </div>
             </div>
@@ -610,10 +616,10 @@ $this->registerCss("
             <!-- Bottom Session Actions Panel -->
             <div class="session-actions">
                 <button id="btnStartQuiz" class="action-btn btn-study-start" onclick="enterQuizMode()">
-                    <i class="fa-solid fa-graduation-cap"></i> Bắt đầu thử thách kiểm tra
+                    <i class="fa-solid fa-graduation-cap"></i> <?= Html::encode(Yii::t('app', 'Start the quiz challenge')) ?>
                 </button>
                 <button id="btnNextWord" class="action-btn btn-next-word" onclick="goToNextCard()">
-                    <span>Tiếp theo</span> <i class="fa-solid fa-arrow-right-long"></i>
+                    <span><?= Html::encode(Yii::t('app', 'Next')) ?></span> <i class="fa-solid fa-arrow-right-long"></i>
                 </button>
             </div>
         </div>
@@ -621,10 +627,10 @@ $this->registerCss("
         <!-- Finish Screen (Initially Hidden) -->
         <div id="finishScreen" class="finish-screen">
             <div class="finish-icon"><i class="fa-solid fa-circle-check"></i></div>
-            <h2 class="finish-title">Hoàn Thành Phiên Ôn Tập!</h2>
+            <h2 class="finish-title"><?= Html::encode(Yii::t('app', 'Review Session Complete!')) ?></h2>
             <p id="finishDetailText" class="finish-desc"></p>
             <a href="<?= yii\helpers\Url::to(['course/index']) ?>" class="btn-restart">
-                <i class="fa-solid fa-list"></i> Chọn Khóa Học Khác
+                <i class="fa-solid fa-list"></i> <?= Html::encode(Yii::t('app', 'Choose Another Course')) ?>
             </a>
         </div>
     <?php endif; ?>
@@ -634,10 +640,8 @@ $this->registerCss("
 
 <script>
     // Load words list dynamically from PHP database mapping
-    const wordsList = <?= json_encode(array_map(function($word) {
-        $userId = Yii::$app->user->id;
-        $progress = \common\models\UserWordProgress::findOne(['user_id' => $userId, 'word_id' => $word->id]);
-        $level = $progress ? $progress->level : 1;
+    const wordsList = <?= Json::htmlEncode(array_map(function($word) use ($progressLevels) {
+        $level = isset($progressLevels[$word->id]) ? (int) $progressLevels[$word->id] : 1;
         return [
             'id' => $word->id,
             'word' => $word->word,
@@ -650,6 +654,29 @@ $this->registerCss("
             'level' => $level
         ];
     }, $words)) ?>;
+
+    const i18n = <?= Json::htmlEncode([
+        'level' => Yii::t('app', 'Level'),
+        'level1' => Yii::t('app', 'Level 1: New'),
+        'level2' => Yii::t('app', 'Level 2: Faint memory'),
+        'level3' => Yii::t('app', 'Level 3: Basic recall'),
+        'level4' => Yii::t('app', 'Level 4: Strong recall'),
+        'level5' => Yii::t('app', 'Level 5: Mastered'),
+        'chooseDefinition' => Yii::t('app', 'Choose the correct Vietnamese definition:'),
+        'listenAndChoose' => Yii::t('app', 'Listen and choose the matching word:'),
+        'typeWord' => Yii::t('app', 'Type the exact English word that means:'),
+        'example' => Yii::t('app', 'Example:'),
+        'youWrote' => Yii::t('app', 'You wrote:'),
+        'empty' => Yii::t('app', 'Empty'),
+        'timeUp' => Yii::t('app', 'Time is up!'),
+        'fallbackDefinition' => Yii::t('app', 'An outstanding achievement or result'),
+        'correctFast' => Yii::t('app', 'CORRECT AND FAST! Next'),
+        'correctSlow' => Yii::t('app', 'Correct, but a little slow! Next'),
+        'incorrect' => Yii::t('app', 'NOT QUITE! Next'),
+        'finish' => Yii::t('app', 'Congratulations! You completed the review and studied {count} vocabulary words. Golden Time has recorded your results and scheduled the next review.', [
+            'count' => '__COUNT__',
+        ]),
+    ]) ?>;
 
     let currentIndex = 0;
     const totalWords = wordsList.length;
@@ -664,11 +691,11 @@ $this->registerCss("
 
     // SRS Level descriptive text labels
     const levelLabels = {
-        1: '<i class="fa-solid fa-star-half-stroke"></i> Cấp 1: Mới học',
-        2: '<i class="fa-solid fa-star"></i> Cấp 2: Nhớ mang máng',
-        3: '<i class="fa-solid fa-award"></i> Cấp 3: Nhớ cơ bản',
-        4: '<i class="fa-solid fa-shield-halved"></i> Cấp 4: Nhớ tốt',
-        5: '<i class="fa-solid fa-crown"></i> Cấp 5: Đã thuộc lòng'
+        1: '<i class="fa-solid fa-star-half-stroke"></i> ' + i18n.level1,
+        2: '<i class="fa-solid fa-star"></i> ' + i18n.level2,
+        3: '<i class="fa-solid fa-award"></i> ' + i18n.level3,
+        4: '<i class="fa-solid fa-shield-halved"></i> ' + i18n.level4,
+        5: '<i class="fa-solid fa-crown"></i> ' + i18n.level5
     };
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -691,7 +718,7 @@ $this->registerCss("
         const badge = document.getElementById("levelBadge");
         if (!badge) return;
         badge.className = "level-badge level-" + level;
-        badge.innerHTML = levelLabels[level] || 'Cấp ' + level;
+        badge.innerHTML = levelLabels[level] || i18n.level + ' ' + level;
     }
 
     // Dynamic loading of review session states
@@ -711,15 +738,13 @@ $this->registerCss("
         document.getElementById("btnNextWord").style.display = "none";
         document.getElementById("timerContainer").style.display = "none";
         
-        // If word is Cấp 1 (brand new), show Flashcard screen to study first
+        // Level 1 words are shown as flashcards before the quiz.
         if (data.level === 1) {
             showStudyView(data);
         } else {
             // If already met before, immediately direct to Quiz mode
             showQuizView(data);
         }
-    }
-
     // Mode 1: Display flashcard details
     function showStudyView(data) {
         document.getElementById("studyView").style.display = "block";
@@ -758,9 +783,9 @@ $this->registerCss("
         document.getElementById("timerContainer").style.display = "none"; // Disabled by user request
         
         // Choose a random quiz type: 
-        // 1: Chọn nghĩa đúng (Multiple choice definition)
-        // 2: Nghe chọn từ (Listen and choose spelling)
-        // 3: Gõ lại từ (Type spelling)
+        // 1: Choose the definition.
+        // 2: Listen and choose the spelling.
+        // 3: Type the spelling.
         const quizType = Math.floor(Math.random() * 3) + 1;
         
         // Reset UI components
@@ -780,9 +805,9 @@ $this->registerCss("
         }
     }
 
-    // Quiz 1: Choose matching definition trắc nghiệm
+    // Quiz 1: Choose the matching definition.
     function setupMultipleChoiceDefinition(data) {
-        document.getElementById("quizTitle").innerHTML = '<i class="fa-solid fa-circle-question"></i> Hãy chọn nghĩa tiếng Việt chính xác của từ:';
+        document.getElementById("quizTitle").innerHTML = '<i class="fa-solid fa-circle-question"></i> ' + i18n.chooseDefinition;
         document.getElementById("quizQuestionText").textContent = data.word;
         
         const grid = document.getElementById("quizOptionsGrid");
@@ -797,7 +822,11 @@ $this->registerCss("
         options.forEach(opt => {
             const btn = document.createElement("button");
             btn.className = "quiz-option-btn font-outfit";
-            btn.innerHTML = `<i class="fa-regular fa-circle"></i> <span>${opt}</span>`;
+            const icon = document.createElement("i");
+            icon.className = "fa-regular fa-circle";
+            const label = document.createElement("span");
+            label.textContent = opt;
+            btn.append(icon, label);
             btn.onclick = () => selectChoice(btn, opt, data.definition);
             grid.appendChild(btn);
         });
@@ -812,9 +841,9 @@ $this->registerCss("
         speakWord(data.word, data.audio);
     }
 
-    // Quiz 2: Listening spelling multiple choice trắc nghiệm nghe
+    // Quiz 2: Listen and choose the spelling.
     function setupListeningChoice(data) {
-        document.getElementById("quizTitle").innerHTML = '<i class="fa-solid fa-ear-listen"></i> Hãy nghe phát âm và chọn từ vựng tương ứng:';
+        document.getElementById("quizTitle").innerHTML = '<i class="fa-solid fa-ear-listen"></i> ' + i18n.listenAndChoose;
         document.getElementById("quizQuestionText").style.display = "none";
         
         const audioBtn = document.getElementById("quizAudioBtn");
@@ -831,7 +860,11 @@ $this->registerCss("
         options.forEach(opt => {
             const btn = document.createElement("button");
             btn.className = "quiz-option-btn font-outfit";
-            btn.innerHTML = `<i class="fa-regular fa-circle"></i> <span>${opt}</span>`;
+            const icon = document.createElement("i");
+            icon.className = "fa-regular fa-circle";
+            const label = document.createElement("span");
+            label.textContent = opt;
+            btn.append(icon, label);
             btn.onclick = () => selectChoice(btn, opt, data.word);
             grid.appendChild(btn);
         });
@@ -848,18 +881,21 @@ $this->registerCss("
 
     // Quiz 3: Typing input quiz
     function setupTypingQuiz(data) {
-        document.getElementById("quizTitle").innerHTML = '<i class="fa-solid fa-keyboard"></i> Hãy gõ lại chính xác từ vựng tiếng Anh có nghĩa là:';
+        document.getElementById("quizTitle").innerHTML = '<i class="fa-solid fa-keyboard"></i> ' + i18n.typeWord;
         
         // Construct blank example if possible
-        let displayPrompt = data.definition;
+        const question = document.getElementById("quizQuestionText");
+        question.textContent = data.definition;
         if (data.example) {
             // Replace occurrences of correct word inside example with blank lines
-            const regex = new RegExp('\\b' + data.word + '\\b', 'gi');
+            const escapedWord = data.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp('\\b' + escapedWord + '\\b', 'gi');
             const blankedExample = data.example.replace(regex, "______");
-            displayPrompt += `<br><span style="font-size:14px; color:#94a3b8; font-style:italic; display:block; margin-top:8px;">Ví dụ: ${blankedExample}</span>`;
+            const example = document.createElement("span");
+            example.style.cssText = "font-size:14px;color:#94a3b8;font-style:italic;display:block;margin-top:8px;";
+            example.textContent = `${i18n.example} ${blankedExample}`;
+            question.appendChild(example);
         }
-        
-        document.getElementById("quizQuestionText").innerHTML = displayPrompt;
         
         const typeContainer = document.getElementById("quizTypeContainer");
         typeContainer.style.display = "flex";
@@ -887,7 +923,7 @@ $this->registerCss("
                     handleQuizAnswer(true, isFast);
                 } else {
                     input.classList.add("wrong-input");
-                    input.value = `${data.word} (Bạn viết: ${answer || 'Trống'})`;
+                    input.value = `${data.word} (${i18n.youWrote} ${answer || i18n.empty})`;
                     handleQuizAnswer(false, false);
                 }
             }
@@ -897,7 +933,7 @@ $this->registerCss("
         startQuizTimer(quizTimeLimit, () => {
             input.disabled = true;
             input.classList.add("wrong-input");
-            input.value = `${data.word} (Hết thời gian!)`;
+            input.value = `${data.word} (${i18n.timeUp})`;
             handleQuizAnswer(false, false);
         });
     }
@@ -910,7 +946,7 @@ $this->registerCss("
         
         // Padding if not enough terms
         while (distractors.length < 3) {
-            distractors.push(type === 'definition' ? 'Thành quả, kết quả vượt trội' : 'achievement');
+            distractors.push(type === 'definition' ? i18n.fallbackDefinition : 'achievement');
         }
         return distractors;
     }
@@ -979,6 +1015,7 @@ $this->registerCss("
         formData.append("word_id", activeWord.id);
         formData.append("is_correct", isCorrect ? 1 : 0);
         formData.append("is_fast", isFast ? 1 : 0);
+        formData.append("response_ms", Math.min(300000, Math.max(0, Date.now() - studyStartTime)));
         formData.append("course_id", "<?= $course->id ?>");
         formData.append("<?= Yii::$app->request->csrfParam ?>", "<?= Yii::$app->request->csrfToken ?>");
         
@@ -1021,13 +1058,13 @@ $this->registerCss("
         if (isCorrect) {
             nextBtn.className = "action-btn btn-next-word";
             nextBtn.innerHTML = isFast 
-                ? '<span>ĐÚNG VÀ NHANH! Tiếp theo <i class="fa-solid fa-circle-check"></i></span>'
-                : '<span>Đúng nhưng hơi chậm! Tiếp theo <i class="fa-solid fa-hourglass-half"></i></span>';
+                ? '<span>' + i18n.correctFast + ' <i class="fa-solid fa-circle-check"></i></span>'
+                : '<span>' + i18n.correctSlow + ' <i class="fa-solid fa-hourglass-half"></i></span>';
         } else {
             nextBtn.className = "action-btn btn-next-word";
             nextBtn.style.background = "linear-gradient(135deg, #ef4444 0%, #dc2626 100%)";
             nextBtn.style.boxShadow = "0 8px 20px rgba(239, 68, 68, 0.25)";
-            nextBtn.innerHTML = '<span>SAI MẤT RỒI! Tiếp theo <i class="fa-solid fa-triangle-exclamation"></i></span>';
+            nextBtn.innerHTML = '<span>' + i18n.incorrect + ' <i class="fa-solid fa-triangle-exclamation"></i></span>';
         }
     }
 
@@ -1044,7 +1081,7 @@ $this->registerCss("
             document.getElementById("mainCard").style.display = "none";
             
             const finishText = document.getElementById("finishDetailText");
-            finishText.innerHTML = `Chúc mừng bạn đã hoàn thành kiểm tra và học tập **${totalWords} từ vựng**!<br>Các thuật toán "Thời điểm vàng (SRS)" đã tự động ghi nhận phản xạ thời gian để chuyển cấp học tập của bạn dài hạn hơn.`;
+            finishText.textContent = i18n.finish.replace('__COUNT__', totalWords);
             document.getElementById("finishScreen").style.display = "block";
         }
     }

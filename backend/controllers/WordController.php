@@ -4,14 +4,13 @@ namespace backend\controllers;
 
 use common\models\Word;
 use backend\models\WordSearch;
-use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
 
 /**
  * WordController implements the CRUD actions for Word model.
  */
-class WordController extends Controller
+class WordController extends AdminController
 {
     /**
      * @inheritDoc

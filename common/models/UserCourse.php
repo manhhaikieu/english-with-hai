@@ -46,6 +46,7 @@ class UserCourse extends ActiveRecord
         return [
             [['user_id', 'course_id'], 'required'],
             [['user_id', 'course_id', 'created_at', 'updated_at'], 'integer'],
+            [['user_id', 'course_id'], 'unique', 'targetAttribute' => ['user_id', 'course_id']],
             [['course_id'], 'exist', 'skipOnError' => true, 'targetClass' => Course::class, 'targetAttribute' => ['course_id' => 'id']],
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['user_id' => 'id']],
         ];

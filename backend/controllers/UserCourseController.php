@@ -4,14 +4,13 @@ namespace backend\controllers;
 
 use common\models\UserCourse;
 use backend\models\UserCourseSearch;
-use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
 
 /**
  * UserCourseController implements the CRUD actions for UserCourse model.
  */
-class UserCourseController extends Controller
+class UserCourseController extends AdminController
 {
     /**
      * @inheritDoc

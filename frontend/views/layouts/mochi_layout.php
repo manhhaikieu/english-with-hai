@@ -9,7 +9,7 @@ $currentRoute = Yii::$app->controller->route;
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="<?= Html::encode(Yii::$app->language) ?>">
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -168,18 +168,18 @@ $currentRoute = Yii::$app->controller->route;
             $groupedCourses[$cat][] = $c;
         }
         $categoryConfig = [
-            'Tiếng Anh cơ bản' => ['icon' => '📘'],
-            'Tiếng Trung cơ bản' => ['icon' => '🏮'],
-            'Giao tiếp & Công sở' => ['icon' => '💼'],
-            'Tiếng Anh chuyên ngành' => ['icon' => '💻'],
-            'Luyện thi chứng chỉ' => ['icon' => '🎓'],
+            \common\models\Course::CATEGORY_BASIC_ENGLISH => ['icon' => '📘'],
+            \common\models\Course::CATEGORY_BASIC_CHINESE => ['icon' => '🏮'],
+            \common\models\Course::CATEGORY_COMMUNICATION => ['icon' => '💼'],
+            \common\models\Course::CATEGORY_SPECIALIZED_ENGLISH => ['icon' => '💻'],
+            \common\models\Course::CATEGORY_EXAM_PREPARATION => ['icon' => '🎓'],
         ];
         
         $renderCourseDropdown = function($isCurrentRoute) use ($groupedCourses, $categoryConfig) {
             $activeClass = $isCurrentRoute ? 'text-primary font-bold relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-primary' : 'text-on-surface-variant font-medium relative';
             $html = '<div class="relative group flex items-center">';
             $html .= '<a class="' . $activeClass . ' font-label-bold text-label-bold hover:text-primary transition-colors duration-200 flex items-center gap-1" style="text-decoration: none;" href="' . Url::to(['/course/index']) . '">';
-            $html .= 'Khóa Học <span class="material-symbols-outlined text-sm">expand_more</span></a>';
+            $html .= Html::encode(Yii::t('app', 'Courses')) . ' <span class="material-symbols-outlined text-sm">expand_more</span></a>';
             
             // Dropdown Menu
             $html .= '<div class="absolute top-full left-0 mt-3 w-max min-w-[16rem] bg-surface rounded-2xl shadow-mochi border border-border-soft opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 overflow-hidden whitespace-nowrap">';
@@ -188,7 +188,7 @@ $currentRoute = Yii::$app->controller->route;
             foreach ($categoryConfig as $catName => $conf) {
                 if (isset($groupedCourses[$catName])) {
                     $catUrl = Url::to(['/course/index', 'category' => $catName]);
-                    $html .= '<a href="' . $catUrl . '" class="block px-5 py-4 font-bold text-sm text-text-main hover:text-primary hover:bg-surface-variant/50 uppercase tracking-wider border-b border-border-soft/50 flex items-center gap-2 transition-colors" style="text-decoration: none;">' . $conf['icon'] . ' ' . $catName . '</a>';
+                    $html .= '<a href="' . $catUrl . '" class="block px-5 py-4 font-bold text-sm text-text-main hover:text-primary hover:bg-surface-variant/50 uppercase tracking-wider border-b border-border-soft/50 flex items-center gap-2 transition-colors" style="text-decoration: none;">' . $conf['icon'] . ' ' . Html::encode(Yii::t('app', $catName)) . '</a>';
                 }
             }
             
@@ -199,23 +199,23 @@ $currentRoute = Yii::$app->controller->route;
         
         <nav class="flex gap-8 items-center">
             <?php if ($isGuest): ?>
-                <a class="text-on-surface-variant font-medium relative font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="<?= Url::to(['/site/index']) ?>">Trang Chủ</a>
+                <a class="text-on-surface-variant font-medium relative font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="<?= Url::to(['/site/index']) ?>"><?= Html::encode(Yii::t('app', 'Home')) ?></a>
                 <?= $renderCourseDropdown($currentRoute == 'course/index') ?>
-                <a class="<?= $currentRoute == 'course/enrolled' ? 'text-primary font-bold relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-primary' : 'text-on-surface-variant font-medium relative' ?> font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="<?= Url::to(['/course/enrolled']) ?>">Khóa Học Đã Đăng Ký</a>
-                <a class="text-on-surface-variant font-medium relative font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="#">Giới Thiệu</a>
+                <a class="<?= $currentRoute == 'course/enrolled' ? 'text-primary font-bold relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-primary' : 'text-on-surface-variant font-medium relative' ?> font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="<?= Url::to(['/course/enrolled']) ?>"><?= Html::encode(Yii::t('app', 'Enrolled Courses')) ?></a>
+                <a class="text-on-surface-variant font-medium relative font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="#"><?= Html::encode(Yii::t('app', 'About')) ?></a>
             <?php else: ?>
                 <a class="<?= $currentRoute == 'site/index' ? 'text-primary font-bold relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-primary' : 'text-on-surface-variant font-medium relative' ?> font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="<?= Url::to(['/site/index']) ?>">Dashboard</a>
                 <?= $renderCourseDropdown($currentRoute == 'course/index') ?>
-                <a class="<?= $currentRoute == 'course/enrolled' ? 'text-primary font-bold relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-primary' : 'text-on-surface-variant font-medium relative' ?> font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="<?= Url::to(['/course/enrolled']) ?>">Khóa Học Đã Đăng Ký</a>
-                <a class="text-on-surface-variant font-medium relative font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="#">Bảng Xếp Hạng</a>
+                <a class="<?= $currentRoute == 'course/enrolled' ? 'text-primary font-bold relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-primary' : 'text-on-surface-variant font-medium relative' ?> font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="<?= Url::to(['/course/enrolled']) ?>"><?= Html::encode(Yii::t('app', 'Enrolled Courses')) ?></a>
+                <a class="text-on-surface-variant font-medium relative font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="#"><?= Html::encode(Yii::t('app', 'Leaderboard')) ?></a>
             <?php endif; ?>
         </nav>
         
         <div class="flex items-center gap-4">
             <?php if ($isGuest): ?>
-                <a href="<?= Url::to(['/site/login']) ?>" class="hidden md:flex bg-primary-container text-on-primary-container px-4 py-2 rounded-full font-label-bold text-label-bold hover:shadow-md active:scale-95 transition-all duration-200" style="text-decoration: none;">Đăng nhập</a>
+                <a href="<?= Url::to(['/site/login']) ?>" class="hidden md:flex bg-primary-container text-on-primary-container px-4 py-2 rounded-full font-label-bold text-label-bold hover:shadow-md active:scale-95 transition-all duration-200" style="text-decoration: none;"><?= Html::encode(Yii::t('app', 'Login')) ?></a>
             <?php else: ?>
-                <a href="#" onclick="document.getElementById('user-info-modal').classList.remove('hidden'); document.getElementById('user-info-modal').classList.add('flex'); return false;" class="active:scale-95 transition-transform text-primary hover:bg-surface-variant p-2 rounded-full flex items-center justify-center" style="text-decoration: none;" title="Tài khoản">
+                <a href="#" onclick="document.getElementById('user-info-modal').classList.remove('hidden'); document.getElementById('user-info-modal').classList.add('flex'); return false;" class="active:scale-95 transition-transform text-primary hover:bg-surface-variant p-2 rounded-full flex items-center justify-center" style="text-decoration: none;" title="<?= Html::encode(Yii::t('app', 'Account')) ?>">
                     <?php if (Yii::$app->user->identity->avatar): ?>
                         <img src="<?= yii\helpers\Html::encode(Yii::$app->user->identity->avatar) ?>" alt="Avatar" class="w-8 h-8 rounded-full object-cover">
                     <?php else: ?>
@@ -226,6 +226,21 @@ $currentRoute = Yii::$app->controller->route;
         </div>
     </div>
 </header>
+
+<?php foreach (Yii::$app->session->getAllFlashes() as $type => $message): ?>
+    <?php
+        $flashClass = $type === 'error'
+            ? 'bg-red-50 text-red-700 border-red-200'
+            : ($type === 'success'
+                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                : 'bg-blue-50 text-blue-700 border-blue-200');
+    ?>
+    <div class="max-w-container-max mx-auto px-gutter pt-4">
+        <div class="<?= $flashClass ?> border rounded-xl px-4 py-3 font-medium" role="alert">
+            <?= Html::encode($message) ?>
+        </div>
+    </div>
+<?php endforeach; ?>
 
 <?= $content ?>
 
@@ -267,11 +282,11 @@ $currentRoute = Yii::$app->controller->route;
                     </div>
                 </label>
                 <input id="avatar-upload" type="file" name="avatar" accept="image/*" class="hidden" onchange="if(this.files[0]) { const reader = new FileReader(); reader.onload = function(e) { document.getElementById('avatar-preview').src = e.target.result; document.getElementById('avatar-preview').classList.remove('hidden'); const icon = document.getElementById('avatar-icon'); if(icon) icon.classList.add('hidden'); }; reader.readAsDataURL(this.files[0]); }">
-                <h3 class="text-xl font-bold text-on-surface">Cập nhật thông tin</h3>
+                <h3 class="text-xl font-bold text-on-surface"><?= Html::encode(Yii::t('app', 'Update profile')) ?></h3>
             </div>
             
             <div>
-                <label class="block text-sm font-bold text-gray-700 mb-1">Tên hiển thị</label>
+                <label class="block text-sm font-bold text-gray-700 mb-1"><?= Html::encode(Yii::t('app', 'Display name')) ?></label>
                 <input type="text" name="username" value="<?= Html::encode($user->username) ?>" class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" required>
             </div>
             
@@ -281,19 +296,19 @@ $currentRoute = Yii::$app->controller->route;
             </div>
             
             <div>
-                <label class="block text-sm font-bold text-gray-700 mb-1">Số điện thoại</label>
+                <label class="block text-sm font-bold text-gray-700 mb-1"><?= Html::encode(Yii::t('app', 'Phone number')) ?></label>
                 <input type="text" name="phone" value="<?= Html::encode($user->phone ?? '') ?>" class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all">
             </div>
             
             <div>
-                <label class="block text-sm font-bold text-gray-700 mb-1">Mật khẩu mới (để trống nếu không đổi)</label>
+                <label class="block text-sm font-bold text-gray-700 mb-1"><?= Html::encode(Yii::t('app', 'New password (leave blank to keep the current password)')) ?></label>
                 <input type="password" name="password" class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all">
             </div>
 
             <div class="pt-2">
                 <button type="submit" class="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-on-primary font-bold py-3 px-4 rounded-xl transition-colors shadow-sm">
                     <span class="material-symbols-outlined">save</span>
-                    Lưu thay đổi
+                    <?= Html::encode(Yii::t('app', 'Save changes')) ?>
                 </button>
             </div>
         <?= Html::endForm() ?>
@@ -301,7 +316,7 @@ $currentRoute = Yii::$app->controller->route;
         <div class="mt-4 border-t border-gray-100 pt-4">
             <a href="<?= Url::to(['/site/logout']) ?>" data-method="post" class="w-full flex items-center justify-center gap-2 bg-[#FEE2E2] hover:bg-[#FECACA] text-[#DC2626] font-bold py-3 px-4 rounded-xl transition-colors" style="text-decoration: none;">
                 <span class="material-symbols-outlined">logout</span>
-                Đăng xuất
+                <?= Html::encode(Yii::t('app', 'Logout')) ?>
             </a>
         </div>
     </div>
