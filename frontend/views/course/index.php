@@ -110,7 +110,7 @@ $this->registerCssFile('https://fonts.googleapis.com/css2?family=Material+Symbol
                         <div class="bg-surface rounded-3xl overflow-hidden shadow-mochi border border-white/50 flex flex-col hover:-translate-y-2 hover:shadow-lg transition-all duration-300 group">
                             
                             <div class="relative h-48 overflow-hidden">
-                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="<?= Html::encode($course->image) ?>" alt="<?= Html::encode($course->title) ?>" onerror="this.src='https://placehold.co/600x400/fbbf24/ffffff?text=Course';">
+                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="<?= Html::encode($course->image) ?>" alt="<?= Html::encode($course->localizedTitle) ?>" onerror="this.src='https://placehold.co/600x400/fbbf24/ffffff?text=Course';">
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                                 
                                 <div class="absolute bottom-4 left-4 bg-surface/95 backdrop-blur text-text-main px-3 py-1.5 rounded-full font-label-bold text-xs flex items-center gap-1.5 shadow-sm">
@@ -120,8 +120,8 @@ $this->registerCssFile('https://fonts.googleapis.com/css2?family=Material+Symbol
                             </div>
                             
                             <div class="p-6 flex flex-col flex-grow">
-                                <h3 class="font-headline-sm text-[22px] leading-[28px] font-bold text-on-surface mb-2 group-hover:text-primary transition-colors"><?= Html::encode($course->title) ?></h3>
-                                <p class="font-body-md text-text-muted mb-6 flex-grow line-clamp-2"><?= Html::encode($course->description) ?></p>
+                                <h3 class="font-headline-sm text-[22px] leading-[28px] font-bold text-on-surface mb-2 group-hover:text-primary transition-colors"><?= Html::encode($course->localizedTitle) ?></h3>
+                                <p class="font-body-md text-text-muted mb-6 flex-grow line-clamp-2"><?= Html::encode($course->localizedDescription) ?></p>
                                 
                                 <?php 
                                     $isEnrolled = in_array((int) $course->id, $enrolledCourseIds ?? [], true);

@@ -220,6 +220,8 @@ return [
     'streak days!' => 'Ngày streak!',
 
     // Administration
+    'English Course Name' => 'Tên khóa học tiếng Anh',
+    'English Description' => 'Mô tả tiếng Anh',
     'Active' => 'Đang hoạt động',
     'Unverified' => 'Chưa xác minh',
     'Locked' => 'Đã khóa',

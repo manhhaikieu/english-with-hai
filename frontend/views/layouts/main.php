@@ -245,7 +245,7 @@ AppAsset::register($this);
                 $subItems = [];
                 foreach ($groupedCourses[$catName] as $c) {
                     $subItems[] = [
-                        'label' => $c->title,
+                        'label' => $c->localizedTitle,
                         'url' => ['/course/view', 'id' => $c->id],
                     ];
                 }

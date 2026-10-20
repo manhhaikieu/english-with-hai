@@ -9,7 +9,7 @@ use yii\helpers\Html;
 use yii\helpers\Json;
 
 $this->title = Yii::t('app', 'Course: {course} - Golden Time Review (SRS)', [
-    'course' => $course->title,
+    'course' => $course->localizedTitle,
 ]);
 
 // Register Google Fonts and FontAwesome for premium design
@@ -537,7 +537,7 @@ $this->registerCss("
     <?php else: ?>
         <!-- Header session progress -->
         <div class="srs-header">
-            <h1 class="srs-title font-outfit"><?= Html::encode($course->title) ?></h1>
+            <h1 class="srs-title font-outfit"><?= Html::encode($course->localizedTitle) ?></h1>
             <div class="progress-bar-container">
                 <div id="progressBar" class="progress-bar-fill"></div>
             </div>

@@ -32,7 +32,7 @@ use yii\helpers\Url;
                     $maxCount = $maxCount < 10 ? 10 : $maxCount; // ensure some height even if small
                 ?>
                 <div class="bg-white rounded-[32px] p-6 lg:p-8 shadow-mochi border border-border-soft/50 flex flex-col items-center flex-1 min-w-[320px] max-w-[420px]">
-                    <h2 class="font-headline-md text-xl font-bold text-on-surface mb-10 text-center"><?= Html::encode($course->title) ?></h2>
+                    <h2 class="font-headline-md text-xl font-bold text-on-surface mb-10 text-center"><?= Html::encode($course->localizedTitle) ?></h2>
                     
                     <!-- Chart Container -->
                     <div class="grid grid-cols-5 gap-2 sm:gap-4 w-full max-w-[320px] mx-auto h-56 mb-4 border-b-4 border-[#c8c8c8] pb-0 relative rounded-sm items-end">
