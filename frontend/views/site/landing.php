@@ -74,10 +74,10 @@ use yii\helpers\Url;
 <nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-2 md:hidden bg-surface shadow-[0_-10px_30px_rgba(0,0,0,0.05)] rounded-t-xl">
     <a href="<?= Url::to(['/site/index']) ?>" class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl p-2 active:scale-90 transition-all duration-150 w-16" style="text-decoration: none;">
         <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
-        <span class="font-label-sm text-label-sm mt-1">Home</span>
+        <span class="font-label-sm text-label-sm mt-1"><?= Html::encode(Yii::t('app', 'Home')) ?></span>
     </a>
     <a href="<?= Url::to(['/site/login']) ?>" class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant rounded-xl active:scale-90 transition-all duration-150 w-16" style="text-decoration: none;">
         <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">person</span>
-        <span class="font-label-sm text-label-sm mt-1">Login</span>
+        <span class="font-label-sm text-label-sm mt-1"><?= Html::encode(Yii::t('app', 'Login')) ?></span>
     </a>
 </nav>

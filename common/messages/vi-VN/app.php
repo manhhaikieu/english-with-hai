@@ -84,6 +84,16 @@ return [
     'Save changes' => 'Lưu thay đổi',
     'Logout' => 'Đăng xuất',
     'Logout ({username})' => 'Đăng xuất ({username})',
+    'Switch language' => 'Chuyển ngôn ngữ',
+    'Unsupported language.' => 'Ngôn ngữ không được hỗ trợ.',
+    'Vietnamese' => 'Tiếng Việt',
+    'English' => 'Tiếng Anh',
+    'Dashboard' => 'Bảng điều khiển',
+    'MochiLearn Dashboard' => 'Bảng điều khiển MochiLearn',
+    'Start Golden Time Review' => 'Bắt đầu ôn tập thời điểm vàng',
+    'Learn' => 'Học',
+    'Rank' => 'Xếp hạng',
+    'Profile' => 'Hồ sơ',
 
     // Navigation and categories
     'Home' => 'Trang chủ',

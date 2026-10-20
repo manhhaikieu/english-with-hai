@@ -10,7 +10,7 @@ $params = array_merge(
 return [
     'id' => 'app-frontend',
     'basePath' => dirname(__DIR__),
-    'bootstrap' => ['log'],
+    'bootstrap' => ['log', \frontend\components\LanguageSelector::class],
     'controllerNamespace' => 'frontend\controllers',
     'components' => [
         'request' => [

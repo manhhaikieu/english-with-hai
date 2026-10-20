@@ -204,7 +204,7 @@ $currentRoute = Yii::$app->controller->route;
                 <a class="<?= $currentRoute == 'course/enrolled' ? 'text-primary font-bold relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-primary' : 'text-on-surface-variant font-medium relative' ?> font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="<?= Url::to(['/course/enrolled']) ?>"><?= Html::encode(Yii::t('app', 'Enrolled Courses')) ?></a>
                 <a class="text-on-surface-variant font-medium relative font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="#"><?= Html::encode(Yii::t('app', 'About')) ?></a>
             <?php else: ?>
-                <a class="<?= $currentRoute == 'site/index' ? 'text-primary font-bold relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-primary' : 'text-on-surface-variant font-medium relative' ?> font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="<?= Url::to(['/site/index']) ?>">Dashboard</a>
+                <a class="<?= $currentRoute == 'site/index' ? 'text-primary font-bold relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-primary' : 'text-on-surface-variant font-medium relative' ?> font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="<?= Url::to(['/site/index']) ?>"><?= Html::encode(Yii::t('app', 'Dashboard')) ?></a>
                 <?= $renderCourseDropdown($currentRoute == 'course/index') ?>
                 <a class="<?= $currentRoute == 'course/enrolled' ? 'text-primary font-bold relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-primary' : 'text-on-surface-variant font-medium relative' ?> font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="<?= Url::to(['/course/enrolled']) ?>"><?= Html::encode(Yii::t('app', 'Enrolled Courses')) ?></a>
                 <a class="text-on-surface-variant font-medium relative font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="#"><?= Html::encode(Yii::t('app', 'Leaderboard')) ?></a>
@@ -212,6 +212,7 @@ $currentRoute = Yii::$app->controller->route;
         </nav>
         
         <div class="flex items-center gap-4">
+            <?= $this->render('_language_switcher', ['mobile' => false]) ?>
             <?php if ($isGuest): ?>
                 <a href="<?= Url::to(['/site/login']) ?>" class="hidden md:flex bg-primary-container text-on-primary-container px-4 py-2 rounded-full font-label-bold text-label-bold hover:shadow-md active:scale-95 transition-all duration-200" style="text-decoration: none;"><?= Html::encode(Yii::t('app', 'Login')) ?></a>
             <?php else: ?>
@@ -226,6 +227,8 @@ $currentRoute = Yii::$app->controller->route;
         </div>
     </div>
 </header>
+
+<?= $this->render('_language_switcher', ['mobile' => true]) ?>
 
 <?php foreach (Yii::$app->session->getAllFlashes() as $type => $message): ?>
     <?php

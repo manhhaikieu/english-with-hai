@@ -17,6 +17,9 @@ use frontend\models\SignupForm;
 use frontend\models\ContactForm;
 use frontend\models\DashboardViewModel;
 use frontend\models\ProfileForm;
+use frontend\components\LanguageSelector;
+use yii\helpers\Url;
+use yii\web\Cookie;
 
 /**
  * Site controller
@@ -50,6 +53,7 @@ class SiteController extends Controller
                 'actions' => [
                     'logout' => ['post'],
                     'update-profile' => ['post'],
+                    'language' => ['post'],
                 ],
             ],
         ];
@@ -85,6 +89,35 @@ class SiteController extends Controller
         $dashboard = new DashboardViewModel((int) Yii::$app->user->id);
 
         return $this->render('index', $dashboard->getViewData());
+    }
+
+    /**
+     * @return \yii\web\Response
+     * @throws \yii\web\BadRequestHttpException
+     */
+    public function actionLanguage()
+    {
+        $language = (string) Yii::$app->request->post('language', '');
+        if (!in_array($language, LanguageSelector::SUPPORTED_LANGUAGES, true)) {
+            throw new BadRequestHttpException(Yii::t('app', 'Unsupported language.'));
+        }
+
+        Yii::$app->response->cookies->add(new Cookie([
+            'name' => LanguageSelector::COOKIE_NAME,
+            'value' => $language,
+            'expire' => time() + 365 * 86400,
+            'httpOnly' => true,
+            'secure' => YII_ENV_PROD,
+            'sameSite' => Cookie::SAME_SITE_LAX,
+        ]));
+        Yii::$app->language = $language;
+
+        $returnUrl = (string) Yii::$app->request->post('returnUrl', Yii::$app->homeUrl);
+        if (!Url::isRelative($returnUrl)) {
+            $returnUrl = Yii::$app->homeUrl;
+        }
+
+        return $this->redirect($returnUrl);
     }
 
     /**

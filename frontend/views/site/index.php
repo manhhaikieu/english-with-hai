@@ -8,7 +8,7 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 
-$this->title = 'MochiLearn Dashboard';
+$this->title = Yii::t('app', 'MochiLearn Dashboard');
 
 // Find a course to link to for Golden Time
 $firstCourse = !empty($courseStats) ? reset($courseStats)['course'] : null;
@@ -37,7 +37,7 @@ $studyUrl = $firstCourse ? Url::to(['/lesson/index', 'course_id' => $firstCourse
 </main>
 
 <!-- Golden Time FAB Trigger (Fixed bottom right) -->
-<a href="<?= $studyUrl ?>" aria-label="Start Golden Time Review" class="fixed bottom-24 md:bottom-8 right-4 md:right-8 w-16 h-16 bg-primary-container text-on-primary-container rounded-full shadow-lg flex items-center justify-center z-40 animate-pulse-soft hover:scale-105 active:scale-95 transition-transform" style="text-decoration: none;">
+<a href="<?= $studyUrl ?>" aria-label="<?= Html::encode(Yii::t('app', 'Start Golden Time Review')) ?>" class="fixed bottom-24 md:bottom-8 right-4 md:right-8 w-16 h-16 bg-primary-container text-on-primary-container rounded-full shadow-lg flex items-center justify-center z-40 animate-pulse-soft hover:scale-105 active:scale-95 transition-transform" style="text-decoration: none;">
     <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
 </a>
 
@@ -45,18 +45,18 @@ $studyUrl = $firstCourse ? Url::to(['/lesson/index', 'course_id' => $firstCourse
 <nav class="md:hidden bg-surface shadow-[0_-10px_30px_rgba(0,0,0,0.05)] w-full rounded-t-xl fixed bottom-0 z-50 flex justify-around items-center px-4 py-2">
     <a href="<?= Url::to(['/site/index']) ?>" class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl p-2 w-16 active:scale-90 transition-all duration-150" style="text-decoration: none;">
         <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
-        <span class="font-label-sm text-label-sm mt-1">Home</span>
+        <span class="font-label-sm text-label-sm mt-1"><?= Html::encode(Yii::t('app', 'Home')) ?></span>
     </a>
     <a href="<?= Url::to(['/course/index']) ?>" class="flex flex-col items-center justify-center text-on-surface-variant p-2 w-16 hover:bg-surface-variant rounded-xl active:scale-90 transition-all duration-150" style="text-decoration: none;">
         <span class="material-symbols-outlined">school</span>
-        <span class="font-label-sm text-label-sm mt-1">Learn</span>
+        <span class="font-label-sm text-label-sm mt-1"><?= Html::encode(Yii::t('app', 'Learn')) ?></span>
     </a>
     <a href="#" class="flex flex-col items-center justify-center text-on-surface-variant p-2 w-16 hover:bg-surface-variant rounded-xl active:scale-90 transition-all duration-150" style="text-decoration: none;">
         <span class="material-symbols-outlined">leaderboard</span>
-        <span class="font-label-sm text-label-sm mt-1">Rank</span>
+        <span class="font-label-sm text-label-sm mt-1"><?= Html::encode(Yii::t('app', 'Rank')) ?></span>
     </a>
     <a href="#" class="flex flex-col items-center justify-center text-on-surface-variant p-2 w-16 hover:bg-surface-variant rounded-xl active:scale-90 transition-all duration-150" style="text-decoration: none;">
         <span class="material-symbols-outlined">person</span>
-        <span class="font-label-sm text-label-sm mt-1">Profile</span>
+        <span class="font-label-sm text-label-sm mt-1"><?= Html::encode(Yii::t('app', 'Profile')) ?></span>
     </a>
 </nav>
