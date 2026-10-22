@@ -745,6 +745,8 @@ $this->registerCss("
             // If already met before, immediately direct to Quiz mode
             showQuizView(data);
         }
+    }
+
     // Mode 1: Display flashcard details
     function showStudyView(data) {
         document.getElementById("studyView").style.display = "block";
