@@ -11,8 +11,8 @@ use common\models\Course;
 
 $translatedCategory = $activeCategory ? Yii::t('app', $activeCategory) : null;
 $this->title = $translatedCategory
-    ? $translatedCategory . ' - MochiLearn'
-    : Yii::t('app', 'Course Roadmap') . ' - MochiLearn';
+    ? $translatedCategory . ' - EnglishWithHai'
+    : Yii::t('app', 'Course Roadmap') . ' - EnglishWithHai';
 
 // Register Google Icons
 $this->registerCssFile('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
@@ -80,6 +80,12 @@ $this->registerCssFile('https://fonts.googleapis.com/css2?family=Material+Symbol
                     <?php foreach ($groupedCourses[$catName] as $course): ?>
                         <?php 
                             $totalWords = (int) $course->getWords()->count();
+                            $writingExerciseCount = (int) $course->getWords()
+                                ->andWhere(['not', ['example' => null]])
+                                ->andWhere(['<>', 'example', ''])
+                                ->andWhere(['not', ['example_translation' => null]])
+                                ->andWhere(['<>', 'example_translation', ''])
+                                ->count();
                                     $userId = Yii::$app->user->id;
                             
                             $memorizedCount = 0;
@@ -128,6 +134,25 @@ $this->registerCssFile('https://fonts.googleapis.com/css2?family=Material+Symbol
                                 ?>
                                 
                                 <?php if ($isEnrolled): ?>
+                                    <p class="text-[11px] font-extrabold uppercase tracking-[.14em] text-text-muted mb-2"><?= Html::encode(Yii::t('app', 'Practice skills')) ?></p>
+                                    <div class="grid grid-cols-2 gap-3 mb-6">
+                                        <a href="<?= Url::to(['/lesson/index', 'course_id' => $course->id]) ?>" class="writing-link bg-primary text-on-primary font-label-bold text-label-bold py-3.5 px-2 rounded-xl hover:brightness-105 shadow-sm hover:shadow-md active:scale-95 transition-all duration-200 flex items-center justify-center gap-2">
+                                            <span class="material-symbols-outlined text-lg">style</span>
+                                            <?= Html::encode(Yii::t('app', 'Vocabulary')) ?>
+                                        </a>
+                                        <?php if ($writingExerciseCount > 0): ?>
+                                            <a href="<?= Url::to(['/writing/index', 'course_id' => $course->id]) ?>" class="writing-link bg-primary-container text-on-primary-container font-label-bold text-label-bold py-3.5 px-2 rounded-xl hover:brightness-95 shadow-sm hover:shadow-md active:scale-95 transition-all duration-200 flex items-center justify-center gap-2">
+                                                <span class="material-symbols-outlined text-lg">edit_note</span>
+                                                <?= Html::encode(Yii::t('app', 'Writing')) ?>
+                                            </a>
+                                        <?php else: ?>
+                                            <span class="bg-surface-container text-text-muted font-label-bold text-label-bold py-3.5 px-2 rounded-xl flex items-center justify-center gap-2 cursor-not-allowed" title="<?= Html::encode(Yii::t('app', 'No writing exercises yet')) ?>">
+                                                <span class="material-symbols-outlined text-lg">edit_off</span>
+                                                <?= Html::encode(Yii::t('app', 'Writing')) ?>
+                                            </span>
+                                        <?php endif; ?>
+                                    </div>
+
                                 <!-- SRS Progress Panel -->
                                 <div class="bg-surface-container-lowest rounded-2xl p-4 border border-border-soft/50 mb-6">
                                     <div class="flex justify-between gap-2 mb-4">
@@ -159,12 +184,7 @@ $this->registerCssFile('https://fonts.googleapis.com/css2?family=Material+Symbol
                                 </div>
                                 <?php endif; ?>
                                 
-                                <?php if ($isEnrolled): ?>
-                                    <a href="<?= Url::to(['/lesson/index', 'course_id' => $course->id]) ?>" class="w-full bg-primary text-on-primary font-label-bold text-label-bold py-3.5 rounded-xl hover:brightness-105 shadow-sm hover:shadow-md active:scale-95 transition-all duration-200 flex items-center justify-center gap-2" style="text-decoration: none;">
-                                        <?= Html::encode(Yii::t('app', 'LEARN NOW')) ?>
-                                        <span class="material-symbols-outlined text-lg">play_arrow</span>
-                                    </a>
-                                <?php else: ?>
+                                <?php if (!$isEnrolled): ?>
                                     <?php if (Yii::$app->user->isGuest): ?>
                                         <a href="<?= Url::to(['/site/login']) ?>" class="w-full bg-primary-container text-on-primary-container font-label-bold text-label-bold py-3.5 rounded-xl hover:bg-primary hover:text-on-primary hover:shadow-md active:scale-95 transition-all duration-200 flex items-center justify-center gap-2" style="text-decoration: none;">
                                             <?= Html::encode(Yii::t('app', 'SIGN IN TO ENROLL')) ?>

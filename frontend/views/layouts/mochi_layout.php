@@ -1,9 +1,12 @@
 <?php
+use frontend\assets\AppAsset;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
 /* @var $this \yii\web\View */
 /* @var $content string */
+AppAsset::register($this);
+
 $isGuest = Yii::$app->user->isGuest;
 $currentRoute = Yii::$app->controller->route;
 ?>
@@ -157,7 +160,7 @@ $currentRoute = Yii::$app->controller->route;
 
 <header class="hidden md:flex bg-surface shadow-[0_20px_40px_rgba(0,0,0,0.05)] w-full sticky top-0 z-40">
     <div class="flex justify-between items-center w-full px-gutter max-w-container-max mx-auto h-16">
-        <a href="<?= Url::to(['/site/index']) ?>" class="font-display-xl text-[28px] leading-[36px] font-bold text-primary tracking-tight" style="text-decoration: none;">MochiLearn</a>
+        <a href="<?= Url::to(['/site/index']) ?>" class="font-display-xl text-[28px] leading-[36px] font-bold text-primary tracking-tight" style="text-decoration: none;">EnglishWithHai</a>
         
 <?php
         // Fetch and group courses for dropdown
@@ -179,11 +182,12 @@ $currentRoute = Yii::$app->controller->route;
             $activeClass = $isCurrentRoute ? 'text-primary font-bold relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-primary' : 'text-on-surface-variant font-medium relative';
             $html = '<div class="relative group flex items-center">';
             $html .= '<a class="' . $activeClass . ' font-label-bold text-label-bold hover:text-primary transition-colors duration-200 flex items-center gap-1" style="text-decoration: none;" href="' . Url::to(['/course/index']) . '">';
-            $html .= Html::encode(Yii::t('app', 'Courses')) . ' <span class="material-symbols-outlined text-sm">expand_more</span></a>';
+            $html .= Html::encode(Yii::t('app', 'Courses')) . ' <span class="material-symbols-outlined notranslate text-sm" translate="no">expand_more</span></a>';
             
             // Dropdown Menu
             $html .= '<div class="absolute top-full left-0 mt-3 w-max min-w-[16rem] bg-surface rounded-2xl shadow-mochi border border-border-soft opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 overflow-hidden whitespace-nowrap">';
             $html .= '<div class="py-2">';
+            $html .= '<a href="' . Url::to(['/writing/index']) . '" class="writing-link block px-5 py-4 font-bold text-sm text-on-primary-container bg-primary-container/35 hover:bg-primary-container uppercase tracking-wider border-b border-border-soft/50 flex items-center gap-2 transition-colors">✍️ ' . Html::encode(Yii::t('app', 'Writing')) . '</a>';
             
             foreach ($categoryConfig as $catName => $conf) {
                 if (isset($groupedCourses[$catName])) {
@@ -200,14 +204,14 @@ $currentRoute = Yii::$app->controller->route;
         <nav class="flex gap-8 items-center">
             <?php if ($isGuest): ?>
                 <a class="text-on-surface-variant font-medium relative font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="<?= Url::to(['/site/index']) ?>"><?= Html::encode(Yii::t('app', 'Home')) ?></a>
-                <?= $renderCourseDropdown($currentRoute == 'course/index') ?>
+                <?= $renderCourseDropdown($currentRoute == 'course/index' || strpos($currentRoute, 'writing/') === 0) ?>
                 <a class="<?= $currentRoute == 'course/enrolled' ? 'text-primary font-bold relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-primary' : 'text-on-surface-variant font-medium relative' ?> font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="<?= Url::to(['/course/enrolled']) ?>"><?= Html::encode(Yii::t('app', 'Enrolled Courses')) ?></a>
                 <a class="text-on-surface-variant font-medium relative font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="#"><?= Html::encode(Yii::t('app', 'About')) ?></a>
             <?php else: ?>
                 <a class="<?= $currentRoute == 'site/index' ? 'text-primary font-bold relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-primary' : 'text-on-surface-variant font-medium relative' ?> font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="<?= Url::to(['/site/index']) ?>"><?= Html::encode(Yii::t('app', 'Dashboard')) ?></a>
-                <?= $renderCourseDropdown($currentRoute == 'course/index') ?>
+                <?= $renderCourseDropdown($currentRoute == 'course/index' || strpos($currentRoute, 'writing/') === 0) ?>
+                <a class="<?= strpos($currentRoute, 'practice/') === 0 ? 'text-primary font-bold relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-primary' : 'text-on-surface-variant font-medium relative' ?> font-label-bold text-label-bold hover:text-primary transition-colors duration-200 no-underline" href="<?= Url::to(['/practice/index']) ?>"><?= Html::encode(Yii::t('app', 'Practice skills')) ?></a>
                 <a class="<?= $currentRoute == 'course/enrolled' ? 'text-primary font-bold relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-primary' : 'text-on-surface-variant font-medium relative' ?> font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="<?= Url::to(['/course/enrolled']) ?>"><?= Html::encode(Yii::t('app', 'Enrolled Courses')) ?></a>
-                <a class="text-on-surface-variant font-medium relative font-label-bold text-label-bold hover:text-primary transition-colors duration-200" style="text-decoration: none;" href="#"><?= Html::encode(Yii::t('app', 'Leaderboard')) ?></a>
             <?php endif; ?>
         </nav>
         
@@ -220,7 +224,7 @@ $currentRoute = Yii::$app->controller->route;
                     <?php if (Yii::$app->user->identity->avatar): ?>
                         <img src="<?= yii\helpers\Html::encode(Yii::$app->user->identity->avatar) ?>" alt="Avatar" class="w-8 h-8 rounded-full object-cover">
                     <?php else: ?>
-                        <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 0;">account_circle</span>
+                        <span class="material-symbols-outlined notranslate text-3xl" translate="no" style="font-variation-settings: 'FILL' 0;">account_circle</span>
                     <?php endif; ?>
                 </a>
             <?php endif; ?>
@@ -253,7 +257,7 @@ $currentRoute = Yii::$app->controller->route;
     <div class="bg-white rounded-3xl p-8 w-full max-w-sm shadow-xl relative animate-fade-in-up">
         <!-- Close button -->
         <button onclick="document.getElementById('user-info-modal').classList.add('hidden'); document.getElementById('user-info-modal').classList.remove('flex');" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 p-2 rounded-full hover:bg-gray-100 transition-colors">
-            <span class="material-symbols-outlined">close</span>
+            <span class="material-symbols-outlined notranslate" translate="no">close</span>
         </button>
         
         <?php 
@@ -275,13 +279,13 @@ $currentRoute = Yii::$app->controller->route;
                     <?php if ($user->avatar): ?>
                         <img src="<?= yii\helpers\Html::encode($user->avatar) ?>" alt="Avatar" class="w-full h-full object-cover" id="avatar-preview">
                     <?php else: ?>
-                        <span id="avatar-icon" class="material-symbols-outlined text-5xl" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+                        <span id="avatar-icon" class="material-symbols-outlined notranslate text-5xl" translate="no" style="font-variation-settings: 'FILL' 1;">account_circle</span>
                         <img src="" alt="Avatar" class="w-full h-full object-cover hidden" id="avatar-preview">
                     <?php endif; ?>
                     
                     <!-- Hover Overlay -->
                     <div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                        <span class="material-symbols-outlined text-white text-3xl">photo_camera</span>
+                        <span class="material-symbols-outlined notranslate text-white text-3xl" translate="no">photo_camera</span>
                     </div>
                 </label>
                 <input id="avatar-upload" type="file" name="avatar" accept="image/*" class="hidden" onchange="if(this.files[0]) { const reader = new FileReader(); reader.onload = function(e) { document.getElementById('avatar-preview').src = e.target.result; document.getElementById('avatar-preview').classList.remove('hidden'); const icon = document.getElementById('avatar-icon'); if(icon) icon.classList.add('hidden'); }; reader.readAsDataURL(this.files[0]); }">
@@ -310,7 +314,7 @@ $currentRoute = Yii::$app->controller->route;
 
             <div class="pt-2">
                 <button type="submit" class="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-on-primary font-bold py-3 px-4 rounded-xl transition-colors shadow-sm">
-                    <span class="material-symbols-outlined">save</span>
+                    <span class="material-symbols-outlined notranslate" translate="no">save</span>
                     <?= Html::encode(Yii::t('app', 'Save changes')) ?>
                 </button>
             </div>
@@ -318,7 +322,7 @@ $currentRoute = Yii::$app->controller->route;
 
         <div class="mt-4 border-t border-gray-100 pt-4">
             <a href="<?= Url::to(['/site/logout']) ?>" data-method="post" class="w-full flex items-center justify-center gap-2 bg-[#FEE2E2] hover:bg-[#FECACA] text-[#DC2626] font-bold py-3 px-4 rounded-xl transition-colors" style="text-decoration: none;">
-                <span class="material-symbols-outlined">logout</span>
+                <span class="material-symbols-outlined notranslate" translate="no">logout</span>
                 <?= Html::encode(Yii::t('app', 'Logout')) ?>
             </a>
         </div>

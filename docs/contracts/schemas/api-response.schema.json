@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://englishwithhai.local/schemas/api-response.schema.json",
+  "title": "EnglishWithHai AI API response envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["success", "data", "metadata", "error"],
+  "properties": {
+    "success": {
+      "type": "boolean"
+    },
+    "data": {},
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["request_id", "provider", "model", "prompt_version", "latency_ms"],
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "provider": {
+          "type": ["string", "null"]
+        },
+        "model": {
+          "type": ["string", "null"]
+        },
+        "prompt_version": {
+          "type": ["string", "null"]
+        },
+        "latency_ms": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        }
+      }
+    },
+    "error": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["code", "message", "retryable", "details"],
+          "properties": {
+            "code": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "retryable": {
+              "type": "boolean"
+            },
+            "details": {}
+          }
+        }
+      ]
+    }
+  }
+}

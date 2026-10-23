@@ -1,0 +1,147 @@
+<?php
+
+namespace common\components;
+
+use RuntimeException;
+use yii\httpclient\Client;
+
+/**
+ * Calls the internal Python service for schema-validated AI writing feedback.
+ */
+class AiWritingEvaluationService
+{
+    /** @var array */
+    private $config;
+
+    /**
+     * @param array $config
+     */
+    public function __construct(array $config)
+    {
+        $this->config = $config;
+    }
+
+    /**
+     * @param string      $sourceText
+     * @param string      $referenceAnswer
+     * @param string      $learnerAnswer
+     * @param string|null $focusWord
+     * @param string|null $level
+     * @return array
+     */
+    public function evaluate(
+        $sourceText,
+        $referenceAnswer,
+        $learnerAnswer,
+        $focusWord = null,
+        $level = null
+    ) {
+        $requestId = $this->generateRequestId();
+        $response  = (new Client())->createRequest()
+            ->setMethod('POST')
+            ->setUrl($this->config['endpoint'])
+            ->setFormat(Client::FORMAT_JSON)
+            ->addHeaders([
+                'Authorization' => 'Bearer ' . $this->config['internalApiKey'],
+                'Accept'        => 'application/json',
+            ])
+            ->setData([
+                'request_id'       => $requestId,
+                'source_text'      => $sourceText,
+                'reference_answer' => $referenceAnswer,
+                'learner_answer'   => $learnerAnswer,
+                'focus_word'       => $focusWord ?: null,
+                'level'            => $level ?: null,
+                'locale'           => 'vi-VN',
+            ])
+            ->setOptions([
+                'timeout'        => (int)($this->config['timeout'] ?? 15),
+                'userAgent'      => 'EnglishWithHai/1.0',
+                'followLocation' => false,
+            ])
+            ->send();
+
+        if (!$response->isOk) {
+            throw new RuntimeException('AI writing service returned HTTP ' . $response->statusCode . '.');
+        }
+
+        return $this->normalizeResponse($response->data, $requestId);
+    }
+
+    /**
+     * @param mixed  $data
+     * @param string $requestId
+     * @return array
+     */
+    private function normalizeResponse($data, $requestId)
+    {
+        if (!is_array($data)
+            || ($data['request_id'] ?? null) !== $requestId
+            || !isset($data['score'], $data['subscores'], $data['strengths'], $data['improvements'])
+            || !is_array($data['subscores'])
+            || !is_array($data['strengths'])
+            || !is_array($data['improvements'])
+        ) {
+            throw new RuntimeException('AI writing service returned an invalid response.');
+        }
+
+        $score = filter_var($data['score'], FILTER_VALIDATE_INT, [
+            'options' => ['min_range' => 0, 'max_range' => 100],
+        ]);
+        if ($score === false) {
+            throw new RuntimeException('AI writing service returned an invalid score.');
+        }
+
+        $metadata = is_array($data['metadata'] ?? null) ? $data['metadata'] : [];
+
+        return [
+            'score'            => (int)$score,
+            'strengths'        => $this->extractMessages($data['strengths']),
+            'improvements'     => $this->extractMessages($data['improvements']),
+            'subscores'        => $data['subscores'],
+            'evaluationSource' => 'ai',
+            'provider'         => (string)($metadata['provider'] ?? ''),
+            'model'            => (string)($metadata['model'] ?? ''),
+            'promptVersion'    => (string)($metadata['prompt_version'] ?? ''),
+            'latencyMs'        => isset($metadata['latency_ms']) ? (int)$metadata['latency_ms'] : null,
+            'requestId'        => $requestId,
+        ];
+    }
+
+    /**
+     * @param array $items
+     * @return array
+     */
+    private function extractMessages(array $items)
+    {
+        $messages = [];
+        foreach ($items as $item) {
+            $message = is_array($item) ? trim((string)($item['message'] ?? '')) : '';
+            if ($message !== '') {
+                $messages[] = $message;
+            }
+        }
+
+        return array_slice(array_values(array_unique($messages)), 0, 4);
+    }
+
+    /**
+     * @return string
+     */
+    private function generateRequestId()
+    {
+        $bytes    = random_bytes(16);
+        $bytes[6] = chr((ord($bytes[6]) & 0x0f) | 0x40);
+        $bytes[8] = chr((ord($bytes[8]) & 0x3f) | 0x80);
+        $hex      = bin2hex($bytes);
+
+        return sprintf(
+            '%s-%s-%s-%s-%s',
+            substr($hex, 0, 8),
+            substr($hex, 8, 4),
+            substr($hex, 12, 4),
+            substr($hex, 16, 4),
+            substr($hex, 20)
+        );
+    }
+}

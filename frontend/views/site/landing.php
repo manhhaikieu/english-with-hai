@@ -63,7 +63,7 @@ use yii\helpers\Url;
     <!-- Bottom CTA -->
     <section class="w-full bg-surface-container-low rounded-xl p-12 text-center flex flex-col items-center gap-6 mt-8">
         <h2 class="font-headline-lg text-headline-lg text-on-background"><?= Html::encode(Yii::t('app', 'Ready to remember more?')) ?></h2>
-        <p class="font-body-md text-body-md text-text-muted max-w-md"><?= Html::encode(Yii::t('app', 'Thousands of learners have improved their vocabulary with MochiLearn.')) ?></p>
+        <p class="font-body-md text-body-md text-text-muted max-w-md"><?= Html::encode(Yii::t('app', 'Thousands of learners have improved their vocabulary with EnglishWithHai.')) ?></p>
         <a href="<?= Url::to(['/site/signup']) ?>" class="bg-primary-container text-on-primary-container font-label-bold text-label-bold px-8 py-4 rounded-full text-lg mochi-shadow-hover mt-4" style="text-decoration: none;">
             <?= Html::encode(Yii::t('app', 'Create a free account')) ?>
         </a>

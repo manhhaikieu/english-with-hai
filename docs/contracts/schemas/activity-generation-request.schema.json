@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://englishwithhai.local/schemas/activity-generation-request.schema.json",
+  "title": "Skill activity generation request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["request_id", "skill", "activity_type", "level", "topic", "locale"],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "skill": {
+      "enum": ["reading", "listening", "writing", "speaking"]
+    },
+    "activity_type": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "maxLength": 32
+    },
+    "level": {
+      "enum": ["A1", "A2", "B1", "B2", "C1"]
+    },
+    "topic": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "locale": {
+      "enum": ["vi-VN", "en-US"]
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

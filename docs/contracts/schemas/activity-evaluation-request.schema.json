@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://englishwithhai.local/schemas/activity-evaluation-request.schema.json",
+  "title": "Skill activity evaluation request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["request_id", "activity_id", "skill", "answer", "locale"],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "activity_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "skill": {
+      "enum": ["reading", "listening", "writing", "speaking"]
+    },
+    "answer": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": true
+    },
+    "locale": {
+      "enum": ["vi-VN", "en-US"]
+    }
+  }
+}

@@ -1,10 +1,34 @@
 <?php
 
 return [
+    'bsVersion' => '5.x',
     'adminEmail' => 'admin@example.com',
     'supportEmail' => 'support@example.com',
     'senderEmail' => 'noreply@example.com',
     'senderName' => 'Example.com mailer',
     'user.passwordResetTokenExpire' => 3600,
     'user.passwordMinLength' => 8,
+    'languageTool' => [
+        'enabled' => getenv('LANGUAGETOOL_ENABLED') === false
+            ? true
+            : filter_var(getenv('LANGUAGETOOL_ENABLED'), FILTER_VALIDATE_BOOLEAN),
+        'endpoint' => getenv('LANGUAGETOOL_ENDPOINT') ?: 'http://127.0.0.1:8081/v2/check',
+        'timeout' => max(1, (int)(getenv('LANGUAGETOOL_TIMEOUT') ?: 2)),
+    ],
+    'aiWriting' => [
+        'enabled' => filter_var(getenv('AI_WRITING_ENABLED') ?: false, FILTER_VALIDATE_BOOLEAN),
+        'endpoint' => getenv('AI_WRITING_ENDPOINT')
+            ?: 'http://127.0.0.1:8090/api/v1/writing/evaluate',
+        'internalApiKey' => getenv('AI_WRITING_INTERNAL_API_KEY') ?: '',
+        'timeout' => max(1, (int)(getenv('AI_WRITING_TIMEOUT') ?: 15)),
+    ],
+    'aiApi' => [
+        'enabled' => getenv('AI_API_ENABLED') === false
+            ? null
+            : filter_var(getenv('AI_API_ENABLED'), FILTER_VALIDATE_BOOLEAN),
+        'baseUrl' => getenv('AI_API_BASE_URL') ?: 'http://127.0.0.1:8090',
+        'internalApiKey' => getenv('AI_API_INTERNAL_KEY') ?: null,
+        'timeout' => max(1, (int)(getenv('AI_API_TIMEOUT') ?: 30)),
+        'maxAttempts' => max(1, min(3, (int)(getenv('AI_API_MAX_ATTEMPTS') ?: 2))),
+    ],
 ];

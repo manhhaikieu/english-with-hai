@@ -17,7 +17,7 @@ $this->title = 'Login';
                     <i class="bi bi-shield-lock-fill" style="font-size: 1.5rem;"></i>
                 </div>
                 <h3 class="fw-bold text-dark">Admin Login</h3>
-                <p class="text-muted small">Sign in to manage MochiLearn</p>
+                <p class="text-muted small">Sign in to manage EnglishWithHai</p>
             </div>
 
             <?php $form = ActiveForm::begin(['id' => 'login-form']); ?>

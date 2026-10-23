@@ -15,6 +15,9 @@ return [
         'srs' => [
             'class' => \common\components\SrsService::class,
         ],
+        'aiApi' => [
+            'class' => \common\components\AiApiClient::class,
+        ],
         'i18n' => [
             'translations' => [
                 'app*' => [

@@ -17,6 +17,51 @@ deploying the application in different environments.
 
 Documentation is at [docs/guide/README.md](docs/guide/README.md).
 
+GRAMMAR CHECKING
+----------------
+
+Writing practice uses a self-hosted LanguageTool HTTP server and automatically
+falls back to the local checker when the server is unavailable.
+
+On macOS with Homebrew:
+
+```bash
+brew install languagetool
+brew services start languagetool
+```
+
+The default endpoint is `http://127.0.0.1:8081/v2/check`. It can be configured
+with these environment variables:
+
+```text
+LANGUAGETOOL_ENABLED=true
+LANGUAGETOOL_ENDPOINT=http://127.0.0.1:8081/v2/check
+LANGUAGETOOL_TIMEOUT=2
+```
+
+AI WRITING EVALUATION
+---------------------
+
+The primary LLM evaluator lives in the sibling `english-with-hai-ai` repository. Yii calls it
+server-to-server and keeps LanguageTool plus the reference checker as automatic fallbacks.
+
+Run the database migration after pulling the AI integration:
+
+```bash
+php yii migrate/up --interactive=0
+```
+
+Enable the integration only after the Python service is configured and healthy:
+
+```text
+AI_WRITING_ENABLED=true
+AI_WRITING_ENDPOINT=http://127.0.0.1:8090/api/v1/writing/evaluate
+AI_WRITING_INTERNAL_API_KEY=use-the-same-secret-as-python
+AI_WRITING_TIMEOUT=15
+```
+
+`AI_WRITING_INTERNAL_API_KEY` must match `AI_INTERNAL_API_KEY` in the Python service.
+
 [![Latest Stable Version](https://img.shields.io/packagist/v/yiisoft/yii2-app-advanced.svg)](https://packagist.org/packages/yiisoft/yii2-app-advanced)
 [![Total Downloads](https://img.shields.io/packagist/dt/yiisoft/yii2-app-advanced.svg)](https://packagist.org/packages/yiisoft/yii2-app-advanced)
 [![build](https://github.com/yiisoft/yii2-app-advanced/workflows/build/badge.svg)](https://github.com/yiisoft/yii2-app-advanced/actions?query=workflow%3Abuild)

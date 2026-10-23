@@ -8,7 +8,7 @@
 use yii\helpers\Url;
 use yii\helpers\Html;
 
-$this->title = Yii::t('app', 'MochiLearn Dashboard');
+$this->title = Yii::t('app', 'EnglishWithHai Dashboard');
 
 // Find a course to link to for Golden Time
 $firstCourse = !empty($courseStats) ? reset($courseStats)['course'] : null;
