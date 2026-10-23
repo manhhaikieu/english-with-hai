@@ -1,0 +1,10 @@
+{
+  "name": "english-with-hai-browser-tests",
+  "private": true,
+  "scripts": {
+    "test:listening": "node listening-player.e2e.js"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.56.1"
+  }
+}

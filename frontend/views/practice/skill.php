@@ -16,6 +16,8 @@
 /** @var string $selectedTopic */
 /** @var frontend\models\form\ReadingAttemptForm|null $readingAttemptModel */
 /** @var frontend\models\form\ReadingGenerationForm|null $readingGenerationModel */
+/** @var frontend\models\form\ListeningAttemptForm|null $listeningAttemptModel */
+/** @var frontend\models\form\ListeningGenerationForm|null $listeningGenerationModel */
 
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -116,6 +118,19 @@ $this->title = Yii::t('app', '{skill} practice: {course}', [
                             'attemptModel'   => $readingAttemptModel,
                             'generationModel' => $readingGenerationModel,
                         ]) ?>
+                    <?php elseif ($skill === 'listening'): ?>
+                        <?= $this->render('_listening_activity', [
+                            'activity'        => $activity,
+                            'activityView'    => $activityView,
+                            'course'          => $course,
+                            'level'           => $level,
+                            'navigation'      => $navigation,
+                            'latestAttempt'   => $latestAttempt,
+                            'topicOptions'    => $topicOptions,
+                            'selectedTopic'   => $selectedTopic,
+                            'attemptModel'    => $listeningAttemptModel,
+                            'generationModel' => $listeningGenerationModel,
+                        ]) ?>
                     <?php else: ?>
                         <?php if ($activityView['sourceText'] !== ''): ?>
                             <div class="practice-source-text">
@@ -126,16 +141,6 @@ $this->title = Yii::t('app', '{skill} practice: {course}', [
                         <?php if ($activityView['prompt'] !== ''): ?>
                             <div class="practice-source-text">
                                 <?= Html::encode($activityView['prompt']) ?>
-                            </div>
-                        <?php endif; ?>
-
-                        <?php if ($skill === 'listening'): ?>
-                            <div class="practice-placeholder-panel">
-                                <span class="material-symbols-outlined notranslate" translate="no">graphic_eq</span>
-                                <div>
-                                    <strong><?= Html::encode(Yii::t('app', 'Listening player is ready for Day 3 integration.')) ?></strong>
-                                    <p><?= Html::encode(Yii::t('app', 'The transcript stays hidden until the learner submits an answer.')) ?></p>
-                                </div>
                             </div>
                         <?php endif; ?>
 

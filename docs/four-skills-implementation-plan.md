@@ -1,416 +1,582 @@
-# Kế hoạch triển khai luyện tập 4 kỹ năng
+# Kế hoạch triển khai 4 kỹ năng và Admin Dashboard
 
 > Dự án: EnglishWithHai
 >
-> Ngày lập kế hoạch: 22/10/2026
+> Ngày lập kế hoạch ban đầu: 22/10/2026
 >
-> Trạng thái: Đang triển khai — Ngày 1 và Ngày 2 hoàn thành ngày 23/10/2026
+> Ngày cập nhật lại phạm vi: 23/10/2026
+>
+> Trạng thái: Đang triển khai — nền tảng dùng chung và Reading đã hoàn thành về chức năng
 
-## 1. Mục tiêu
+## 1. Mục tiêu bản beta
 
-Xây dựng bản beta luyện tập đầy đủ bốn kỹ năng tiếng Anh trong một tuần:
+Xây dựng một hệ thống học tiếng Anh có bốn kỹ năng và khu vực quản trị dùng được trên local:
 
-- Reading: đọc đoạn văn, trả lời câu hỏi, học từ vựng và xem giải thích.
-- Listening: nghe hội thoại/đoạn văn, làm bài hiểu nội dung và chép chính tả.
-- Writing: luyện viết câu và đoạn văn, nhận chấm điểm cùng góp ý từ AI.
-- Speaking: ghi âm, chuyển giọng nói thành văn bản và nhận góp ý về nội dung, ngữ pháp, từ vựng, độ trôi chảy.
-- Dùng chung tiến độ, lịch sử làm bài, lỗi thường gặp và bài ôn tập cá nhân hóa.
+- Reading: đọc bài, trả lời câu hỏi, xem giải thích và lưu tiến độ.
+- Listening: nghe hội thoại/độc thoại, làm bài hiểu nội dung và chép chính tả.
+- Writing: luyện câu và đoạn văn, nhận góp ý về ý nghĩa, ngữ pháp, từ vựng và độ tự nhiên.
+- Speaking: ghi âm, tạo transcript và nhận góp ý dựa trên transcript cùng metadata.
+- Hệ thống chung: tiến độ theo CEFR, lịch sử, lỗi thường gặp và gợi ý ôn tập.
+- Admin Dashboard: quản lý người học, khóa học, nội dung luyện tập, tiến độ và tình trạng AI.
 
-Mục tiêu của tuần đầu là một bản beta dùng tốt trên local, có luồng học hoàn chỉnh và dữ liệu được lưu. Đây chưa phải bản production quy mô lớn và chưa chấm phát âm ở cấp độ âm vị như ELSA.
+Bản beta phải có luồng bắt đầu → làm bài → chấm → lưu → xem lại. Đây chưa phải hệ thống production quy mô lớn và chưa chấm phát âm ở cấp độ âm vị như ELSA.
 
-## 2. Kiến trúc đã thống nhất
+## 2. Trạng thái thực tế hiện tại
 
-Hệ thống gồm hai source độc lập:
+### 2.1. Ma trận tiến độ
+
+| Hạng mục | Trạng thái | Ghi chú |
+| --- | --- | --- |
+| Nền tảng dữ liệu 4 kỹ năng | Hoàn thành | Có activity, attempt, progress và preference |
+| Kết nối Yii2 → FastAPI → Gemini | Hoàn thành | API key chỉ nằm ở Python; Yii dùng internal key |
+| CEFR A1–C1 theo từng kỹ năng | Hoàn thành | Lưu lựa chọn và tiến độ riêng theo level |
+| Trang tổng quan 4 kỹ năng | Hoàn thành | Có khóa học, skill card và khôi phục vị trí |
+| Reading | Hoàn thành chức năng | Còn thiếu test Yii2 tự động và kho bài thủ công đa level |
+| Listening | Hoàn thành chức năng | Có player, quiz + dictation, chấm/lưu tiến độ và generate theo level/topic |
+| Writing | Có luồng câu cũ | Chưa có đoạn văn, learner error và tích hợp hoàn toàn vào nền tảng chung |
+| Speaking | Mới có khung | Chưa có microphone, transcript và đánh giá |
+| Cá nhân hóa | Chưa triển khai | Chưa có learner profile, error aggregation và review queue |
+| Admin cơ bản | Đã có sẵn | Có login admin và CRUD cũ; chưa quản trị 4 kỹ năng/AI |
+| Admin vận hành 4 kỹ năng | Chưa triển khai | Cần dashboard, content, progress, attempt và AI operations |
+| QA/release | Một phần | Python có test; Yii2 và E2E còn thiếu |
+
+### 2.2. Phần đã hoàn thành
+
+#### Nền tảng dùng chung
+
+- API contract và JSON Schema v1.
+- Các bảng/model `skill_activity`, `skill_attempt`, `skill_progress`, `skill_preference`.
+- Index phục vụ truy vấn theo user, course, skill, level và activity hiện tại.
+- Bốn seed activity A1 để phát triển không phụ thuộc Gemini.
+- Chọn và lưu A1–C1 riêng cho Reading, Listening, Writing và Speaking.
+- Yii2 AI client dùng internal Bearer key, timeout và error mapping.
+- FastAPI có health, capabilities, response envelope và structured output.
+- Gemini sinh activity theo skill, level và topic; Yii2 cache vào database.
+- Dashboard người học và trang bài mẫu cho bốn kỹ năng.
+- Lưu/khôi phục `current_activity_id` thay vì tự nhảy sang bài kế tiếp.
+
+#### Reading
+
+- Lọc theo level và topic.
+- Gemini sinh passage với 3–5 câu hỏi và giải thích.
+- ActiveForm và jQuery cho phần làm bài.
+- Chấm deterministic, không tiêu tốn token Gemini.
+- Giải thích được trả cùng kết quả đánh giá; không cần request `/explain` riêng.
+- Lưu attempt/progress trong transaction.
+- Điều hướng bài trước/sau và khôi phục kết quả gần nhất khi reload.
+- Fallback chấm local khi FastAPI không khả dụng.
+- FastAPI có test schema, authentication, generation và Reading evaluation.
+
+#### Listening
+
+- ActiveForm và jQuery cho player, quiz và chép chính tả.
+- Lấy transcript qua endpoint playback có xác thực; không render transcript trên trang trước khi nộp.
+- Gemini TTS và private audio cache hỗ trợ phát, dừng, nghe lại và tốc độ 0.75×/1×/1.25×.
+- Tốc độ mặc định theo CEFR và schema AI có `speech_rate`.
+- Chấm deterministic: nghe hiểu 60%, độ chính xác chép chính tả 40%; bỏ qua chữ hoa và dấu câu.
+- Hiện đáp án, giải thích, từ thiếu/thừa và transcript sau khi nộp.
+- Lưu play count, playback rate, duration, attempt và progress trong transaction.
+- Lọc topic, previous/next và khôi phục kết quả gần nhất khi reload.
+- Gemini generate/cache transcript và số câu hỏi theo level; có test FastAPI và unit test PHP.
+
+### 2.3. Giới hạn cần ghi nhận
+
+- Kho nội dung thủ công hiện mới có seed A1; các level khác phụ thuộc activity do Gemini sinh.
+- Chưa có test Yii2 tự động cho Reading, ownership, transaction, reload và previous/next.
+- Endpoint giải thích Reading được gộp vào evaluate, khác với bản kế hoạch cũ nhưng giảm request và token.
+- Writing/Speaking mới dùng endpoint generate ở mức nền tảng, chưa có luồng luyện tập hoàn chỉnh.
+- Audio được sinh phía server và cache theo transcript/voice/speed/model; cần bổ sung cleanup policy trước production quy mô lớn.
+
+## 3. Kiến trúc thống nhất
 
 ```text
 Trình duyệt
     |
     v
-english-with-hai (Yii2/PHP)
-    - Giao diện và xác thực người dùng
-    - Khóa học, bài luyện, lịch sử, tiến độ
-    - Kiểm tra dữ liệu và phân quyền
-    - Không đưa Gemini API key ra trình duyệt
+english-with-hai (Yii2)
+    ├── frontend: trải nghiệm học của người dùng
+    ├── backend: Admin Dashboard
+    ├── common: model, service dùng chung
+    └── console: migration, seed, maintenance command
     |
     | Internal HTTP API + Bearer key
     v
-english-with-hai-ai (FastAPI/Python)
-    - Gọi Gemini
-    - Quản lý prompt và JSON schema
-    - Sinh/chấm nội dung cho 4 kỹ năng
-    - Retry, timeout, log và chuẩn hóa lỗi
+english-with-hai-ai (FastAPI)
+    ├── Gemini provider
+    ├── prompt + Pydantic schema
+    ├── generation/evaluation service
+    └── retry, timeout, error envelope và metadata
 ```
 
 Phân chia trách nhiệm:
 
 | Thành phần | Trách nhiệm |
 | --- | --- |
-| Yii2 | UI, auth, business logic, database, tiến độ, lịch sử, review scheduling |
-| FastAPI | Gemini, prompt, structured output, xử lý AI và media |
-| Gemini | Sinh bài, giải thích, chấm nội dung/ngữ pháp/từ vựng |
-| LanguageTool local | Fallback cho kiểm tra ngữ pháp khi Gemini không dùng được |
-| Trình duyệt | Thu âm, phát âm thanh và tương tác giao diện |
+| Yii2 frontend | UI học tập, auth, business flow, validation phía ứng dụng |
+| Yii2 backend | Quản trị nội dung, người dùng, tiến độ và vận hành AI |
+| Yii2 common/service | Nghiệp vụ, database, ownership, transaction và fallback |
+| FastAPI | Gemini, prompt, structured output, media adapter và lỗi nhà cung cấp |
+| Gemini | Sinh nội dung và đánh giá câu trả lời mở |
+| LanguageTool | Fallback Writing khi Gemini không khả dụng |
+| Trình duyệt | jQuery UI, phát âm thanh, thu âm và Web Speech khi phù hợp |
 
 Nguyên tắc bắt buộc:
 
-- Gemini API key chỉ nằm trong `.env` của backend Python và không commit Git.
-- Yii2 chỉ gọi FastAPI bằng internal key.
-- Không xử lý business logic trong view.
-- View chỉ render dữ liệu; controller điều phối; service xử lý nghiệp vụ; model/form model kiểm tra dữ liệu.
-- JavaScript phía Yii2 dùng jQuery theo phong cách hiện tại của dự án.
-- SCSS/CSS nằm trong file asset, không dùng inline CSS.
-- Không xoay vòng nhiều tài khoản để né quota. Khi Gemini lỗi/hết quota thì dùng chuỗi fallback hợp lệ.
+- Không đặt business logic/query phức tạp trong view.
+- Controller chỉ điều phối; Form Model validate; Service xử lý nghiệp vụ.
+- View Yii2 dùng ActiveForm, GridView, DetailView và helper phù hợp.
+- JavaScript dùng jQuery theo convention của dự án.
+- SCSS/CSS nằm trong asset; không dùng inline CSS hoặc inline event handler.
+- Gemini API key chỉ nằm trong `.env` của FastAPI và không commit Git.
+- Browser không gọi trực tiếp Gemini hay FastAPI nội bộ.
+- Không xoay vòng tài khoản để né quota; khi hết quota phải fallback hợp lệ.
 
-## 3. Phạm vi bản beta một tuần
+## 4. Phạm vi chức năng người học
 
-### 3.1. Reading
+### 4.1. Reading
 
 - Chọn CEFR A1–C1 và chủ đề.
-- Gemini sinh bài đọc có độ dài phù hợp cấp độ.
-- Các dạng câu hỏi: trắc nghiệm, đúng/sai, ý chính, từ vựng theo ngữ cảnh.
-- Chấm từng câu và giải thích vì sao đúng/sai.
-- Lưu bài đã sinh để tránh gọi Gemini lặp lại.
-- Lưu lượt làm, điểm, thời gian và lỗi.
+- Bài đọc phù hợp độ dài/cấp độ.
+- Câu hỏi trắc nghiệm, đúng/sai, ý chính và từ vựng theo ngữ cảnh.
+- Chấm từng câu và giải thích sau khi nộp.
+- Lưu bài AI, lượt làm, điểm, thời gian và tiến độ.
+- Xem lại bài cũ và kết quả gần nhất.
 
-### 3.2. Listening
+### 4.2. Listening
 
-- Chọn cấp độ, chủ đề và tốc độ phát.
-- Sinh đoạn hội thoại hoặc độc thoại phù hợp cấp độ.
-- Bài nghe hiểu và chép chính tả.
-- Cho nghe lại; transcript chỉ hiện sau khi nộp bài.
-- Bản beta ưu tiên Web Speech/Speech Synthesis hoặc audio đã cache.
-- Lưu điểm, số lượt nghe và lỗi nghe sai.
+- Chọn level, topic và tốc độ phát.
+- Hội thoại hoặc độc thoại phù hợp CEFR.
+- Hai chế độ: nghe hiểu và chép chính tả.
+- Transcript chỉ xuất hiện sau khi nộp.
+- Cho nghe lại và lưu số lượt phát.
+- Dùng Gemini TTS và private audio cache; trình duyệt chỉ nhận URL stream đã xác thực.
+- Lưu attempt/progress, đáp án sai và thời gian.
 
-### 3.3. Writing
+### 4.3. Writing
 
-- Giữ luồng luyện câu hiện có.
-- Thêm luyện đoạn văn ngắn theo chủ đề/cấp độ.
-- Chấm các tiêu chí: đúng ý, ngữ pháp, từ vựng, tự nhiên và mạch lạc.
+- Giữ luyện dịch câu hiện tại.
+- Thêm viết đoạn văn theo topic/level.
+- Rubric: đúng ý, grammar, vocabulary, naturalness, coherence và mechanics.
 - Chỉ hiện “Cần cải thiện” khi thật sự có góp ý.
-- Không hiện đáp án mẫu mặc định; ưu tiên gợi ý theo từng bước.
-- Lưu lỗi thường gặp để tạo bài ôn cá nhân hóa.
-- Giữ fallback: Gemini → LanguageTool local → bộ kiểm tra deterministic.
+- Không hiện đáp án mẫu mặc định; gợi ý theo nhiều cấp.
+- Lưu lỗi chuẩn hóa để phục vụ ôn tập.
+- Fallback: Gemini → LanguageTool → deterministic checker.
 
-### 3.4. Speaking
+### 4.4. Speaking
 
-- Ghi âm trực tiếp trên trình duyệt.
-- Chuyển giọng nói thành transcript.
-- Gemini chấm mức độ trả lời đúng chủ đề, ngữ pháp, từ vựng và độ trôi chảy dựa trên transcript/metadata.
-- Có bài đọc câu, trả lời câu hỏi và role-play ngắn.
-- Lưu transcript, kết quả và metadata; audio chỉ lưu khi người dùng đồng ý.
-- Ghi rõ đây chưa phải chấm phát âm âm vị chính xác.
+- Xin quyền microphone rõ ràng.
+- Ghi âm, phát lại, ghi lại và xóa trước khi gửi.
+- Chuyển giọng nói thành transcript và cho người dùng xác nhận.
+- Chấm content relevance, grammar, vocabulary và fluency proxy.
+- Các dạng bài: đọc câu, trả lời câu hỏi và role-play ngắn.
+- Lưu transcript, feedback và metadata; audio chỉ lưu khi người dùng đồng ý.
+- Hiển thị rõ đây không phải chấm phát âm âm vị chính xác.
 
-### 3.5. Hệ thống học chung
+### 4.5. Học tập chung
 
-- Dashboard tiến độ theo từng kỹ năng.
-- Lịch sử làm bài và xem lại lỗi.
-- Hồ sơ năng lực theo CEFR/kỹ năng.
+- Dashboard điểm/progress theo skill và CEFR.
+- Lịch sử attempt và xem lại lỗi.
+- Hồ sơ năng lực theo kỹ năng.
 - Danh sách lỗi thường gặp.
-- Bài ôn hằng ngày ưu tiên kỹ năng yếu và lỗi lặp lại.
-- Theo dõi chi phí/lượt gọi AI mà không lưu API key hay dữ liệu nhạy cảm vào log.
+- “Hôm nay nên học gì” theo rule deterministic.
+- Hàng đợi ôn tập ưu tiên kỹ năng yếu và lỗi lặp lại.
 
-## 4. Thiết kế dữ liệu dự kiến
+## 5. Phạm vi Admin Dashboard
 
-Ưu tiên mô hình dùng chung thay vì tạo một bảng riêng cho mỗi dạng bài.
+### 5.1. Hiện trạng backend
 
-### `skill_activity`
+Backend hiện đã có:
 
-Lưu nội dung bài tập đã sinh hoặc biên soạn.
+- Đăng nhập riêng và kiểm tra `is_admin`.
+- `AdminController` bảo vệ các controller quản trị.
+- Dashboard đếm tổng user, course, word và enrollment.
+- CRUD User, Course, Word, UserCourse và UserWordProgress.
 
-| Cột | Ý nghĩa |
+Các vấn đề cần refactor:
+
+- Dashboard query trực tiếp trong controller và mới chỉ có số đếm cơ bản.
+- Branding cũ “CONCEPT” chưa đồng nhất EnglishWithHai.
+- Layout/view còn inline style và link avatar từ dịch vụ ngoài.
+- Chưa có responsive sidebar/mobile navigation hoàn chỉnh.
+- Chưa có quản trị SkillActivity, SkillAttempt, SkillProgress và AI usage.
+- Chưa có audit log cho thao tác quản trị quan trọng.
+
+### 5.2. Dashboard tổng quan
+
+Các KPI bắt buộc:
+
+- Tổng người dùng, người dùng hoạt động 7/30 ngày.
+- Tổng khóa học và lượt đăng ký.
+- Tổng activity theo skill, level, source và status.
+- Tổng attempt hôm nay/7 ngày/30 ngày.
+- Điểm trung bình theo Reading, Listening, Writing và Speaking.
+- Tỷ lệ hoàn thành theo skill/level.
+- Số request AI thành công, lỗi, timeout, 429 và latency trung bình.
+- Activity mới sinh gần đây và lỗi hệ thống gần đây.
+
+Biểu đồ tối thiểu:
+
+- Attempt theo ngày.
+- Phân bố người học theo skill và CEFR.
+- Điểm trung bình theo skill.
+- Tỷ lệ thành công/lỗi của AI provider.
+
+Mọi thống kê phải do `AdminDashboardService` hoặc query service cung cấp; view chỉ render DTO/array đã chuẩn hóa.
+
+### 5.3. Quản lý nội dung luyện tập
+
+- Danh sách/filter `SkillActivity` theo course, skill, type, level, topic, source và status.
+- Tạo/sửa activity bằng Form Model; không bắt admin sửa raw JSON nếu có thể tránh.
+- Preview đúng giao diện người học trước khi publish.
+- Trạng thái draft → active → archived.
+- Duplicate activity và chống trùng bằng `content_hash`.
+- Sinh activity mới qua FastAPI từ Admin với xác nhận rõ ràng.
+- Regenerate chỉ tạo bản mới; không âm thầm ghi đè bài đã có attempt.
+- Bulk publish/archive bằng POST và CSRF.
+
+### 5.4. Quản lý người học
+
+- Tìm kiếm theo username, email, trạng thái và quyền admin.
+- Xem khóa học đã đăng ký.
+- Xem progress theo skill/level.
+- Xem lịch sử attempt, điểm và feedback.
+- Khóa/mở tài khoản bằng POST; không xóa cứng user đã có lịch sử.
+- Cấp/thu hồi admin có xác nhận và audit log.
+- Không hiển thị password hash, auth key, bearer key hoặc dữ liệu nhạy cảm.
+
+### 5.5. Theo dõi học tập
+
+- Grid attempt có filter user/course/skill/level/date/score.
+- Detail attempt hiển thị answer, feedback và AI metadata an toàn.
+- Progress dashboard theo user và course.
+- Phát hiện progress lỗi: activity bị archive, count không khớp hoặc current activity không tồn tại.
+- Cho phép tác vụ sửa/rebuild progress có xác nhận và audit.
+
+### 5.6. AI Operations
+
+- Health và capabilities của FastAPI.
+- Provider/model hiện tại nhưng không bao giờ hiển thị API key.
+- Request count, latency, status, fallback và lỗi đã chuẩn hóa.
+- Filter theo endpoint, skill, provider, model và thời gian.
+- Nút kiểm tra kết nối dùng POST/AJAX, có timeout và quyền admin.
+- Không hiển thị toàn bộ prompt/answer nhạy cảm trong log.
+- Có cảnh báo khi lỗi AI tăng hoặc quota/429 xuất hiện liên tục.
+
+### 5.7. Audit và phân quyền
+
+- Bản beta tiếp tục dùng `is_admin` và `AdminController` thống nhất.
+- Tạo `admin_audit_log` cho publish/archive, đổi quyền, khóa user và sửa progress.
+- Ghi admin ID, action, entity, entity ID, metadata an toàn và timestamp.
+- Không cho admin tự thu hồi quyền cuối cùng của hệ thống nếu chưa có admin thay thế.
+- RBAC nhiều vai trò như content editor/support chuyển sang phase 2.
+
+## 6. Thiết kế dữ liệu
+
+### 6.1. Bảng đã có
+
+| Bảng | Vai trò |
 | --- | --- |
-| `id` | Khóa chính |
-| `skill` | `reading`, `listening`, `writing`, `speaking` |
-| `activity_type` | Dạng bài |
-| `level` | CEFR A1–C1 |
-| `topic` | Chủ đề |
-| `content_json` | Nội dung và câu hỏi đã chuẩn hóa |
-| `source` | `ai`, `manual`, `imported` |
-| `status` | draft/active/archived |
-| `content_hash` | Chống sinh trùng và phục vụ cache |
-| `created_at`, `updated_at` | Thời gian |
+| `skill_activity` | Nội dung bài luyện đã sinh/biên soạn |
+| `skill_attempt` | Mỗi lần người dùng nộp bài |
+| `skill_progress` | Vị trí và tiến độ theo skill/level/type |
+| `skill_preference` | Level người dùng chọn riêng theo kỹ năng |
+| `writing_attempt` | Lượt làm Writing cũ trong giai đoạn chuyển đổi |
+| `writing_progress` | Tiến độ Writing cũ trong giai đoạn chuyển đổi |
 
-### `skill_attempt`
+### 6.2. Bảng cần bổ sung
 
-Lưu mỗi lần người dùng làm bài.
+| Bảng | Mục đích | Giai đoạn |
+| --- | --- | --- |
+| `learner_error` | Lỗi chuẩn hóa, tần suất và lần xuất hiện gần nhất | Writing/Personalization |
+| `learner_skill_profile` | Điểm tổng hợp theo user/skill/level | Personalization |
+| `review_item` | Hàng đợi ôn tập và lịch SRS | Personalization |
+| `ai_usage_log` | Endpoint, provider, model, latency, status và token nếu có | Admin AI Ops |
+| `admin_audit_log` | Theo dõi thao tác quản trị quan trọng | Admin/Security |
 
-| Cột | Ý nghĩa |
-| --- | --- |
-| `id` | Khóa chính |
-| `user_id`, `course_id`, `activity_id` | Quan hệ |
-| `skill`, `activity_type`, `level` | Ngữ cảnh lượt làm |
-| `answer_json` | Câu trả lời/transcript |
-| `score` | Điểm chuẩn hóa 0–100 |
-| `feedback_json` | Điểm mạnh, lỗi và giải thích |
-| `ai_metadata_json` | Provider, model, latency, prompt version |
-| `duration_seconds` | Thời gian làm |
-| `completed_at`, `created_at` | Thời gian |
+Các bảng log không lưu API key, bearer token, audio thô hoặc toàn bộ dữ liệu nhạy cảm.
 
-### `skill_progress`
+## 7. API FastAPI
 
-Lưu vị trí hiện tại và tiến độ theo bộ lọc để reload không nhảy sai bài.
+### 7.1. Đã có
 
-| Cột | Ý nghĩa |
-| --- | --- |
-| `user_id`, `course_id`, `skill` | Khóa nghiệp vụ |
-| `level`, `activity_type` | Bộ lọc hiện tại |
-| `current_activity_id` | Bài đang mở, không phải “bài chưa hoàn thành kế tiếp” |
-| `completed_count`, `attempt_count` | Thống kê |
-| `last_score`, `last_practiced_at` | Tiến độ gần nhất |
-
-### Giai đoạn tiếp theo
-
-- `learner_error`: lỗi đã chuẩn hóa, tần suất và lần xuất hiện gần nhất.
-- `learner_skill_profile`: điểm năng lực từng kỹ năng/CEFR.
-- `review_item`: hàng đợi ôn tập có spaced repetition.
-- `ai_usage_log`: số request, latency, trạng thái và token usage nếu API trả về.
-
-Migration phải có index cho các truy vấn theo `user_id`, `course_id`, `skill`, `level`, `current_activity_id` và `created_at`.
-
-## 5. API FastAPI dự kiến
-
-Tất cả endpoint dùng prefix `/api/v1`, Bearer internal key, timeout rõ ràng và response JSON có schema cố định.
-
-### Reading
-
-- `POST /api/v1/reading/generate`
+- `GET /health/live`
+- `GET /health/ready`
+- `GET /api/v1/system/capabilities`
+- `POST /api/v1/{skill}/generate`
 - `POST /api/v1/reading/evaluate`
-- `POST /api/v1/reading/explain`
+- `POST /api/v1/writing/evaluate`
 
-### Listening
+### 7.2. Cần bổ sung
 
-- `POST /api/v1/listening/generate`
-- `POST /api/v1/listening/evaluate`
-- `POST /api/v1/audio/synthesize`
+- `POST /api/v1/listening/evaluate` nếu cần chuẩn hóa explanation; quiz vẫn ưu tiên chấm deterministic.
+- `POST /api/v1/writing/hint` cho gợi ý nhiều cấp.
+- `POST /api/v1/speaking/transcribe` hoặc adapter speech-to-text phù hợp.
+- `POST /api/v1/speaking/evaluate`.
 
-### Writing
+Không tạo endpoint `/explain` riêng nếu evaluate đã trả explanation đầy đủ. Không hard-code model Gemini trong Yii2.
 
-- `POST /api/v1/writing/evaluate` — đã có nền tảng.
-- `POST /api/v1/writing/hint`
-- `POST /api/v1/writing/explain`
+## 8. Lộ trình mới — 10 ngày triển khai
 
-### Speaking
+Kế hoạch được mở rộng từ 7 lên 10 ngày vì bổ sung Admin Dashboard. Ngày 1–2 đã hoàn thành; còn 8 ngày triển khai.
 
-- `POST /api/v1/speaking/generate`
-- `POST /api/v1/speaking/transcribe`
-- `POST /api/v1/speaking/evaluate`
-- `POST /api/v1/speaking/roleplay` — có thể hoãn sang phase 2 nếu thiếu thời gian.
+### Ngày 1 — Nền tảng dùng chung — Hoàn thành
 
-Response chung nên có cấu trúc:
+- API contract, schema, migration/model dùng chung.
+- Internal API client, authentication và error envelope.
+- Seed activity, navigation, dashboard 4 kỹ năng.
+- CEFR preference và progress theo từng skill/level.
 
-```json
-{
-  "success": true,
-  "data": {},
-  "metadata": {
-    "provider": "gemini",
-    "model": "configured-in-env",
-    "prompt_version": "...",
-    "latency_ms": 0
-  },
-  "error": null
-}
-```
+Kết quả: chọn kỹ năng, mở bài mẫu và khôi phục đúng vị trí.
 
-Không hard-code model Gemini trong Yii2. Model được cấu hình ở backend Python để có thể đổi mà không sửa giao diện.
+### Ngày 2 — Reading — Hoàn thành chức năng
 
-## 6. Kế hoạch thực hiện trong 7 ngày
+- Generate/cache Reading theo level/topic.
+- Quiz, evaluate, explanation, attempt/progress transaction.
+- Previous/next, reload đúng bài và kết quả gần nhất.
+- Local deterministic fallback.
 
-### Ngày 1 — Nền tảng dùng chung
+Nợ kỹ thuật chuyển sang Ngày 10: test Yii2 tự động và bổ sung fixture đa level.
 
-- Chốt API contract và JSON schema.
-- Tạo migration/model cho `skill_activity`, `skill_attempt`, `skill_progress`.
-- Tạo Yii2 service client chung gọi FastAPI.
-- Chuẩn hóa authentication, timeout, retry và error mapping.
-- Tạo navigation và trang tổng quan 4 kỹ năng.
-- Viết fixture/seed tối thiểu phục vụ phát triển không phụ thuộc AI.
+### Ngày 3 — Listening — Hoàn thành
 
-Kết quả cuối ngày: chọn được một kỹ năng, mở bài mẫu, lưu và đọc lại tiến độ.
+- Chốt schema script, question, transcript, dictation và target speed.
+- FastAPI generate dữ liệu Listening hợp lệ.
+- Player dùng Gemini TTS với private persistent file cache ở Yii2; chọn tốc độ và replay.
+- Quiz + dictation; không lộ transcript trước khi submit.
+- Chấm deterministic phần objective, giải thích sau khi nộp.
+- Lưu play count, duration, attempt và progress.
+- Test reload, level/topic và FastAPI unavailable.
 
-### Ngày 2 — Reading hoàn chỉnh
+Definition of Done: nghe → trả lời/chép chính tả → chấm → transcript/explanation → lưu/xem lại.
 
-- FastAPI: generate/evaluate/explain.
-- Yii2: bộ lọc level/topic, trang bài đọc, câu hỏi và kết quả.
-- Cache nội dung sinh bởi AI.
-- Lưu attempt/progress và hỗ trợ trước/sau.
-- Test validation, quyền truy cập và reload đúng bài.
+Đã kiểm tra: PHP unit test cho chấm dictation và khóa audio cache; FastAPI test cho activity/TTS; smoke test Gemini trả WAV và Yii2 lưu metadata/file cache thành công. Chrome E2E chạy trên database test riêng, kiểm tra Media/HTTP Range 206, mặc định 1×, replay không gọi chuẩn bị audio lần hai, quiz + dictation, transcript sau submit và khôi phục kết quả sau reload.
 
-Kết quả cuối ngày: hoàn thành trọn luồng Reading từ chọn bài đến xem giải thích.
+Audio được lưu ngoài `runtime` tại private persistent storage, có bảng liên kết activity–audio và `last_accessed_at`. Console cleanup mặc định chạy dry-run; chỉ dọn file tạm, file hỏng và audio thực sự không còn được tham chiếu sau thời gian chờ.
 
-### Ngày 3 — Listening hoàn chỉnh
+### Ngày 4 — Writing thống nhất
 
-- FastAPI: sinh script, câu hỏi và dữ liệu audio.
-- Yii2: player, tốc độ, số lần nghe, quiz và dictation.
-- Không lộ transcript trước khi nộp.
-- Cache/reuse audio hoặc dùng speech synthesis cho beta.
-- Lưu attempt/progress.
+- Rà lại luồng Writing câu hiện có và tách rõ Form Model/Service/View.
+- Thêm chế độ sentence và paragraph.
+- Thêm topic, level, word limit và hint nhiều cấp.
+- Chuẩn hóa rubric và error code.
+- Tạo/lưu `learner_error`.
+- Giữ fallback Gemini → LanguageTool → deterministic.
+- Đồng bộ navigation/progress với nền tảng skill dùng chung hoặc viết migration strategy rõ ràng.
+- Test không hiện “Cần cải thiện” khi feedback rỗng.
 
-Kết quả cuối ngày: nghe, làm bài, chấm và xem transcript/giải thích.
-
-### Ngày 4 — Nâng cấp Writing
-
-- Tách rõ form model, domain service và view.
-- Thêm chế độ câu/đoạn văn và gợi ý nhiều cấp.
-- Chuẩn hóa rubric và lỗi ngữ pháp.
-- Ghi `learner_error` hoặc cấu trúc tương đương.
-- Kiểm tra fallback Gemini → LanguageTool → deterministic.
-- Giữ navigation, vị trí bài hiện tại và responsive một màn hình.
-
-Kết quả cuối ngày: Writing ổn định, feedback hữu ích và không bị mất tiến độ.
+Definition of Done: viết câu/đoạn → hint tùy chọn → chấm → lưu lỗi/progress → xem lại.
 
 ### Ngày 5 — Speaking beta
 
-- UI xin quyền microphone, ghi âm, phát lại và xóa bản ghi.
-- Transcript và màn hình xác nhận trước khi gửi chấm.
-- FastAPI: transcribe/evaluate hoặc adapter phù hợp với Gemini hiện tại.
-- Chấm nội dung, grammar, vocabulary, fluency proxy.
-- Thêm bài đọc câu, trả lời tự do và role-play đơn giản nếu còn thời gian.
+- UI microphone bằng MediaRecorder, có consent và giới hạn thời lượng.
+- Phát lại, ghi lại, xóa và xác nhận transcript.
+- Speech-to-text adapter; fallback cho phép nhập/sửa transcript thủ công.
+- Chấm content, grammar, vocabulary và fluency proxy.
+- Lưu transcript, attempt, progress và metadata.
+- Xóa audio tạm sau xử lý; chỉ lưu khi người dùng đồng ý.
+- Test permission denied, unsupported browser và AI unavailable.
 
-Kết quả cuối ngày: ghi âm → transcript → feedback → lưu lịch sử.
+Definition of Done: ghi âm → transcript → xác nhận → feedback → lưu lịch sử.
 
-### Ngày 6 — Cá nhân hóa và dashboard
+### Ngày 6 — Cá nhân hóa và learner dashboard
 
-- Tổng hợp điểm theo kỹ năng và level.
-- Xác định lỗi thường gặp.
-- Tạo “Hôm nay nên học gì” bằng quy tắc deterministic trước, Gemini chỉ hỗ trợ giải thích/gợi ý.
-- Tạo danh sách ôn tập và trang lịch sử.
-- Bổ sung loading, empty state và thông báo lỗi thân thiện.
+- Tạo `learner_skill_profile` và `review_item`.
+- Tổng hợp điểm theo skill/level từ attempts.
+- Thống kê learner errors.
+- Trang lịch sử và xem lại attempt.
+- “Hôm nay nên học gì” dùng rule deterministic.
+- Tạo review queue ưu tiên điểm yếu/lỗi lặp lại.
+- Bổ sung loading, empty state và error state.
 
-Kết quả cuối ngày: người học thấy điểm yếu và có lộ trình ôn hằng ngày.
+Definition of Done: người học thấy điểm mạnh/yếu, lịch sử và bài nên học tiếp.
 
-### Ngày 7 — QA, bảo mật và bàn giao
+### Ngày 7 — Admin foundation và dashboard
 
-- Unit test PHP/Python; integration test cho API.
-- Smoke test đầy đủ bốn kỹ năng.
-- Test Gemini timeout, 429, 5xx, JSON lỗi và fallback.
-- Kiểm tra CSRF, auth, ownership, giới hạn file/audio, MIME type và rate limit.
-- Kiểm tra desktop/mobile và các chiều cao màn hình phổ biến.
-- Viết hướng dẫn setup, migration, env, chạy service và troubleshooting.
-- Không sửa ngoài phạm vi; rà soát diff trước khi commit.
+- Refactor backend layout theo EnglishWithHai.
+- Loại bỏ inline CSS; tạo SCSS/CSS asset riêng.
+- Responsive sidebar/topbar và menu rõ ràng.
+- Tạo `AdminDashboardService` và DTO/view data.
+- KPI, biểu đồ attempt/score/skill và recent activity.
+- FastAPI health/capabilities card.
+- Không query hoặc xử lý dữ liệu trong view.
 
-Kết quả cuối ngày: bản beta có thể demo và tiếp tục phát triển an toàn.
+Definition of Done: admin đăng nhập và theo dõi được tình trạng học tập/toàn hệ thống trên một dashboard chuyên nghiệp.
 
-## 7. Thứ tự triển khai kỹ thuật
+### Ngày 8 — Admin content management
 
-Trong mỗi kỹ năng, làm theo thứ tự sau:
+- Search Model + GridView cho SkillActivity.
+- ActiveForm tạo/sửa activity theo từng skill.
+- Preview, draft/active/archive, duplicate và content hash.
+- Admin generate activity qua FastAPI.
+- Không ghi đè activity đã có attempt.
+- Bulk action bằng POST/CSRF.
+- Tạo audit log cho thay đổi nội dung.
 
-1. Chốt request/response schema.
-2. Viết Pydantic model và provider/service ở FastAPI.
-3. Viết test FastAPI bằng payload cố định/mock provider.
-4. Tạo form model/service/controller ở Yii2.
-5. Tạo view, SCSS và jQuery.
-6. Lưu attempt/progress trong transaction.
-7. Test reload, previous/next, filter level và trạng thái lỗi.
-8. Test end-to-end với Gemini thật sau cùng để tiết kiệm quota.
+Definition of Done: admin tạo, duyệt, xem trước, publish và archive nội dung an toàn.
 
-## 8. Chiến lược Gemini và fallback
+### Ngày 9 — Admin learners, progress và AI operations
 
-Luồng mặc định:
+- Nâng cấp User search; ẩn trường nhạy cảm.
+- User detail gồm enrollment, progress, skill profile và attempts.
+- Attempt/progress GridView + detail.
+- Tác vụ rebuild progress có xác nhận/audit.
+- Tạo `ai_usage_log` và màn hình latency/error/fallback.
+- Cảnh báo lỗi AI/429; kiểm tra kết nối nội bộ.
+- Export CSV cho báo cáo cần thiết, giới hạn dữ liệu và quyền.
+
+Definition of Done: admin tra cứu được hành trình học và chẩn đoán được lỗi AI mà không lộ secret.
+
+### Ngày 10 — QA, bảo mật, dữ liệu mẫu và bàn giao
+
+- Unit/integration test Python và Yii2.
+- E2E smoke test đủ bốn kỹ năng và Admin.
+- Test timeout, 429, 5xx, malformed JSON và fallback.
+- Test ownership giữa hai user.
+- Test CSRF, admin access, POST-only destructive actions và audit.
+- Test MIME, duration và size của audio.
+- Test responsive ở desktop, laptop và mobile.
+- Bổ sung seed đa level tối thiểu cho local demo.
+- Viết setup, migration, env, runbook và troubleshooting cho hai source.
+- Rà secret, diff, migration rollback và backup trước commit/release.
+
+Definition of Done: bản beta demo được, không mất tiến độ, không lộ key và có hướng dẫn vận hành.
+
+## 9. Quy trình triển khai mỗi chức năng
+
+1. Chốt request/response và ownership rule.
+2. Viết migration/model nếu cần.
+3. Viết Pydantic/Form Model và validation.
+4. Viết service nghiệp vụ và test trước phần UI.
+5. Controller chỉ điều phối service.
+6. View dùng Yii2 widget/helper, SCSS asset và jQuery.
+7. Lưu dữ liệu trong transaction.
+8. Test success, invalid input, unauthorized, provider error và reload.
+9. Chạy E2E với Gemini thật sau cùng để tiết kiệm quota.
+10. Cập nhật nhật ký triển khai và nợ kỹ thuật trong tài liệu này.
+
+## 10. Chiến lược AI và fallback
 
 ```text
 Gemini request
-    -> retry giới hạn với backoff cho lỗi tạm thời
-    -> nếu thất bại: trả lỗi chuẩn về Yii2
-    -> Yii2 dùng fallback phù hợp từng kỹ năng
+    → retry giới hạn với backoff cho lỗi tạm thời
+    → lỗi chuẩn hóa về Yii2
+    → fallback theo kỹ năng
+    → lưu metadata/usage an toàn
 ```
 
-Fallback theo kỹ năng:
+| Kỹ năng | Fallback |
+| --- | --- |
+| Reading | Activity cache/seed; chấm deterministic |
+| Listening | Private audio cache; chỉ gọi Gemini TTS khi cache miss; chấm deterministic |
+| Writing | LanguageTool rồi deterministic checker |
+| Speaking | Cho lưu transcript nháp; thông báo chấm AI tạm thời chưa khả dụng |
 
-- Writing: LanguageTool local, sau đó bộ kiểm tra deterministic.
-- Reading: dùng activity đã cache/seed; chấm đáp án deterministic.
-- Listening: dùng script/audio đã cache; chấm đáp án deterministic.
-- Speaking: vẫn cho lưu bản ghi/transcript nháp; thông báo chấm AI tạm thời chưa khả dụng.
+Biện pháp tiết kiệm token:
 
-Các biện pháp tiết kiệm token:
+- Cache activity theo skill/level/topic/content hash.
+- Không dùng Gemini để chấm câu hỏi objective.
+- Không gửi toàn bộ lịch sử học vào prompt.
+- Structured output, giới hạn input/output và version prompt.
+- Hint theo yêu cầu, không tự gọi ở mỗi lần gõ.
+- Theo dõi usage, latency và fallback trong `ai_usage_log`.
 
-- Cache activity theo level/topic/content hash.
-- Chỉ gửi dữ liệu cần thiết, không gửi toàn bộ lịch sử học.
-- Dùng structured output và prompt ngắn, có version.
-- Chấm quiz đúng/sai ở Yii2; Gemini chỉ giải thích hoặc xử lý nội dung mở.
-- Giới hạn độ dài input/output theo từng activity type.
-- Theo dõi usage và latency để phát hiện prompt tốn kém.
+## 11. Bảo mật và quyền riêng tư
 
-## 9. Bảo mật và quyền riêng tư
+- Không commit `.env`, Gemini key hoặc internal bearer key.
+- Key từng xuất hiện trong ảnh/chat/log phải được rotate.
+- Không gọi Gemini trực tiếp từ browser.
+- Mọi activity/attempt/progress phải kiểm tra course enrollment và ownership.
+- Backend admin bắt buộc `is_admin`; thao tác thay đổi dùng POST + CSRF.
+- Rate limit theo user, endpoint AI và admin generation action.
+- Audio giới hạn MIME, dung lượng, thời lượng và tần suất upload.
+- Không log secret, audio thô hoặc toàn bộ nội dung nhạy cảm.
+- Encode dữ liệu AI trước khi render để chống XSS.
+- Audit các thao tác admin quan trọng.
 
-- Không commit `.env`, Gemini API key hoặc internal bearer key.
-- Nếu key từng xuất hiện trong ảnh/chat/log thì phải rotate.
-- Không cho browser gọi thẳng Gemini.
-- Mọi attempt phải kiểm tra đúng `user_id` sở hữu.
-- Audio có giới hạn dung lượng, thời lượng, MIME type và tần suất upload.
-- Mặc định xóa file audio tạm sau khi xử lý; chỉ lưu lâu dài khi có mục đích rõ ràng và người dùng đồng ý.
-- Log không chứa API key, bearer token, audio thô hoặc toàn bộ nội dung nhạy cảm.
-- Thêm rate limit theo user và endpoint AI.
+## 12. Ma trận kiểm thử bắt buộc
 
-## 10. Kiểm thử bắt buộc
+### FastAPI
 
-### Backend Python
-
-- Pydantic validation cho request/response.
-- Gemini trả JSON hợp lệ/không hợp lệ.
+- Pydantic request/response validation.
+- Gemini JSON hợp lệ, thiếu trường và sai schema.
 - Timeout, 429, 500 và retry.
-- Nội dung quá dài hoặc thiếu trường.
-- Prompt version và metadata được trả đúng.
+- Prompt version, provider, model và latency metadata.
+- Deterministic evaluator không gọi Gemini.
+- Internal key đúng/sai/thiếu.
 
-### Yii2
+### Yii2 frontend
 
 - Form validation và access control.
-- Transaction khi lưu attempt + progress.
-- Reload vẫn ở đúng `current_activity_id`.
-- Previous/next không làm tăng completed count sai.
-- Thay level tải đúng tập bài và tiến độ tương ứng.
-- Feedback rỗng không tạo tiêu đề “Cần cải thiện”.
-- XSS/HTML từ dữ liệu AI được encode đúng.
+- Enrollment/ownership.
+- Transaction attempt + progress.
+- Reload đúng `current_activity_id`.
+- Previous/next không làm sai completed count.
+- Tiến độ độc lập giữa các level.
+- Feedback rỗng không tạo section thừa.
+- AI content được encode.
+
+### Yii2 backend
+
+- Chỉ admin truy cập được.
+- Grid filter không lộ trường nhạy cảm.
+- Publish/archive/generate dùng POST + CSRF.
+- Không sửa/xóa activity lịch sử sai quy tắc.
+- Audit log được tạo đúng.
+- Dashboard query đúng khoảng thời gian.
+- AI health lỗi không làm dashboard crash.
 
 ### End-to-end
 
 - Hoàn thành ít nhất một bài mỗi kỹ năng.
-- FastAPI tắt hoặc Gemini hết quota nhưng trang không crash.
-- Người dùng A không xem/sửa được attempt của người dùng B.
-- UI không bị che nút ở độ phân giải laptop phổ biến.
+- FastAPI tắt hoặc Gemini hết quota nhưng UI không crash.
+- User A không xem/sửa attempt của user B.
+- Admin xem được dữ liệu tổng hợp nhưng không thấy secret.
+- Nút không bị che ở độ phân giải laptop phổ biến.
 
-## 11. Tiêu chí hoàn thành bản beta
+## 13. Tiêu chí hoàn thành bản beta
 
 Chỉ xem là hoàn thành khi:
 
-- Cả bốn kỹ năng có luồng bắt đầu → làm bài → chấm → lưu → xem lại.
-- Tiến độ và bài hiện tại không mất khi reload.
-- Có level A1–C1 hoặc tập level đã thống nhất cho từng kỹ năng.
+- Cả bốn kỹ năng có luồng bắt đầu → làm → chấm → lưu → xem lại.
+- Tiến độ theo skill/level không mất khi reload.
+- Có dữ liệu local tối thiểu để demo khi Gemini không hoạt động.
+- Learner dashboard có lịch sử, điểm yếu và gợi ý học tiếp.
+- Admin quản lý được content, user, progress và theo dõi AI.
 - Gemini key không xuất hiện trong PHP, JavaScript, Git hoặc response frontend.
-- Lỗi AI không làm vỡ trang và có fallback/thông báo phù hợp.
-- Có test tự động cho logic quan trọng và checklist smoke test.
-- Có tài liệu setup cho cả Yii2 và FastAPI.
+- Lỗi AI có fallback/thông báo phù hợp.
+- Logic quan trọng có test tự động và E2E checklist.
+- Có tài liệu setup, migration, backup và troubleshooting.
 
-## 12. Ngoài phạm vi tuần đầu
+## 14. Ngoài phạm vi beta
 
-Các hạng mục sau chuyển sang phase 2:
-
-- Chấm phát âm theo âm vị và đánh dấu chính xác từng âm sai.
+- Chấm phát âm âm vị chính xác như ELSA.
 - Gemini Live realtime production-grade.
-- Band score IELTS chính thức hoặc cam kết tương đương giám khảo.
-- CMS nội dung đầy đủ cho giáo viên.
-- Object storage/CDN và pipeline xử lý audio quy mô lớn.
-- Thanh toán, gói thuê bao và quota thương mại.
-- Hệ thống notification/streak/gamification hoàn chỉnh.
-- Load test và triển khai nhiều instance.
+- Band score IELTS chính thức.
+- RBAC nhiều vai trò và workflow duyệt nội dung nhiều cấp.
+- CMS/versioning nội dung nâng cao.
+- Object storage/CDN và audio pipeline quy mô lớn.
+- Notification, streak và gamification hoàn chỉnh.
+- Thanh toán, subscription và commercial quota.
+- Load test và multi-instance deployment.
 
-## 13. Checklist bắt đầu ở phiên làm việc sau
+## 15. Nhật ký triển khai
 
-- [x] Kiểm tra toàn bộ thay đổi đang staged/unstaged; không ghi đè code hiện có.
-- [x] Đọc quy ước/kiến trúc mới nhất của cả hai repository.
-- [x] Chạy test và ghi lại baseline trước khi sửa.
-- [x] Chốt migration và API contract dùng chung.
-- [x] Triển khai Ngày 1 theo mục 6.
-- [x] Triển khai Ngày 2 theo mục 6.
-- [x] Mỗi ngày cập nhật trạng thái trực tiếp trong tài liệu này.
-
-## 14. Nhật ký triển khai
-
-| Ngày | Trạng thái | Nội dung đã làm | Vấn đề còn lại |
+| Ngày | Trạng thái | Nội dung | Nợ kỹ thuật/Vấn đề còn lại |
 | --- | --- | --- | --- |
-| Ngày 1 | Hoàn thành | Contract/JSON Schema v1; `skill_activity`, `skill_attempt`, `skill_progress`, `skill_preference`; 4 seed activities; chọn/lưu A1–C1 riêng cho từng kỹ năng; Yii AI client; FastAPI capabilities/error envelope và sinh activity bằng Gemini; cache bài AI vào database; dashboard và trang bài mẫu 4 kỹ năng; lưu/khôi phục vị trí | Writing endpoint đánh giá giữ response cũ đến Ngày 4 để tương thích |
-| Ngày 2 | Hoàn thành | Reading hoàn chỉnh: level và chủ đề; Gemini sinh/cache passage với 3–5 câu hỏi kèm giải thích; endpoint chấm deterministic không tốn token; form trắc nghiệm jQuery; kết quả từng câu; attempt/progress transaction; bài trước/sau; reload đúng bài và kết quả gần nhất; fallback chấm local khi FastAPI lỗi | Chưa bổ sung kho nội dung thủ công ngoài seed A1; người học có thể sinh thêm theo chủ đề |
-| Ngày 3 | Chưa bắt đầu |  |  |
-| Ngày 4 | Chưa bắt đầu |  |  |
-| Ngày 5 | Chưa bắt đầu |  |  |
-| Ngày 6 | Chưa bắt đầu |  |  |
-| Ngày 7 | Chưa bắt đầu |  |  |
+| Ngày 1 | Hoàn thành | Contract/schema; data model; preference A1–C1; Yii AI client; FastAPI capabilities/generation; seed; dashboard 4 skill; lưu vị trí | Cần test Yii2 tự động |
+| Ngày 2 | Hoàn thành chức năng | Reading generate/cache/evaluate; jQuery quiz; explanation; transaction; previous/next; reload; local fallback | Seed mới có A1; chưa có automated Yii2 Reading test |
+| Ngày 3 | Hoàn thành | Gemini TTS + private persistent cache; jQuery audio player; quiz + dictation; deterministic score; transcript/explanation; attempt/progress; reload/navigation; Chrome E2E; cleanup dry-run an toàn | — |
+| Ngày 4 | Chưa bắt đầu | Writing thống nhất |  |
+| Ngày 5 | Chưa bắt đầu | Speaking beta |  |
+| Ngày 6 | Chưa bắt đầu | Cá nhân hóa và learner dashboard |  |
+| Ngày 7 | Chưa bắt đầu | Admin foundation và dashboard | Backend cũ cần refactor branding/layout |
+| Ngày 8 | Chưa bắt đầu | Admin content management |  |
+| Ngày 9 | Chưa bắt đầu | Admin learners/progress/AI ops |  |
+| Ngày 10 | Chưa bắt đầu | QA, bảo mật và bàn giao |  |
+
+## 16. Việc tiếp theo
+
+1. Bắt đầu Ngày 4: thống nhất Writing sentence/paragraph vào nền tảng skill dùng chung.
+2. Chốt data contract Speaking trước khi bắt đầu Admin.
+3. Sau mỗi ngày cập nhật bảng trạng thái và ghi rõ nợ kỹ thuật.
+4. Trước mỗi commit kiểm tra cả hai repository, secret, test và file dư.

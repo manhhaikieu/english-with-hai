@@ -62,6 +62,53 @@ AI_WRITING_TIMEOUT=15
 
 `AI_WRITING_INTERNAL_API_KEY` must match `AI_INTERNAL_API_KEY` in the Python service.
 
+LISTENING AUDIO STORAGE
+-----------------------
+
+Gemini TTS audio is generated once per transcript, voice, speed, and model, then
+served from private persistent storage through the authenticated Yii media action.
+The default local directory is `storage/private/listening-audio`; production should
+mount this path on a persistent volume or configure an absolute path:
+
+```text
+LISTENING_AUDIO_STORAGE_PATH=/var/lib/english-with-hai/listening-audio
+```
+
+After upgrading, migrate files previously created under `frontend/runtime`:
+
+```bash
+php yii listening-audio/migrate-legacy
+php yii listening-audio/migrate-legacy --dry-run=0
+```
+
+Cleanup is report-only by default. Review the report before explicitly deleting
+temporary, broken, or unreferenced files older than the grace period:
+
+```bash
+php yii listening-audio/cleanup
+php yii listening-audio/cleanup --dry-run=0 --grace-days=30
+```
+
+After reviewing the policy on the deployment host, the real cleanup can run
+weekly, for example at 03:00 every Sunday:
+
+```cron
+0 3 * * 0 cd /var/www/english-with-hai && php yii listening-audio/cleanup --dry-run=0 --grace-days=30
+```
+
+Run the real-browser Listening test against the local test entry point without
+calling Gemini:
+
+```bash
+php yii_test migrate --interactive=0
+cd frontend/tests/browser
+npm install
+npm run test:listening
+```
+
+Set `LISTENING_E2E_BASE_URL` when the test entry point is served on another URL,
+and `CHROME_BINARY` when Google Chrome is not installed in the default macOS path.
+
 [![Latest Stable Version](https://img.shields.io/packagist/v/yiisoft/yii2-app-advanced.svg)](https://packagist.org/packages/yiisoft/yii2-app-advanced)
 [![Total Downloads](https://img.shields.io/packagist/dt/yiisoft/yii2-app-advanced.svg)](https://packagist.org/packages/yiisoft/yii2-app-advanced)
 [![build](https://github.com/yiisoft/yii2-app-advanced/workflows/build/badge.svg)](https://github.com/yiisoft/yii2-app-advanced/actions?query=workflow%3Abuild)

@@ -165,7 +165,9 @@ class SkillPracticeService
 
         $topicOptions  = $this->buildTopicOptions($activities);
         $selectedTopic = trim((string)$topic);
-        if ($skill === SkillActivity::SKILL_READING && $selectedTopic !== '') {
+        if (in_array($skill, [SkillActivity::SKILL_READING, SkillActivity::SKILL_LISTENING], true)
+            && $selectedTopic !== ''
+        ) {
             $activities = array_values(array_filter(
                 $activities,
                 static function (SkillActivity $activity) use ($selectedTopic) {
@@ -173,7 +175,7 @@ class SkillPracticeService
                 }
             ));
             if (!$activities && $generationError === null) {
-                $generationError = Yii::t('app', 'No reading activities match this topic yet.');
+                $generationError = Yii::t('app', 'No activities match this topic yet.');
             }
         }
 
@@ -204,13 +206,20 @@ class SkillPracticeService
             $activityId
         );
         $this->persistPosition($userId, $courseId, $activity);
-        $latestAttempt = $skill === SkillActivity::SKILL_READING
-            ? (new ReadingPracticeService())->getLatestAttemptResult(
+        $latestAttempt = null;
+        if ($skill === SkillActivity::SKILL_READING) {
+            $latestAttempt = (new ReadingPracticeService())->getLatestAttemptResult(
                 $userId,
                 $courseId,
                 (int)$activity->id
-            )
-            : null;
+            );
+        } elseif ($skill === SkillActivity::SKILL_LISTENING) {
+            $latestAttempt = (new ListeningPracticeService())->getLatestAttemptResult(
+                $userId,
+                $courseId,
+                (int)$activity->id
+            );
+        }
 
         return [
             'course'          => $course,
@@ -477,7 +486,26 @@ class SkillPracticeService
             'targetSeconds' => isset($content['target_seconds'])
                 ? max(0, (int)$content['target_seconds'])
                 : null,
+            'speechRate'    => isset($content['speech_rate'])
+                ? max(0.5, min(1.5, (float)$content['speech_rate']))
+                : $this->getDefaultSpeechRate($activity->level),
         ];
+    }
+
+    /**
+     * @param string $level
+     * @return float
+     */
+    private function getDefaultSpeechRate($level)
+    {
+        if (in_array($level, ['A1', 'A2'], true)) {
+            return 0.75;
+        }
+        if ($level === 'C1') {
+            return 1.25;
+        }
+
+        return 1.0;
     }
 
     /**

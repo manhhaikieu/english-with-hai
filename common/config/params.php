@@ -31,4 +31,16 @@ return [
         'timeout' => max(1, (int)(getenv('AI_API_TIMEOUT') ?: 30)),
         'maxAttempts' => max(1, min(3, (int)(getenv('AI_API_MAX_ATTEMPTS') ?: 2))),
     ],
+    'listeningAudio' => [
+        'storagePath' => getenv('LISTENING_AUDIO_STORAGE_PATH')
+            ?: '@storage/private/listening-audio',
+        'legacyStoragePath' => '@frontend/runtime/listening-audio',
+        'model' => getenv('AI_GEMINI_TTS_MODEL') ?: 'gemini-3.8-flash-lite-tts',
+        'voice' => getenv('AI_GEMINI_TTS_VOICE') ?: 'Kore',
+        'language' => getenv('LISTENING_AUDIO_LANGUAGE') ?: 'en-US',
+        'maxFileSize' => max(
+            1024,
+            (int)(getenv('LISTENING_AUDIO_MAX_FILE_SIZE') ?: 20 * 1024 * 1024)
+        ),
+    ],
 ];

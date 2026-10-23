@@ -124,7 +124,7 @@ class SkillActivityGenerationService
      */
     private function getQuestionCount($skill, $level)
     {
-        if ($skill !== SkillActivity::SKILL_READING) {
+        if (!in_array($skill, [SkillActivity::SKILL_READING, SkillActivity::SKILL_LISTENING], true)) {
             return 1;
         }
 

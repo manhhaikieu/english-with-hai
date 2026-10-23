@@ -18,6 +18,7 @@ class AppAsset extends AssetBundle
     public $js = [
         'js/mochi-navigation.js',
         'js/reading-practice.js',
+        'js/listening-practice.js',
     ];
     public $depends = [
         'yii\web\YiiAsset',

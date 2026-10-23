@@ -3,18 +3,24 @@
 namespace frontend\controllers;
 
 use DomainException;
+use frontend\models\form\ListeningAttemptForm;
+use frontend\models\form\ListeningGenerationForm;
 use frontend\models\form\ReadingAttemptForm;
 use frontend\models\form\ReadingGenerationForm;
 use frontend\models\form\SkillLevelPreferenceForm;
 use frontend\models\form\SkillProgressForm;
+use frontend\services\ListeningAudioService;
+use frontend\services\ListeningPracticeService;
 use frontend\services\ReadingPracticeService;
 use frontend\services\SkillPracticeService;
 use Throwable;
 use Yii;
 use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
+use yii\helpers\Url;
 use yii\web\BadRequestHttpException;
 use yii\web\Controller;
+use yii\web\NotFoundHttpException;
 use yii\web\Response;
 
 class PracticeController extends Controller
@@ -38,6 +44,10 @@ class PracticeController extends Controller
                             'ajax-save-progress',
                             'ajax-evaluate-reading',
                             'generate-reading',
+                            'ajax-listening-speech',
+                            'audio',
+                            'ajax-evaluate-listening',
+                            'generate-listening',
                         ],
                         'allow'   => true,
                         'roles'   => ['@'],
@@ -45,12 +55,16 @@ class PracticeController extends Controller
                 ],
             ],
             'verbs' => [
-                'class' => VerbFilter::class,
+                'class'   => VerbFilter::class,
                 'actions' => [
-                    'select-level'       => ['POST'],
-                    'ajax-save-progress' => ['POST'],
-                    'ajax-evaluate-reading' => ['POST'],
-                    'generate-reading'      => ['POST'],
+                    'select-level'            => ['POST'],
+                    'ajax-save-progress'      => ['POST'],
+                    'ajax-evaluate-reading'   => ['POST'],
+                    'generate-reading'        => ['POST'],
+                    'ajax-listening-speech'   => ['POST'],
+                    'audio'                   => ['GET'],
+                    'ajax-evaluate-listening' => ['POST'],
+                    'generate-listening'      => ['POST'],
                 ],
             ],
         ];
@@ -123,12 +137,11 @@ class PracticeController extends Controller
      */
     public function actionSkill(
         $skill,
-        $course_id = null,
-        $level = 'A1',
+        $course_id   = null,
+        $level       = 'A1',
         $activity_id = null,
-        $topic = null
-    )
-    {
+        $topic       = null
+    ) {
         $service = new SkillPracticeService();
         $userId  = (int)Yii::$app->user->id;
 
@@ -147,13 +160,13 @@ class PracticeController extends Controller
             ]);
         }
 
-        $courseId  = $this->validateId($course_id, Yii::t('app', 'Invalid course ID.'));
+        $courseId   = $this->validateId($course_id, Yii::t('app', 'Invalid course ID.'));
         $activityId = $activity_id === null
             ? null
             : $this->validateId($activity_id, Yii::t('app', 'Invalid practice activity.'));
-        $topic = trim((string)$topic);
+        $topic      = trim((string)$topic);
         if (mb_strlen($topic, 'UTF-8') > 100) {
-            throw new BadRequestHttpException(Yii::t('app', 'Invalid reading topic.'));
+            throw new BadRequestHttpException(Yii::t('app', 'Invalid practice topic.'));
         }
 
         try {
@@ -170,11 +183,21 @@ class PracticeController extends Controller
         }
 
         if ((string)$skill === 'reading') {
-            $data['readingAttemptModel'] = new ReadingAttemptForm([
+            $data['readingAttemptModel']    = new ReadingAttemptForm([
                 'course_id'   => $courseId,
                 'activity_id' => $data['activity'] === null ? null : (int)$data['activity']->id,
             ]);
             $data['readingGenerationModel'] = new ReadingGenerationForm([
+                'course_id' => $courseId,
+                'level'     => strtoupper((string)$level),
+            ]);
+        } elseif ((string)$skill === 'listening') {
+            $data['listeningAttemptModel']    = new ListeningAttemptForm([
+                'course_id'     => $courseId,
+                'activity_id'   => $data['activity'] === null ? null : (int)$data['activity']->id,
+                'playback_rate' => 1.0,
+            ]);
+            $data['listeningGenerationModel'] = new ListeningGenerationForm([
                 'course_id' => $courseId,
                 'level'     => strtoupper((string)$level),
             ]);
@@ -318,6 +341,205 @@ class PracticeController extends Controller
             '/practice/skill',
             'course_id'   => (int)$model->course_id,
             'skill'       => 'reading',
+            'level'       => (string)$model->level,
+            'activity_id' => (int)$activity->id,
+        ]);
+    }
+
+    /**
+     * Returns the authenticated listening payload when playback starts.
+     *
+     * @return array
+     */
+    public function actionAjaxListeningSpeech()
+    {
+        Yii::$app->response->format = Response::FORMAT_JSON;
+        $courseId   = Yii::$app->request->post('course_id');
+        $activityId = Yii::$app->request->post('activity_id');
+        $speechRate = Yii::$app->request->post('playback_rate', 1.0);
+
+        try {
+            $courseId   = $this->validateId($courseId, Yii::t('app', 'Invalid course ID.'));
+            $activityId = $this->validateId($activityId, Yii::t('app', 'Invalid practice activity.'));
+            $audio      = (new ListeningAudioService())->prepareAudio(
+                (int)Yii::$app->user->id,
+                $courseId,
+                $activityId,
+                $speechRate
+            );
+            $payload = [
+                'audioUrl' => Url::to([
+                    '/practice/audio',
+                    'audio_id'    => (int)$audio->id,
+                    'course_id'   => $courseId,
+                    'activity_id' => $activityId,
+                ]),
+                'mimeType'   => (string)$audio->mime_type,
+                'model'      => (string)$audio->model,
+                'voice'      => (string)$audio->voice,
+                'speechRate' => (float)$audio->speech_rate,
+            ];
+        } catch (BadRequestHttpException $exception) {
+            Yii::$app->response->statusCode = 422;
+            return ['result' => false, 'message' => $exception->getMessage()];
+        } catch (DomainException $exception) {
+            Yii::$app->response->statusCode = 422;
+            return ['result' => false, 'message' => $exception->getMessage()];
+        } catch (Throwable $exception) {
+            Yii::error($exception, __METHOD__);
+            Yii::$app->response->statusCode = 500;
+            return [
+                'result'  => false,
+                'message' => Yii::t('app', 'Unable to load the listening audio. Please try again.'),
+            ];
+        }
+
+        return [
+            'result'  => true,
+            'payload' => $payload,
+        ];
+    }
+
+    /**
+     * Streams one authorized private audio cache file with HTTP Range support.
+     *
+     * @param mixed $audio_id
+     * @param mixed $course_id
+     * @param mixed $activity_id
+     * @return Response
+     * @throws BadRequestHttpException
+     * @throws NotFoundHttpException
+     */
+    public function actionAudio($audio_id, $course_id, $activity_id)
+    {
+        $audioId    = $this->validateId($audio_id, Yii::t('app', 'Invalid listening audio.'));
+        $courseId   = $this->validateId($course_id, Yii::t('app', 'Invalid course ID.'));
+        $activityId = $this->validateId($activity_id, Yii::t('app', 'Invalid practice activity.'));
+
+        try {
+            $resolved = (new ListeningAudioService())->resolveAudio(
+                (int)Yii::$app->user->id,
+                $courseId,
+                $activityId,
+                $audioId
+            );
+        } catch (DomainException $exception) {
+            throw new NotFoundHttpException($exception->getMessage());
+        } catch (Throwable $exception) {
+            Yii::error($exception, __METHOD__);
+            throw new NotFoundHttpException(Yii::t('app', 'The listening audio was not found.'));
+        }
+
+        $audio = $resolved['audio'];
+        Yii::$app->response->headers->set('Cache-Control', 'private, max-age=86400');
+        Yii::$app->response->headers->set('ETag', '"' . $audio->content_hash . '"');
+
+        return Yii::$app->response->sendFile(
+            $resolved['path'],
+            basename((string)$audio->file_path),
+            [
+                'mimeType' => (string)$audio->mime_type,
+                'inline'   => true,
+            ]
+        );
+    }
+
+    /**
+     * Scores one listening submission and persists its attempt and progress.
+     *
+     * @return array
+     */
+    public function actionAjaxEvaluateListening()
+    {
+        Yii::$app->response->format = Response::FORMAT_JSON;
+        $model = new ListeningAttemptForm();
+        $model->load(Yii::$app->request->post());
+
+        if (!$model->validate()) {
+            Yii::$app->response->statusCode = 422;
+            return [
+                'result'  => false,
+                'message' => $model->getFirstErrorMessage(),
+            ];
+        }
+
+        try {
+            $evaluation = (new ListeningPracticeService())->evaluate(
+                (int)Yii::$app->user->id,
+                (int)$model->course_id,
+                (int)$model->activity_id,
+                (array)$model->answers,
+                (string)$model->dictation,
+                (int)$model->play_count,
+                (float)$model->playback_rate,
+                (int)$model->duration_seconds
+            );
+        } catch (DomainException $exception) {
+            Yii::$app->response->statusCode = 422;
+            return [
+                'result'  => false,
+                'message' => $exception->getMessage(),
+            ];
+        } catch (Throwable $exception) {
+            Yii::error($exception, __METHOD__);
+            Yii::$app->response->statusCode = 500;
+            return [
+                'result'  => false,
+                'message' => Yii::t('app', 'Unable to evaluate the listening activity. Please try again.'),
+            ];
+        }
+
+        return [
+            'result'     => true,
+            'evaluation' => $evaluation,
+            'html'       => $this->renderPartial('_listening_result', [
+                'result' => $evaluation,
+            ]),
+        ];
+    }
+
+    /**
+     * Generates and caches a new listening activity for a requested topic.
+     *
+     * @return Response
+     * @throws BadRequestHttpException
+     */
+    public function actionGenerateListening()
+    {
+        $model = new ListeningGenerationForm();
+        $model->load(Yii::$app->request->post());
+        if (!$model->validate()) {
+            throw new BadRequestHttpException($model->getFirstErrorMessage());
+        }
+
+        try {
+            $activity = (new ListeningPracticeService())->generateActivity(
+                (int)Yii::$app->user->id,
+                (int)$model->course_id,
+                (string)$model->level,
+                (string)$model->topic
+            );
+        } catch (DomainException $exception) {
+            throw new BadRequestHttpException($exception->getMessage());
+        } catch (Throwable $exception) {
+            Yii::error($exception, __METHOD__);
+            Yii::$app->session->setFlash(
+                'error',
+                Yii::t('app', 'Unable to generate a listening activity right now. Please try again.')
+            );
+            return $this->redirect([
+                '/practice/skill',
+                'course_id' => (int)$model->course_id,
+                'skill'     => 'listening',
+                'level'     => (string)$model->level,
+            ]);
+        }
+
+        Yii::$app->session->setFlash('success', Yii::t('app', 'A new listening activity is ready.'));
+        return $this->redirect([
+            '/practice/skill',
+            'course_id'   => (int)$model->course_id,
+            'skill'       => 'listening',
             'level'       => (string)$model->level,
             'activity_id' => (int)$activity->id,
         ]);

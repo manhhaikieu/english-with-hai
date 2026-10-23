@@ -102,6 +102,12 @@ Payload mở rộng theo từng kỹ năng nhưng phải có `request_id`, `acti
 
 Với Reading, Yii2 gửi thêm `passage` và danh sách `questions` lấy trực tiếp từ activity phía server. FastAPI chấm trắc nghiệm theo đáp án xác định, trả điểm cùng giải thích từng câu và không gọi Gemini nên không tiêu tốn quota. Nếu FastAPI gián đoạn, Yii2 dùng cùng thuật toán deterministic tại local và vẫn lưu attempt/progress bình thường.
 
+### Listening speech
+
+`POST /api/v1/listening/speech` nhận `transcript`, `language`, `speech_rate` và `request_id`. FastAPI gọi Gemini TTS rồi trả `audio_base64`, `mime_type`, `voice` cùng metadata `provider` và `model`.
+
+Yii2 không chuyển base64 xuống trình duyệt. Yii2 giải mã và lưu file trong private runtime, ghi metadata vào `speech_audio_cache`, sau đó trả URL `/practice/audio`. Action audio kiểm tra enrollment/activity trước khi stream file ở chế độ inline và hỗ trợ HTTP Range. Khóa cache là SHA-256 của transcript, voice, speech rate và model nên cùng một cấu hình chỉ gọi Gemini một lần.
+
 ## Quy ước activity
 
 - `skill`: `reading`, `listening`, `writing`, `speaking`.
