@@ -100,6 +100,8 @@ Các endpoint:
 
 Payload mở rộng theo từng kỹ năng nhưng phải có `request_id`, `activity_id`, `skill`, `answer` và `locale` như schema [activity-evaluation-request.schema.json](schemas/activity-evaluation-request.schema.json).
 
+Với Reading, Yii2 gửi thêm `passage` và danh sách `questions` lấy trực tiếp từ activity phía server. FastAPI chấm trắc nghiệm theo đáp án xác định, trả điểm cùng giải thích từng câu và không gọi Gemini nên không tiêu tốn quota. Nếu FastAPI gián đoạn, Yii2 dùng cùng thuật toán deterministic tại local và vẫn lưu attempt/progress bình thường.
+
 ## Quy ước activity
 
 - `skill`: `reading`, `listening`, `writing`, `speaking`.
@@ -108,6 +110,7 @@ Payload mở rộng theo từng kỹ năng nhưng phải có `request_id`, `acti
 - `topic`: tối đa 100 ký tự.
 - Nội dung do AI sinh phải được validate trước khi trả về Yii2.
 - Đáp án đúng/transcript/reference answer được lưu ở server, không đưa vào payload frontend trước khi nộp bài.
+- Mỗi câu hỏi Reading do Gemini sinh có `explanation`; dữ liệu này chỉ hiển thị sau khi người học nộp bài.
 
 ## Tương thích Writing hiện tại
 

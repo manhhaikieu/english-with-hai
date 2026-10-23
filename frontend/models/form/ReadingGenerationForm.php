@@ -1,0 +1,46 @@
+<?php
+
+namespace frontend\models\form;
+
+use common\models\SkillActivity;
+use yii\base\Model;
+
+/**
+ * Validates a request to generate and cache one reading activity.
+ */
+class ReadingGenerationForm extends Model
+{
+    public $course_id;
+    public $level;
+    public $topic;
+
+    /**
+     * {@inheritdoc}
+     */
+    public function formName()
+    {
+        return '';
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function rules()
+    {
+        return [
+            [['course_id', 'level', 'topic'], 'required'],
+            ['course_id', 'integer', 'min' => 1],
+            ['level', 'in', 'range' => SkillActivity::getLevels()],
+            ['topic', 'trim'],
+            ['topic', 'string', 'min' => 2, 'max' => 100],
+        ];
+    }
+
+    /**
+     * @return string
+     */
+    public function getFirstErrorMessage()
+    {
+        return implode(' ', $this->getFirstErrors());
+    }
+}

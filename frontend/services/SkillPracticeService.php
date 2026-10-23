@@ -53,6 +53,7 @@ class SkillPracticeService
                 'selectedCourse' => null,
                 'skillCards'     => $this->buildSkillCards(null, [], []),
                 'levels'         => SkillActivity::getLevels(),
+                'levelOptions'   => $this->buildLevelOptions(),
             ];
         }
 
@@ -93,7 +94,7 @@ class SkillPracticeService
             ->where(['user_id' => $userId, 'course_id' => $selectedCourseId])
             ->orderBy(['last_practiced_at' => SORT_DESC, 'updated_at' => SORT_DESC])
             ->all();
-        $latestProgressBySkill = [];
+        $latestProgressBySkill   = [];
         $progressBySkillAndLevel = [];
         foreach ($progressRows as $progress) {
             if (!isset($latestProgressBySkill[$progress->skill])) {
@@ -116,6 +117,7 @@ class SkillPracticeService
                 $preferences
             ),
             'levels'         => SkillActivity::getLevels(),
+            'levelOptions'   => $this->buildLevelOptions(),
         ];
     }
 
@@ -125,9 +127,17 @@ class SkillPracticeService
      * @param string $skill
      * @param string $level
      * @param int|null $activityId
+     * @param string|null $topic
      * @return array
      */
-    public function getSkillData($userId, $courseId, $skill, $level = 'A1', $activityId = null)
+    public function getSkillData(
+        $userId,
+        $courseId,
+        $skill,
+        $level = 'A1',
+        $activityId = null,
+        $topic = null
+    )
     {
         $this->assertSkillAndLevel($skill, $level);
         $course = $this->findEnrolledCourse($userId, $courseId);
@@ -153,16 +163,35 @@ class SkillPracticeService
             }
         }
 
+        $topicOptions  = $this->buildTopicOptions($activities);
+        $selectedTopic = trim((string)$topic);
+        if ($skill === SkillActivity::SKILL_READING && $selectedTopic !== '') {
+            $activities = array_values(array_filter(
+                $activities,
+                static function (SkillActivity $activity) use ($selectedTopic) {
+                    return $activity->topic === $selectedTopic;
+                }
+            ));
+            if (!$activities && $generationError === null) {
+                $generationError = Yii::t('app', 'No reading activities match this topic yet.');
+            }
+        }
+
         if (!$activities) {
             return [
-                'course'      => $course,
-                'activity'    => null,
-                'activityView' => null,
-                'level'       => $level,
-                'levels'      => SkillActivity::getLevels(),
-                'skill'       => $skill,
-                'skillMeta'   => $this->getSkillMeta($skill),
+                'course'          => $course,
+                'activity'        => null,
+                'activityView'    => null,
+                'level'           => $level,
+                'levels'          => SkillActivity::getLevels(),
+                'levelOptions'    => $this->buildLevelOptions(),
+                'skill'           => $skill,
+                'skillMeta'       => $this->getSkillMeta($skill),
                 'generationError' => $generationError,
+                'navigation'      => null,
+                'latestAttempt'   => null,
+                'topicOptions'    => $topicOptions,
+                'selectedTopic'   => $selectedTopic,
             ];
         }
 
@@ -175,16 +204,35 @@ class SkillPracticeService
             $activityId
         );
         $this->persistPosition($userId, $courseId, $activity);
+        $latestAttempt = $skill === SkillActivity::SKILL_READING
+            ? (new ReadingPracticeService())->getLatestAttemptResult(
+                $userId,
+                $courseId,
+                (int)$activity->id
+            )
+            : null;
 
         return [
-            'course'       => $course,
-            'activity'     => $activity,
-            'activityView' => $this->buildActivityView($activity),
-            'level'        => $level,
-            'levels'       => SkillActivity::getLevels(),
-            'skill'        => $skill,
-            'skillMeta'    => $this->getSkillMeta($skill),
+            'course'          => $course,
+            'activity'        => $activity,
+            'activityView'    => $this->buildActivityView($activity),
+            'level'           => $level,
+            'levels'          => SkillActivity::getLevels(),
+            'levelOptions'    => $this->buildLevelOptions(),
+            'skill'           => $skill,
+            'skillMeta'       => $this->getSkillMeta($skill),
             'generationError' => null,
+            'navigation'      => $this->buildActivityNavigation(
+                $activities,
+                $activity,
+                $courseId,
+                $skill,
+                $level,
+                $selectedTopic
+            ),
+            'latestAttempt'   => $latestAttempt,
+            'topicOptions'    => $topicOptions,
+            'selectedTopic'   => $selectedTopic,
         ];
     }
 
@@ -407,6 +455,10 @@ class SkillPracticeService
         return [
             'title'        => (string)($content['title'] ?? $activity->topic),
             'instruction'  => (string)($content['instruction'] ?? ''),
+            'activityTypeLabel' => Yii::t(
+                'app',
+                ucwords(str_replace('_', ' ', (string)$activity->activity_type))
+            ),
             'passage'      => $activity->skill === SkillActivity::SKILL_READING
                 ? (string)($content['passage'] ?? '')
                 : '',
@@ -421,10 +473,125 @@ class SkillPracticeService
                 'is_string'
             )),
             'questions'    => $questions,
+            'questionCount' => count($questions),
             'targetSeconds' => isset($content['target_seconds'])
                 ? max(0, (int)$content['target_seconds'])
                 : null,
         ];
+    }
+
+    /**
+     * @param SkillActivity[] $activities
+     * @param SkillActivity $currentActivity
+     * @param int $courseId
+     * @param string $skill
+     * @param string $level
+     * @param string $topic
+     * @return array
+     */
+    private function buildActivityNavigation(
+        array $activities,
+        SkillActivity $currentActivity,
+        $courseId,
+        $skill,
+        $level,
+        $topic
+    )
+    {
+        $currentIndex = 0;
+        foreach ($activities as $index => $activity) {
+            if ((int)$activity->id === (int)$currentActivity->id) {
+                $currentIndex = (int)$index;
+                break;
+            }
+        }
+
+        $previousActivityId = $currentIndex > 0
+            ? (int)$activities[$currentIndex - 1]->id
+            : null;
+        $nextActivityId = isset($activities[$currentIndex + 1])
+            ? (int)$activities[$currentIndex + 1]->id
+            : null;
+
+        return [
+            'position'           => $currentIndex + 1,
+            'total'              => count($activities),
+            'previousActivityId' => $previousActivityId,
+            'nextActivityId'     => $nextActivityId,
+            'previousRoute'      => $this->buildActivityRoute(
+                $courseId,
+                $skill,
+                $level,
+                $previousActivityId,
+                $topic
+            ),
+            'nextRoute'          => $this->buildActivityRoute(
+                $courseId,
+                $skill,
+                $level,
+                $nextActivityId,
+                $topic
+            ),
+        ];
+    }
+
+    /**
+     * @param int $courseId
+     * @param string $skill
+     * @param string $level
+     * @param int|null $activityId
+     * @param string $topic
+     * @return array|null
+     */
+    private function buildActivityRoute($courseId, $skill, $level, $activityId, $topic)
+    {
+        if ($activityId === null) {
+            return null;
+        }
+
+        $route = [
+            '/practice/skill',
+            'course_id'   => (int)$courseId,
+            'skill'       => $skill,
+            'level'       => $level,
+            'activity_id' => (int)$activityId,
+        ];
+        if ($topic !== '') {
+            $route['topic'] = $topic;
+        }
+
+        return $route;
+    }
+
+    /**
+     * @return array
+     */
+    private function buildLevelOptions()
+    {
+        $options = [];
+        foreach (SkillActivity::getLevels() as $level) {
+            $options[$level] = $level;
+        }
+
+        return $options;
+    }
+
+    /**
+     * @param SkillActivity[] $activities
+     * @return array
+     */
+    private function buildTopicOptions(array $activities)
+    {
+        $options = [];
+        foreach ($activities as $activity) {
+            $topic = trim((string)$activity->topic);
+            if ($topic !== '') {
+                $options[$topic] = $topic;
+            }
+        }
+
+        natcasesort($options);
+        return $options;
     }
 
     /**

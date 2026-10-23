@@ -18,13 +18,24 @@ class SkillActivityGenerationService
      * @param Course $course
      * @param string $skill
      * @param string $level
+     * @param string|null $topic
+     * @param array $constraints
      * @return SkillActivity
      * @throws AiApiException
      */
-    public function generate(Course $course, $skill, $level)
+    public function generate(Course $course, $skill, $level, $topic = null, array $constraints = [])
     {
         $activityType = $this->getActivityType($skill);
-        $topic        = mb_substr((string)$course->getLocalizedTitle(), 0, 100, 'UTF-8');
+        $topic        = trim((string)$topic);
+        if ($topic === '') {
+            $topic = (string)$course->getLocalizedTitle();
+        }
+        $topic = mb_substr($topic, 0, 100, 'UTF-8');
+
+        $defaultConstraints = [
+            'question_count' => $this->getQuestionCount($skill, $level),
+            'course_title'   => (string)$course->getLocalizedTitle(),
+        ];
 
         /** @var AiApiClient $client */
         $client = Yii::$app->get('aiApi');
@@ -34,10 +45,7 @@ class SkillActivityGenerationService
             'level'         => $level,
             'topic'         => $topic,
             'locale'        => Yii::$app->language === 'en-US' ? 'en-US' : 'vi-VN',
-            'constraints'   => [
-                'question_count' => 1,
-                'course_title'   => (string)$course->getLocalizedTitle(),
-            ],
+            'constraints'   => array_merge($defaultConstraints, $constraints),
         ]);
 
         $data = $result['data'] ?? null;
@@ -107,5 +115,27 @@ class SkillActivityGenerationService
         }
 
         return $types[$skill];
+    }
+
+    /**
+     * @param string $skill
+     * @param string $level
+     * @return int
+     */
+    private function getQuestionCount($skill, $level)
+    {
+        if ($skill !== SkillActivity::SKILL_READING) {
+            return 1;
+        }
+
+        $counts = [
+            'A1' => 3,
+            'A2' => 3,
+            'B1' => 4,
+            'B2' => 4,
+            'C1' => 5,
+        ];
+
+        return $counts[$level] ?? 3;
     }
 }

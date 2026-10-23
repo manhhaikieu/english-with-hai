@@ -20,6 +20,7 @@ use frontend\models\ProfileForm;
 use frontend\components\LanguageSelector;
 use yii\helpers\Url;
 use yii\web\Cookie;
+use yii\web\UploadedFile;
 
 /**
  * Site controller
@@ -129,8 +130,8 @@ class SiteController extends Controller
     {
         $user = Yii::$app->user->identity;
         $model = new ProfileForm($user);
-        $model->load(Yii::$app->request->post(), '');
-        $model->avatar = \yii\web\UploadedFile::getInstanceByName('avatar');
+        $model->load(Yii::$app->request->post());
+        $model->avatar = UploadedFile::getInstance($model, 'avatar');
 
         if ($model->save()) {
             Yii::$app->session->setFlash('success', Yii::t('app', 'Profile updated successfully.'));

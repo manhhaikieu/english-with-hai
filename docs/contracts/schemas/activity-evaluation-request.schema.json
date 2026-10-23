@@ -22,8 +22,46 @@
       "minProperties": 1,
       "additionalProperties": true
     },
+    "passage": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3000
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "prompt", "options", "answer", "explanation"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "maxLength": 32},
+          "prompt": {"type": "string", "minLength": 1, "maxLength": 500},
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {"type": "string"}
+          },
+          "answer": {"type": "string", "minLength": 1, "maxLength": 300},
+          "explanation": {"type": "string", "maxLength": 1000}
+        }
+      }
+    },
     "locale": {
       "enum": ["vi-VN", "en-US"]
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"skill": {"const": "reading"}},
+        "required": ["skill"]
+      },
+      "then": {
+        "required": ["passage", "questions"]
+      }
+    }
+  ]
 }

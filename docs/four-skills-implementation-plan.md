@@ -4,7 +4,7 @@
 >
 > Ngày lập kế hoạch: 22/10/2026
 >
-> Trạng thái: Đang triển khai — Ngày 1 hoàn thành ngày 23/10/2026
+> Trạng thái: Đang triển khai — Ngày 1 và Ngày 2 hoàn thành ngày 23/10/2026
 
 ## 1. Mục tiêu
 
@@ -400,6 +400,7 @@ Các hạng mục sau chuyển sang phase 2:
 - [x] Chạy test và ghi lại baseline trước khi sửa.
 - [x] Chốt migration và API contract dùng chung.
 - [x] Triển khai Ngày 1 theo mục 6.
+- [x] Triển khai Ngày 2 theo mục 6.
 - [x] Mỗi ngày cập nhật trạng thái trực tiếp trong tài liệu này.
 
 ## 14. Nhật ký triển khai
@@ -407,7 +408,7 @@ Các hạng mục sau chuyển sang phase 2:
 | Ngày | Trạng thái | Nội dung đã làm | Vấn đề còn lại |
 | --- | --- | --- | --- |
 | Ngày 1 | Hoàn thành | Contract/JSON Schema v1; `skill_activity`, `skill_attempt`, `skill_progress`, `skill_preference`; 4 seed activities; chọn/lưu A1–C1 riêng cho từng kỹ năng; Yii AI client; FastAPI capabilities/error envelope và sinh activity bằng Gemini; cache bài AI vào database; dashboard và trang bài mẫu 4 kỹ năng; lưu/khôi phục vị trí | Writing endpoint đánh giá giữ response cũ đến Ngày 4 để tương thích |
-| Ngày 2 | Chưa bắt đầu |  |  |
+| Ngày 2 | Hoàn thành | Reading hoàn chỉnh: level và chủ đề; Gemini sinh/cache passage với 3–5 câu hỏi kèm giải thích; endpoint chấm deterministic không tốn token; form trắc nghiệm jQuery; kết quả từng câu; attempt/progress transaction; bài trước/sau; reload đúng bài và kết quả gần nhất; fallback chấm local khi FastAPI lỗi | Chưa bổ sung kho nội dung thủ công ngoài seed A1; người học có thể sinh thêm theo chủ đề |
 | Ngày 3 | Chưa bắt đầu |  |  |
 | Ngày 4 | Chưa bắt đầu |  |  |
 | Ngày 5 | Chưa bắt đầu |  |  |
