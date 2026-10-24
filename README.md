@@ -55,7 +55,7 @@ Enable the integration only after the Python service is configured and healthy:
 
 ```text
 AI_WRITING_ENABLED=true
-AI_WRITING_ENDPOINT=http://127.0.0.1:8090/api/v1/writing/evaluate
+AI_WRITING_ENDPOINT=http://127.0.0.1:8091/api/v1/writing/evaluate
 AI_WRITING_INTERNAL_API_KEY=use-the-same-secret-as-python
 AI_WRITING_TIMEOUT=15
 ```

@@ -31,7 +31,7 @@ $this->title = Yii::t('app', '{skill} practice: {course}', [
 ?>
 
 <main class="practice-page">
-    <div class="practice-shell">
+    <div class="practice-shell practice-skill-shell">
         <div class="practice-toolbar">
             <a href="<?= Url::to(['/practice/index', 'course_id' => $course->id]) ?>" class="practice-back-link">
                 <span class="material-symbols-outlined notranslate" translate="no">arrow_back</span>
@@ -61,9 +61,6 @@ $this->title = Yii::t('app', '{skill} practice: {course}', [
                 <span class="material-symbols-outlined notranslate" translate="no"><?= Html::encode($skillMeta['icon']) ?></span>
             </span>
             <div>
-                <p class="practice-section-eyebrow">
-                    <?= Html::encode($course->getLocalizedTitle()) ?> · <?= Html::encode($level) ?>
-                </p>
                 <h1 class="practice-skill-title">
                     <?= Html::encode($skillMeta['label']) ?>
                 </h1>

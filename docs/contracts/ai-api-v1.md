@@ -4,7 +4,7 @@ Tài liệu này là contract dùng chung giữa Yii2 (`english-with-hai`) và F
 
 ## Transport và xác thực
 
-- Base URL local mặc định: `http://127.0.0.1:8090`.
+- Base URL local mặc định: `http://127.0.0.1:8091`.
 - Tất cả endpoint nghiệp vụ dùng prefix `/api/v1`.
 - Yii2 gửi `Authorization: Bearer <internal-key>`.
 - Yii2 gửi `X-Request-ID` theo UUID v4 cho mỗi request.
