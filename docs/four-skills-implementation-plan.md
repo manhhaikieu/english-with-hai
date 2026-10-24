@@ -6,7 +6,7 @@
 >
 > Ngày cập nhật lại phạm vi: 23/10/2026
 >
-> Trạng thái: Đang triển khai — nền tảng dùng chung và Reading đã hoàn thành về chức năng
+> Trạng thái: Đang triển khai — nền tảng dùng chung, Reading, Listening và Writing đã hoàn thành về chức năng
 
 ## 1. Mục tiêu bản beta
 
@@ -33,12 +33,12 @@ Bản beta phải có luồng bắt đầu → làm bài → chấm → lưu →
 | Trang tổng quan 4 kỹ năng | Hoàn thành | Có khóa học, skill card và khôi phục vị trí |
 | Reading | Hoàn thành chức năng | Còn thiếu test Yii2 tự động và kho bài thủ công đa level |
 | Listening | Hoàn thành chức năng | Có player, quiz + dictation, chấm/lưu tiến độ và generate theo level/topic |
-| Writing | Có luồng câu cũ | Chưa có đoạn văn, learner error và tích hợp hoàn toàn vào nền tảng chung |
+| Writing | Hoàn thành | Có sentence/paragraph, hint nhiều cấp, rubric chuẩn hóa, learner error và tiến độ dùng chung |
 | Speaking | Mới có khung | Chưa có microphone, transcript và đánh giá |
 | Cá nhân hóa | Chưa triển khai | Chưa có learner profile, error aggregation và review queue |
 | Admin cơ bản | Đã có sẵn | Có login admin và CRUD cũ; chưa quản trị 4 kỹ năng/AI |
 | Admin vận hành 4 kỹ năng | Chưa triển khai | Cần dashboard, content, progress, attempt và AI operations |
-| QA/release | Một phần | Python có test; Yii2 và E2E còn thiếu |
+| QA/release | Một phần | Python, Listening và Writing đã có automated test/E2E; Reading, Speaking và Admin còn thiếu |
 
 ### 2.2. Phần đã hoàn thành
 
@@ -84,8 +84,8 @@ Bản beta phải có luồng bắt đầu → làm bài → chấm → lưu →
 - Kho nội dung thủ công hiện mới có seed A1; các level khác phụ thuộc activity do Gemini sinh.
 - Chưa có test Yii2 tự động cho Reading, ownership, transaction, reload và previous/next.
 - Endpoint giải thích Reading được gộp vào evaluate, khác với bản kế hoạch cũ nhưng giảm request và token.
-- Writing/Speaking mới dùng endpoint generate ở mức nền tảng, chưa có luồng luyện tập hoàn chỉnh.
-- Audio được sinh phía server và cache theo transcript/voice/speed/model; cần bổ sung cleanup policy trước production quy mô lớn.
+- Speaking mới dùng endpoint generate ở mức nền tảng, chưa có luồng luyện tập hoàn chỉnh.
+- Audio được sinh phía server và cache theo transcript/voice/speed/model; cleanup hiện an toàn theo tham chiếu và thời gian chờ, nhưng object storage/CDN vẫn nằm ngoài phạm vi beta.
 
 ## 3. Kiến trúc thống nhất
 
@@ -353,7 +353,7 @@ Definition of Done: nghe → trả lời/chép chính tả → chấm → transc
 
 Audio được lưu ngoài `runtime` tại private persistent storage, có bảng liên kết activity–audio và `last_accessed_at`. Console cleanup mặc định chạy dry-run; chỉ dọn file tạm, file hỏng và audio thực sự không còn được tham chiếu sau thời gian chờ.
 
-### Ngày 4 — Writing thống nhất
+### Ngày 4 — Writing thống nhất — Hoàn thành
 
 - Rà lại luồng Writing câu hiện có và tách rõ Form Model/Service/View.
 - Thêm chế độ sentence và paragraph.
@@ -365,6 +365,10 @@ Audio được lưu ngoài `runtime` tại private persistent storage, có bản
 - Test không hiện “Cần cải thiện” khi feedback rỗng.
 
 Definition of Done: viết câu/đoạn → hint tùy chọn → chấm → lưu lỗi/progress → xem lại.
+
+Đã hoàn thành: Writing sentence/paragraph dùng chung `SkillActivity`, `SkillAttempt` và `SkillProgress`; ActiveForm + jQuery; topic/level/word limit; hint ba cấp không trả đáp án hoàn chỉnh; rubric sáu nhóm với error code ổn định; tổng hợp `learner_error`; và fallback Gemini → LanguageTool → deterministic.
+
+Đã kiểm tra: PHP unit test cho feedback hoàn hảo và hint fallback; FastAPI test cho schema, authentication, structured evaluation và hint; Chrome E2E trên database test riêng cho sentence/paragraph, hint không lộ đáp án, submit, không hiện “Cần cải thiện” khi rỗng và khôi phục kết quả sau reload. Browser test tắt AI để không dùng Gemini quota.
 
 ### Ngày 5 — Speaking beta
 
@@ -566,7 +570,7 @@ Chỉ xem là hoàn thành khi:
 | Ngày 1 | Hoàn thành | Contract/schema; data model; preference A1–C1; Yii AI client; FastAPI capabilities/generation; seed; dashboard 4 skill; lưu vị trí | Cần test Yii2 tự động |
 | Ngày 2 | Hoàn thành chức năng | Reading generate/cache/evaluate; jQuery quiz; explanation; transaction; previous/next; reload; local fallback | Seed mới có A1; chưa có automated Yii2 Reading test |
 | Ngày 3 | Hoàn thành | Gemini TTS + private persistent cache; jQuery audio player; quiz + dictation; deterministic score; transcript/explanation; attempt/progress; reload/navigation; Chrome E2E; cleanup dry-run an toàn | — |
-| Ngày 4 | Chưa bắt đầu | Writing thống nhất |  |
+| Ngày 4 | Hoàn thành | Sentence/paragraph; ActiveForm + jQuery; topic/level/word limit; hint nhiều cấp; rubric/error code; learner error; fallback; progress/reload; Chrome E2E | — |
 | Ngày 5 | Chưa bắt đầu | Speaking beta |  |
 | Ngày 6 | Chưa bắt đầu | Cá nhân hóa và learner dashboard |  |
 | Ngày 7 | Chưa bắt đầu | Admin foundation và dashboard | Backend cũ cần refactor branding/layout |
@@ -576,7 +580,7 @@ Chỉ xem là hoàn thành khi:
 
 ## 16. Việc tiếp theo
 
-1. Bắt đầu Ngày 4: thống nhất Writing sentence/paragraph vào nền tảng skill dùng chung.
-2. Chốt data contract Speaking trước khi bắt đầu Admin.
+1. Bắt đầu Ngày 5: chốt data contract và triển khai Speaking beta.
+2. Xác định adapter speech-to-text, chính sách lưu/xóa audio và fallback nhập transcript trước khi làm UI microphone.
 3. Sau mỗi ngày cập nhật bảng trạng thái và ghi rõ nợ kỹ thuật.
 4. Trước mỗi commit kiểm tra cả hai repository, secret, test và file dư.

@@ -76,7 +76,7 @@ class WritingFeedbackService
 
         return [
             'score'        => $score,
-            'status'       => $score >= 95
+            'status'       => $score >= WritingAttempt::PERFECT_SCORE
                 ? WritingAttempt::STATUS_PERFECT
                 : ($score >= WritingAttempt::COMPLETION_SCORE
                     ? WritingAttempt::STATUS_GOOD

@@ -18,6 +18,8 @@
 /** @var frontend\models\form\ReadingGenerationForm|null $readingGenerationModel */
 /** @var frontend\models\form\ListeningAttemptForm|null $listeningAttemptModel */
 /** @var frontend\models\form\ListeningGenerationForm|null $listeningGenerationModel */
+/** @var frontend\models\form\WritingAttemptForm|null $writingAttemptModel */
+/** @var frontend\models\form\WritingGenerationForm|null $writingGenerationModel */
 
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -130,6 +132,19 @@ $this->title = Yii::t('app', '{skill} practice: {course}', [
                             'selectedTopic'   => $selectedTopic,
                             'attemptModel'    => $listeningAttemptModel,
                             'generationModel' => $listeningGenerationModel,
+                        ]) ?>
+                    <?php elseif ($skill === 'writing'): ?>
+                        <?= $this->render('_writing_activity', [
+                            'activity'        => $activity,
+                            'activityView'    => $activityView,
+                            'course'          => $course,
+                            'level'           => $level,
+                            'navigation'      => $navigation,
+                            'latestAttempt'   => $latestAttempt,
+                            'topicOptions'    => $topicOptions,
+                            'selectedTopic'   => $selectedTopic,
+                            'attemptModel'    => $writingAttemptModel,
+                            'generationModel' => $writingGenerationModel,
                         ]) ?>
                     <?php else: ?>
                         <?php if ($activityView['sourceText'] !== ''): ?>

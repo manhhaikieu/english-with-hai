@@ -26,6 +26,10 @@ use yii\db\ActiveRecord;
  */
 class SkillAttempt extends ActiveRecord
 {
+    public const MIN_SCORE = 0;
+    public const MAX_SCORE = 100;
+    public const MAX_DURATION_SECONDS = 86400;
+
     /**
      * {@inheritdoc}
      */
@@ -56,8 +60,8 @@ class SkillAttempt extends ActiveRecord
             ['skill', 'in', 'range' => SkillActivity::getSkills()],
             ['level', 'in', 'range' => SkillActivity::getLevels()],
             ['activity_type', 'string', 'max' => 32],
-            ['score', 'integer', 'min' => 0, 'max' => 100],
-            ['duration_seconds', 'integer', 'min' => 0],
+            ['score', 'integer', 'min' => self::MIN_SCORE, 'max' => self::MAX_SCORE],
+            ['duration_seconds', 'integer', 'min' => 0, 'max' => self::MAX_DURATION_SECONDS],
             ['user_id', 'exist', 'targetClass' => User::class, 'targetAttribute' => ['user_id' => 'id']],
             ['course_id', 'exist', 'targetClass' => Course::class, 'targetAttribute' => ['course_id' => 'id']],
             ['activity_id', 'exist', 'targetClass' => SkillActivity::class, 'targetAttribute' => ['activity_id' => 'id']],

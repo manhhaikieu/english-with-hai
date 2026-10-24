@@ -165,7 +165,11 @@ class SkillPracticeService
 
         $topicOptions  = $this->buildTopicOptions($activities);
         $selectedTopic = trim((string)$topic);
-        if (in_array($skill, [SkillActivity::SKILL_READING, SkillActivity::SKILL_LISTENING], true)
+        if (in_array($skill, [
+                SkillActivity::SKILL_READING,
+                SkillActivity::SKILL_LISTENING,
+                SkillActivity::SKILL_WRITING,
+            ], true)
             && $selectedTopic !== ''
         ) {
             $activities = array_values(array_filter(
@@ -215,6 +219,12 @@ class SkillPracticeService
             );
         } elseif ($skill === SkillActivity::SKILL_LISTENING) {
             $latestAttempt = (new ListeningPracticeService())->getLatestAttemptResult(
+                $userId,
+                $courseId,
+                (int)$activity->id
+            );
+        } elseif ($skill === SkillActivity::SKILL_WRITING) {
+            $latestAttempt = (new WritingSkillPracticeService())->getLatestAttemptResult(
                 $userId,
                 $courseId,
                 (int)$activity->id
@@ -474,7 +484,10 @@ class SkillPracticeService
             'sourceText'   => $activity->skill === SkillActivity::SKILL_WRITING
                 ? (string)($content['source_text'] ?? '')
                 : '',
-            'prompt'       => $activity->skill === SkillActivity::SKILL_SPEAKING
+            'prompt'       => in_array($activity->skill, [
+                    SkillActivity::SKILL_WRITING,
+                    SkillActivity::SKILL_SPEAKING,
+                ], true)
                 ? (string)($content['prompt'] ?? '')
                 : '',
             'focusWords'   => array_values(array_filter(
@@ -483,6 +496,14 @@ class SkillPracticeService
             )),
             'questions'    => $questions,
             'questionCount' => count($questions),
+            'wordLimitMin'  => isset($content['word_limit_min'])
+                ? max(1, (int)$content['word_limit_min'])
+                : null,
+            'wordLimitMax'  => isset($content['word_limit_max'])
+                ? max(1, (int)$content['word_limit_max'])
+                : ($activity->activity_type === SkillActivity::TYPE_WRITING_SENTENCE
+                    ? SkillActivity::WRITING_SENTENCE_WORD_LIMIT_MAX
+                    : null),
             'targetSeconds' => isset($content['target_seconds'])
                 ? max(0, (int)$content['target_seconds'])
                 : null,

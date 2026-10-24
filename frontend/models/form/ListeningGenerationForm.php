@@ -32,7 +32,10 @@ class ListeningGenerationForm extends Model
             ['course_id', 'integer', 'min' => 1],
             ['level', 'in', 'range' => SkillActivity::getLevels()],
             ['topic', 'trim'],
-            ['topic', 'string', 'min' => 2, 'max' => 100],
+            ['topic', 'string',
+                'min' => SkillActivity::TOPIC_MIN_LENGTH,
+                'max' => SkillActivity::TOPIC_MAX_LENGTH,
+            ],
         ];
     }
 

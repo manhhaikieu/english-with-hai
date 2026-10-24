@@ -37,6 +37,25 @@ class SkillActivity extends ActiveRecord
     public const STATUS_ACTIVE   = 'active';
     public const STATUS_ARCHIVED = 'archived';
 
+    public const TYPE_WRITING_SENTENCE  = 'sentence_translation';
+    public const TYPE_WRITING_PARAGRAPH = 'paragraph';
+
+    public const TOPIC_MIN_LENGTH = 2;
+    public const TOPIC_MAX_LENGTH = 100;
+
+    public const WRITING_HINT_MIN_LEVEL           = 1;
+    public const WRITING_HINT_MAX_LEVEL           = 3;
+    public const WRITING_RESPONSE_MAX_LENGTH      = 5000;
+    public const WRITING_SENTENCE_WORD_LIMIT_MAX  = 40;
+    public const WRITING_PARAGRAPH_DEFAULT_LIMITS = [50, 80];
+    public const WRITING_PARAGRAPH_LIMITS = [
+        'A1' => [25, 60],
+        'A2' => [50, 80],
+        'B1' => [80, 120],
+        'B2' => [110, 160],
+        'C1' => [140, 200],
+    ];
+
     /**
      * {@inheritdoc}
      */
@@ -69,7 +88,7 @@ class SkillActivity extends ActiveRecord
             ['source', 'string', 'max' => 32],
             ['status', 'in', 'range' => [self::STATUS_DRAFT, self::STATUS_ACTIVE, self::STATUS_ARCHIVED]],
             ['activity_type', 'string', 'max' => 32],
-            ['topic', 'string', 'max' => 100],
+            ['topic', 'string', 'max' => self::TOPIC_MAX_LENGTH],
             ['content_hash', 'string', 'length' => 64],
             ['content_hash', 'unique'],
             ['course_id', 'exist', 'skipOnEmpty' => true, 'targetClass' => Course::class, 'targetAttribute' => ['course_id' => 'id']],
@@ -95,6 +114,27 @@ class SkillActivity extends ActiveRecord
     public static function getLevels()
     {
         return ['A1', 'A2', 'B1', 'B2', 'C1'];
+    }
+
+    /**
+     * @return string[]
+     */
+    public static function getWritingActivityTypes()
+    {
+        return [
+            self::TYPE_WRITING_SENTENCE,
+            self::TYPE_WRITING_PARAGRAPH,
+        ];
+    }
+
+    /**
+     * @param string $level
+     * @return int[]
+     */
+    public static function getWritingParagraphLimits($level)
+    {
+        return self::WRITING_PARAGRAPH_LIMITS[$level]
+            ?? self::WRITING_PARAGRAPH_DEFAULT_LIMITS;
     }
 
     /**

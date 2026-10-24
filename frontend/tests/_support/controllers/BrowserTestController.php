@@ -76,6 +76,62 @@ class BrowserTestController extends Controller
     }
 
     /**
+     * Creates deterministic Writing state and opens sentence or paragraph mode.
+     *
+     * @param string $mode
+     * @return \yii\web\Response
+     */
+    public function actionWriting($mode = 'paragraph')
+    {
+        $activityType = $mode === 'sentence'
+            ? SkillActivity::TYPE_WRITING_SENTENCE
+            : SkillActivity::TYPE_WRITING_PARAGRAPH;
+        $activity = SkillActivity::find()
+            ->where([
+                'skill' => SkillActivity::SKILL_WRITING,
+                'activity_type' => $activityType,
+                'level' => 'A1',
+                'status' => SkillActivity::STATUS_ACTIVE,
+            ])
+            ->orderBy(['id' => SORT_ASC])
+            ->one();
+        if ($activity === null) {
+            throw new NotFoundHttpException('The Writing E2E fixture requires the Day 1 and Day 4 seed activities.');
+        }
+
+        $course = $activity->course_id === null
+            ? Course::find()->orderBy(['id' => SORT_ASC])->one()
+            : Course::findOne((int)$activity->course_id);
+        if ($course === null) {
+            throw new NotFoundHttpException('The Writing E2E fixture requires one course.');
+        }
+
+        $user = $this->getOrCreateUser();
+        $enrollment = UserCourse::findOne([
+            'user_id' => (int)$user->id,
+            'course_id' => (int)$course->id,
+        ]);
+        if ($enrollment === null) {
+            $enrollment = new UserCourse([
+                'user_id' => (int)$user->id,
+                'course_id' => (int)$course->id,
+            ]);
+            if (!$enrollment->save()) {
+                throw new RuntimeException('Unable to create the Writing E2E enrollment.');
+            }
+        }
+
+        Yii::$app->user->login($user);
+        return $this->redirect([
+            '/practice/skill',
+            'course_id' => (int)$course->id,
+            'skill' => SkillActivity::SKILL_WRITING,
+            'level' => 'A1',
+            'activity_id' => (int)$activity->id,
+        ]);
+    }
+
+    /**
      * Deletes the dedicated E2E user and its cascaded learning records.
      *
      * @return string

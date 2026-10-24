@@ -54,8 +54,373 @@
   --mochi-error-container: 255 218 214;
   --mochi-tertiary-fixed-dim: 0 219 232;
   --mochi-outline: 126 119 95;
+  --writing-accent: 245 158 11;
+  --writing-accent-strong: 146 64 14;
+  --writing-accent-soft: 254 243 199;
+  --writing-accent-surface: 255 251 235;
+  --writing-warm-surface: 255 253 247;
+  --writing-danger: 185 28 28;
+  --writing-success: 4 120 87;
+  --writing-warning: 180 83 9;
 }
 
+/* Unified Writing skill */
+.writing-skill-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.writing-skill-main,
+.writing-skill-sidebar {
+  min-width: 0;
+}
+
+.writing-skill-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.writing-prompt-panel,
+.writing-skill-form {
+  padding: 22px;
+  border: 1px solid rgb(var(--mochi-border-soft));
+  border-radius: 20px;
+  background: rgb(var(--mochi-surface-container-lowest));
+}
+
+.writing-prompt-panel {
+  background: linear-gradient(145deg, rgb(var(--writing-warm-surface)) 0%, rgb(var(--writing-accent-surface)) 100%);
+}
+
+.writing-mode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border-radius: 9999px;
+  color: rgb(var(--writing-accent-strong));
+  background: rgb(var(--writing-accent-soft));
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.writing-mode-badge .material-symbols-outlined {
+  font-size: 17px;
+}
+
+.writing-prompt-copy {
+  margin: 18px 0 0;
+  color: rgb(var(--mochi-on-surface));
+  font-family: "Quicksand", sans-serif;
+  font-size: clamp(19px, 2vw, 25px);
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.writing-focus-words,
+.writing-word-target {
+  margin-top: 18px;
+}
+
+.writing-focus-words .reading-word-list span {
+  padding: 7px 10px;
+  border-radius: 9999px;
+  color: rgb(var(--writing-accent-strong));
+  background: rgb(var(--mochi-primary-fixed));
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.writing-word-target {
+  color: rgb(var(--mochi-text-muted));
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.writing-answer-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.writing-answer-heading h3 {
+  margin: 4px 0 0;
+  color: rgb(var(--mochi-on-surface));
+  font-size: 20px;
+  font-weight: 800;
+}
+
+#writing-word-count {
+  color: rgb(var(--mochi-text-muted));
+  font-size: 12px;
+  font-weight: 800;
+}
+
+#writing-word-count.is-over-limit {
+  color: rgb(var(--writing-danger));
+}
+
+.writing-answer-field {
+  margin: 16px 0 0;
+}
+
+.writing-answer-field textarea {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid rgb(var(--mochi-border-soft));
+  border-radius: 16px;
+  color: rgb(var(--mochi-on-surface));
+  background: rgb(var(--mochi-surface-container-lowest));
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.writing-answer-field.is-sentence textarea {
+  min-height: 150px;
+}
+
+.writing-answer-field.is-paragraph textarea {
+  min-height: 220px;
+}
+
+.writing-answer-field textarea:focus {
+  border-color: rgb(var(--writing-accent));
+  box-shadow: 0 0 0 4px rgb(var(--writing-accent)/0.12);
+}
+
+.writing-answer-field .invalid-feedback {
+  font-size: 12px;
+}
+
+.writing-hint-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.writing-hint-label {
+  margin-right: 4px;
+  color: rgb(var(--mochi-text-muted));
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.writing-hint-button {
+  padding: 8px 11px;
+  border: 1px solid rgb(var(--mochi-secondary-fixed));
+  border-radius: 11px;
+  color: rgb(var(--writing-accent-strong));
+  background: rgb(var(--writing-accent-surface));
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.writing-hint-button:hover,
+.writing-hint-button.is-loading {
+  border-color: rgb(var(--writing-accent));
+  background: rgb(var(--writing-accent-soft));
+}
+
+.writing-hint-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.writing-hint-panel {
+  margin-top: 13px;
+}
+
+.writing-hint-item {
+  padding: 14px 16px;
+  border-left: 4px solid rgb(var(--writing-accent));
+  border-radius: 12px;
+  color: rgb(var(--mochi-on-surface-variant));
+  background: rgb(var(--writing-accent-surface));
+  line-height: 1.55;
+}
+
+.writing-hint-item strong {
+  display: block;
+  margin-bottom: 4px;
+  color: rgb(var(--writing-accent-strong));
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.writing-submit-row {
+  padding-top: 4px;
+}
+
+.writing-result {
+  margin-top: 0;
+}
+
+.writing-result-header {
+  flex-wrap: wrap;
+}
+
+.writing-evaluation-source {
+  margin-left: auto;
+  padding: 7px 10px;
+  border-radius: 9999px;
+  color: rgb(var(--mochi-text-muted));
+  background: rgb(var(--mochi-surface-container-low));
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.writing-submitted-answer {
+  margin: 18px 22px 0;
+  padding: 16px;
+  border: 1px solid rgb(var(--mochi-border-soft));
+  border-radius: 14px;
+  background: rgb(var(--mochi-surface));
+}
+
+.writing-submitted-answer p {
+  margin: 7px 0 0;
+  color: rgb(var(--mochi-text-main));
+  line-height: 1.6;
+}
+
+.writing-rubric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  padding: 18px 22px;
+}
+
+.writing-rubric-grid > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: rgb(var(--mochi-surface));
+}
+
+.writing-rubric-grid span {
+  color: rgb(var(--mochi-text-muted));
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.writing-rubric-grid strong {
+  color: rgb(var(--mochi-on-surface));
+}
+
+.writing-feedback-section {
+  padding: 0 22px 18px;
+}
+
+.writing-feedback-section h4 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.writing-feedback-section article {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgb(var(--mochi-surface));
+}
+
+.writing-feedback-section article + article {
+  margin-top: 8px;
+}
+
+.writing-feedback-section article > span {
+  color: rgb(var(--mochi-text-muted));
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.writing-feedback-section article p {
+  margin: 4px 0 0;
+  color: rgb(var(--mochi-on-surface-variant));
+  line-height: 1.5;
+}
+
+.writing-feedback-section article small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+  color: rgb(var(--writing-accent-strong));
+}
+
+.writing-feedback-section article small .material-symbols-outlined {
+  font-size: 15px;
+}
+
+.writing-feedback-section.is-strength h4 {
+  color: rgb(var(--writing-success));
+}
+
+.writing-feedback-section.is-improvement h4 {
+  color: rgb(var(--writing-warning));
+}
+
+.writing-revise-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 22px 22px;
+  padding: 10px 14px;
+  border: 1px solid rgb(var(--mochi-border-soft));
+  border-radius: 12px;
+  color: rgb(var(--mochi-on-surface-variant));
+  background: rgb(var(--mochi-surface-container-lowest));
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.writing-generate-form select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid rgb(var(--mochi-border-soft));
+  border-radius: 12px;
+  background: rgb(var(--mochi-surface-container-lowest));
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media (min-width: 1100px) {
+  .writing-skill-layout {
+    grid-template-columns: minmax(0, 1fr) 310px;
+  }
+  .writing-rubric-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .writing-prompt-panel,
+  .writing-skill-form {
+    padding: 17px;
+  }
+  .writing-answer-heading,
+  .writing-submit-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .writing-submit-row .reading-submit-button {
+    width: 100%;
+  }
+}
 .listening-practice-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

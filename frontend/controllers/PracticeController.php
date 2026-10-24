@@ -2,6 +2,7 @@
 
 namespace frontend\controllers;
 
+use common\models\SkillActivity;
 use DomainException;
 use frontend\models\form\ListeningAttemptForm;
 use frontend\models\form\ListeningGenerationForm;
@@ -9,10 +10,14 @@ use frontend\models\form\ReadingAttemptForm;
 use frontend\models\form\ReadingGenerationForm;
 use frontend\models\form\SkillLevelPreferenceForm;
 use frontend\models\form\SkillProgressForm;
+use frontend\models\form\WritingAttemptForm;
+use frontend\models\form\WritingGenerationForm;
+use frontend\models\form\WritingHintForm;
 use frontend\services\ListeningAudioService;
 use frontend\services\ListeningPracticeService;
 use frontend\services\ReadingPracticeService;
 use frontend\services\SkillPracticeService;
+use frontend\services\WritingSkillPracticeService;
 use Throwable;
 use Yii;
 use yii\filters\AccessControl;
@@ -48,6 +53,9 @@ class PracticeController extends Controller
                             'audio',
                             'ajax-evaluate-listening',
                             'generate-listening',
+                            'ajax-evaluate-writing',
+                            'ajax-writing-hint',
+                            'generate-writing',
                         ],
                         'allow'   => true,
                         'roles'   => ['@'],
@@ -65,6 +73,9 @@ class PracticeController extends Controller
                     'audio'                   => ['GET'],
                     'ajax-evaluate-listening' => ['POST'],
                     'generate-listening'      => ['POST'],
+                    'ajax-evaluate-writing'   => ['POST'],
+                    'ajax-writing-hint'       => ['POST'],
+                    'generate-writing'        => ['POST'],
                 ],
             ],
         ];
@@ -165,7 +176,7 @@ class PracticeController extends Controller
             ? null
             : $this->validateId($activity_id, Yii::t('app', 'Invalid practice activity.'));
         $topic      = trim((string)$topic);
-        if (mb_strlen($topic, 'UTF-8') > 100) {
+        if (mb_strlen($topic, 'UTF-8') > SkillActivity::TOPIC_MAX_LENGTH) {
             throw new BadRequestHttpException(Yii::t('app', 'Invalid practice topic.'));
         }
 
@@ -182,7 +193,7 @@ class PracticeController extends Controller
             throw new BadRequestHttpException($exception->getMessage());
         }
 
-        if ((string)$skill === 'reading') {
+        if ((string)$skill === SkillActivity::SKILL_READING) {
             $data['readingAttemptModel']    = new ReadingAttemptForm([
                 'course_id'   => $courseId,
                 'activity_id' => $data['activity'] === null ? null : (int)$data['activity']->id,
@@ -191,13 +202,22 @@ class PracticeController extends Controller
                 'course_id' => $courseId,
                 'level'     => strtoupper((string)$level),
             ]);
-        } elseif ((string)$skill === 'listening') {
+        } elseif ((string)$skill === SkillActivity::SKILL_LISTENING) {
             $data['listeningAttemptModel']    = new ListeningAttemptForm([
                 'course_id'     => $courseId,
                 'activity_id'   => $data['activity'] === null ? null : (int)$data['activity']->id,
                 'playback_rate' => 1.0,
             ]);
             $data['listeningGenerationModel'] = new ListeningGenerationForm([
+                'course_id' => $courseId,
+                'level'     => strtoupper((string)$level),
+            ]);
+        } elseif ((string)$skill === SkillActivity::SKILL_WRITING) {
+            $data['writingAttemptModel'] = new WritingAttemptForm([
+                'course_id'   => $courseId,
+                'activity_id' => $data['activity'] === null ? null : (int)$data['activity']->id,
+            ]);
+            $data['writingGenerationModel'] = new WritingGenerationForm([
                 'course_id' => $courseId,
                 'level'     => strtoupper((string)$level),
             ]);
@@ -331,7 +351,7 @@ class PracticeController extends Controller
             return $this->redirect([
                 '/practice/skill',
                 'course_id' => (int)$model->course_id,
-                'skill'     => 'reading',
+                'skill'     => SkillActivity::SKILL_READING,
                 'level'     => (string)$model->level,
             ]);
         }
@@ -340,7 +360,7 @@ class PracticeController extends Controller
         return $this->redirect([
             '/practice/skill',
             'course_id'   => (int)$model->course_id,
-            'skill'       => 'reading',
+            'skill'       => SkillActivity::SKILL_READING,
             'level'       => (string)$model->level,
             'activity_id' => (int)$activity->id,
         ]);
@@ -530,7 +550,7 @@ class PracticeController extends Controller
             return $this->redirect([
                 '/practice/skill',
                 'course_id' => (int)$model->course_id,
-                'skill'     => 'listening',
+                'skill'     => SkillActivity::SKILL_LISTENING,
                 'level'     => (string)$model->level,
             ]);
         }
@@ -539,8 +559,132 @@ class PracticeController extends Controller
         return $this->redirect([
             '/practice/skill',
             'course_id'   => (int)$model->course_id,
-            'skill'       => 'listening',
+            'skill'       => SkillActivity::SKILL_LISTENING,
             'level'       => (string)$model->level,
+            'activity_id' => (int)$activity->id,
+        ]);
+    }
+
+    /**
+     * Scores and stores one unified Writing submission.
+     *
+     * @return array
+     */
+    public function actionAjaxEvaluateWriting()
+    {
+        Yii::$app->response->format = Response::FORMAT_JSON;
+        $model = new WritingAttemptForm();
+        $model->load(Yii::$app->request->post());
+        if (!$model->validate()) {
+            Yii::$app->response->statusCode = 422;
+            return ['result' => false, 'message' => $model->getFirstErrorMessage()];
+        }
+
+        try {
+            $evaluation = (new WritingSkillPracticeService())->evaluate(
+                (int)Yii::$app->user->id,
+                (int)$model->course_id,
+                (int)$model->activity_id,
+                (string)$model->answer,
+                (int)$model->duration_seconds
+            );
+        } catch (DomainException $exception) {
+            Yii::$app->response->statusCode = 422;
+            return ['result' => false, 'message' => $exception->getMessage()];
+        } catch (Throwable $exception) {
+            Yii::error($exception, __METHOD__);
+            Yii::$app->response->statusCode = 500;
+            return [
+                'result' => false,
+                'message' => Yii::t('app', 'Unable to evaluate the writing activity. Please try again.'),
+            ];
+        }
+
+        return [
+            'result' => true,
+            'evaluation' => $evaluation,
+            'view' => $this->renderPartial('_writing_result', [
+                'result' => $evaluation,
+            ]),
+        ];
+    }
+
+    /**
+     * Returns one progressive hint without exposing the complete reference answer.
+     *
+     * @return array
+     */
+    public function actionAjaxWritingHint()
+    {
+        Yii::$app->response->format = Response::FORMAT_JSON;
+        $model = new WritingHintForm();
+        $model->load(Yii::$app->request->post());
+        if (!$model->validate()) {
+            Yii::$app->response->statusCode = 422;
+            return ['result' => false, 'message' => $model->getFirstErrorMessage()];
+        }
+
+        try {
+            $hint = (new WritingSkillPracticeService())->getHint(
+                (int)Yii::$app->user->id,
+                (int)$model->course_id,
+                (int)$model->activity_id,
+                (int)$model->hint_level,
+                (string)$model->draft
+            );
+        } catch (DomainException $exception) {
+            Yii::$app->response->statusCode = 422;
+            return ['result' => false, 'message' => $exception->getMessage()];
+        } catch (Throwable $exception) {
+            Yii::error($exception, __METHOD__);
+            Yii::$app->response->statusCode = 500;
+            return ['result' => false, 'message' => Yii::t('app', 'Unable to load a writing hint right now.')];
+        }
+
+        return ['result' => true, 'hint' => $hint];
+    }
+
+    /**
+     * Generates a sentence or paragraph Writing activity.
+     *
+     * @return Response
+     * @throws BadRequestHttpException
+     */
+    public function actionGenerateWriting()
+    {
+        $model = new WritingGenerationForm();
+        $model->load(Yii::$app->request->post());
+        if (!$model->validate()) {
+            throw new BadRequestHttpException($model->getFirstErrorMessage());
+        }
+
+        try {
+            $activity = (new WritingSkillPracticeService())->generateActivity(
+                (int)Yii::$app->user->id,
+                (int)$model->course_id,
+                (string)$model->level,
+                (string)$model->topic,
+                (string)$model->activity_type
+            );
+        } catch (DomainException $exception) {
+            throw new BadRequestHttpException($exception->getMessage());
+        } catch (Throwable $exception) {
+            Yii::error($exception, __METHOD__);
+            Yii::$app->session->setFlash('error', Yii::t('app', 'Unable to generate a writing activity right now. Please try again.'));
+            return $this->redirect([
+                '/practice/skill',
+                'course_id' => (int)$model->course_id,
+                'skill' => SkillActivity::SKILL_WRITING,
+                'level' => (string)$model->level,
+            ]);
+        }
+
+        Yii::$app->session->setFlash('success', Yii::t('app', 'A new writing activity is ready.'));
+        return $this->redirect([
+            '/practice/skill',
+            'course_id' => (int)$model->course_id,
+            'skill' => SkillActivity::SKILL_WRITING,
+            'level' => (string)$model->level,
             'activity_id' => (int)$activity->id,
         ]);
     }

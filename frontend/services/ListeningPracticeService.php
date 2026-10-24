@@ -107,7 +107,7 @@ class ListeningPracticeService
                 'score'            => (int)$evaluation['score'],
                 'feedback_json'    => $this->encodeJson($evaluation),
                 'ai_metadata_json' => $this->encodeJson($metadata),
-                'duration_seconds' => max(0, min(86400, (int)$durationSeconds)),
+                'duration_seconds' => max(0, min(SkillAttempt::MAX_DURATION_SECONDS, (int)$durationSeconds)),
                 'completed_at'     => time(),
             ]);
             if (!$attempt->save()) {

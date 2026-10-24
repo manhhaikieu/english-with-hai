@@ -23,14 +23,28 @@ class SkillActivityGenerationService
      * @return SkillActivity
      * @throws AiApiException
      */
-    public function generate(Course $course, $skill, $level, $topic = null, array $constraints = [])
+    public function generate(
+        Course $course,
+        $skill,
+        $level,
+        $topic = null,
+        array $constraints = [],
+        $requestedActivityType = null
+    )
     {
-        $activityType = $this->getActivityType($skill);
+        $activityType = $requestedActivityType === null
+            ? $this->getActivityType($skill)
+            : (string)$requestedActivityType;
+        if ($skill !== SkillActivity::SKILL_WRITING
+            || !in_array($activityType, SkillActivity::getWritingActivityTypes(), true)
+        ) {
+            $activityType = $this->getActivityType($skill);
+        }
         $topic        = trim((string)$topic);
         if ($topic === '') {
             $topic = (string)$course->getLocalizedTitle();
         }
-        $topic = mb_substr($topic, 0, 100, 'UTF-8');
+        $topic = mb_substr($topic, 0, SkillActivity::TOPIC_MAX_LENGTH, 'UTF-8');
 
         $defaultConstraints = [
             'question_count' => $this->getQuestionCount($skill, $level),
@@ -83,7 +97,12 @@ class SkillActivityGenerationService
             'skill'         => $skill,
             'activity_type' => $activityType,
             'level'         => $level,
-            'topic'         => mb_substr((string)($data['topic'] ?? $topic), 0, 100, 'UTF-8'),
+            'topic'         => mb_substr(
+                (string)($data['topic'] ?? $topic),
+                0,
+                SkillActivity::TOPIC_MAX_LENGTH,
+                'UTF-8'
+            ),
             'content_json'  => $contentJson,
             'source'        => SkillActivity::SOURCE_AI,
             'status'        => SkillActivity::STATUS_ACTIVE,
@@ -106,7 +125,7 @@ class SkillActivityGenerationService
         $types = [
             SkillActivity::SKILL_READING   => 'multiple_choice',
             SkillActivity::SKILL_LISTENING => 'listen_and_choose',
-            SkillActivity::SKILL_WRITING   => 'sentence_translation',
+            SkillActivity::SKILL_WRITING   => SkillActivity::TYPE_WRITING_SENTENCE,
             SkillActivity::SKILL_SPEAKING  => 'short_answer',
         ];
 

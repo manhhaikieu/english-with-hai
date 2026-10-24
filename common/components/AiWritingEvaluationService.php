@@ -2,7 +2,11 @@
 
 namespace common\components;
 
+use common\models\SkillActivity;
+use common\models\SkillAttempt;
+use common\models\WritingAttempt;
 use RuntimeException;
+use Yii;
 use yii\httpclient\Client;
 
 /**
@@ -33,8 +37,9 @@ class AiWritingEvaluationService
         $sourceText,
         $referenceAnswer,
         $learnerAnswer,
-        $focusWord = null,
-        $level = null
+        $focusWord     = null,
+        $level         = null,
+        array $context = []
     ) {
         $requestId = $this->generateRequestId();
         $response  = (new Client())->createRequest()
@@ -52,7 +57,11 @@ class AiWritingEvaluationService
                 'learner_answer'   => $learnerAnswer,
                 'focus_word'       => $focusWord ?: null,
                 'level'            => $level ?: null,
-                'locale'           => 'vi-VN',
+                'locale'           => $this->getSupportedLocale(),
+                'activity_type'    => (string)($context['activity_type'] ?? SkillActivity::TYPE_WRITING_SENTENCE),
+                'prompt'           => (string)($context['prompt'] ?? ''),
+                'word_limit_min'   => isset($context['word_limit_min']) ? (int)$context['word_limit_min'] : null,
+                'word_limit_max'   => isset($context['word_limit_max']) ? (int)$context['word_limit_max'] : null,
             ])
             ->setOptions([
                 'timeout'        => (int)($this->config['timeout'] ?? 15),
@@ -86,7 +95,10 @@ class AiWritingEvaluationService
         }
 
         $score = filter_var($data['score'], FILTER_VALIDATE_INT, [
-            'options' => ['min_range' => 0, 'max_range' => 100],
+            'options' => [
+                'min_range' => SkillAttempt::MIN_SCORE,
+                'max_range' => SkillAttempt::MAX_SCORE,
+            ],
         ]);
         if ($score === false) {
             throw new RuntimeException('AI writing service returned an invalid score.');
@@ -94,18 +106,70 @@ class AiWritingEvaluationService
 
         $metadata = is_array($data['metadata'] ?? null) ? $data['metadata'] : [];
 
+        $strengthDetails    = $this->extractDetails($data['strengths'], false);
+        $improvementDetails = $this->extractDetails($data['improvements'], true);
+
         return [
-            'score'            => (int)$score,
-            'strengths'        => $this->extractMessages($data['strengths']),
-            'improvements'     => $this->extractMessages($data['improvements']),
-            'subscores'        => $data['subscores'],
-            'evaluationSource' => 'ai',
-            'provider'         => (string)($metadata['provider'] ?? ''),
-            'model'            => (string)($metadata['model'] ?? ''),
-            'promptVersion'    => (string)($metadata['prompt_version'] ?? ''),
-            'latencyMs'        => isset($metadata['latency_ms']) ? (int)$metadata['latency_ms'] : null,
-            'requestId'        => $requestId,
+            'score'              => (int)$score,
+            'strengths'          => array_column($strengthDetails, 'message'),
+            'improvements'       => array_column($improvementDetails, 'message'),
+            'strengthDetails'    => $strengthDetails,
+            'improvementDetails' => $improvementDetails,
+            'errors'             => $improvementDetails,
+            'subscores'          => $data['subscores'],
+            'evaluationSource'   => WritingAttempt::SOURCE_AI,
+            'provider'           => (string)($metadata['provider'] ?? ''),
+            'model'              => (string)($metadata['model'] ?? ''),
+            'promptVersion'      => (string)($metadata['prompt_version'] ?? ''),
+            'latencyMs'          => isset($metadata['latency_ms']) ? (int)$metadata['latency_ms'] : null,
+            'requestId'          => $requestId,
         ];
+    }
+
+    /**
+     * @param array $items
+     * @param       $withCode
+     * @return array
+     */
+    private function extractDetails(array $items, $withCode)
+    {
+        $details = [];
+        foreach ($items as $item) {
+            if (!is_array($item)) {
+                continue;
+            }
+            $message = trim((string)($item['message'] ?? ''));
+            if ($message === '') {
+                continue;
+            }
+            $category = trim((string)($item['category'] ?? WritingEvaluationService::CATEGORY_GRAMMAR))
+                ?: WritingEvaluationService::CATEGORY_GRAMMAR;
+            $details[] = [
+                'category'    => $category,
+                'code'        => $withCode
+                    ? (trim((string)($item['code'] ?? '')) ?: $category . '.general')
+                    : '',
+                'message'     => $message,
+                'span'        => trim((string)($item['span'] ?? '')),
+                'replacement' => trim((string)($item['replacement'] ?? '')),
+            ];
+        }
+
+        return array_slice(
+            $details,
+            0,
+            $withCode
+                ? WritingEvaluationService::MAX_IMPROVEMENTS
+                : WritingEvaluationService::MAX_STRENGTHS
+        );
+    }
+
+    /**
+     * @return string
+     */
+    private function getSupportedLocale()
+    {
+        return Yii::$app->language === 'en-US' ? 'en-US' : 'vi-VN';
     }
 
     /**
@@ -122,7 +186,11 @@ class AiWritingEvaluationService
             }
         }
 
-        return array_slice(array_values(array_unique($messages)), 0, 4);
+        return array_slice(
+            array_values(array_unique($messages)),
+            0,
+            WritingEvaluationService::MAX_IMPROVEMENTS
+        );
     }
 
     /**

@@ -2,6 +2,7 @@
 
 namespace frontend\models\form;
 
+use common\models\SkillAttempt;
 use Yii;
 use yii\base\Model;
 
@@ -36,7 +37,7 @@ class ListeningAttemptForm extends Model
             [['course_id', 'activity_id'], 'integer', 'min' => 1],
             ['play_count', 'integer', 'min' => 1, 'max' => 100],
             ['playback_rate', 'number', 'min' => 0.5, 'max' => 1.5],
-            ['duration_seconds', 'integer', 'min' => 0, 'max' => 86400],
+            ['duration_seconds', 'integer', 'min' => 0, 'max' => SkillAttempt::MAX_DURATION_SECONDS],
             ['dictation', 'trim'],
             ['dictation', 'string', 'min' => 1, 'max' => 3000],
             ['answers', 'validateAnswers'],

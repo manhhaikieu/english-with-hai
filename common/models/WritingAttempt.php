@@ -34,6 +34,13 @@ class WritingAttempt extends ActiveRecord
     public const STATUS_RETRY   = 'retry';
 
     public const COMPLETION_SCORE = 75;
+    public const PERFECT_SCORE    = 95;
+    public const SCORE_CLASS_STRONG_MIN = 80;
+    public const SCORE_CLASS_MEDIUM_MIN = 50;
+    public const SHORT_PARAGRAPH_SCORE_CAP = self::COMPLETION_SCORE - 1;
+
+    public const SOURCE_AI             = 'ai';
+    public const SOURCE_LOCAL_FALLBACK = 'local-fallback';
 
     /**
      * @return string
@@ -62,10 +69,10 @@ class WritingAttempt extends ActiveRecord
             ], 'required'],
             [['user_id', 'course_id', 'word_id', 'score', 'latency_ms', 'submitted_at'], 'integer'],
             [['answer', 'strengths', 'improvements', 'subscores'], 'string'],
-            ['answer', 'string', 'min' => 1, 'max' => 2000],
-            ['score', 'integer', 'min' => 0, 'max' => 100],
+            ['answer', 'string', 'min' => 1, 'max' => SkillActivity::WRITING_RESPONSE_MAX_LENGTH],
+            ['score', 'integer', 'min' => SkillAttempt::MIN_SCORE, 'max' => SkillAttempt::MAX_SCORE],
             ['status', 'in', 'range' => array_keys(self::getStatusLabels())],
-            ['evaluation_source', 'in', 'range' => ['ai', 'local-fallback']],
+            ['evaluation_source', 'in', 'range' => [self::SOURCE_AI, self::SOURCE_LOCAL_FALLBACK]],
             [['ai_provider', 'prompt_version'], 'string', 'max' => 50],
             ['ai_model', 'string', 'max' => 100],
             ['request_id', 'string', 'max' => 36],

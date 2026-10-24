@@ -2,6 +2,7 @@
 
 namespace frontend\models\form;
 
+use common\models\SkillAttempt;
 use Yii;
 use yii\base\Model;
 
@@ -31,7 +32,7 @@ class ReadingAttemptForm extends Model
         return [
             [['course_id', 'activity_id', 'answers'], 'required'],
             [['course_id', 'activity_id'], 'integer', 'min' => 1],
-            ['duration_seconds', 'integer', 'min' => 0, 'max' => 86400],
+            ['duration_seconds', 'integer', 'min' => 0, 'max' => SkillAttempt::MAX_DURATION_SECONDS],
             ['answers', 'validateAnswers'],
         ];
     }
