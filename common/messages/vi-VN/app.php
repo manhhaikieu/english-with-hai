@@ -669,6 +669,7 @@ return [
     'Apply filters' => 'Áp dụng bộ lọc',
     'Clear filters' => 'Xóa bộ lọc',
     'Exercises' => 'Bài tập',
+    'Actions' => 'Thao tác',
     'Proficiency level' => 'Trình độ',
     'Date' => 'Ngày làm',
     'Score' => 'Điểm',

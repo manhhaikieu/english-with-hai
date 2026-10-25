@@ -23,8 +23,7 @@ $tableHeader = Html::tag('div',
     . Html::tag('span', Html::encode(Yii::t('app', 'Date')))
     . Html::tag('span', Html::encode(Yii::t('app', 'Score')))
     . Html::tag('span', Html::encode(Yii::t('app', 'Status')))
-    . Html::tag('span', '')
-    . Html::tag('span', ''),
+    . Html::tag('span', Html::encode(Yii::t('app', 'Actions')), ['class' => 'history-actions-heading']),
     ['class' => 'history-table-head', 'aria-hidden' => 'true']
 );
 ?>
@@ -86,6 +85,9 @@ $tableHeader = Html::tag('div',
                 'prevPageLabel' => '‹',
                 'nextPageLabel' => '›',
                 'maxButtonCount' => 5,
+                'hideOnSinglePage' => false,
+                'linkOptions' => ['class' => 'page-link'],
+                'disabledListItemSubTagOptions' => ['class' => 'page-link'],
                 'options' => ['class' => 'pagination history-pagination'],
             ],
             'viewParams' => ['course' => $course],

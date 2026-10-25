@@ -19,6 +19,7 @@ use yii\data\ActiveDataProvider;
 class LearnerDashboardService
 {
     private const RECENT_ATTEMPT_LIMIT    = 5;
+    private const HISTORY_PAGE_SIZE       = 5;
     private const WEAK_SCORE_THRESHOLD    = 75;
     private const REVIEW_INTERVAL_SECONDS = 604800;
 
@@ -145,7 +146,7 @@ class LearnerDashboardService
             'levelOptions' => array_combine(SkillActivity::getLevels(), SkillActivity::getLevels()),
             'dataProvider' => new ActiveDataProvider([
                 'query'      => $query,
-                'pagination' => ['pageSize' => 12],
+                'pagination' => ['pageSize' => self::HISTORY_PAGE_SIZE],
             ]),
         ];
     }

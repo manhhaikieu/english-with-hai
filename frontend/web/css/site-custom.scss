@@ -235,7 +235,7 @@
 .home-eyebrow {
   margin: 0 0 7px;
   color: #9a6b12;
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 900;
   letter-spacing: .08em;
   line-height: 1.3;
@@ -269,7 +269,7 @@
 
 .home-dashboard-controls .learner-level-form label {
   color: #4f493c;
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 800;
   letter-spacing: 0;
   text-transform: none;
@@ -501,7 +501,8 @@
   display: block;
   margin-top: 4px;
   color: #8a8373;
-  font-size: 11px;
+  font-size: 13px;
+  line-height: 1.45;
 }
 
 .home-dashboard-shell > .learner-recommendation {
@@ -529,7 +530,7 @@
 
 .home-dashboard-shell > .learner-recommendation p {
   margin-top: 2px;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .home-dashboard-shell > .learner-recommendation .practice-primary-button {
@@ -575,7 +576,8 @@
   display: block;
   margin-top: 7px;
   color: #8b8474;
-  font-size: 11px;
+  font-size: 13px;
+  line-height: 1.45;
 }
 
 .home-insight-panel .learner-summary-grid {
@@ -603,7 +605,7 @@
   min-height: 28px;
   margin-top: 7px;
   color: #817968;
-  font-size: 10px;
+  font-size: 13.3333px;
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.3;
@@ -659,7 +661,7 @@
 .home-insight-panel .learner-profile-label span {
   overflow: hidden;
   color: #87806f;
-  font-size: 10px;
+  font-size: 13.3333px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -695,13 +697,13 @@
 
 .home-insight-panel .learner-profile-score span {
   color: #8a8373;
-  font-size: 10px;
+  font-size: 13.3333px;
 }
 
 .home-insight-panel .learner-profile-score .learner-trend {
   display: block;
   margin: 2px 0 0;
-  font-size: 10px;
+  font-size: 13.3333px;
   font-style: normal;
 }
 
@@ -712,7 +714,7 @@
   padding: 0 6px;
   color: #473600 !important;
   background: #ffc800;
-  font-size: 10px;
+  font-size: 13.3333px;
 }
 
 .home-review-panel .learner-review-list {
@@ -768,7 +770,7 @@
 .home-review-panel .learner-review-item p {
   margin: 3px 0 0;
   color: #756e5e;
-  font-size: 11px;
+  font-size: 13.3333px;
   line-height: 1.4;
 }
 
@@ -778,7 +780,7 @@
   gap: 6px;
   margin-top: 10px;
   color: #918977;
-  font-size: 10px;
+  font-size: 13.3333px;
 }
 
 .home-review-panel .learner-review-item > small i {
@@ -805,7 +807,7 @@
   border-radius: 10px;
   color: #4f4839;
   background: #fff;
-  font-size: 10px;
+  font-size: 13.3333px;
 }
 
 .home-review-panel .learner-review-actions button {
@@ -852,7 +854,7 @@
   align-items: center;
   gap: 5px;
   color: #7d7666;
-  font-size: 10px;
+  font-size: 13.3333px;
 }
 
 .home-level-legend i,
@@ -896,7 +898,7 @@
 
 .home-course-name span {
   color: #898271;
-  font-size: 10px;
+  font-size: 13.3333px;
 }
 
 .home-course-progress-bar {
@@ -923,7 +925,7 @@
   border-radius: 999px;
   color: #8b6200;
   background: #fff0b9;
-  font-size: 10px;
+  font-size: 13.3333px;
   font-weight: 900;
   white-space: nowrap;
 }
@@ -5261,6 +5263,11 @@ button.course-primary-button {
   border-right: 0;
 }
 
+.history-table-head .history-actions-heading {
+  grid-column: span 2;
+  justify-content: center;
+}
+
 .history-item-wrap {
   display: contents;
 }
@@ -5439,6 +5446,7 @@ button.course-primary-button {
   min-height: 42px;
   align-items: center;
   justify-content: center;
+  margin-right: 18px;
   padding: 9px 13px;
   border: 1px solid #d9cba5;
   border-radius: 12px;
@@ -5625,6 +5633,7 @@ button.course-primary-button {
 
   .history-detail-link {
     justify-self: stretch;
+    margin-right: 0;
   }
 
   .history-table-footer {
