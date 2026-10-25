@@ -29,8 +29,13 @@ use yii\widgets\ActiveForm;
                 </div>
             </div>
             <div class="listening-player-content">
-                <span class="reading-section-label"><?= Html::encode(Yii::t('app', 'Listening player')) ?></span>
-                <h3><?= Html::encode(Yii::t('app', 'Listen before answering')) ?></h3>
+                <div class="practice-panel-badges">
+                    <span class="practice-panel-badge is-skill"><?= Html::encode(Yii::t('app', 'Listening')) ?></span>
+                    <?php if ($activity->topic !== ''): ?>
+                        <span class="practice-panel-badge"><?= Html::encode(Yii::t('app', 'Topic')) ?>: <?= Html::encode($activity->topic) ?></span>
+                    <?php endif; ?>
+                </div>
+                <h1 class="practice-panel-title"><?= Html::encode($activityView['title']) ?></h1>
                 <p id="listening-player-status">
                     <?= Html::encode(Yii::t('app', 'The transcript stays hidden until you submit your answers.')) ?>
                 </p>

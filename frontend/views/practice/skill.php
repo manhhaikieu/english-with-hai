@@ -32,43 +32,54 @@ $this->title = Yii::t('app', '{skill} practice: {course}', [
 ]);
 ?>
 
-<main class="practice-page">
-    <div class="practice-shell practice-skill-shell">
-        <div class="practice-toolbar">
-            <a href="<?= Url::to(['/practice/index', 'course_id' => $course->id]) ?>" class="practice-back-link">
-                <span class="material-symbols-outlined notranslate" translate="no">arrow_back</span>
-                <?= Html::encode(Yii::t('app', 'All skills')) ?>
-            </a>
+<main class="practice-page practice-skill-page practice-skill-page--<?= Html::encode($skill) ?>">
+    <div class="practice-shell practice-skill-shell practice-workspace-shell">
+        <div class="practice-workspace-toolbar">
+            <nav class="practice-workspace-breadcrumb" aria-label="<?= Html::encode(Yii::t('app', 'Practice skills')) ?>">
+                <a href="<?= Url::to(['/practice/index', 'course_id' => $course->id]) ?>">
+                    <?= Html::encode(Yii::t('app', 'Practice skills')) ?>
+                </a>
+                <span class="material-symbols-outlined notranslate" translate="no">chevron_right</span>
+                <?= Html::beginForm(['/practice/skill'], 'get', ['class' => 'practice-workspace-level-form']) ?>
+                    <?= Html::hiddenInput('skill', $skill) ?>
+                    <?= Html::hiddenInput('course_id', $course->id) ?>
+                    <span><?= Html::encode($skillMeta['label']) ?> ·</span>
+                    <label for="practice-level" class="visually-hidden"><?= Html::encode(Yii::t('app', 'CEFR level')) ?></label>
+                    <?= Html::dropDownList('level', $level, $levelOptions, [
+                        'id' => 'practice-level',
+                        'class' => 'js-auto-submit',
+                        'aria-label' => Yii::t('app', 'CEFR level'),
+                    ]) ?>
+                <?= Html::endForm() ?>
+                <?php if ($navigation !== null): ?>
+                    <span class="practice-workspace-count">
+                        <?= Html::encode(Yii::t('app', 'Activity {position} of {total}', [
+                            'position' => $navigation['position'],
+                            'total' => $navigation['total'],
+                        ])) ?>
+                    </span>
+                <?php endif; ?>
+            </nav>
 
-            <?= Html::beginForm(['/practice/skill'], 'get', ['class' => 'practice-level-form']) ?>
-                <?= Html::hiddenInput('skill', $skill) ?>
-                <?= Html::hiddenInput('course_id', $course->id) ?>
-                <label for="practice-level" class="practice-field-label">
-                    <?= Html::encode(Yii::t('app', 'CEFR level')) ?>
-                </label>
-                <?= Html::dropDownList(
-                    'level',
-                    $level,
-                    $levelOptions,
-                    [
-                        'id'    => 'practice-level',
-                        'class' => 'practice-level-select js-auto-submit',
-                    ]
-                ) ?>
-            <?= Html::endForm() ?>
+            <?php if ($navigation !== null): ?>
+                <div class="practice-workspace-nav" aria-label="<?= Html::encode(Yii::t('app', 'Activity navigation')) ?>">
+                    <?php foreach ([
+                        ['route' => $navigation['previousRoute'], 'label' => Yii::t('app', 'Previous'), 'icon' => 'chevron_left', 'reverse' => false],
+                        ['route' => $navigation['nextRoute'], 'label' => Yii::t('app', 'Next'), 'icon' => 'chevron_right', 'reverse' => true],
+                    ] as $item): ?>
+                        <?php $tag = $item['route'] === null ? 'span' : 'a'; ?>
+                        <<?= $tag ?>
+                            class="practice-workspace-nav-button<?= $item['route'] === null ? ' is-disabled' : '' ?>"
+                            <?php if ($item['route'] !== null): ?>href="<?= Url::to($item['route']) ?>"<?php endif; ?>
+                        >
+                            <?php if (!$item['reverse']): ?><span class="material-symbols-outlined notranslate" translate="no"><?= $item['icon'] ?></span><?php endif; ?>
+                            <?= Html::encode($item['label']) ?>
+                            <?php if ($item['reverse']): ?><span class="material-symbols-outlined notranslate" translate="no"><?= $item['icon'] ?></span><?php endif; ?>
+                        </<?= $tag ?>>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
         </div>
-
-        <section class="practice-skill-heading">
-            <span class="practice-skill-icon <?= Html::encode($skillMeta['className']) ?>">
-                <span class="material-symbols-outlined notranslate" translate="no"><?= Html::encode($skillMeta['icon']) ?></span>
-            </span>
-            <div>
-                <h1 class="practice-skill-title">
-                    <?= Html::encode($skillMeta['label']) ?>
-                </h1>
-                <p class="practice-skill-description"><?= Html::encode($skillMeta['description']) ?></p>
-            </div>
-        </section>
 
         <?php if ($activity === null): ?>
             <section class="practice-empty">
@@ -81,31 +92,8 @@ $this->title = Yii::t('app', '{skill} practice: {course}', [
                 </p>
             </section>
         <?php else: ?>
-            <section class="practice-activity-card">
-                <header class="practice-activity-header">
-                    <div>
-                        <span class="practice-activity-type">
-                            <?= Html::encode($activityView['activityTypeLabel']) ?>
-                        </span>
-                        <h2 class="practice-activity-title">
-                            <?= Html::encode($activityView['title']) ?>
-                        </h2>
-                        <p class="practice-activity-description"><?= Html::encode($activityView['instruction']) ?></p>
-                    </div>
-                    <span class="practice-saved-badge">
-                        <span class="material-symbols-outlined notranslate" translate="no">bookmark_added</span>
-                        <?php if ($navigation !== null): ?>
-                            <?= Html::encode(Yii::t('app', 'Activity {position} of {total}', [
-                                'position' => $navigation['position'],
-                                'total'    => $navigation['total'],
-                            ])) ?>
-                        <?php else: ?>
-                            <?= Html::encode(Yii::t('app', 'Position saved')) ?>
-                        <?php endif; ?>
-                    </span>
-                </header>
-
-                <div class="practice-activity-body">
+            <section class="practice-activity-card practice-workspace-activity">
+                <div class="practice-activity-body practice-workspace-body">
                     <?php if ($skill === 'reading'): ?>
                         <?= $this->render('_reading_activity', [
                             'activity'      => $activity,

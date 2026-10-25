@@ -20,7 +20,13 @@ use yii\widgets\ActiveForm;
 <div class="reading-practice-layout">
     <div class="reading-practice-main">
         <article class="practice-reading-passage">
-            <span class="reading-section-label"><?= Html::encode(Yii::t('app', 'Reading passage')) ?></span>
+            <div class="practice-panel-badges">
+                <span class="practice-panel-badge is-skill"><?= Html::encode(Yii::t('app', 'Reading')) ?></span>
+                <?php if ($activity->topic !== ''): ?>
+                    <span class="practice-panel-badge"><?= Html::encode(Yii::t('app', 'Topic')) ?>: <?= Html::encode($activity->topic) ?></span>
+                <?php endif; ?>
+            </div>
+            <h1 class="practice-panel-title"><?= Html::encode($activityView['title']) ?></h1>
             <div class="reading-passage-content">
                 <?= nl2br(Html::encode($activityView['passage'])) ?>
             </div>

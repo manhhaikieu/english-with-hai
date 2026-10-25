@@ -36,10 +36,15 @@ $prompt = $activity->activity_type === SkillActivity::TYPE_SPEAKING_READ_ALOUD
 <div class="speaking-practice-layout">
     <div class="speaking-practice-main">
         <section class="speaking-prompt-panel">
-            <span class="speaking-mode-badge">
-                <span class="material-symbols-outlined notranslate" translate="no">record_voice_over</span>
-                <?= Html::encode($modeLabels[$activity->activity_type] ?? $activityView['activityTypeLabel']) ?>
-            </span>
+            <div class="practice-panel-badges">
+                <span class="practice-panel-badge is-skill"><?= Html::encode(Yii::t('app', 'Speaking')) ?></span>
+                <span class="practice-panel-badge"><?= Html::encode($modeLabels[$activity->activity_type] ?? $activityView['activityTypeLabel']) ?></span>
+                <span class="practice-panel-badge">
+                    <span class="material-symbols-outlined notranslate" translate="no">schedule</span>
+                    <?= Html::encode(Yii::t('app', 'Target: {seconds} seconds', ['seconds' => $targetSeconds])) ?>
+                </span>
+            </div>
+            <h1 class="practice-panel-title"><?= Html::encode($activityView['title']) ?></h1>
             <p><?= Html::encode($prompt) ?></p>
             <div class="speaking-target-row">
                 <span><strong><?= $targetSeconds ?></strong> <?= Html::encode(Yii::t('app', 'second target')) ?></span>

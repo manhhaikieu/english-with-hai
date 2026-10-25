@@ -192,6 +192,8 @@ return [
 
     // Writing practice
     'Practice skills' => 'Luyện kỹ năng',
+    'Topic' => 'Chủ đề',
+    'Target: {seconds} seconds' => 'Mục tiêu: {seconds} giây',
     'History' => 'Lịch sử',
     'Main navigation' => 'Điều hướng chính',
     'Vocabulary' => 'Từ vựng',
@@ -239,7 +241,7 @@ return [
     'Good' => 'Tốt',
     'Invalid writing exercise.' => 'Bài luyện viết không hợp lệ.',
     'Your answer must contain between 1 and 2000 characters.' => 'Câu trả lời phải có từ 1 đến 2000 ký tự.',
-    'Four-skill practice' => 'Luyện tập 4 kỹ năng',
+    'Four-skill practice' => 'Luyện 4 kỹ năng',
     'Practice all four English skills' => 'Luyện tập đầy đủ 4 kỹ năng tiếng Anh',
     'Build balanced English skills every day' => 'Phát triển đồng đều tiếng Anh mỗi ngày',
     'Choose one skill, continue from your saved position, and keep every result in one learning journey.' => 'Chọn một kỹ năng, tiếp tục đúng vị trí đã lưu và theo dõi mọi kết quả trong cùng một hành trình học.',

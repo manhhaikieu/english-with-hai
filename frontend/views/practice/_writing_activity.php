@@ -27,14 +27,15 @@ $maximumWords    = $activityView['wordLimitMax'] ?: ($isParagraph
 <div class="writing-skill-layout">
     <div class="writing-skill-main">
         <section class="writing-prompt-panel">
-            <span class="writing-mode-badge">
-                <span class="material-symbols-outlined notranslate" translate="no">
-                    <?= $isParagraph ? 'article' : 'translate' ?>
+            <div class="practice-panel-badges">
+                <span class="practice-panel-badge is-skill"><?= Html::encode(Yii::t('app', 'Writing')) ?></span>
+                <span class="practice-panel-badge">
+                    <?= Html::encode($isParagraph
+                        ? Yii::t('app', 'Paragraph writing')
+                        : Yii::t('app', 'Sentence translation')) ?>
                 </span>
-                <?= Html::encode($isParagraph
-                    ? Yii::t('app', 'Paragraph writing')
-                    : Yii::t('app', 'Sentence translation')) ?>
-            </span>
+            </div>
+            <h1 class="practice-panel-title"><?= Html::encode($activityView['title']) ?></h1>
 
             <p class="writing-prompt-copy">
                 <?= Html::encode($isParagraph ? $activityView['prompt'] : $activityView['sourceText']) ?>

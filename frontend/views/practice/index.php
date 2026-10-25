@@ -13,12 +13,11 @@ use yii\helpers\Url;
 $this->title = Yii::t('app', 'Practice all four English skills');
 ?>
 
-<main class="practice-page">
-    <div class="practice-shell">
+<main class="practice-page practice-index-page">
+    <div class="practice-shell practice-index-shell">
         <section class="practice-hero">
             <div class="practice-hero-copy">
                 <span class="practice-eyebrow">
-                    <span class="material-symbols-outlined notranslate" translate="no">auto_awesome</span>
                     <?= Html::encode(Yii::t('app', 'Four-skill practice')) ?>
                 </span>
                 <h1 class="practice-page-title">
@@ -62,6 +61,7 @@ $this->title = Yii::t('app', 'Practice all four English skills');
                         </h2>
                     </div>
                     <p class="practice-section-note">
+                        <span class="material-symbols-outlined notranslate" translate="no" aria-hidden="true">undo</span>
                         <?= Html::encode(Yii::t('app', 'Your current activity is restored automatically.')) ?>
                     </p>
                 </div>
@@ -74,16 +74,18 @@ $this->title = Yii::t('app', 'Practice all four English skills');
                         ?>
                         <article class="<?= Html::encode($cardClasses) ?>">
                             <div class="practice-skill-card-header">
-                                <span class="practice-skill-icon">
-                                    <span class="material-symbols-outlined notranslate" translate="no"><?= Html::encode($card['icon']) ?></span>
-                                </span>
+                                <div class="practice-card-heading">
+                                    <span class="practice-skill-icon">
+                                        <span class="material-symbols-outlined notranslate" translate="no"><?= Html::encode($card['icon']) ?></span>
+                                    </span>
+                                    <h3 class="practice-card-title">
+                                        <?= Html::encode($card['label']) ?>
+                                    </h3>
+                                </div>
                                 <span class="practice-level-badge">
                                     <?= Html::encode(Yii::t('app', 'Current level: {level}', ['level' => $card['level']])) ?>
                                 </span>
                             </div>
-                            <h3 class="practice-card-title">
-                                <?= Html::encode($card['label']) ?>
-                            </h3>
                             <p class="practice-card-description">
                                 <?= Html::encode($card['description']) ?>
                             </p>
