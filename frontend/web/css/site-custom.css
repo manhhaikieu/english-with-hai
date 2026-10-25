@@ -856,6 +856,22 @@
   background: transparent;
 }
 
+.home-review-panel .learner-review-actions button.is-loading {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.home-review-panel .learner-review-actions button.is-loading .material-symbols-outlined {
+  animation: learner-spin 0.75s linear infinite;
+}
+
+.learner-review-request-error {
+  margin: 10px 0 0;
+  color: #b33f26;
+  font-size: 13px;
+  font-weight: 700;
+}
+
 .home-review-panel .learner-review-actions .material-symbols-outlined {
   font-size: 15px;
 }

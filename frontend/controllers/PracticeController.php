@@ -227,25 +227,60 @@ class PracticeController extends Controller
     }
 
     /**
-     * @return \yii\web\Response
+     * @return array|\yii\web\Response
      * @throws \yii\web\BadRequestHttpException
      * @throws \yii\web\NotFoundHttpException
      */
     public function actionReviewComplete()
     {
-        $reviewItemId = $this->validateId(
-            Yii::$app->request->post('id'),
-            Yii::t('app', 'Invalid review item.')
-        );
+        $isAjax = Yii::$app->request->isAjax;
+        if ($isAjax) {
+            Yii::$app->response->format = Response::FORMAT_JSON;
+        }
+
         try {
+            $reviewItemId = $this->validateId(
+                Yii::$app->request->post('id'),
+                Yii::t('app', 'Invalid review item.')
+            );
             $item = (new LearnerDashboardService())->completeReviewItem(
                 (int)Yii::$app->user->id,
                 $reviewItemId
             );
+        } catch (BadRequestHttpException $exception) {
+            if (!$isAjax) {
+                throw $exception;
+            }
+            Yii::$app->response->statusCode = 400;
+            return ['success' => false, 'message' => $exception->getMessage()];
         } catch (DomainException $exception) {
+            if ($isAjax) {
+                Yii::$app->response->statusCode = 404;
+                return ['success' => false, 'message' => $exception->getMessage()];
+            }
             throw new NotFoundHttpException($exception->getMessage());
+        } catch (Throwable $exception) {
+            if (!$isAjax) {
+                throw $exception;
+            }
+            Yii::error($exception, __METHOD__);
+            Yii::$app->response->statusCode = 500;
+            return [
+                'success' => false,
+                'message' => Yii::t('app', 'Unable to update the review queue.'),
+            ];
         }
-        Yii::$app->session->setFlash('success', Yii::t('app', 'Review item completed. It will return when it is due again.'));
+
+        $message = Yii::t('app', 'Review item completed. It will return when it is due again.');
+        if ($isAjax) {
+            return [
+                'success' => true,
+                'id' => (int)$item->id,
+                'message' => $message,
+            ];
+        }
+
+        Yii::$app->session->setFlash('success', $message);
         return $this->redirect([
             '/site/index',
             'course_id' => (int)$item->course_id,

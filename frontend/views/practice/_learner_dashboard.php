@@ -124,7 +124,11 @@ $renderErrorMessage = static function ($message, $sampleText) {
                 <?php endif; ?>
             </section>
 
-            <section class="home-insight-panel home-review-panel learner-errors-panel">
+            <section
+                class="home-insight-panel home-review-panel learner-errors-panel"
+                data-review-empty-message="<?= Html::encode(Yii::t('app', 'Nothing is due. Keep practicing to build a personalized queue.')) ?>"
+                data-review-error-message="<?= Html::encode(Yii::t('app', 'Unable to update the review queue.')) ?>"
+            >
                 <div class="home-section-heading">
                     <div>
                         <p class="home-eyebrow"><?= Html::encode(Yii::t('app', 'Common errors')) ?></p>
@@ -133,6 +137,7 @@ $renderErrorMessage = static function ($message, $sampleText) {
                     </div>
                     <span class="learner-count-badge"><?= count($reviewItems) ?></span>
                 </div>
+                <p class="learner-review-status visually-hidden" role="status" aria-live="polite"></p>
 
                 <?php if (!$reviewItems): ?>
                     <div class="learner-dashboard-state learner-dashboard-state--empty">
@@ -181,7 +186,9 @@ $renderErrorMessage = static function ($message, $sampleText) {
                                         'level' => $item->level,
                                         'activity_id' => $item->activity_id,
                                     ]) ?>"><?= Html::encode(Yii::t('app', 'Practice')) ?></a>
-                                    <?= Html::beginForm(['/practice/review-complete'], 'post') ?>
+                                    <?= Html::beginForm(['/practice/review-complete'], 'post', [
+                                        'class' => 'js-review-complete-form',
+                                    ]) ?>
                                         <?= Html::hiddenInput('id', (int)$item->id) ?>
                                         <button type="submit">
                                             <span class="material-symbols-outlined notranslate" translate="no">check</span>
