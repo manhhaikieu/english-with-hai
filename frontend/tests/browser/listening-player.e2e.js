@@ -79,7 +79,39 @@ function assert(condition, message) {
         await page.waitForSelector('#listening-result .listening-result');
         assert(await page.inputValue('#listening-rate-select') === '1', 'Reload changed the default speed.');
 
-        console.log('Listening browser E2E passed: media range, replay cache, evaluation, and reload.');
+        const topicValues = await page.locator('#listening-topic-filter option').evaluateAll(
+            (options) => options.map((option) => option.value)
+        );
+        for (const topic of [
+            'Daily Life',
+            'Health & Medicine',
+            'Science & Technology',
+            'Education & Career',
+            'Sports & Lifestyle',
+            'Culture & Society'
+        ]) {
+            assert(topicValues.includes(topic), `Missing listening topic filter option: ${topic}.`);
+        }
+
+        await Promise.all([
+            page.waitForNavigation({waitUntil: 'networkidle'}),
+            page.selectOption('#listening-topic-filter', 'Science & Technology')
+        ]);
+        assert(
+            (await page.textContent('.practice-workspace-count')).includes('10'),
+            'The selected topic does not expose its ten seeded listening activities.'
+        );
+        assert(
+            await page.inputValue('#listening-topic-filter') === 'Science & Technology'
+                && await page.locator('.practice-panel-badges .practice-panel-badge').count() === 2,
+            'The selected listening topic badge was not displayed.'
+        );
+        assert(
+            await page.locator('.listening-question').count() === 3,
+            'The seeded A1 listening activity must contain three questions.'
+        );
+
+        console.log('Listening browser E2E passed: media range, replay cache, evaluation, reload, and topic library.');
     } finally {
         await page.goto(`${baseUrl}?r=browser-test%2Fcleanup`).catch(() => {});
         await browser.close();
