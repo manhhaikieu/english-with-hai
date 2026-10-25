@@ -20,13 +20,118 @@
             $dashboard.addClass('is-loading').attr('aria-busy', 'true');
         });
 
-        $('.history-filters').on('submit', function () {
-            $(this).addClass('is-loading').attr('aria-busy', 'true');
-        });
+        var $historyFilters = $('.history-filters');
 
-        $('.js-history-filter-control').on('change', function () {
-            $(this.form).trigger('submit');
-        });
+        if ($historyFilters.length) {
+            var historyRequest = null;
+
+            function getFilterUrl() {
+                var url = new URL($historyFilters.attr('action'), window.location.href);
+                $.each($historyFilters.serializeArray(), function (_, field) {
+                    if (field.value === '') {
+                        url.searchParams.delete(field.name);
+                    } else {
+                        url.searchParams.set(field.name, field.value);
+                    }
+                });
+                url.searchParams.delete('page');
+                return url.toString();
+            }
+
+            function syncFilters(url) {
+                var params = new URL(url, window.location.href).searchParams;
+                $.each(['course_id', 'skill', 'level'], function (_, name) {
+                    var $control = $historyFilters.find('[name="' + name + '"]');
+                    var value = name === 'course_id' && !params.has(name)
+                        ? $control.val()
+                        : (params.get(name) || '');
+                    $control.val(value).trigger('change.select2');
+                });
+            }
+
+            function loadHistory(url, pushState) {
+                if (historyRequest) {
+                    historyRequest.abort();
+                }
+
+                $('.history-filter-error').prop('hidden', true).text('');
+                $historyFilters.addClass('is-loading').attr('aria-busy', 'true');
+                $('#history-results').attr('aria-busy', 'true');
+
+                var request = $.ajax({
+                    url: url,
+                    type: 'GET',
+                    dataType: 'html'
+                }).done(function (html) {
+                    var $response = $('<div>').append($.parseHTML(html, document, false));
+                    var $results = $response.find('#history-results');
+                    if (!$results.length) {
+                        $('.history-filter-error')
+                            .text($historyFilters.data('error-message'))
+                            .prop('hidden', false);
+                        return;
+                    }
+
+                    $('#history-results').replaceWith($results);
+                    syncFilters(url);
+
+                    var courseId = $historyFilters.find('[name="course_id"]').val();
+                    var clearUrl = new URL($historyFilters.attr('action'), window.location.href);
+                    if (courseId) {
+                        clearUrl.searchParams.set('course_id', courseId);
+                    }
+                    $('.history-clear-link').attr('href', clearUrl.toString());
+
+                    if (pushState) {
+                        window.history.pushState({historyFilters: true}, '', url);
+                    }
+                }).fail(function (xhr, status) {
+                    if (status !== 'abort') {
+                        $('.history-filter-error')
+                            .text($historyFilters.data('error-message'))
+                            .prop('hidden', false);
+                    }
+                }).always(function () {
+                    if (historyRequest === request) {
+                        historyRequest = null;
+                        $historyFilters.removeClass('is-loading').removeAttr('aria-busy');
+                        $('#history-results').removeAttr('aria-busy');
+                    }
+                });
+                historyRequest = request;
+            }
+
+            var initialState = $.extend({}, window.history.state, {historyFilters: true});
+            window.history.replaceState(initialState, '', window.location.href);
+
+            $historyFilters.on('submit', function (event) {
+                event.preventDefault();
+                loadHistory(getFilterUrl(), true);
+            });
+
+            $('.js-history-filter-control').on('change', function () {
+                $historyFilters.trigger('submit');
+            });
+
+            $(document).on('click', '#history-results .pagination a', function (event) {
+                event.preventDefault();
+                loadHistory(this.href, true);
+            });
+
+            $('.history-clear-link').on('click', function (event) {
+                event.preventDefault();
+                $historyFilters.find('[name="skill"], [name="level"]')
+                    .val('')
+                    .trigger('change.select2');
+                $historyFilters.trigger('submit');
+            });
+
+            $(window).on('popstate.historyFilters', function (event) {
+                if (event.originalEvent.state && event.originalEvent.state.historyFilters) {
+                    loadHistory(window.location.href, false);
+                }
+            });
+        }
 
         $(document).on('submit', '.js-review-complete-form', function (event) {
             event.preventDefault();

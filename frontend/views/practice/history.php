@@ -12,20 +12,8 @@
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
-use yii\widgets\ListView;
 
 $this->title = Yii::t('app', 'Practice history') . ' - EnglishWithHai';
-
-$tableHeader = Html::tag('div',
-    Html::tag('span', Html::encode(Yii::t('app', 'Exercises')))
-    . Html::tag('span', Html::encode(Yii::t('app', 'Skill')))
-    . Html::tag('span', Html::encode(Yii::t('app', 'Proficiency level')))
-    . Html::tag('span', Html::encode(Yii::t('app', 'Date')))
-    . Html::tag('span', Html::encode(Yii::t('app', 'Score')))
-    . Html::tag('span', Html::encode(Yii::t('app', 'Status')))
-    . Html::tag('span', Html::encode(Yii::t('app', 'Actions')), ['class' => 'history-actions-heading']),
-    ['class' => 'history-table-head', 'aria-hidden' => 'true']
-);
 ?>
 
 <main class="history-page">
@@ -36,7 +24,10 @@ $tableHeader = Html::tag('div',
             <p><?= Html::encode(Yii::t('app', 'Review scores, answers, and feedback. Choose “Practice again” to repeat the same activity.')) ?></p>
         </header>
 
-        <?= Html::beginForm(['/practice/history'], 'get', ['class' => 'history-filters']) ?>
+        <?= Html::beginForm(['/practice/history'], 'get', [
+            'class' => 'history-filters',
+            'data-error-message' => Yii::t('app', 'Unable to load practice history. Please try again.'),
+        ]) ?>
             <div class="history-filter-field">
                 <label for="history-course"><?= Html::encode(Yii::t('app', 'Course')) ?></label>
                 <?= Html::dropDownList('course_id', (int)$course->id,
@@ -66,31 +57,11 @@ $tableHeader = Html::tag('div',
             </a>
             <button type="submit" class="history-filter-submit"><?= Html::encode(Yii::t('app', 'Apply filters')) ?></button>
         <?= Html::endForm() ?>
+        <p class="history-filter-error" role="alert" hidden></p>
 
-        <?= ListView::widget([
+        <?= $this->render('_history_results', [
+            'course'       => $course,
             'dataProvider' => $dataProvider,
-            'itemView' => '_history_item',
-            'options' => ['class' => 'history-results'],
-            'itemOptions' => ['class' => 'history-item-wrap'],
-            'layout' => '<div class="history-table">'
-                . $tableHeader
-                . '<div class="history-table-body">{items}</div>'
-                . '<footer class="history-table-footer">{summary}{pager}</footer>'
-                . '</div>',
-            'emptyText' => '<div class="history-empty-state"><span class="material-symbols-outlined notranslate" translate="no">history</span><p>'
-                . Html::encode(Yii::t('app', 'No attempts match these filters yet.')) . '</p></div>',
-            'summary' => Yii::t('app', 'Showing {begin}–{end} of {totalCount} attempts'),
-            'summaryOptions' => ['class' => 'history-summary'],
-            'pager' => [
-                'prevPageLabel' => '‹',
-                'nextPageLabel' => '›',
-                'maxButtonCount' => 5,
-                'hideOnSinglePage' => false,
-                'linkOptions' => ['class' => 'page-link'],
-                'disabledListItemSubTagOptions' => ['class' => 'page-link'],
-                'options' => ['class' => 'pagination history-pagination'],
-            ],
-            'viewParams' => ['course' => $course],
         ]) ?>
     </div>
 </main>

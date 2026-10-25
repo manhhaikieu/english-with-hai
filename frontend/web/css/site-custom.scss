@@ -5244,6 +5244,22 @@ button.course-primary-button {
   pointer-events: none;
 }
 
+.history-filter-error {
+  margin: -16px 0 24px;
+  color: #b42318;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.history-results {
+  transition: opacity .15s ease;
+}
+
+.history-results[aria-busy="true"] {
+  opacity: .55;
+  pointer-events: none;
+}
+
 .history-table {
   overflow: hidden;
   border: 1px solid #e7deca;

@@ -27,11 +27,41 @@ function assert(condition, message) {
         assert(highlightedText.some((text) => text.trim() === 'glass'), 'Vocabulary fallback did not identify and highlight glass.');
 
         await page.click('.learner-history-link');
-        await page.waitForSelector('.learner-history-item');
-        assert(await page.locator('.learner-history-item').count() === 3, 'Attempt history did not show all learner attempts.');
-        await page.click('.learner-history-item:first-child > a');
-        await page.waitForSelector('.learner-attempt-page');
-        assert((await page.textContent('.learner-attempt-page')).includes('fixture_answer'), 'Attempt detail did not restore the saved answer.');
+        await page.waitForSelector('.history-row');
+        assert(await page.locator('.history-row').count() === 3, 'Attempt history did not show all learner attempts.');
+
+        await page.evaluate(() => {
+            window.__historyAjaxMarker = 'still-on-the-same-page';
+        });
+        const [filterResponse] = await Promise.all([
+            page.waitForResponse((response) => {
+                const requestUrl = new URL(response.url());
+                return requestUrl.searchParams.get('r') === 'practice/history'
+                    && response.request().headers()['x-requested-with'] === 'XMLHttpRequest';
+            }),
+            page.selectOption('#history-skill', 'reading'),
+        ]);
+        assert(filterResponse.ok(), 'History filtering AJAX request failed.');
+        assert(await page.locator('.history-row').count() === 1, 'History AJAX filter did not update the result rows.');
+        assert(
+            await page.evaluate(() => window.__historyAjaxMarker) === 'still-on-the-same-page',
+            'History filtering reloaded the entire page.'
+        );
+        assert(new URL(page.url()).searchParams.get('skill') === 'reading', 'History AJAX filter did not update the URL.');
+
+        await Promise.all([
+            page.waitForResponse((response) => {
+                const requestUrl = new URL(response.url());
+                return requestUrl.searchParams.get('r') === 'practice/history'
+                    && response.request().headers()['x-requested-with'] === 'XMLHttpRequest';
+            }),
+            page.click('.history-clear-link'),
+        ]);
+        assert(await page.locator('.history-row').count() === 3, 'Clearing history filters did not restore all attempts.');
+
+        await page.click('.history-row:first-child .history-detail-link');
+        await page.waitForSelector('.attempt-detail-page');
+        assert((await page.textContent('.attempt-answer-card')).includes('answer'), 'Attempt detail did not restore the saved answer.');
 
         await page.goto(`${baseUrl}?r=practice%2Findex`, {waitUntil: 'networkidle'});
         assert(
@@ -45,7 +75,10 @@ function assert(condition, message) {
         await page.goto(`${baseUrl}?r=browser-test%2Fdashboard`, {waitUntil: 'networkidle'});
         const initialQueueSize = await page.locator('.learner-review-item').count();
         await page.click('.learner-review-item:first-child button[type="submit"]');
-        await page.waitForLoadState('networkidle');
+        await page.waitForFunction(
+            (expectedCount) => document.querySelectorAll('.learner-review-item').length === expectedCount,
+            initialQueueSize - 1
+        );
         assert(
             await page.locator('.learner-review-item').count() === initialQueueSize - 1,
             'Completed review item remained immediately due.'

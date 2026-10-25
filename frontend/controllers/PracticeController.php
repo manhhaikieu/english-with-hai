@@ -203,6 +203,14 @@ class PracticeController extends Controller
         } catch (DomainException $exception) {
             throw new BadRequestHttpException($exception->getMessage());
         }
+
+        if (Yii::$app->request->isAjax) {
+            return $this->renderPartial('_history_results', [
+                'course'       => $data['course'],
+                'dataProvider' => $data['dataProvider'],
+            ]);
+        }
+
         return $this->render('history', $data);
     }
 

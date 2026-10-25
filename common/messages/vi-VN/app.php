@@ -179,6 +179,7 @@ return [
     'You are already enrolled in this course.' => 'Bạn đã đăng ký khóa học này rồi.',
     'The course enrollment code is incorrect.' => 'Mã đăng ký khóa học không chính xác.',
     'Unable to enroll in the course. Please try again.' => 'Không thể đăng ký khóa học. Vui lòng thử lại.',
+    'Unable to load practice history. Please try again.' => 'Không thể tải lịch sử luyện tập. Vui lòng thử lại.',
     'You have enrolled in the course successfully!' => 'Bạn đã đăng ký khóa học thành công!',
     'Leave blank to keep the current code' => 'Để trống để giữ nguyên mã hiện tại',
     'Leave blank if the course is free' => 'Để trống nếu khóa học miễn phí',
