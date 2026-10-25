@@ -57,7 +57,51 @@ async function completeActivity(page, mode, answer) {
             'paragraph',
             'At the weekend, I usually spend time with my family. We cook together and sometimes go for a walk. I enjoy these simple activities because they help me relax.'
         );
-        console.log('Writing browser E2E passed: sentence, paragraph, hints, evaluation, and reload.');
+
+        const topicValues = await page.locator('#writing-topic-filter option').evaluateAll(
+            (options) => options.map((option) => option.value)
+        );
+        for (const topic of [
+            'Daily Life',
+            'Health & Medicine',
+            'Science & Technology',
+            'Education & Career',
+            'Sports & Lifestyle',
+            'Culture & Society'
+        ]) {
+            assert(topicValues.includes(topic), `Missing writing topic filter option: ${topic}.`);
+        }
+
+        await Promise.all([
+            page.waitForNavigation({waitUntil: 'networkidle'}),
+            page.selectOption('#writing-topic-filter', 'Science & Technology')
+        ]);
+        assert(
+            (await page.textContent('.practice-workspace-count')).includes('10'),
+            'The selected topic does not expose its ten seeded writing activities.'
+        );
+        assert(
+            await page.locator('.practice-panel-badges .practice-panel-badge').count() === 3,
+            'The writing topic badge was not displayed.'
+        );
+        assert(
+            await page.locator('.writing-answer-field.is-sentence').count() === 1,
+            'The first seeded writing activity is not a sentence task.'
+        );
+
+        const nextHref = await page.locator('.reading-navigation-card a.reading-nav-button').getAttribute('href');
+        assert(nextHref, 'The first seeded writing activity does not provide a next route.');
+        await page.goto(new URL(nextHref, page.url()).toString(), {waitUntil: 'networkidle'});
+        assert(
+            await page.locator('.writing-answer-field.is-paragraph').count() === 1,
+            'The topic navigation did not reach the seeded paragraph task.'
+        );
+        assert(
+            await page.locator('.writing-word-target').count() === 1,
+            'The seeded paragraph task does not display its word target.'
+        );
+
+        console.log('Writing browser E2E passed: sentence, paragraph, hints, evaluation, reload, and topic library.');
     } finally {
         await page.goto(`${baseUrl}?r=browser-test%2Fcleanup`).catch(() => {});
         await browser.close();

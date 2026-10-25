@@ -269,7 +269,7 @@ return [
     'Start practice' => 'Bắt đầu luyện',
     'Content coming soon' => 'Nội dung sắp có',
     'Current level: {level}' => 'Cấp độ hiện tại: {level}',
-    'Current level' => 'Trình độ hiện tại',
+    'Current level' => 'Chọn cấp độ',
     'Choose your level' => 'Chọn trình độ của bạn',
     'Start selected level' => 'Bắt đầu cấp độ đã chọn',
     'All skills' => 'Tất cả kỹ năng',

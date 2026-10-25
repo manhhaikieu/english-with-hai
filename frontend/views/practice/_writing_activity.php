@@ -34,6 +34,11 @@ $maximumWords    = $activityView['wordLimitMax'] ?: ($isParagraph
                         ? Yii::t('app', 'Paragraph writing')
                         : Yii::t('app', 'Sentence translation')) ?>
                 </span>
+                <?php if ($activityView['topicLabel'] !== ''): ?>
+                    <span class="practice-panel-badge">
+                        <?= Html::encode(Yii::t('app', 'Topic')) ?>: <?= Html::encode($activityView['topicLabel']) ?>
+                    </span>
+                <?php endif; ?>
             </div>
             <h1 class="practice-panel-title"><?= Html::encode($activityView['title']) ?></h1>
 
