@@ -8,6 +8,7 @@
 /** @var array $activityContent */
 /** @var string $skillLabel */
 
+use common\models\SkillActivity;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\helpers\Url;
@@ -16,7 +17,10 @@ $this->title = Yii::t('app', 'Attempt #{id}', ['id' => (int)$attempt->id]);
 
 $activityTitle = $attempt->activity === null
     ? Yii::t('app', 'Practice attempt')
-    : (string)$attempt->activity->topic;
+    : SkillActivity::getPracticeTopicLabel(
+        $attempt->activity->topic,
+        $attempt->activity->content_json
+    );
 $prompt = $activityContent['source_text']
     ?? $activityContent['prompt']
     ?? $activityContent['passage']

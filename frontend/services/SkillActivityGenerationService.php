@@ -42,9 +42,9 @@ class SkillActivityGenerationService
         if (!$isWritingType && !$isSpeakingType) {
             $activityType = $this->getActivityType($skill);
         }
-        $topic        = trim((string)$topic);
+        $topic = trim((string)$topic);
         if ($topic === '') {
-            $topic = (string)$course->getLocalizedTitle();
+            $topic = SkillActivity::TOPIC_DAILY_LIFE;
         }
         $topic = mb_substr($topic, 0, SkillActivity::TOPIC_MAX_LENGTH, 'UTF-8');
 
@@ -99,11 +99,9 @@ class SkillActivityGenerationService
             'skill'         => $skill,
             'activity_type' => $activityType,
             'level'         => $level,
-            'topic'         => mb_substr(
+            'topic'         => SkillActivity::normalizePracticeTopic(
                 (string)($data['topic'] ?? $topic),
-                0,
-                SkillActivity::TOPIC_MAX_LENGTH,
-                'UTF-8'
+                $contentJson
             ),
             'content_json'  => $contentJson,
             'source'        => SkillActivity::SOURCE_AI,

@@ -4,6 +4,7 @@ namespace common\models;
 
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
+use Yii;
 
 /**
  * Stores reusable activities for all four English skills.
@@ -50,6 +51,13 @@ class SkillActivity extends ActiveRecord
 
     public const TOPIC_MIN_LENGTH = 2;
     public const TOPIC_MAX_LENGTH = 100;
+
+    public const TOPIC_DAILY_LIFE        = 'Daily Life';
+    public const TOPIC_HEALTH_MEDICINE   = 'Health & Medicine';
+    public const TOPIC_SCIENCE_TECH      = 'Science & Technology';
+    public const TOPIC_EDUCATION_CAREER  = 'Education & Career';
+    public const TOPIC_SPORTS_LIFESTYLE  = 'Sports & Lifestyle';
+    public const TOPIC_CULTURE_SOCIETY   = 'Culture & Society';
 
     public const WRITING_HINT_MIN_LEVEL           = 1;
     public const WRITING_HINT_MAX_LEVEL           = 3;
@@ -122,6 +130,92 @@ class SkillActivity extends ActiveRecord
     public static function getLevels()
     {
         return ['A1', 'A2', 'B1', 'B2', 'C1'];
+    }
+
+    /**
+     * Stable topic taxonomy shared by every practice skill.
+     *
+     * @return string[]
+     */
+    public static function getPracticeTopics()
+    {
+        $translate = static function ($message) {
+            return Yii::$app === null ? $message : Yii::t('app', $message);
+        };
+
+        return [
+            self::TOPIC_DAILY_LIFE => $translate('Daily Life'),
+            self::TOPIC_HEALTH_MEDICINE => $translate('Health & Medicine'),
+            self::TOPIC_SCIENCE_TECH => $translate('Science & Technology'),
+            self::TOPIC_EDUCATION_CAREER => $translate('Education & Career'),
+            self::TOPIC_SPORTS_LIFESTYLE => $translate('Sports & Lifestyle'),
+            self::TOPIC_CULTURE_SOCIETY => $translate('Culture & Society'),
+        ];
+    }
+
+    /**
+     * Maps legacy, generated, or free-form topics into the stable taxonomy.
+     *
+     * @param string $topic
+     * @param string $content
+     * @return string
+     */
+    public static function normalizePracticeTopic($topic, $content = '')
+    {
+        $topic = trim((string)$topic);
+        $topics = self::getPracticeTopics();
+        foreach ($topics as $key => $label) {
+            if (strcasecmp($topic, $key) === 0 || strcasecmp($topic, $label) === 0) {
+                return $key;
+            }
+        }
+
+        $haystack = mb_strtolower($topic . ' ' . (string)$content, 'UTF-8');
+        $groups = [
+            self::TOPIC_CULTURE_SOCIETY => [
+                'culture', 'society', 'social', 'community', 'urbanization', 'urbanisation',
+                'demographic', 'population', 'city', 'cities', 'văn hóa', 'xã hội', 'đô thị',
+            ],
+            self::TOPIC_HEALTH_MEDICINE => [
+                'health', 'medicine', 'medical', 'doctor', 'hospital', 'patient', 'nutrition',
+                'sức khỏe', 'y tế', 'bác sĩ', 'bệnh viện',
+            ],
+            self::TOPIC_SCIENCE_TECH => [
+                'science', 'technology', 'digital', 'internet', 'software', 'computer',
+                'artificial intelligence', 'khoa học', 'công nghệ', 'máy tính',
+            ],
+            self::TOPIC_EDUCATION_CAREER => [
+                'education', 'career', 'school', 'university', 'student', 'teacher', 'job',
+                'workplace', 'interview', 'giáo dục', 'nghề nghiệp', 'trường học',
+            ],
+            self::TOPIC_SPORTS_LIFESTYLE => [
+                'sport', 'football', 'exercise', 'fitness', 'lifestyle', 'hobby', 'travel',
+                'thể thao', 'phong cách sống', 'du lịch',
+            ],
+        ];
+
+        foreach ($groups as $category => $keywords) {
+            foreach ($keywords as $keyword) {
+                if (mb_strpos($haystack, $keyword, 0, 'UTF-8') !== false) {
+                    return $category;
+                }
+            }
+        }
+
+        return self::TOPIC_DAILY_LIFE;
+    }
+
+    /**
+     * @param string $topic
+     * @param string $content
+     * @return string
+     */
+    public static function getPracticeTopicLabel($topic, $content = '')
+    {
+        $category = self::normalizePracticeTopic($topic, $content);
+        $topics = self::getPracticeTopics();
+
+        return $topics[$category];
     }
 
     /**

@@ -22,8 +22,8 @@ use yii\widgets\ActiveForm;
         <article class="practice-reading-passage">
             <div class="practice-panel-badges">
                 <span class="practice-panel-badge is-skill"><?= Html::encode(Yii::t('app', 'Reading')) ?></span>
-                <?php if ($activity->topic !== ''): ?>
-                    <span class="practice-panel-badge"><?= Html::encode(Yii::t('app', 'Topic')) ?>: <?= Html::encode($activity->topic) ?></span>
+                <?php if ($activityView['topicLabel'] !== ''): ?>
+                    <span class="practice-panel-badge"><?= Html::encode(Yii::t('app', 'Topic')) ?>: <?= Html::encode($activityView['topicLabel']) ?></span>
                 <?php endif; ?>
             </div>
             <h1 class="practice-panel-title"><?= Html::encode($activityView['title']) ?></h1>

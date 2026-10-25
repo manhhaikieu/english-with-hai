@@ -163,8 +163,11 @@ class SkillPracticeService
             }
         }
 
-        $topicOptions  = $this->buildTopicOptions($activities);
+        $topicOptions  = $this->buildTopicOptions();
         $selectedTopic = trim((string)$topic);
+        if ($selectedTopic !== '') {
+            $selectedTopic = SkillActivity::normalizePracticeTopic($selectedTopic);
+        }
         if (in_array($skill, [
                 SkillActivity::SKILL_READING,
                 SkillActivity::SKILL_LISTENING,
@@ -176,7 +179,10 @@ class SkillPracticeService
             $activities = array_values(array_filter(
                 $activities,
                 static function (SkillActivity $activity) use ($selectedTopic) {
-                    return $activity->topic === $selectedTopic;
+                    return SkillActivity::normalizePracticeTopic(
+                        $activity->topic,
+                        $activity->content_json
+                    ) === $selectedTopic;
                 }
             ));
             if (!$activities && $generationError === null) {
@@ -480,6 +486,14 @@ class SkillPracticeService
 
         return [
             'title'        => (string)($content['title'] ?? $activity->topic),
+            'topic'        => SkillActivity::normalizePracticeTopic(
+                $activity->topic,
+                $activity->content_json
+            ),
+            'topicLabel'   => SkillActivity::getPracticeTopicLabel(
+                $activity->topic,
+                $activity->content_json
+            ),
             'instruction'  => (string)($content['instruction'] ?? ''),
             'activityTypeLabel' => Yii::t(
                 'app',
@@ -636,21 +650,11 @@ class SkillPracticeService
     }
 
     /**
-     * @param SkillActivity[] $activities
      * @return array
      */
-    private function buildTopicOptions(array $activities)
+    private function buildTopicOptions()
     {
-        $options = [];
-        foreach ($activities as $activity) {
-            $topic = trim((string)$activity->topic);
-            if ($topic !== '') {
-                $options[$topic] = $topic;
-            }
-        }
-
-        natcasesort($options);
-        return $options;
+        return SkillActivity::getPracticeTopics();
     }
 
     /**

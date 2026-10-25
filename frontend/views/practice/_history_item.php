@@ -3,6 +3,7 @@
 /** @var common\models\SkillAttempt $model */
 /** @var common\models\Course $course */
 
+use common\models\SkillActivity;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
@@ -12,7 +13,12 @@ $skillLabels = [
     'writing' => Yii::t('app', 'Writing'),
     'speaking' => Yii::t('app', 'Speaking'),
 ];
-$topic = $model->activity === null ? $model->activity_type : $model->activity->topic;
+$topic = $model->activity === null
+    ? $model->activity_type
+    : SkillActivity::getPracticeTopicLabel(
+        $model->activity->topic,
+        $model->activity->content_json
+    );
 $score = $model->score === null ? null : max(0, min(100, (int)$model->score));
 $isCompleted = $model->completed_at !== null || $score !== null;
 ?>
