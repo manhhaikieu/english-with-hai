@@ -20,6 +20,8 @@
 /** @var frontend\models\form\ListeningGenerationForm|null $listeningGenerationModel */
 /** @var frontend\models\form\WritingAttemptForm|null $writingAttemptModel */
 /** @var frontend\models\form\WritingGenerationForm|null $writingGenerationModel */
+/** @var frontend\models\form\SpeakingAttemptForm|null $speakingAttemptModel */
+/** @var frontend\models\form\SpeakingGenerationForm|null $speakingGenerationModel */
 
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -142,6 +144,19 @@ $this->title = Yii::t('app', '{skill} practice: {course}', [
                             'selectedTopic'   => $selectedTopic,
                             'attemptModel'    => $writingAttemptModel,
                             'generationModel' => $writingGenerationModel,
+                        ]) ?>
+                    <?php elseif ($skill === 'speaking'): ?>
+                        <?= $this->render('_speaking_activity', [
+                            'activity' => $activity,
+                            'activityView' => $activityView,
+                            'course' => $course,
+                            'level' => $level,
+                            'navigation' => $navigation,
+                            'latestAttempt' => $latestAttempt,
+                            'topicOptions' => $topicOptions,
+                            'selectedTopic' => $selectedTopic,
+                            'attemptModel' => $speakingAttemptModel,
+                            'generationModel' => $speakingGenerationModel,
                         ]) ?>
                     <?php else: ?>
                         <?php if ($activityView['sourceText'] !== ''): ?>

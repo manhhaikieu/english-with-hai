@@ -35,9 +35,11 @@ class SkillActivityGenerationService
         $activityType = $requestedActivityType === null
             ? $this->getActivityType($skill)
             : (string)$requestedActivityType;
-        if ($skill !== SkillActivity::SKILL_WRITING
-            || !in_array($activityType, SkillActivity::getWritingActivityTypes(), true)
-        ) {
+        $isWritingType = $skill === SkillActivity::SKILL_WRITING
+            && in_array($activityType, SkillActivity::getWritingActivityTypes(), true);
+        $isSpeakingType = $skill === SkillActivity::SKILL_SPEAKING
+            && in_array($activityType, SkillActivity::getSpeakingActivityTypes(), true);
+        if (!$isWritingType && !$isSpeakingType) {
             $activityType = $this->getActivityType($skill);
         }
         $topic        = trim((string)$topic);
@@ -126,7 +128,7 @@ class SkillActivityGenerationService
             SkillActivity::SKILL_READING   => 'multiple_choice',
             SkillActivity::SKILL_LISTENING => 'listen_and_choose',
             SkillActivity::SKILL_WRITING   => SkillActivity::TYPE_WRITING_SENTENCE,
-            SkillActivity::SKILL_SPEAKING  => 'short_answer',
+            SkillActivity::SKILL_SPEAKING  => SkillActivity::TYPE_SPEAKING_SHORT_ANSWER,
         ];
 
         if (!isset($types[$skill])) {

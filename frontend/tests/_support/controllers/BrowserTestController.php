@@ -4,8 +4,10 @@ namespace frontend\tests\_support\controllers;
 
 use common\models\Course;
 use common\models\SkillActivity;
+use common\models\SkillAttempt;
 use common\models\SpeechAudioCache;
 use common\models\SpeechAudioUsage;
+use common\models\SpeakingAudio;
 use common\models\User;
 use common\models\UserCourse;
 use RuntimeException;
@@ -132,6 +134,55 @@ class BrowserTestController extends Controller
     }
 
     /**
+     * Creates deterministic Speaking state and opens the real learner page.
+     *
+     * @return \yii\web\Response
+     */
+    public function actionSpeaking()
+    {
+        $activity = SkillActivity::find()
+            ->where([
+                'skill' => SkillActivity::SKILL_SPEAKING,
+                'level' => 'A1',
+                'status' => SkillActivity::STATUS_ACTIVE,
+            ])
+            ->orderBy(['id' => SORT_ASC])
+            ->one();
+        if ($activity === null) {
+            throw new NotFoundHttpException('The Speaking E2E fixture requires the Day 1 seed activity.');
+        }
+        $course = $activity->course_id === null
+            ? Course::find()->orderBy(['id' => SORT_ASC])->one()
+            : Course::findOne((int)$activity->course_id);
+        if ($course === null) {
+            throw new NotFoundHttpException('The Speaking E2E fixture requires one course.');
+        }
+        $user = $this->getOrCreateUser();
+        $enrollment = UserCourse::findOne([
+            'user_id' => (int)$user->id,
+            'course_id' => (int)$course->id,
+        ]);
+        if ($enrollment === null) {
+            $enrollment = new UserCourse([
+                'user_id' => (int)$user->id,
+                'course_id' => (int)$course->id,
+            ]);
+            if (!$enrollment->save()) {
+                throw new RuntimeException('Unable to create the Speaking E2E enrollment.');
+            }
+        }
+
+        Yii::$app->user->login($user);
+        return $this->redirect([
+            '/practice/skill',
+            'course_id' => (int)$course->id,
+            'skill' => SkillActivity::SKILL_SPEAKING,
+            'level' => 'A1',
+            'activity_id' => (int)$activity->id,
+        ]);
+    }
+
+    /**
      * Deletes the dedicated E2E user and its cascaded learning records.
      *
      * @return string
@@ -141,6 +192,19 @@ class BrowserTestController extends Controller
         Yii::$app->user->logout();
         $user = User::findOne(['username' => self::USERNAME]);
         if ($user !== null) {
+            $audios = SpeakingAudio::find()
+                ->alias('audio')
+                ->innerJoin(['attempt' => SkillAttempt::tableName()], '[[attempt]].[[id]] = [[audio]].[[attempt_id]]')
+                ->where(['attempt.user_id' => (int)$user->id])
+                ->all();
+            $storagePath = Yii::getAlias((string)(Yii::$app->params['speakingAudio']['storagePath']
+                ?? '@frontend/runtime/tests/speaking-audio'));
+            foreach ($audios as $audio) {
+                $path = $storagePath . DIRECTORY_SEPARATOR . basename((string)$audio->file_path);
+                if (is_file($path)) {
+                    @unlink($path);
+                }
+            }
             $user->delete();
         }
 

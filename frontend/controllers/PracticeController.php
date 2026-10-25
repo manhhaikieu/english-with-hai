@@ -10,12 +10,16 @@ use frontend\models\form\ReadingAttemptForm;
 use frontend\models\form\ReadingGenerationForm;
 use frontend\models\form\SkillLevelPreferenceForm;
 use frontend\models\form\SkillProgressForm;
+use frontend\models\form\SpeakingAttemptForm;
+use frontend\models\form\SpeakingGenerationForm;
+use frontend\models\form\SpeakingTranscriptionForm;
 use frontend\models\form\WritingAttemptForm;
 use frontend\models\form\WritingGenerationForm;
 use frontend\models\form\WritingHintForm;
 use frontend\services\ListeningAudioService;
 use frontend\services\ListeningPracticeService;
 use frontend\services\ReadingPracticeService;
+use frontend\services\SpeakingPracticeService;
 use frontend\services\SkillPracticeService;
 use frontend\services\WritingSkillPracticeService;
 use Throwable;
@@ -27,6 +31,7 @@ use yii\web\BadRequestHttpException;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
+use yii\web\UploadedFile;
 
 class PracticeController extends Controller
 {
@@ -56,6 +61,10 @@ class PracticeController extends Controller
                             'ajax-evaluate-writing',
                             'ajax-writing-hint',
                             'generate-writing',
+                            'ajax-speaking-transcribe',
+                            'ajax-evaluate-speaking',
+                            'generate-speaking',
+                            'speaking-audio',
                         ],
                         'allow'   => true,
                         'roles'   => ['@'],
@@ -76,6 +85,10 @@ class PracticeController extends Controller
                     'ajax-evaluate-writing'   => ['POST'],
                     'ajax-writing-hint'       => ['POST'],
                     'generate-writing'        => ['POST'],
+                    'ajax-speaking-transcribe' => ['POST'],
+                    'ajax-evaluate-speaking'   => ['POST'],
+                    'generate-speaking'        => ['POST'],
+                    'speaking-audio'            => ['GET'],
                 ],
             ],
         ];
@@ -220,6 +233,17 @@ class PracticeController extends Controller
             $data['writingGenerationModel'] = new WritingGenerationForm([
                 'course_id' => $courseId,
                 'level'     => strtoupper((string)$level),
+            ]);
+        } elseif ((string)$skill === SkillActivity::SKILL_SPEAKING) {
+            $targetSeconds = (int)($data['activityView']['targetSeconds'] ?? 30);
+            $data['speakingAttemptModel'] = new SpeakingAttemptForm([
+                'course_id' => $courseId,
+                'activity_id' => $data['activity'] === null ? null : (int)$data['activity']->id,
+                'recording_duration_seconds' => max(1, $targetSeconds),
+            ]);
+            $data['speakingGenerationModel'] = new SpeakingGenerationForm([
+                'course_id' => $courseId,
+                'level' => strtoupper((string)$level),
             ]);
         }
 
@@ -687,6 +711,171 @@ class PracticeController extends Controller
             'level' => (string)$model->level,
             'activity_id' => (int)$activity->id,
         ]);
+    }
+
+    /**
+     * Transcribes one consented upload without persisting its temporary audio file.
+     *
+     * @return array
+     */
+    public function actionAjaxSpeakingTranscribe()
+    {
+        Yii::$app->response->format = Response::FORMAT_JSON;
+        $model = new SpeakingTranscriptionForm();
+        $model->load(Yii::$app->request->post());
+        $model->audio = UploadedFile::getInstanceByName('audio');
+        if (!$model->validate()) {
+            Yii::$app->response->statusCode = 422;
+            return ['result' => false, 'message' => $model->getFirstErrorMessage()];
+        }
+
+        try {
+            $transcription = (new SpeakingPracticeService())->transcribe(
+                (int)Yii::$app->user->id,
+                (int)$model->course_id,
+                (int)$model->activity_id,
+                $model->audio,
+                $model->getDetectedMimeType(),
+                (float)$model->recording_duration_seconds
+            );
+        } catch (DomainException $exception) {
+            Yii::$app->response->statusCode = 422;
+            return ['result' => false, 'message' => $exception->getMessage()];
+        } catch (Throwable $exception) {
+            Yii::error($exception, __METHOD__);
+            Yii::$app->response->statusCode = 500;
+            return ['result' => false, 'message' => Yii::t('app', 'Unable to process the recording. Please type the transcript manually.')];
+        }
+
+        return [
+            'result' => true,
+            'transcriptionAvailable' => (bool)$transcription['available'],
+            'transcript' => (string)$transcription['transcript'],
+            'message' => $transcription['available']
+                ? Yii::t('app', 'Transcript ready. Review and confirm it before evaluation.')
+                : Yii::t('app', 'Automatic transcription is unavailable. You can type or correct the transcript manually.'),
+        ];
+    }
+
+    /**
+     * Evaluates and stores one confirmed Speaking transcript.
+     *
+     * @return array
+     */
+    public function actionAjaxEvaluateSpeaking()
+    {
+        Yii::$app->response->format = Response::FORMAT_JSON;
+        $model = new SpeakingAttemptForm();
+        $model->load(Yii::$app->request->post());
+        $model->recording_audio = UploadedFile::getInstanceByName('recording_audio');
+        if (!$model->validate()) {
+            Yii::$app->response->statusCode = 422;
+            return ['result' => false, 'message' => $model->getFirstErrorMessage()];
+        }
+
+        try {
+            $evaluation = (new SpeakingPracticeService())->evaluate(
+                (int)Yii::$app->user->id,
+                (int)$model->course_id,
+                (int)$model->activity_id,
+                (string)$model->transcript,
+                (float)$model->recording_duration_seconds,
+                (int)$model->duration_seconds,
+                (string)$model->recording_source,
+                (bool)$model->retain_audio,
+                $model->recording_audio
+            );
+        } catch (DomainException $exception) {
+            Yii::$app->response->statusCode = 422;
+            return ['result' => false, 'message' => $exception->getMessage()];
+        } catch (Throwable $exception) {
+            Yii::error($exception, __METHOD__);
+            Yii::$app->response->statusCode = 500;
+            return ['result' => false, 'message' => Yii::t('app', 'Unable to save the speaking attempt. Please try again.')];
+        }
+
+        return [
+            'result' => true,
+            'evaluation' => $evaluation,
+            'html' => $this->renderPartial('_speaking_result', [
+                'result' => $evaluation,
+                'courseId' => (int)$model->course_id,
+                'activityId' => (int)$model->activity_id,
+            ]),
+        ];
+    }
+
+    /**
+     * Generates a new Speaking activity.
+     *
+     * @return Response
+     * @throws BadRequestHttpException
+     */
+    public function actionGenerateSpeaking()
+    {
+        $model = new SpeakingGenerationForm();
+        $model->load(Yii::$app->request->post());
+        if (!$model->validate()) {
+            throw new BadRequestHttpException($model->getFirstErrorMessage());
+        }
+        try {
+            $activity = (new SpeakingPracticeService())->generateActivity(
+                (int)Yii::$app->user->id,
+                (int)$model->course_id,
+                (string)$model->level,
+                (string)$model->topic,
+                (string)$model->activity_type
+            );
+        } catch (DomainException $exception) {
+            throw new BadRequestHttpException($exception->getMessage());
+        } catch (Throwable $exception) {
+            Yii::error($exception, __METHOD__);
+            Yii::$app->session->setFlash('error', Yii::t('app', 'Unable to generate a speaking activity right now. Please try again.'));
+            return $this->redirect([
+                '/practice/skill',
+                'course_id' => (int)$model->course_id,
+                'skill' => SkillActivity::SKILL_SPEAKING,
+                'level' => (string)$model->level,
+            ]);
+        }
+        Yii::$app->session->setFlash('success', Yii::t('app', 'A new speaking activity is ready.'));
+        return $this->redirect([
+            '/practice/skill',
+            'course_id' => (int)$model->course_id,
+            'skill' => SkillActivity::SKILL_SPEAKING,
+            'level' => (string)$model->level,
+            'activity_id' => (int)$activity->id,
+        ]);
+    }
+
+    /**
+     * Streams a private retained recording after ownership checks.
+     *
+     * @return Response
+     * @throws BadRequestHttpException
+     * @throws NotFoundHttpException
+     */
+    public function actionSpeakingAudio($audio_id, $course_id, $activity_id)
+    {
+        $audioId = $this->validateId($audio_id, Yii::t('app', 'Invalid speaking recording.'));
+        $courseId = $this->validateId($course_id, Yii::t('app', 'Invalid course ID.'));
+        $activityId = $this->validateId($activity_id, Yii::t('app', 'Invalid practice activity.'));
+        try {
+            $resolved = (new SpeakingPracticeService())->resolveAudio(
+                (int)Yii::$app->user->id,
+                $courseId,
+                $activityId,
+                $audioId
+            );
+        } catch (Throwable $exception) {
+            throw new NotFoundHttpException(Yii::t('app', 'Speaking recording not found.'));
+        }
+        Yii::$app->response->headers->set('Cache-Control', 'private, no-store');
+        return Yii::$app->response->sendFile(
+            $resolved['path'],
+            'speaking-recording-' . $audioId,
+            ['mimeType' => (string)$resolved['audio']->mime_type, 'inline' => true]
+        );
     }
 
     /**

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://englishwithhai.local/schemas/speaking-transcription-request.schema.json",
+  "title": "Speaking transcription request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["request_id", "audio_base64", "mime_type", "duration_seconds"],
+  "properties": {
+    "request_id": {"type": "string", "format": "uuid"},
+    "audio_base64": {"type": "string", "minLength": 16, "maxLength": 8000000},
+    "mime_type": {
+      "enum": ["audio/webm", "audio/ogg", "audio/mp4", "audio/wav", "audio/x-wav", "audio/mpeg"]
+    },
+    "language": {"const": "en-US", "default": "en-US"},
+    "duration_seconds": {"type": "number", "minimum": 0.1, "maximum": 120}
+  }
+}

@@ -6,7 +6,7 @@
 >
 > Ngày cập nhật lại phạm vi: 23/10/2026
 >
-> Trạng thái: Đang triển khai — nền tảng dùng chung, Reading, Listening và Writing đã hoàn thành về chức năng
+> Trạng thái: Đang triển khai — nền tảng dùng chung và đủ bốn kỹ năng đã hoàn thành về chức năng
 
 ## 1. Mục tiêu bản beta
 
@@ -34,11 +34,11 @@ Bản beta phải có luồng bắt đầu → làm bài → chấm → lưu →
 | Reading | Hoàn thành chức năng | Còn thiếu test Yii2 tự động và kho bài thủ công đa level |
 | Listening | Hoàn thành chức năng | Có player, quiz + dictation, chấm/lưu tiến độ và generate theo level/topic |
 | Writing | Hoàn thành | Có sentence/paragraph, hint nhiều cấp, rubric chuẩn hóa, learner error và tiến độ dùng chung |
-| Speaking | Mới có khung | Chưa có microphone, transcript và đánh giá |
+| Speaking | Hoàn thành beta | Có microphone, consent, transcript xác nhận, rubric, fallback và lưu audio opt-in |
 | Cá nhân hóa | Chưa triển khai | Chưa có learner profile, error aggregation và review queue |
 | Admin cơ bản | Đã có sẵn | Có login admin và CRUD cũ; chưa quản trị 4 kỹ năng/AI |
 | Admin vận hành 4 kỹ năng | Chưa triển khai | Cần dashboard, content, progress, attempt và AI operations |
-| QA/release | Một phần | Python, Listening và Writing đã có automated test/E2E; Reading, Speaking và Admin còn thiếu |
+| QA/release | Một phần | Python, Listening, Writing và Speaking đã có automated test/E2E; Reading và Admin còn thiếu |
 
 ### 2.2. Phần đã hoàn thành
 
@@ -79,12 +79,23 @@ Bản beta phải có luồng bắt đầu → làm bài → chấm → lưu →
 - Lọc topic, previous/next và khôi phục kết quả gần nhất khi reload.
 - Gemini generate/cache transcript và số câu hỏi theo level; có test FastAPI và unit test PHP.
 
+#### Speaking
+
+- Ba dạng bài `read_aloud`, `short_answer` và `role_play`; generate/cache theo level/topic.
+- MediaRecorder chỉ xin quyền mic sau consent, có giới hạn 120 giây, timer, phát lại, ghi lại và xóa trước khi nộp.
+- Gemini audio understanding tạo transcript; người học luôn có thể sửa/nhập transcript thủ công và phải xác nhận trước khi chấm.
+- Rubric content 40, grammar 25, vocabulary 20 và fluency proxy deterministic 15 điểm từ WPM, số từ, thời lượng và từ đệm.
+- Lưu `SkillAttempt`/`SkillProgress`; khi AI lỗi vẫn lưu transcript dạng attempt chưa hoàn tất để không mất bài.
+- Audio upload tạm không được giữ lại; chỉ lưu private và gắn `speaking_audio` khi người học chọn opt-in.
+- Playback bản ghi đã lưu kiểm tra enrollment, ownership và activity trước khi stream.
+- FastAPI test contract/provider; PHP unit test form/rubric; Chrome E2E cho unsupported browser, permission denied, AI unavailable và reload.
+
 ### 2.3. Giới hạn cần ghi nhận
 
 - Kho nội dung thủ công hiện mới có seed A1; các level khác phụ thuộc activity do Gemini sinh.
 - Chưa có test Yii2 tự động cho Reading, ownership, transaction, reload và previous/next.
 - Endpoint giải thích Reading được gộp vào evaluate, khác với bản kế hoạch cũ nhưng giảm request và token.
-- Speaking mới dùng endpoint generate ở mức nền tảng, chưa có luồng luyện tập hoàn chỉnh.
+- Speaking đánh giá dựa trên transcript và metadata thời lượng; chưa chấm accent/âm vị chính xác và chưa phải speech-to-text realtime production-grade.
 - Audio được sinh phía server và cache theo transcript/voice/speed/model; cleanup hiện an toàn theo tham chiếu và thời gian chờ, nhưng object storage/CDN vẫn nằm ngoài phạm vi beta.
 
 ## 3. Kiến trúc thống nhất
@@ -317,7 +328,7 @@ Không tạo endpoint `/explain` riêng nếu evaluate đã trả explanation đ
 
 ## 8. Lộ trình mới — 10 ngày triển khai
 
-Kế hoạch được mở rộng từ 7 lên 10 ngày vì bổ sung Admin Dashboard. Ngày 1–2 đã hoàn thành; còn 8 ngày triển khai.
+Kế hoạch được mở rộng từ 7 lên 10 ngày vì bổ sung Admin Dashboard. Ngày 1–5 đã hoàn thành; còn 5 ngày triển khai.
 
 ### Ngày 1 — Nền tảng dùng chung — Hoàn thành
 
@@ -370,7 +381,7 @@ Definition of Done: viết câu/đoạn → hint tùy chọn → chấm → lưu
 
 Đã kiểm tra: PHP unit test cho feedback hoàn hảo và hint fallback; FastAPI test cho schema, authentication, structured evaluation và hint; Chrome E2E trên database test riêng cho sentence/paragraph, hint không lộ đáp án, submit, không hiện “Cần cải thiện” khi rỗng và khôi phục kết quả sau reload. Browser test tắt AI để không dùng Gemini quota.
 
-### Ngày 5 — Speaking beta
+### Ngày 5 — Speaking beta — Hoàn thành
 
 - UI microphone bằng MediaRecorder, có consent và giới hạn thời lượng.
 - Phát lại, ghi lại, xóa và xác nhận transcript.
@@ -381,6 +392,10 @@ Definition of Done: viết câu/đoạn → hint tùy chọn → chấm → lưu
 - Test permission denied, unsupported browser và AI unavailable.
 
 Definition of Done: ghi âm → transcript → xác nhận → feedback → lưu lịch sử.
+
+Đã hoàn thành: MediaRecorder + consent và giới hạn thời lượng; nghe lại/ghi lại/xóa; Gemini speech-to-text với fallback nhập tay; transcript bắt buộc xác nhận; rubric content/grammar/vocabulary cùng fluency proxy; attempt/progress/reload; audio private chỉ lưu theo opt-in; và ba dạng bài đọc thành tiếng, trả lời ngắn, role-play.
+
+Đã kiểm tra: 34 FastAPI test gồm inline audio contract, authentication, schema và deterministic fluency; 10 PHP unit test; Chrome E2E cho ghi âm/phát lại, lưu audio private theo opt-in, browser không hỗ trợ, permission denied, AI unavailable, lưu transcript và reload. Listening/Writing E2E vẫn qua sau thay đổi. Smoke test Gemini thật đã chạy TTS → transcription → structured Speaking evaluation thành công.
 
 ### Ngày 6 — Cá nhân hóa và learner dashboard
 
@@ -571,7 +586,7 @@ Chỉ xem là hoàn thành khi:
 | Ngày 2 | Hoàn thành chức năng | Reading generate/cache/evaluate; jQuery quiz; explanation; transaction; previous/next; reload; local fallback | Seed mới có A1; chưa có automated Yii2 Reading test |
 | Ngày 3 | Hoàn thành | Gemini TTS + private persistent cache; jQuery audio player; quiz + dictation; deterministic score; transcript/explanation; attempt/progress; reload/navigation; Chrome E2E; cleanup dry-run an toàn | — |
 | Ngày 4 | Hoàn thành | Sentence/paragraph; ActiveForm + jQuery; topic/level/word limit; hint nhiều cấp; rubric/error code; learner error; fallback; progress/reload; Chrome E2E | — |
-| Ngày 5 | Chưa bắt đầu | Speaking beta |  |
+| Ngày 5 | Hoàn thành | MediaRecorder/consent; transcript xác nhận; Gemini STT; rubric + fluency proxy; fallback; attempt/progress; private audio opt-in; Chrome E2E | Chưa chấm phát âm âm vị; STT chưa realtime |
 | Ngày 6 | Chưa bắt đầu | Cá nhân hóa và learner dashboard |  |
 | Ngày 7 | Chưa bắt đầu | Admin foundation và dashboard | Backend cũ cần refactor branding/layout |
 | Ngày 8 | Chưa bắt đầu | Admin content management |  |
@@ -580,7 +595,7 @@ Chỉ xem là hoàn thành khi:
 
 ## 16. Việc tiếp theo
 
-1. Bắt đầu Ngày 5: chốt data contract và triển khai Speaking beta.
-2. Xác định adapter speech-to-text, chính sách lưu/xóa audio và fallback nhập transcript trước khi làm UI microphone.
+1. Bắt đầu Ngày 6: tạo learner profile, lịch sử và review queue.
+2. Tổng hợp điểm/lỗi theo skill và level, sau đó xây “Hôm nay nên học gì” bằng rule deterministic.
 3. Sau mỗi ngày cập nhật bảng trạng thái và ghi rõ nợ kỹ thuật.
 4. Trước mỗi commit kiểm tra cả hai repository, secret, test và file dư.

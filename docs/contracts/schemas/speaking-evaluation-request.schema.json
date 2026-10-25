@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://englishwithhai.local/schemas/speaking-evaluation-request.schema.json",
+  "title": "Speaking evaluation request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request_id",
+    "activity_type",
+    "level",
+    "prompt",
+    "transcript",
+    "duration_seconds",
+    "target_seconds",
+    "locale"
+  ],
+  "properties": {
+    "request_id": {"type": "string", "format": "uuid"},
+    "activity_type": {"enum": ["read_aloud", "short_answer", "role_play"]},
+    "level": {"enum": ["A1", "A2", "B1", "B2", "C1"]},
+    "prompt": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "reference_text": {"type": "string", "maxLength": 2000, "default": ""},
+    "transcript": {"type": "string", "minLength": 1, "maxLength": 5000},
+    "duration_seconds": {"type": "number", "minimum": 0.1, "maximum": 300},
+    "target_seconds": {"type": "integer", "minimum": 10, "maximum": 180},
+    "locale": {"enum": ["vi-VN", "en-US"]}
+  }
+}

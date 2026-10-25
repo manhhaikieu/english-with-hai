@@ -91,4 +91,12 @@ class SkillAttempt extends ActiveRecord
     {
         return $this->hasOne(SkillActivity::class, ['id' => 'activity_id']);
     }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSpeakingAudio()
+    {
+        return $this->hasOne(SpeakingAudio::class, ['attempt_id' => 'id']);
+    }
 }

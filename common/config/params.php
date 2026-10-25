@@ -43,4 +43,9 @@ return [
             (int)(getenv('LISTENING_AUDIO_MAX_FILE_SIZE') ?: 20 * 1024 * 1024)
         ),
     ],
+    'speakingAudio' => [
+        'storagePath' => getenv('SPEAKING_AUDIO_STORAGE_PATH')
+            ?: '@storage/private/speaking-audio',
+        'maxFileSize' => \common\models\SkillActivity::SPEAKING_AUDIO_MAX_FILE_SIZE,
+    ],
 ];

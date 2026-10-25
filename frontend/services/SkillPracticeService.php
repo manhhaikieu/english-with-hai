@@ -169,6 +169,7 @@ class SkillPracticeService
                 SkillActivity::SKILL_READING,
                 SkillActivity::SKILL_LISTENING,
                 SkillActivity::SKILL_WRITING,
+                SkillActivity::SKILL_SPEAKING,
             ], true)
             && $selectedTopic !== ''
         ) {
@@ -225,6 +226,12 @@ class SkillPracticeService
             );
         } elseif ($skill === SkillActivity::SKILL_WRITING) {
             $latestAttempt = (new WritingSkillPracticeService())->getLatestAttemptResult(
+                $userId,
+                $courseId,
+                (int)$activity->id
+            );
+        } elseif ($skill === SkillActivity::SKILL_SPEAKING) {
+            $latestAttempt = (new SpeakingPracticeService())->getLatestAttemptResult(
                 $userId,
                 $courseId,
                 (int)$activity->id
@@ -481,7 +488,10 @@ class SkillPracticeService
             'passage'      => $activity->skill === SkillActivity::SKILL_READING
                 ? (string)($content['passage'] ?? '')
                 : '',
-            'sourceText'   => $activity->skill === SkillActivity::SKILL_WRITING
+            'sourceText'   => in_array($activity->skill, [
+                    SkillActivity::SKILL_WRITING,
+                    SkillActivity::SKILL_SPEAKING,
+                ], true)
                 ? (string)($content['source_text'] ?? '')
                 : '',
             'prompt'       => in_array($activity->skill, [

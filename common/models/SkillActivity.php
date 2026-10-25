@@ -40,6 +40,14 @@ class SkillActivity extends ActiveRecord
     public const TYPE_WRITING_SENTENCE  = 'sentence_translation';
     public const TYPE_WRITING_PARAGRAPH = 'paragraph';
 
+    public const TYPE_SPEAKING_READ_ALOUD   = 'read_aloud';
+    public const TYPE_SPEAKING_SHORT_ANSWER = 'short_answer';
+    public const TYPE_SPEAKING_ROLE_PLAY    = 'role_play';
+
+    public const SPEAKING_TRANSCRIPT_MAX_LENGTH = 5000;
+    public const SPEAKING_RECORDING_MAX_SECONDS = 120;
+    public const SPEAKING_AUDIO_MAX_FILE_SIZE   = 5 * 1024 * 1024;
+
     public const TOPIC_MIN_LENGTH = 2;
     public const TOPIC_MAX_LENGTH = 100;
 
@@ -124,6 +132,18 @@ class SkillActivity extends ActiveRecord
         return [
             self::TYPE_WRITING_SENTENCE,
             self::TYPE_WRITING_PARAGRAPH,
+        ];
+    }
+
+    /**
+     * @return string[]
+     */
+    public static function getSpeakingActivityTypes()
+    {
+        return [
+            self::TYPE_SPEAKING_READ_ALOUD,
+            self::TYPE_SPEAKING_SHORT_ANSWER,
+            self::TYPE_SPEAKING_ROLE_PLAY,
         ];
     }
 

@@ -17,6 +17,9 @@ return [
             'storagePath' => '@frontend/runtime/tests/listening-audio',
             'legacyStoragePath' => '@frontend/runtime/tests/listening-audio-legacy',
         ],
+        'speakingAudio' => [
+            'storagePath' => '@frontend/runtime/tests/speaking-audio',
+        ],
     ],
     'components' => [
         'assetManager' => [

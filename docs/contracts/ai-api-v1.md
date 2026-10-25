@@ -91,22 +91,23 @@ Dùng schema [activity-generation-request.schema.json](schemas/activity-generati
 
 ### Activity evaluation
 
-Các endpoint:
+`POST /api/v1/reading/evaluate` dùng schema [activity-evaluation-request.schema.json](schemas/activity-evaluation-request.schema.json). Yii2 gửi `passage` và danh sách `questions` lấy trực tiếp từ activity phía server. FastAPI chấm trắc nghiệm theo đáp án xác định, trả điểm cùng giải thích từng câu và không gọi Gemini nên không tiêu tốn quota. Nếu FastAPI gián đoạn, Yii2 dùng cùng thuật toán deterministic tại local và vẫn lưu attempt/progress bình thường.
 
-- `POST /api/v1/reading/evaluate`
-- `POST /api/v1/listening/evaluate`
-- `POST /api/v1/writing/evaluate`
-- `POST /api/v1/speaking/evaluate`
-
-Payload mở rộng theo từng kỹ năng nhưng phải có `request_id`, `activity_id`, `skill`, `answer` và `locale` như schema [activity-evaluation-request.schema.json](schemas/activity-evaluation-request.schema.json).
-
-Với Reading, Yii2 gửi thêm `passage` và danh sách `questions` lấy trực tiếp từ activity phía server. FastAPI chấm trắc nghiệm theo đáp án xác định, trả điểm cùng giải thích từng câu và không gọi Gemini nên không tiêu tốn quota. Nếu FastAPI gián đoạn, Yii2 dùng cùng thuật toán deterministic tại local và vẫn lưu attempt/progress bình thường.
+Listening quiz/dictation được chấm deterministic tại Yii2. Writing dùng contract riêng hiện có. Speaking dùng hai contract transcript/evaluation mô tả bên dưới; không ép các payload này vào schema Reading chung.
 
 ### Listening speech
 
 `POST /api/v1/listening/speech` nhận `transcript`, `language`, `speech_rate` và `request_id`. FastAPI gọi Gemini TTS rồi trả `audio_base64`, `mime_type`, `voice` cùng metadata `provider` và `model`.
 
 Yii2 không chuyển base64 xuống trình duyệt. Yii2 giải mã và lưu file trong private runtime, ghi metadata vào `speech_audio_cache`, sau đó trả URL `/practice/audio`. Action audio kiểm tra enrollment/activity trước khi stream file ở chế độ inline và hỗ trợ HTTP Range. Khóa cache là SHA-256 của transcript, voice, speech rate và model nên cùng một cấu hình chỉ gọi Gemini một lần.
+
+### Speaking transcription và evaluation
+
+`POST /api/v1/speaking/transcribe` dùng schema [speaking-transcription-request.schema.json](schemas/speaking-transcription-request.schema.json). Yii2 xác thực enrollment/activity, consent, MIME, dung lượng tối đa 5 MB và thời lượng tối đa 120 giây trước khi mã hóa base64. FastAPI gửi audio inline tới Gemini và trả transcript trong success envelope. Audio upload tạm không được lưu sau request.
+
+`POST /api/v1/speaking/evaluate` dùng schema [speaking-evaluation-request.schema.json](schemas/speaking-evaluation-request.schema.json). Gemini chỉ chấm content 40 điểm, grammar 25 điểm và vocabulary 20 điểm từ transcript đã được người học xác nhận. FastAPI tính `fluency_proxy` tối đa 15 điểm bằng rule deterministic từ số từ, thời lượng, WPM và từ đệm; không tuyên bố chấm accent, âm vị hoặc chất lượng phát âm chính xác.
+
+Nếu provider không khả dụng, Yii2 vẫn lưu transcript dưới dạng attempt chưa hoàn tất (`score` và `completed_at` là `null`) và không làm mất lịch sử. Audio chỉ được copy vào private storage cùng metadata `speaking_audio` khi người học bật tùy chọn lưu; endpoint phát lại luôn kiểm tra ownership và enrollment.
 
 ## Quy ước activity
 
@@ -120,10 +121,12 @@ Yii2 không chuyển base64 xuống trình duyệt. Yii2 giải mã và lưu fil
 
 ## Tương thích Writing hiện tại
 
-`POST /api/v1/writing/evaluate` hiện vẫn trả response trực tiếp theo schema Writing cũ để không làm gián đoạn tính năng đang chạy. Endpoint này sẽ được chuyển sang envelope chung trong Ngày 4; Yii2 và FastAPI phải được cập nhật trong cùng một thay đổi.
+`POST /api/v1/writing/evaluate` tiếp tục trả response trực tiếp theo schema Writing cũ để tương thích với `WritingEvaluationService`; các endpoint hint, generation, Listening và Speaking dùng envelope chung.
 
 ## JSON Schema
 
 - [api-response.schema.json](schemas/api-response.schema.json)
 - [activity-generation-request.schema.json](schemas/activity-generation-request.schema.json)
 - [activity-evaluation-request.schema.json](schemas/activity-evaluation-request.schema.json)
+- [speaking-transcription-request.schema.json](schemas/speaking-transcription-request.schema.json)
+- [speaking-evaluation-request.schema.json](schemas/speaking-evaluation-request.schema.json)
