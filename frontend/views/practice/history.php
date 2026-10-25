@@ -7,7 +7,6 @@
 /** @var string $level */
 /** @var array $skillOptions */
 /** @var array $levelOptions */
-
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
 use yii\helpers\ArrayHelper;
@@ -15,53 +14,81 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\ListView;
 
-$this->title = Yii::t('app', 'Practice history');
-?>
-<main class="practice-page learner-history-page">
-    <div class="practice-shell">
-        <section class="practice-hero learner-history-hero">
-            <div>
-                <a class="learner-back-link" href="<?= Url::to([
-                        '/site/index',
-                        'course_id' => (int)$course->id,
-                        'level'     => $level !== '' ? $level : null,
-                ]) ?>">← <?= Html::encode(Yii::t('app', 'Back to learning dashboard')) ?></a>
-                <p class="practice-eyebrow"><?= Html::encode($course->getLocalizedTitle()) ?></p>
-                <h1 class="practice-page-title"><?= Html::encode(Yii::t('app', 'Practice history')) ?></h1>
-                <p class="practice-page-description"><?= Html::encode(Yii::t('app',
-                            'Review previous answers, feedback, scores, and learning details.')) ?></p>
-            </div>
-        </section>
+$this->title = Yii::t('app', 'Practice history') . ' - EnglishWithHai';
 
-        <?= Html::beginForm(['/practice/history'], 'get', ['class' => 'learner-history-filters']) ?>
-        <div>
-            <label for="history-course"><?= Html::encode(Yii::t('app', 'Course')) ?></label>
-            <?= Html::dropDownList('course_id', (int)$course->id,
+$tableHeader = Html::tag('div',
+    Html::tag('span', Html::encode(Yii::t('app', 'Exercises')))
+    . Html::tag('span', Html::encode(Yii::t('app', 'Skill')))
+    . Html::tag('span', Html::encode(Yii::t('app', 'Proficiency level')))
+    . Html::tag('span', Html::encode(Yii::t('app', 'Date')))
+    . Html::tag('span', Html::encode(Yii::t('app', 'Score')))
+    . Html::tag('span', Html::encode(Yii::t('app', 'Status')))
+    . Html::tag('span', '')
+    . Html::tag('span', ''),
+    ['class' => 'history-table-head', 'aria-hidden' => 'true']
+);
+?>
+
+<main class="history-page">
+    <div class="history-shell">
+        <header class="history-hero">
+            <p class="history-eyebrow"><?= Html::encode(Yii::t('app', 'Practice history')) ?></p>
+            <h1><?= Html::encode(Yii::t('app', 'Your completed activities')) ?></h1>
+            <p><?= Html::encode(Yii::t('app', 'Review scores, answers, and feedback. Choose “Practice again” to repeat the same activity.')) ?></p>
+        </header>
+
+        <?= Html::beginForm(['/practice/history'], 'get', ['class' => 'history-filters']) ?>
+            <div class="history-filter-field">
+                <label for="history-course"><?= Html::encode(Yii::t('app', 'Course')) ?></label>
+                <?= Html::dropDownList('course_id', (int)$course->id,
                     ArrayHelper::map($courses, 'id', static function ($model) {
                         return $model->getLocalizedTitle();
-                    }), ['id' => 'history-course']) ?>
-        </div>
-        <div>
-            <label for="history-skill"><?= Html::encode(Yii::t('app', 'Skill')) ?></label>
-            <?= Html::dropDownList('skill', $skill, ['' => Yii::t('app', 'All skills')] + $skillOptions,
-                    ['id' => 'history-skill']) ?>
-        </div>
-        <div>
-            <label for="history-level"><?= Html::encode(Yii::t('app', 'Level')) ?></label>
-            <?= Html::dropDownList('level', $level, ['' => Yii::t('app', 'All levels')] + $levelOptions,
-                    ['id' => 'history-level']) ?>
-        </div>
-        <button type="submit"><?= Html::encode(Yii::t('app', 'Apply filters')) ?></button>
+                    }), [
+                        'id' => 'history-course',
+                        'class' => 'js-history-filter-control',
+                    ]) ?>
+            </div>
+            <div class="history-filter-field">
+                <label for="history-skill"><?= Html::encode(Yii::t('app', 'Skill')) ?></label>
+                <?= Html::dropDownList('skill', $skill, ['' => Yii::t('app', 'All skills')] + $skillOptions, [
+                    'id' => 'history-skill',
+                    'class' => 'js-history-filter-control',
+                ]) ?>
+            </div>
+            <div class="history-filter-field">
+                <label for="history-level"><?= Html::encode(Yii::t('app', 'Proficiency level')) ?></label>
+                <?= Html::dropDownList('level', $level, ['' => Yii::t('app', 'All levels')] + $levelOptions, [
+                    'id' => 'history-level',
+                    'class' => 'js-history-filter-control',
+                ]) ?>
+            </div>
+            <a class="history-clear-link" href="<?= Url::to(['/practice/history', 'course_id' => (int)$course->id]) ?>">
+                <?= Html::encode(Yii::t('app', 'Clear filters')) ?>
+            </a>
+            <button type="submit" class="history-filter-submit"><?= Html::encode(Yii::t('app', 'Apply filters')) ?></button>
         <?= Html::endForm() ?>
 
         <?= ListView::widget([
-                'dataProvider' => $dataProvider,
-                'itemView'     => '_history_item',
-                'layout'       => "{summary}\n<div class=\"learner-history-list\">{items}</div>\n{pager}",
-                'emptyText'    => '<div class="learner-dashboard-state learner-dashboard-state--empty"><span class="material-symbols-outlined notranslate" translate="no">history</span><p>'
-                                  . Html::encode(Yii::t('app', 'No attempts match these filters yet.')) . '</p></div>',
-                'summary'      => Yii::t('app', 'Showing {begin}–{end} of {totalCount} attempts'),
-                'viewParams'   => ['course' => $course],
+            'dataProvider' => $dataProvider,
+            'itemView' => '_history_item',
+            'options' => ['class' => 'history-results'],
+            'itemOptions' => ['class' => 'history-item-wrap'],
+            'layout' => '<div class="history-table">'
+                . $tableHeader
+                . '<div class="history-table-body">{items}</div>'
+                . '<footer class="history-table-footer">{summary}{pager}</footer>'
+                . '</div>',
+            'emptyText' => '<div class="history-empty-state"><span class="material-symbols-outlined notranslate" translate="no">history</span><p>'
+                . Html::encode(Yii::t('app', 'No attempts match these filters yet.')) . '</p></div>',
+            'summary' => Yii::t('app', 'Showing {begin}–{end} of {totalCount} attempts'),
+            'summaryOptions' => ['class' => 'history-summary'],
+            'pager' => [
+                'prevPageLabel' => '‹',
+                'nextPageLabel' => '›',
+                'maxButtonCount' => 5,
+                'options' => ['class' => 'pagination history-pagination'],
+            ],
+            'viewParams' => ['course' => $course],
         ]) ?>
     </div>
 </main>

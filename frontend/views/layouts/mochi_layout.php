@@ -13,6 +13,9 @@ MochiThemeAsset::register($this);
 
 $isGuest = Yii::$app->user->isGuest;
 $currentRoute = Yii::$app->controller->route;
+$accountInitial = $isGuest
+    ? ''
+    : mb_strtoupper(mb_substr((string)Yii::$app->user->identity->username, 0, 1, 'UTF-8'), 'UTF-8');
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
@@ -29,7 +32,10 @@ $currentRoute = Yii::$app->controller->route;
 
 <header class="site-desktop-header">
     <div class="site-header-inner">
-        <a href="<?= Url::to(['/site/index']) ?>" class="site-brand">EnglishWithHai</a>
+        <a href="<?= Url::to(['/site/index']) ?>" class="site-brand">
+            <span class="site-brand-mark" aria-hidden="true">e</span>
+            <span>EnglishWithHai</span>
+        </a>
         
         <nav class="site-main-nav">
             <?php if ($isGuest): ?>
@@ -38,23 +44,29 @@ $currentRoute = Yii::$app->controller->route;
                 <a class="site-nav-link <?= $currentRoute === 'course/enrolled' ? 'is-active' : '' ?>" href="<?= Url::to(['/course/enrolled']) ?>"><?= Html::encode(Yii::t('app', 'Enrolled Courses')) ?></a>
                 <a class="site-nav-link" href="#"><?= Html::encode(Yii::t('app', 'About')) ?></a>
             <?php else: ?>
-                <a class="site-nav-link <?= $currentRoute === 'site/index' ? 'is-active' : '' ?>" href="<?= Url::to(['/site/index']) ?>"><?= Html::encode(Yii::t('app', 'Dashboard')) ?></a>
+                <a class="site-nav-link <?= $currentRoute === 'site/index' ? 'is-active' : '' ?>" href="<?= Url::to(['/site/index']) ?>"><?= Html::encode(Yii::t('app', 'Home')) ?></a>
                 <?= CourseNavigation::widget(['currentRoute' => $currentRoute]) ?>
-                <a class="site-nav-link <?= strpos($currentRoute, 'practice/') === 0 ? 'is-active' : '' ?>" href="<?= Url::to(['/practice/index']) ?>"><?= Html::encode(Yii::t('app', 'Practice skills')) ?></a>
-                <a class="site-nav-link <?= $currentRoute === 'course/enrolled' ? 'is-active' : '' ?>" href="<?= Url::to(['/course/enrolled']) ?>"><?= Html::encode(Yii::t('app', 'Enrolled Courses')) ?></a>
+                <a class="site-nav-link <?= strpos($currentRoute, 'practice/') === 0 && !in_array($currentRoute, ['practice/history', 'practice/attempt'], true) ? 'is-active' : '' ?>" href="<?= Url::to(['/practice/index']) ?>"><?= Html::encode(Yii::t('app', 'Practice skills')) ?></a>
+                <a class="site-nav-link <?= in_array($currentRoute, ['practice/history', 'practice/attempt'], true) ? 'is-active' : '' ?>" href="<?= Url::to(['/practice/history']) ?>"><?= Html::encode(Yii::t('app', 'History')) ?></a>
             <?php endif; ?>
         </nav>
         
         <div class="site-header-actions">
-            <?= $this->render('_language_switcher', ['mobile' => false]) ?>
             <?php if ($isGuest): ?>
+                <?= $this->render('_language_switcher', ['mobile' => false]) ?>
                 <a href="<?= Url::to(['/site/login']) ?>" class="site-login-link"><?= Html::encode(Yii::t('app', 'Login')) ?></a>
             <?php else: ?>
+                <a href="<?= Url::to(['/site/index']) ?>#golden-time" class="site-golden-time-link js-golden-time-link">
+                    <span class="material-symbols-outlined notranslate" translate="no">bolt</span>
+                    <span><?= Html::encode(Yii::t('app', 'Golden Time')) ?></span>
+                    <strong class="js-golden-time-count" hidden>0</strong>
+                </a>
+                <?= $this->render('_language_switcher', ['mobile' => false]) ?>
                 <a href="#" class="site-account-link js-user-modal-open" title="<?= Html::encode(Yii::t('app', 'Account')) ?>">
                     <?php if (Yii::$app->user->identity->avatar): ?>
                         <img src="<?= yii\helpers\Html::encode(Yii::$app->user->identity->avatar) ?>" alt="Avatar" class="site-account-avatar">
                     <?php else: ?>
-                        <span class="site-account-icon material-symbols-outlined material-icon-outline notranslate" translate="no">account_circle</span>
+                        <span class="site-account-initial"><?= Html::encode($accountInitial) ?></span>
                     <?php endif; ?>
                 </a>
             <?php endif; ?>

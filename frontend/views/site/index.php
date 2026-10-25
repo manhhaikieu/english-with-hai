@@ -9,69 +9,156 @@
 /** @var array $levelOptions */
 /** @var array $personalization */
 
-use yii\helpers\Url;
 use yii\helpers\Html;
+use yii\helpers\Url;
 
-$this->title = Yii::t('app', 'EnglishWithHai Dashboard');
+$this->title = Yii::t('app', 'Home') . ' - EnglishWithHai';
 
-// Find a course to link to for Golden Time
-$firstCourse = !empty($courseStats) ? reset($courseStats)['course'] : null;
-$studyUrl = $firstCourse ? Url::to(['/lesson/index', 'course_id' => $firstCourse->id]) : Url::to(['/course/index']);
+$totalDue = 0;
+$reviewCourse = null;
+foreach ($courseStats as $stat) {
+    $totalDue += (int)$stat['dueCount'];
+    if ($reviewCourse === null && (int)$stat['dueCount'] > 0) {
+        $reviewCourse = $stat['course'];
+    }
+}
+if ($reviewCourse === null && $courseStats) {
+    $firstStat = reset($courseStats);
+    $reviewCourse = $firstStat['course'];
+}
 
+$studyUrl = $reviewCourse === null
+    ? Url::to(['/course/index'])
+    : Url::to(['/lesson/index', 'course_id' => (int)$reviewCourse->id]);
+$historyUrl = $selectedCourse === null
+    ? Url::to(['/practice/history'])
+    : Url::to([
+        '/practice/history',
+        'course_id' => (int)$selectedCourse->id,
+        'level' => $selectedLevel,
+    ]);
 ?>
 
-<!-- Main Content -->
-<main class="w-full max-w-container-max mx-auto px-margin-mobile md:px-gutter pt-8 md:pt-12 pb-24 md:pb-12 flex flex-col gap-8 lg:gap-12">
-    
-    <!-- Top Section (Achievements) -->
-    <div class="w-full">
-        <?= $this->render('_achievements', [
-            'totalLearnedWords' => $totalLearnedWords ?? 0,
-            'streakDays' => $streakDays ?? 0,
-        ]) ?>
-    </div>
+<main
+    class="home-dashboard"
+    data-golden-time-count="<?= $totalDue ?>"
+    data-golden-time-url="<?= Html::encode($studyUrl) ?>"
+>
+    <div class="home-dashboard-shell">
+        <header class="home-dashboard-heading">
+            <div>
+                <p class="home-eyebrow"><?= Html::encode(Yii::t('app', 'Learning overview')) ?></p>
+                <h1><?= Html::encode(Yii::t('app', 'Welcome back')) ?></h1>
+            </div>
 
-    <?php if ($selectedCourse !== null): ?>
-        <div class="w-full dashboard-learning-insights">
-            <?= $this->render('/practice/_learner_dashboard', [
-                    'personalization' => $personalization,
-                    'selectedCourse'  => $selectedCourse,
-                    'selectedLevel'   => $selectedLevel,
-                    'levelOptions'    => $levelOptions,
+            <?php if ($selectedCourse !== null): ?>
+                <div class="home-dashboard-controls">
+                    <?= Html::beginForm(['/site/index'], 'get', ['class' => 'learner-level-form']) ?>
+                        <?= Html::hiddenInput('course_id', (int)$selectedCourse->id) ?>
+                        <label for="learner-dashboard-level"><?= Html::encode(Yii::t('app', 'Current level')) ?></label>
+                        <?= Html::dropDownList(
+                            'level',
+                            $selectedLevel,
+                            $levelOptions,
+                            [
+                                'id' => 'learner-dashboard-level',
+                                'class' => 'learner-level-select js-auto-submit',
+                            ]
+                        ) ?>
+                    <?= Html::endForm() ?>
+                    <a class="learner-history-link" href="<?= $historyUrl ?>">
+                        <span class="material-symbols-outlined notranslate" translate="no">history</span>
+                        <?= Html::encode(Yii::t('app', 'View attempt history')) ?>
+                    </a>
+                </div>
+            <?php endif; ?>
+        </header>
+
+        <section class="home-hero-grid" id="golden-time">
+            <article class="home-golden-card">
+                <div class="home-golden-copy">
+                    <span class="home-pill">
+                        <span class="material-symbols-outlined notranslate" translate="no">bolt</span>
+                        <?= Html::encode(Yii::t('app', 'Golden Time')) ?>
+                    </span>
+                    <h2><?= Html::encode(Yii::t('app', '{count} words are ready to review', ['count' => $totalDue])) ?></h2>
+                    <p><?= Html::encode(Yii::t('app', 'Review at the right time to remember longer. Each session contains up to 15 due words.')) ?></p>
+                    <a href="<?= $studyUrl ?>" class="home-primary-button">
+                        <span class="material-symbols-outlined notranslate" translate="no">bolt</span>
+                        <?= Html::encode(Yii::t('app', 'Start a 15-word session')) ?>
+                    </a>
+                </div>
+
+                <div class="home-due-list" aria-label="<?= Html::encode(Yii::t('app', 'Words due by course')) ?>">
+                    <?php if (!$courseStats): ?>
+                        <div class="home-due-empty">
+                            <span class="material-symbols-outlined notranslate" translate="no">school</span>
+                            <p><?= Html::encode(Yii::t('app', 'Enroll in a course to start your first review session.')) ?></p>
+                        </div>
+                    <?php else: ?>
+                        <?php foreach ($courseStats as $stat): ?>
+                            <a href="<?= Url::to(['/lesson/index', 'course_id' => (int)$stat['course']->id]) ?>">
+                                <span><?= Html::encode($stat['course']->localizedTitle) ?></span>
+                                <strong><?= Html::encode(Yii::t('app', '{count} words', ['count' => (int)$stat['dueCount']])) ?></strong>
+                            </a>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </div>
+            </article>
+
+            <aside class="home-achievement-card">
+                <div class="home-achievement-row">
+                    <span class="home-achievement-icon is-streak material-symbols-outlined notranslate" translate="no">local_fire_department</span>
+                    <div>
+                        <p><strong><?= (int)$streakDays ?></strong> <?= Html::encode(Yii::t('app', 'consecutive days')) ?></p>
+                        <span><?= Html::encode(Yii::t('app', 'Come back tomorrow to keep your streak.')) ?></span>
+                    </div>
+                </div>
+                <div class="home-achievement-row">
+                    <span class="home-achievement-icon is-learned material-symbols-outlined notranslate" translate="no">menu_book</span>
+                    <div>
+                        <p><strong><?= (int)$totalLearnedWords ?></strong> <?= Html::encode(Yii::t('app', 'words learned')) ?></p>
+                        <span><?= Html::encode(Yii::t('app', 'Across {count} enrolled courses.', ['count' => count($courseStats)])) ?></span>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <?php if ($selectedCourse !== null && !empty($personalization['recommendation'])): ?>
+            <?= $this->render('/practice/_learner_recommendation', [
+                'recommendation' => $personalization['recommendation'],
+                'selectedCourse' => $selectedCourse,
             ]) ?>
-        </div>
-    <?php endif; ?>
+        <?php endif; ?>
 
-    <!-- Bottom Section (Courses) -->
-    <div class="w-full">
-        <?= $this->render('_course_list', [
-            'courseStats' => $courseStats,
-        ]) ?>
+        <?php if ($selectedCourse !== null): ?>
+            <?= $this->render('/practice/_learner_dashboard', [
+                'personalization' => $personalization,
+                'selectedCourse' => $selectedCourse,
+                'selectedLevel' => $selectedLevel,
+                'levelOptions' => $levelOptions,
+            ]) ?>
+        <?php endif; ?>
+
+        <?= $this->render('_course_list', ['courseStats' => $courseStats]) ?>
     </div>
-
 </main>
 
-<!-- Golden Time FAB Trigger (Fixed bottom right) -->
-<a href="<?= $studyUrl ?>" aria-label="<?= Html::encode(Yii::t('app', 'Start Golden Time Review')) ?>" class="fixed bottom-24 md:bottom-8 right-4 md:right-8 w-16 h-16 bg-primary-container text-on-primary-container rounded-full shadow-lg flex items-center justify-center z-40 animate-pulse-soft hover:scale-105 active:scale-95 transition-transform" style="text-decoration: none;">
-    <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
-</a>
-
-<!-- BottomNavBar (Mobile) -->
-<nav class="md:hidden bg-surface shadow-[0_-10px_30px_rgba(0,0,0,0.05)] w-full rounded-t-xl fixed bottom-0 z-50 flex justify-around items-center px-4 py-2">
-    <a href="<?= Url::to(['/site/index']) ?>" class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl p-2 w-16 active:scale-90 transition-all duration-150" style="text-decoration: none;">
-        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
-        <span class="font-label-sm text-label-sm mt-1"><?= Html::encode(Yii::t('app', 'Home')) ?></span>
+<nav class="home-mobile-nav" aria-label="<?= Html::encode(Yii::t('app', 'Main navigation')) ?>">
+    <a class="is-active" href="<?= Url::to(['/site/index']) ?>">
+        <span class="material-symbols-outlined notranslate" translate="no">home</span>
+        <span><?= Html::encode(Yii::t('app', 'Home')) ?></span>
     </a>
-    <a href="<?= Url::to(['/course/index']) ?>" class="flex flex-col items-center justify-center text-on-surface-variant p-2 w-16 hover:bg-surface-variant rounded-xl active:scale-90 transition-all duration-150" style="text-decoration: none;">
-        <span class="material-symbols-outlined">school</span>
-        <span class="font-label-sm text-label-sm mt-1"><?= Html::encode(Yii::t('app', 'Learn')) ?></span>
+    <a href="<?= Url::to(['/course/index']) ?>">
+        <span class="material-symbols-outlined notranslate" translate="no">school</span>
+        <span><?= Html::encode(Yii::t('app', 'Courses')) ?></span>
     </a>
-    <a href="#" class="flex flex-col items-center justify-center text-on-surface-variant p-2 w-16 hover:bg-surface-variant rounded-xl active:scale-90 transition-all duration-150" style="text-decoration: none;">
-        <span class="material-symbols-outlined">leaderboard</span>
-        <span class="font-label-sm text-label-sm mt-1"><?= Html::encode(Yii::t('app', 'Rank')) ?></span>
+    <a href="<?= Url::to(['/practice/index']) ?>">
+        <span class="material-symbols-outlined notranslate" translate="no">fitness_center</span>
+        <span><?= Html::encode(Yii::t('app', 'Practice')) ?></span>
     </a>
-    <a href="#" class="flex flex-col items-center justify-center text-on-surface-variant p-2 w-16 hover:bg-surface-variant rounded-xl active:scale-90 transition-all duration-150" style="text-decoration: none;">
-        <span class="material-symbols-outlined">person</span>
-        <span class="font-label-sm text-label-sm mt-1"><?= Html::encode(Yii::t('app', 'Profile')) ?></span>
+    <a href="<?= $historyUrl ?>">
+        <span class="material-symbols-outlined notranslate" translate="no">history</span>
+        <span><?= Html::encode(Yii::t('app', 'History')) ?></span>
     </a>
 </nav>
