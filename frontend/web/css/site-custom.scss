@@ -5126,7 +5126,7 @@ button.course-primary-button {
 .history-eyebrow {
   margin: 0 0 10px;
   color: #996700;
-  font-size: 11px;
+  font-size: 16px;
   font-weight: 900;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -5167,7 +5167,7 @@ button.course-primary-button {
   display: block;
   margin-bottom: 7px;
   color: #3f3a30;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 900;
 }
 
@@ -5185,6 +5185,10 @@ button.course-primary-button {
   outline: none;
 }
 
+.history-filter-field select option {
+  font-size: 13px;
+}
+
 .history-filter-field select:focus {
   border-color: #c59c13;
   box-shadow: 0 0 0 3px rgba(255, 200, 0, .16);
@@ -5196,7 +5200,7 @@ button.course-primary-button {
   align-items: center;
   padding: 0 10px;
   color: #615947;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 850;
   text-decoration: none;
   white-space: nowrap;
@@ -5235,7 +5239,7 @@ button.course-primary-button {
 .history-table-head,
 .history-row {
   display: grid;
-  grid-template-columns: minmax(230px, 1.7fr) 110px 96px 122px 120px 150px 36px 122px;
+  grid-template-columns: minmax(230px, 1.7fr) 110px 120px 122px 120px 150px 36px 122px;
   align-items: center;
 }
 
@@ -5251,7 +5255,7 @@ button.course-primary-button {
   align-items: center;
   padding: 0 18px;
   border-right: 1px solid rgba(224, 215, 193, .5);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: .08em;
   line-height: 1.25;
@@ -5306,7 +5310,7 @@ button.course-primary-button {
 .history-activity-cell span {
   overflow: hidden;
   color: #7f765f;
-  font-size: 10px;
+  font-size: 13px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -5318,7 +5322,7 @@ button.course-primary-button {
   border-radius: 999px;
   color: #9a5900;
   background: #fff0cf;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 900;
   line-height: 1;
   white-space: nowrap;
@@ -5397,7 +5401,7 @@ button.course-primary-button {
   gap: 5px;
   padding: 7px 11px;
   border-radius: 999px;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 850;
   white-space: nowrap;
 }
@@ -5452,7 +5456,7 @@ button.course-primary-button {
   border-radius: 12px;
   color: #3e392f;
   background: #fff;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 900;
   text-decoration: none;
   white-space: nowrap;
@@ -5477,7 +5481,7 @@ button.course-primary-button {
 
 .history-summary {
   color: #625b4a;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .history-pagination {
