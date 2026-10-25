@@ -5233,7 +5233,7 @@ button.course-primary-button {
 .history-table-head,
 .history-row {
   display: grid;
-  grid-template-columns: minmax(230px, 1.7fr) 110px 78px 122px 120px 150px 36px 122px;
+  grid-template-columns: minmax(230px, 1.7fr) 110px 96px 122px 120px 150px 36px 122px;
   align-items: center;
 }
 
@@ -5254,6 +5254,7 @@ button.course-primary-button {
   letter-spacing: .08em;
   line-height: 1.25;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .history-table-head span:last-child {
