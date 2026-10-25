@@ -38,14 +38,29 @@ $prompt = $activity->activity_type === SkillActivity::TYPE_SPEAKING_READ_ALOUD
         <section class="speaking-prompt-panel">
             <div class="practice-panel-badges">
                 <span class="practice-panel-badge is-skill"><?= Html::encode(Yii::t('app', 'Speaking')) ?></span>
-                <span class="practice-panel-badge"><?= Html::encode($modeLabels[$activity->activity_type] ?? $activityView['activityTypeLabel']) ?></span>
+                <span class="practice-panel-badge" data-speaking-mode="<?= Html::encode($activity->activity_type) ?>"><?= Html::encode($modeLabels[$activity->activity_type] ?? $activityView['activityTypeLabel']) ?></span>
                 <span class="practice-panel-badge">
                     <span class="material-symbols-outlined notranslate" translate="no">schedule</span>
                     <?= Html::encode(Yii::t('app', 'Target: {seconds} seconds', ['seconds' => $targetSeconds])) ?>
                 </span>
+                <?php if ($activityView['topicLabel'] !== ''): ?>
+                    <span class="practice-panel-badge">
+                        <?= Html::encode(Yii::t('app', 'Topic')) ?>: <?= Html::encode($activityView['topicLabel']) ?>
+                    </span>
+                <?php endif; ?>
             </div>
             <h1 class="practice-panel-title"><?= Html::encode($activityView['title']) ?></h1>
             <p><?= Html::encode($prompt) ?></p>
+            <?php if ($activityView['focusWords']): ?>
+                <div class="writing-focus-words">
+                    <span class="reading-section-label"><?= Html::encode(Yii::t('app', 'Useful words')) ?></span>
+                    <div class="reading-word-list">
+                        <?php foreach ($activityView['focusWords'] as $word): ?>
+                            <span><?= Html::encode($word) ?></span>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            <?php endif; ?>
             <div class="speaking-target-row">
                 <span><strong><?= $targetSeconds ?></strong> <?= Html::encode(Yii::t('app', 'second target')) ?></span>
                 <span><?= Html::encode(Yii::t('app', 'Maximum recording: {seconds} seconds', ['seconds' => $maximumSeconds])) ?></span>

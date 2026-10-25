@@ -138,7 +138,58 @@ function assert(condition, message) {
             'Private retained recording returned an invalid MIME type.'
         );
 
-        console.log('Speaking browser E2E passed: recording, private replay, permission states, AI fallback, and reload.');
+        const expectedTopics = [
+            'Daily Life',
+            'Education & Career',
+            'Science & Technology',
+            'Culture & Society',
+            'Health & Medicine',
+            'Sports & Lifestyle'
+        ];
+        const topicValues = await recorded.locator('#speaking-topic-filter option').evaluateAll(
+            (options) => options.slice(1).map((option) => option.value)
+        );
+        assert(
+            JSON.stringify([...topicValues].sort()) === JSON.stringify([...expectedTopics].sort()),
+            `Speaking topic filter is incomplete: ${JSON.stringify(topicValues)}`
+        );
+
+        await Promise.all([
+            recorded.waitForNavigation({waitUntil: 'networkidle'}),
+            recorded.selectOption('#speaking-topic-filter', 'Science & Technology')
+        ]);
+        assert(
+            (await recorded.textContent('.practice-workspace-count')).includes('1/10'),
+            'Science & Technology A1 did not expose exactly 10 speaking activities.'
+        );
+        assert(
+            await recorded.locator('.practice-panel-badges .practice-panel-badge').count() === 4,
+            'Speaking activity did not render its topic badge.'
+        );
+        assert(
+            await recorded.locator('.writing-focus-words .reading-word-list span').count() > 0,
+            'Speaking activity did not render its focus words.'
+        );
+        assert(
+            await recorded.locator('[data-speaking-mode="read_aloud"]').count() === 1,
+            'The first seeded speaking activity is not read aloud.'
+        );
+
+        let nextHref = await recorded.locator('.reading-navigation-card a.reading-nav-button').last().getAttribute('href');
+        await recorded.goto(new URL(nextHref, recorded.url()).href, {waitUntil: 'networkidle'});
+        assert(
+            await recorded.locator('[data-speaking-mode="short_answer"]').count() === 1,
+            'The second seeded speaking activity is not short answer.'
+        );
+
+        nextHref = await recorded.locator('.reading-navigation-card a.reading-nav-button').last().getAttribute('href');
+        await recorded.goto(new URL(nextHref, recorded.url()).href, {waitUntil: 'networkidle'});
+        assert(
+            await recorded.locator('[data-speaking-mode="role_play"]').count() === 1,
+            'The third seeded speaking activity is not role play.'
+        );
+
+        console.log('Speaking browser E2E passed: 6-topic library, 10-item navigation, 3 modes, recording, private replay, permission states, AI fallback, and reload.');
     } finally {
         const cleanup = await browser.newPage();
         await cleanup.goto(`${baseUrl}?r=browser-test%2Fcleanup`).catch(() => {});
