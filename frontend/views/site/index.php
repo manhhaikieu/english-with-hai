@@ -1,9 +1,13 @@
 <?php
 
 /** @var yii\web\View $this */
-/** @var common\models\Course[] $learningCourses */
-/** @var array $levelCounts */
-/** @var common\models\UserWordProgress[] $recentWords */
+/** @var array $courseStats */
+/** @var int $totalLearnedWords */
+/** @var int $streakDays */
+/** @var common\models\Course|null $selectedCourse */
+/** @var string $selectedLevel */
+/** @var array $levelOptions */
+/** @var array $personalization */
 
 use yii\helpers\Url;
 use yii\helpers\Html;
@@ -26,6 +30,17 @@ $studyUrl = $firstCourse ? Url::to(['/lesson/index', 'course_id' => $firstCourse
             'streakDays' => $streakDays ?? 0,
         ]) ?>
     </div>
+
+    <?php if ($selectedCourse !== null): ?>
+        <div class="w-full dashboard-learning-insights">
+            <?= $this->render('/practice/_learner_dashboard', [
+                    'personalization' => $personalization,
+                    'selectedCourse'  => $selectedCourse,
+                    'selectedLevel'   => $selectedLevel,
+                    'levelOptions'    => $levelOptions,
+            ]) ?>
+        </div>
+    <?php endif; ?>
 
     <!-- Bottom Section (Courses) -->
     <div class="w-full">

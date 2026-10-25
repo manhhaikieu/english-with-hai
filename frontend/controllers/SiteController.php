@@ -11,6 +11,7 @@ use yii\web\Controller;
 use yii\filters\VerbFilter;
 use yii\filters\AccessControl;
 use common\models\LoginForm;
+use common\models\SkillActivity;
 use frontend\models\PasswordResetRequestForm;
 use frontend\models\ResetPasswordForm;
 use frontend\models\SignupForm;
@@ -18,6 +19,10 @@ use frontend\models\ContactForm;
 use frontend\models\DashboardViewModel;
 use frontend\models\ProfileForm;
 use frontend\components\LanguageSelector;
+use frontend\services\LearnerDashboardService;
+use frontend\services\SkillPracticeService;
+use DomainException;
+use Throwable;
 use yii\helpers\Url;
 use yii\web\Cookie;
 use yii\web\UploadedFile;
@@ -79,7 +84,7 @@ class SiteController extends Controller
     /**
      * @return string
      */
-    public function actionIndex()
+    public function actionIndex($course_id = null, $level = null)
     {
         $this->layout = 'mochi_layout';
         
@@ -87,9 +92,55 @@ class SiteController extends Controller
             return $this->render('landing');
         }
 
-        $dashboard = new DashboardViewModel((int) Yii::$app->user->id);
+        $courseId = null;
+        if ($course_id !== null && $course_id !== '') {
+            $validatedCourseId = filter_var($course_id, FILTER_VALIDATE_INT, [
+                'options' => ['min_range' => 1],
+            ]);
+            if ($validatedCourseId === false) {
+                throw new BadRequestHttpException(Yii::t('app', 'Invalid course ID.'));
+            }
+            $courseId = (int)$validatedCourseId;
+        }
 
-        return $this->render('index', $dashboard->getViewData());
+        $userId = (int)Yii::$app->user->id;
+        $dashboard = new DashboardViewModel($userId);
+        try {
+            $practiceData = (new SkillPracticeService())->getDashboardData($userId, $courseId);
+        } catch (DomainException $exception) {
+            throw new BadRequestHttpException($exception->getMessage());
+        }
+
+        $selectedLevel = $level === null || $level === '' ? 'A1' : strtoupper(trim((string)$level));
+        if (!in_array($selectedLevel, SkillActivity::getLevels(), true)) {
+            throw new BadRequestHttpException(Yii::t('app', 'Unsupported practice level.'));
+        }
+
+        $personalizationService = new LearnerDashboardService();
+        if ($practiceData['selectedCourse'] === null) {
+            $personalization = $personalizationService->getEmptyDashboardData();
+        } else {
+            try {
+                $personalization = $personalizationService->getDashboardData(
+                    $userId,
+                    (int)$practiceData['selectedCourse']->id,
+                    $selectedLevel
+                );
+            } catch (Throwable $exception) {
+                Yii::error($exception, __METHOD__);
+                $personalization = $personalizationService->getEmptyDashboardData(
+                    $practiceData['selectedCourse'],
+                    Yii::t('app', 'Your learning insights are temporarily unavailable. You can still continue practicing.')
+                );
+            }
+        }
+
+        return $this->render('index', array_merge($dashboard->getViewData(), [
+            'selectedCourse' => $practiceData['selectedCourse'],
+            'selectedLevel' => $selectedLevel,
+            'levelOptions' => $practiceData['levelOptions'],
+            'personalization' => $personalization,
+        ]));
     }
 
     /**

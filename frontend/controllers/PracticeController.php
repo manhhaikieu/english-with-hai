@@ -18,6 +18,7 @@ use frontend\models\form\WritingGenerationForm;
 use frontend\models\form\WritingHintForm;
 use frontend\services\ListeningAudioService;
 use frontend\services\ListeningPracticeService;
+use frontend\services\LearnerDashboardService;
 use frontend\services\ReadingPracticeService;
 use frontend\services\SpeakingPracticeService;
 use frontend\services\SkillPracticeService;
@@ -65,6 +66,9 @@ class PracticeController extends Controller
                             'ajax-evaluate-speaking',
                             'generate-speaking',
                             'speaking-audio',
+                            'history',
+                            'attempt',
+                            'review-complete',
                         ],
                         'allow'   => true,
                         'roles'   => ['@'],
@@ -89,6 +93,9 @@ class PracticeController extends Controller
                     'ajax-evaluate-speaking'   => ['POST'],
                     'generate-speaking'        => ['POST'],
                     'speaking-audio'            => ['GET'],
+                    'history'                   => ['GET'],
+                    'attempt'                   => ['GET'],
+                    'review-complete'           => ['POST'],
                 ],
             ],
         ];
@@ -147,7 +154,103 @@ class PracticeController extends Controller
             throw new BadRequestHttpException($exception->getMessage());
         }
 
+        $personalizationService = new LearnerDashboardService();
+        if ($data['selectedCourse'] === null) {
+            $data['personalization'] = $personalizationService->getEmptyDashboardData();
+        } else {
+            try {
+                $data['personalization'] = $personalizationService->getDashboardData(
+                    (int)Yii::$app->user->id,
+                    (int)$data['selectedCourse']->id
+                );
+            } catch (Throwable $exception) {
+                Yii::error($exception, __METHOD__);
+                $data['personalization'] = $personalizationService->getEmptyDashboardData(
+                    $data['selectedCourse'],
+                    Yii::t('app', 'Your learning insights are temporarily unavailable. You can still continue practicing.')
+                );
+            }
+        }
+
         return $this->render('index', $data);
+    }
+
+    /**
+     * @param $course_id
+     * @param $skill
+     * @param $level
+     * @return string|\yii\web\Response
+     * @throws \yii\web\BadRequestHttpException
+     */
+    public function actionHistory($course_id = null, $skill = null, $level = null)
+    {
+        $service  = new SkillPracticeService();
+        $courseId = $course_id === null
+            ? $service->findDefaultCourseId((int)Yii::$app->user->id)
+            : $this->validateId($course_id, Yii::t('app', 'Invalid course ID.'));
+        if ($courseId === null) {
+            Yii::$app->session->setFlash('info', Yii::t('app', 'Choose a course before viewing practice history.'));
+            return $this->redirect(['/course/index']);
+        }
+
+        try {
+            $data = (new LearnerDashboardService())->getHistoryData(
+                (int)Yii::$app->user->id,
+                $courseId,
+                $skill,
+                $level
+            );
+        } catch (DomainException $exception) {
+            throw new BadRequestHttpException($exception->getMessage());
+        }
+        return $this->render('history', $data);
+    }
+
+    /**
+     * @param $id
+     * @return string
+     * @throws \yii\web\BadRequestHttpException
+     * @throws \yii\web\NotFoundHttpException
+     */
+    public function actionAttempt($id)
+    {
+        $attemptId = $this->validateId($id, Yii::t('app', 'Invalid practice attempt.'));
+        try {
+            $data = (new LearnerDashboardService())->getAttemptDetail(
+                (int)Yii::$app->user->id,
+                $attemptId
+            );
+        } catch (DomainException $exception) {
+            throw new NotFoundHttpException($exception->getMessage());
+        }
+        return $this->render('attempt', $data);
+    }
+
+    /**
+     * @return \yii\web\Response
+     * @throws \yii\web\BadRequestHttpException
+     * @throws \yii\web\NotFoundHttpException
+     */
+    public function actionReviewComplete()
+    {
+        $reviewItemId = $this->validateId(
+            Yii::$app->request->post('id'),
+            Yii::t('app', 'Invalid review item.')
+        );
+        try {
+            $item = (new LearnerDashboardService())->completeReviewItem(
+                (int)Yii::$app->user->id,
+                $reviewItemId
+            );
+        } catch (DomainException $exception) {
+            throw new NotFoundHttpException($exception->getMessage());
+        }
+        Yii::$app->session->setFlash('success', Yii::t('app', 'Review item completed. It will return when it is due again.'));
+        return $this->redirect([
+            '/site/index',
+            'course_id' => (int)$item->course_id,
+            'level' => (string)$item->level,
+        ]);
     }
 
     /**

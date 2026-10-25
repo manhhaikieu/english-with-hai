@@ -35,7 +35,7 @@ Bản beta phải có luồng bắt đầu → làm bài → chấm → lưu →
 | Listening | Hoàn thành chức năng | Có player, quiz + dictation, chấm/lưu tiến độ và generate theo level/topic |
 | Writing | Hoàn thành | Có sentence/paragraph, hint nhiều cấp, rubric chuẩn hóa, learner error và tiến độ dùng chung |
 | Speaking | Hoàn thành beta | Có microphone, consent, transcript xác nhận, rubric, fallback và lưu audio opt-in |
-| Cá nhân hóa | Chưa triển khai | Chưa có learner profile, error aggregation và review queue |
+| Cá nhân hóa | Hoàn thành | Có learner profile theo skill/level, error aggregation, deterministic recommendation, history và review queue |
 | Admin cơ bản | Đã có sẵn | Có login admin và CRUD cũ; chưa quản trị 4 kỹ năng/AI |
 | Admin vận hành 4 kỹ năng | Chưa triển khai | Cần dashboard, content, progress, attempt và AI operations |
 | QA/release | Một phần | Python, Listening, Writing và Speaking đã có automated test/E2E; Reading và Admin còn thiếu |
@@ -397,7 +397,7 @@ Definition of Done: ghi âm → transcript → xác nhận → feedback → lưu
 
 Đã kiểm tra: 34 FastAPI test gồm inline audio contract, authentication, schema và deterministic fluency; 10 PHP unit test; Chrome E2E cho ghi âm/phát lại, lưu audio private theo opt-in, browser không hỗ trợ, permission denied, AI unavailable, lưu transcript và reload. Listening/Writing E2E vẫn qua sau thay đổi. Smoke test Gemini thật đã chạy TTS → transcription → structured Speaking evaluation thành công.
 
-### Ngày 6 — Cá nhân hóa và learner dashboard
+### Ngày 6 — Cá nhân hóa và learner dashboard — Hoàn thành
 
 - Tạo `learner_skill_profile` và `review_item`.
 - Tổng hợp điểm theo skill/level từ attempts.
@@ -408,6 +408,10 @@ Definition of Done: ghi âm → transcript → xác nhận → feedback → lưu
 - Bổ sung loading, empty state và error state.
 
 Definition of Done: người học thấy điểm mạnh/yếu, lịch sử và bài nên học tiếp.
+
+Đã hoàn thành: tạo `learner_skill_profile` và `review_item`; tổng hợp toàn bộ attempt theo skill/level với điểm trung bình, điểm gần đây, xu hướng và trạng thái năng lực; hiển thị lỗi Writing lặp lại; gợi ý “Hôm nay nên học gì” bằng rule deterministic ưu tiên review đến hạn, kỹ năng điểm thấp rồi kỹ năng ít luyện; review queue có priority, due date và thao tác đánh dấu đã ôn; lịch sử có filter course/skill/level; trang chi tiết attempt khôi phục đề bài, answer, feedback và metadata với ownership check. Dashboard có loading, empty và error state, cùng responsive UI.
+
+Đã kiểm tra: migration chạy thành công trên database dev và test; 13 PHP unit test/39 assertions toàn bộ service suite; Chrome E2E cho profile, recommendation, lỗi thường gặp, review queue, lịch sử, attempt detail, đánh dấu đã ôn và chặn user xem attempt của user khác. Listening, Writing và Speaking E2E vẫn qua sau thay đổi.
 
 ### Ngày 7 — Admin foundation và dashboard
 
@@ -587,7 +591,7 @@ Chỉ xem là hoàn thành khi:
 | Ngày 3 | Hoàn thành | Gemini TTS + private persistent cache; jQuery audio player; quiz + dictation; deterministic score; transcript/explanation; attempt/progress; reload/navigation; Chrome E2E; cleanup dry-run an toàn | — |
 | Ngày 4 | Hoàn thành | Sentence/paragraph; ActiveForm + jQuery; topic/level/word limit; hint nhiều cấp; rubric/error code; learner error; fallback; progress/reload; Chrome E2E | — |
 | Ngày 5 | Hoàn thành | MediaRecorder/consent; transcript xác nhận; Gemini STT; rubric + fluency proxy; fallback; attempt/progress; private audio opt-in; Chrome E2E | Chưa chấm phát âm âm vị; STT chưa realtime |
-| Ngày 6 | Chưa bắt đầu | Cá nhân hóa và learner dashboard |  |
+| Ngày 6 | Hoàn thành | Learner profile; điểm mạnh/yếu; lỗi thường gặp; deterministic recommendation; review queue; lịch sử và attempt detail; ownership; Chrome E2E | Profile được làm mới khi mở dashboard; chưa có notification/streak/gamification |
 | Ngày 7 | Chưa bắt đầu | Admin foundation và dashboard | Backend cũ cần refactor branding/layout |
 | Ngày 8 | Chưa bắt đầu | Admin content management |  |
 | Ngày 9 | Chưa bắt đầu | Admin learners/progress/AI ops |  |
@@ -595,7 +599,7 @@ Chỉ xem là hoàn thành khi:
 
 ## 16. Việc tiếp theo
 
-1. Bắt đầu Ngày 6: tạo learner profile, lịch sử và review queue.
-2. Tổng hợp điểm/lỗi theo skill và level, sau đó xây “Hôm nay nên học gì” bằng rule deterministic.
+1. Bắt đầu Ngày 7: refactor backend layout và xây `AdminDashboardService`.
+2. Thêm KPI, biểu đồ attempt/score/skill và health/capabilities của FastAPI cho admin.
 3. Sau mỗi ngày cập nhật bảng trạng thái và ghi rõ nợ kỹ thuật.
 4. Trước mỗi commit kiểm tra cả hai repository, secret, test và file dư.

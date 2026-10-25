@@ -3,6 +3,9 @@
 namespace frontend\tests\_support\controllers;
 
 use common\models\Course;
+use common\models\LearnerError;
+use common\models\LearnerSkillProfile;
+use common\models\ReviewItem;
 use common\models\SkillActivity;
 use common\models\SkillAttempt;
 use common\models\SpeechAudioCache;
@@ -22,6 +25,7 @@ use yii\web\NotFoundHttpException;
 class BrowserTestController extends Controller
 {
     private const USERNAME = 'e2e_listening_user';
+    private const FOREIGN_USERNAME = 'e2e_dashboard_foreign';
 
     /**
      * Creates deterministic test state, signs in, and opens the real listening page.
@@ -183,6 +187,101 @@ class BrowserTestController extends Controller
     }
 
     /**
+     * Creates deterministic personalization data and opens the learner dashboard.
+     */
+    public function actionDashboard()
+    {
+        $course = Course::find()->orderBy(['id' => SORT_ASC])->one();
+        if ($course === null) {
+            throw new NotFoundHttpException('The learner dashboard fixture requires one course.');
+        }
+        $activities = [];
+        foreach ([SkillActivity::SKILL_READING, SkillActivity::SKILL_LISTENING, SkillActivity::SKILL_WRITING] as $skill) {
+            $activity = SkillActivity::find()
+                ->where(['skill' => $skill, 'level' => 'A1', 'status' => SkillActivity::STATUS_ACTIVE])
+                ->andWhere(['or', ['course_id' => null], ['course_id' => (int)$course->id]])
+                ->orderBy(['course_id' => SORT_DESC, 'id' => SORT_ASC])
+                ->one();
+            if ($activity === null) {
+                throw new NotFoundHttpException('The learner dashboard fixture requires the Day 1 skill seeds.');
+            }
+            $activities[$skill] = $activity;
+        }
+
+        $user = $this->getOrCreateUser();
+        $this->ensureEnrollment($user, $course);
+        ReviewItem::deleteAll(['user_id' => (int)$user->id]);
+        LearnerSkillProfile::deleteAll(['user_id' => (int)$user->id]);
+        LearnerError::deleteAll(['user_id' => (int)$user->id]);
+        SkillAttempt::deleteAll(['user_id' => (int)$user->id]);
+
+        $now = time();
+        $readingAttempt = $this->createDashboardAttempt($user, $course, $activities[SkillActivity::SKILL_READING], 42, $now - 300);
+        $this->createDashboardAttempt($user, $course, $activities[SkillActivity::SKILL_LISTENING], 84, $now - 200);
+        $writingAttempt = $this->createDashboardAttempt($user, $course, $activities[SkillActivity::SKILL_WRITING], 64, $now - 100);
+        $error = new LearnerError([
+            'user_id' => (int)$user->id,
+            'course_id' => (int)$course->id,
+            'skill' => SkillActivity::SKILL_WRITING,
+            'level' => 'A1',
+            'error_code' => 'grammar.subject_verb_agreement',
+            'category' => 'Grammar',
+            'message' => 'Check subject–verb agreement.',
+            'sample_text' => 'She go to work.',
+            'correction' => 'She goes to work.',
+            'occurrence_count' => 3,
+            'last_attempt_id' => (int)$writingAttempt->id,
+            'first_seen_at' => $now - 200,
+            'last_seen_at' => $now - 100,
+        ]);
+        if (!$error->save()) {
+            throw new RuntimeException('Unable to create the learner error fixture.');
+        }
+        $vocabularyError = new LearnerError([
+            'user_id' => (int)$user->id,
+            'course_id' => (int)$course->id,
+            'skill' => SkillActivity::SKILL_WRITING,
+            'level' => 'A1',
+            'error_code' => 'vocabulary.general',
+            'category' => 'vocabulary',
+            'message' => 'Review or add these words: glass.',
+            'sample_text' => '',
+            'correction' => '',
+            'occurrence_count' => 2,
+            'last_attempt_id' => (int)$writingAttempt->id,
+            'first_seen_at' => $now - 200,
+            'last_seen_at' => $now - 100,
+        ]);
+        if (!$vocabularyError->save()) {
+            throw new RuntimeException('Unable to create the vocabulary error fixture.');
+        }
+
+        $foreignUser = User::findOne(['username' => self::FOREIGN_USERNAME]);
+        if ($foreignUser === null) {
+            $foreignUser = new User(['username' => self::FOREIGN_USERNAME, 'email' => 'e2e-foreign@englishwithhai.test', 'status' => User::STATUS_ACTIVE]);
+            $foreignUser->setPassword(Yii::$app->security->generateRandomString(32));
+            $foreignUser->generateAuthKey();
+            if (!$foreignUser->save()) {
+                throw new RuntimeException('Unable to create the foreign learner fixture.');
+            }
+        }
+        $this->ensureEnrollment($foreignUser, $course);
+        SkillAttempt::deleteAll(['user_id' => (int)$foreignUser->id]);
+        $this->createDashboardAttempt($foreignUser, $course, $activities[SkillActivity::SKILL_READING], 91, $now - 50);
+
+        Yii::$app->session->set('dashboard_foreign_attempt_id', (int)SkillAttempt::find()
+            ->select('id')->where(['user_id' => (int)$foreignUser->id])->orderBy(['id' => SORT_DESC])->scalar());
+        Yii::$app->user->login($user);
+        return $this->redirect(['/site/index', 'course_id' => (int)$course->id]);
+    }
+
+    public function actionForeignAttempt()
+    {
+        $id = (int)Yii::$app->session->get('dashboard_foreign_attempt_id');
+        return $this->redirect(['/practice/attempt', 'id' => $id]);
+    }
+
+    /**
      * Deletes the dedicated E2E user and its cascaded learning records.
      *
      * @return string
@@ -190,8 +289,11 @@ class BrowserTestController extends Controller
     public function actionCleanup()
     {
         Yii::$app->user->logout();
-        $user = User::findOne(['username' => self::USERNAME]);
-        if ($user !== null) {
+        foreach ([self::USERNAME, self::FOREIGN_USERNAME] as $username) {
+            $user = User::findOne(['username' => $username]);
+            if ($user === null) {
+                continue;
+            }
             $audios = SpeakingAudio::find()
                 ->alias('audio')
                 ->innerJoin(['attempt' => SkillAttempt::tableName()], '[[attempt]].[[id]] = [[audio]].[[attempt_id]]')
@@ -233,6 +335,41 @@ class BrowserTestController extends Controller
         }
 
         return $user;
+    }
+
+    private function ensureEnrollment(User $user, Course $course)
+    {
+        $enrollment = UserCourse::findOne(['user_id' => (int)$user->id, 'course_id' => (int)$course->id]);
+        if ($enrollment === null) {
+            $enrollment = new UserCourse(['user_id' => (int)$user->id, 'course_id' => (int)$course->id]);
+            if (!$enrollment->save()) {
+                throw new RuntimeException('Unable to create the learner dashboard enrollment.');
+            }
+        }
+    }
+
+    private function createDashboardAttempt(User $user, Course $course, SkillActivity $activity, $score, $createdAt)
+    {
+        $attempt = new SkillAttempt([
+            'user_id' => (int)$user->id,
+            'course_id' => (int)$course->id,
+            'activity_id' => (int)$activity->id,
+            'skill' => (string)$activity->skill,
+            'activity_type' => (string)$activity->activity_type,
+            'level' => (string)$activity->level,
+            'answer_json' => json_encode(['fixture_answer' => $activity->skill . ' answer']),
+            'score' => (int)$score,
+            'feedback_json' => json_encode(['score' => (int)$score, 'summary' => 'Dashboard fixture feedback']),
+            'ai_metadata_json' => json_encode(['source' => 'e2e_fixture']),
+            'duration_seconds' => 30,
+            'completed_at' => (int)$createdAt,
+            'created_at' => (int)$createdAt,
+            'updated_at' => (int)$createdAt,
+        ]);
+        if (!$attempt->save(false)) {
+            throw new RuntimeException('Unable to create the learner dashboard attempt.');
+        }
+        return $attempt;
     }
 
     /**

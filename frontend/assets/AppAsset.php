@@ -21,6 +21,7 @@ class AppAsset extends AssetBundle
         'js/listening-practice.js',
         'js/writing-skill-practice.js',
         'js/speaking-practice.js',
+        'js/learner-dashboard.js',
     ];
     public $depends = [
         'yii\web\YiiAsset',

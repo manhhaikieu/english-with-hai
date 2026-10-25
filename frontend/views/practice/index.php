@@ -1,12 +1,11 @@
 <?php
 
 /** @var yii\web\View $this */
-/** @var common\models\Course[] $courses */
-/** @var array $courseOptions */
 /** @var common\models\Course|null $selectedCourse */
 /** @var array $skillCards */
 /** @var string[] $levels */
 /** @var array $levelOptions */
+/** @var array $personalization */
 
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -30,22 +29,6 @@ $this->title = Yii::t('app', 'Practice all four English skills');
                 </p>
             </div>
 
-            <?php if ($courses): ?>
-                <?= Html::beginForm(['/practice/index'], 'get', ['class' => 'practice-course-form']) ?>
-                    <label for="practice-course" class="practice-field-label">
-                        <?= Html::encode(Yii::t('app', 'Current course')) ?>
-                    </label>
-                    <?= Html::dropDownList(
-                        'course_id',
-                        $selectedCourse ? $selectedCourse->id : null,
-                        $courseOptions,
-                        [
-                            'id'    => 'practice-course',
-                            'class' => 'practice-course-select js-auto-submit',
-                        ]
-                    ) ?>
-                <?= Html::endForm() ?>
-            <?php endif; ?>
         </section>
 
         <?php if (!$selectedCourse): ?>
@@ -63,6 +46,11 @@ $this->title = Yii::t('app', 'Practice all four English skills');
                 </a>
             </section>
         <?php else: ?>
+            <?= $this->render('_learner_recommendation', [
+                'recommendation' => $personalization['recommendation'],
+                'selectedCourse' => $selectedCourse,
+            ]) ?>
+
             <section class="practice-skill-section">
                 <div class="practice-section-heading">
                     <div>
