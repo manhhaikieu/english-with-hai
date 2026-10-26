@@ -7,7 +7,10 @@ use common\models\AdminAuditLog;
 use common\models\AiUsageLog;
 use common\models\SkillActivity;
 use common\models\SkillAttempt;
+use common\models\SkillProgress;
+use common\models\LearnerSkillProfile;
 use common\models\User;
+use common\models\UserCourse;
 use RuntimeException;
 use Yii;
 use yii\helpers\FileHelper;
@@ -106,6 +109,9 @@ class BrowserTestController extends Controller
         }
 
         SkillAttempt::deleteAll(['user_id' => (int)$learner->id]);
+        SkillProgress::deleteAll(['user_id' => (int)$learner->id]);
+        LearnerSkillProfile::deleteAll(['user_id' => (int)$learner->id]);
+        UserCourse::deleteAll(['user_id' => (int)$learner->id]);
         $activity = SkillActivity::find()->orderBy(['id' => SORT_ASC])->one();
         $course = $activity === null || $activity->course_id === null
             ? Course::find()->orderBy(['id' => SORT_ASC])->one()
@@ -121,12 +127,52 @@ class BrowserTestController extends Controller
             'activity_type' => $activity->activity_type,
             'level' => $activity->level,
             'answer_json' => '{}',
+            'feedback_json' => json_encode(['summary' => 'Safe browser fixture feedback.']),
+            'ai_metadata_json' => json_encode(['model' => 'fixture-model', 'api_key' => 'must-never-render', 'usage' => ['total_tokens' => 42]]),
             'score' => 88,
             'duration_seconds' => 30,
             'completed_at' => time(),
         ]);
         if (!$attempt->save()) {
             throw new RuntimeException('Unable to create the admin avatar attempt fixture.');
+        }
+        $enrollment = new UserCourse(['user_id' => (int)$learner->id, 'course_id' => (int)$course->id]);
+        if (!$enrollment->save()) {
+            throw new RuntimeException('Unable to create the admin learner enrollment fixture.');
+        }
+        $progress = new SkillProgress([
+            'user_id' => (int)$learner->id,
+            'course_id' => (int)$course->id,
+            'skill' => $activity->skill,
+            'level' => $activity->level,
+            'activity_type' => $activity->activity_type,
+            'current_activity_id' => (int)$activity->id,
+            'completed_count' => 1,
+            'attempt_count' => 1,
+            'last_score' => 88,
+            'last_practiced_at' => time(),
+        ]);
+        if (!$progress->save()) {
+            throw new RuntimeException('Unable to create the admin learner progress fixture.');
+        }
+        $profile = new LearnerSkillProfile([
+            'user_id' => (int)$learner->id,
+            'course_id' => (int)$course->id,
+            'skill' => $activity->skill,
+            'level' => $activity->level,
+            'attempt_count' => 1,
+            'scored_attempt_count' => 1,
+            'completed_count' => 1,
+            'average_score' => 88,
+            'recent_average_score' => 88,
+            'best_score' => 88,
+            'last_score' => 88,
+            'trend' => 0,
+            'proficiency_state' => LearnerSkillProfile::STATE_BUILDING,
+            'last_attempt_at' => time(),
+        ]);
+        if (!$profile->save()) {
+            throw new RuntimeException('Unable to create the admin learner profile fixture.');
         }
 
         Yii::$app->user->login($admin);
@@ -141,7 +187,15 @@ class BrowserTestController extends Controller
         $this->cleanupContentFixture();
         $learner = User::findOne(['username' => self::LEARNER_USERNAME]);
         if ($learner !== null) {
+            $progressIds = SkillProgress::find()->select('id')->where(['user_id' => (int)$learner->id])->column();
+            if ($progressIds) {
+                AdminAuditLog::deleteAll(['entity_type' => 'skill_progress', 'entity_id' => $progressIds]);
+            }
+            AdminAuditLog::deleteAll(['entity_type' => 'user', 'entity_id' => (int)$learner->id]);
             SkillAttempt::deleteAll(['user_id' => (int)$learner->id]);
+            SkillProgress::deleteAll(['user_id' => (int)$learner->id]);
+            LearnerSkillProfile::deleteAll(['user_id' => (int)$learner->id]);
+            UserCourse::deleteAll(['user_id' => (int)$learner->id]);
         }
         User::deleteAll(['username' => [self::USERNAME, self::LEARNER_USERNAME]]);
         $avatarPath = Yii::getAlias('@frontend/web/uploads/avatars/') . self::AVATAR_FILENAME;

@@ -11,14 +11,18 @@ use common\models\User;
  */
 class UserSearch extends User
 {
+    public $query;
+    public $access_state;
+    public $role;
+
     /**
      * {@inheritdoc}
      */
     public function rules()
     {
         return [
-            [['id', 'status', 'created_at', 'updated_at'], 'integer'],
-            [['username', 'auth_key', 'password_hash', 'password_reset_token', 'email', 'phone', 'verification_token', 'avatar'], 'safe'],
+            [['id', 'status', 'is_admin'], 'integer'],
+            [['username', 'email', 'query', 'access_state', 'role'], 'safe'],
         ];
     }
 
@@ -47,6 +51,8 @@ class UserSearch extends User
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'pagination' => ['pageSize' => 20],
+            'sort' => ['defaultOrder' => ['created_at' => SORT_DESC, 'id' => SORT_DESC]],
         ]);
 
         $this->load($params, $formName);
@@ -61,18 +67,30 @@ class UserSearch extends User
         $query->andFilterWhere([
             'id' => $this->id,
             'status' => $this->status,
-            'created_at' => $this->created_at,
-            'updated_at' => $this->updated_at,
+            'is_admin' => $this->is_admin,
         ]);
 
+        if ($this->access_state === 'active') {
+            $query->andWhere(['status' => User::STATUS_ACTIVE]);
+        } elseif ($this->access_state === 'disabled') {
+            $query->andWhere(['<>', 'status', User::STATUS_ACTIVE]);
+        }
+        if ($this->role === 'admin') {
+            $query->andWhere(['is_admin' => 1]);
+        } elseif ($this->role === 'learner') {
+            $query->andWhere(['is_admin' => 0]);
+        }
+        if (trim((string)$this->query) !== '') {
+            $needle = trim((string)$this->query);
+            $conditions = ['or', ['like', 'username', $needle], ['like', 'email', $needle]];
+            if (ctype_digit($needle)) {
+                $conditions[] = ['id' => (int)$needle];
+            }
+            $query->andWhere($conditions);
+        }
+
         $query->andFilterWhere(['like', 'username', $this->username])
-            ->andFilterWhere(['like', 'auth_key', $this->auth_key])
-            ->andFilterWhere(['like', 'password_hash', $this->password_hash])
-            ->andFilterWhere(['like', 'password_reset_token', $this->password_reset_token])
-            ->andFilterWhere(['like', 'email', $this->email])
-            ->andFilterWhere(['like', 'phone', $this->phone])
-            ->andFilterWhere(['like', 'verification_token', $this->verification_token])
-            ->andFilterWhere(['like', 'avatar', $this->avatar]);
+            ->andFilterWhere(['like', 'email', $this->email]);
 
         return $dataProvider;
     }

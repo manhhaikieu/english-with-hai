@@ -2,14 +2,16 @@
 
 namespace backend\controllers;
 
-use common\models\User;
+use backend\models\SkillAttemptSearch;
+use backend\models\SkillProgressSearch;
 use backend\models\UserSearch;
-use yii\web\NotFoundHttpException;
+use backend\services\AdminLearnerService;
+use common\models\User;
+use Throwable;
+use Yii;
 use yii\filters\VerbFilter;
+use yii\web\NotFoundHttpException;
 
-/**
- * UserController implements the CRUD actions for User model.
- */
 class UserController extends AdminController
 {
     /**
@@ -17,117 +19,169 @@ class UserController extends AdminController
      */
     public function behaviors()
     {
-        return array_merge(
-            parent::behaviors(),
-            [
-                'verbs' => [
-                    'class' => VerbFilter::className(),
-                    'actions' => [
-                        'delete' => ['POST'],
-                    ],
-                ],
-            ]
-        );
+        return array_merge(parent::behaviors(), [
+            'verbs' => ['class' => VerbFilter::class, 'actions' => [
+                'toggle-status' => ['post'],
+                'toggle-lock' => ['post'],
+                'toggle-admin' => ['post'],
+            ]],
+        ]);
     }
 
     /**
-     * Lists all User models.
-     *
      * @return string
      */
     public function actionIndex()
     {
         $searchModel = new UserSearch();
-        $dataProvider = $searchModel->search($this->request->queryParams);
-
+        $service = new AdminLearnerService();
         return $this->render('index', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
+            'dataProvider' => $searchModel->search($this->request->queryParams),
+            'counts' => $service->getLearnerCounts(),
         ]);
     }
 
     /**
-     * Displays a single User model.
-     * @param int $id
+     * @param $id
      * @return string
-     * @throws NotFoundHttpException if the model cannot be found
+     * @throws \yii\web\NotFoundHttpException
      */
     public function actionView($id)
     {
+        $model          = $this->findModel($id);
+        $attemptSearch  = new SkillAttemptSearch();
+        $progressSearch = new SkillProgressSearch();
         return $this->render('view', [
-            'model' => $this->findModel($id),
+            'model'            => $model,
+            'summary'          => (new AdminLearnerService())->getLearnerSummary($model),
+            'attemptSearch'    => $attemptSearch,
+            'attemptProvider'  => $attemptSearch->search($this->request->queryParams, $model->id),
+            'progressSearch'   => $progressSearch,
+            'progressProvider' => $progressSearch->search($this->request->queryParams, $model->id),
         ]);
     }
 
-    /**
-     * Creates a new User model.
-     * If creation is successful, the browser will be redirected to the 'view' page.
-     * @return string|\yii\web\Response
-     */
-    public function actionCreate()
-    {
-        $model = new User();
-
-        if ($this->request->isPost) {
-            if ($model->load($this->request->post()) && $model->save()) {
-                return $this->redirect(['view', 'id' => $model->id]);
-            }
-        } else {
-            $model->loadDefaultValues();
-        }
-
-        return $this->render('create', [
-            'model' => $model,
-        ]);
-    }
-
-    /**
-     * Updates an existing User model.
-     * If update is successful, the browser will be redirected to the 'view' page.
-     * @param int $id
-     * @return string|\yii\web\Response
-     * @throws NotFoundHttpException if the model cannot be found
-     */
-    public function actionUpdate($id)
+    public function actionToggleLock($id)
     {
         $model = $this->findModel($id);
-
-        if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
-            return $this->redirect(['view', 'id' => $model->id]);
+        try {
+            (new AdminLearnerService())->setLocked($model, (int)$model->status !== User::STATUS_DELETED);
+            $message = Yii::t('app', 'Learner status updated.');
+            if ($this->request->isAjax) {
+                return $this->asJson(['success' => true, 'message' => $message, 'status' => (int)$model->status]);
+            }
+            Yii::$app->session->setFlash('success', $message);
+        } catch (Throwable $exception) {
+            if ($this->request->isAjax) {
+                Yii::$app->response->statusCode = 422;
+                return $this->asJson(['success' => false, 'message' => $exception->getMessage()]);
+            }
+            Yii::$app->session->setFlash('error', $exception->getMessage());
         }
-
-        return $this->render('update', [
-            'model' => $model,
-        ]);
+        return $this->redirect($this->request->referrer ?: ['index']);
     }
 
     /**
-     * Deletes an existing User model.
-     * If deletion is successful, the browser will be redirected to the 'index' page.
-     * @param int $id
+     * @param $id
      * @return \yii\web\Response
-     * @throws NotFoundHttpException if the model cannot be found
+     * @throws \yii\web\NotFoundHttpException
      */
-    public function actionDelete($id)
+    public function actionToggleStatus($id)
     {
-        $this->findModel($id)->delete();
-
-        return $this->redirect(['index']);
+        $model = $this->findModel($id);
+        try {
+            (new AdminLearnerService())->setActive($model, (int)$model->status !== User::STATUS_ACTIVE);
+            $message = Yii::t('app', 'Learner status updated.');
+            if ($this->request->isAjax) {
+                return $this->asJson(['success' => true, 'message' => $message, 'status' => (int)$model->status]);
+            }
+            Yii::$app->session->setFlash('success', $message);
+        } catch (Throwable $exception) {
+            if ($this->request->isAjax) {
+                Yii::$app->response->statusCode = 422;
+                return $this->asJson(['success' => false, 'message' => $exception->getMessage()]);
+            }
+            Yii::$app->session->setFlash('error', $exception->getMessage());
+        }
+        return $this->redirect($this->request->referrer ?: ['index']);
     }
 
     /**
-     * Finds the User model based on its primary key value.
-     * If the model is not found, a 404 HTTP exception will be thrown.
-     * @param int $id
-     * @return User the loaded model
-     * @throws NotFoundHttpException if the model cannot be found
+     * @param $id
+     * @return \yii\web\Response
+     * @throws \yii\web\NotFoundHttpException
+     */
+    public function actionToggleAdmin($id)
+    {
+        $model = $this->findModel($id);
+        try {
+            (new AdminLearnerService())->setAdmin($model, !(bool)$model->is_admin);
+            Yii::$app->session->setFlash('success', Yii::t('app', 'Administrator access updated.'));
+        } catch (Throwable $exception) {
+            Yii::$app->session->setFlash('error', $exception->getMessage());
+        }
+        return $this->redirect($this->request->referrer ?: ['index']);
+    }
+
+    /**
+     * @return \yii\console\Response|\yii\web\Response
+     * @throws \yii\base\InvalidConfigException
+     */
+    public function actionExport()
+    {
+        $search = new UserSearch();
+        $provider = $search->search($this->request->queryParams);
+        $provider->pagination = false;
+        $provider->query->limit(10000);
+        $rows = [['ID', Yii::t('app', 'Username'), Yii::t('app', 'Email'), Yii::t('app', 'Status'), Yii::t('app', 'Administrator'), Yii::t('app', 'Created At')]];
+        foreach ($provider->getModels() as $user) {
+            $rows[] = [(int)$user->id, (string)$user->username, (string)$user->email,
+                $this->statusLabel((int)$user->status), $user->is_admin ? Yii::t('app', 'Yes') : Yii::t('app', 'No'),
+                Yii::$app->formatter->asDatetime($user->created_at, 'php:Y-m-d H:i:s')];
+        }
+        return $this->sendCsv('learners-' . date('Ymd-His') . '.csv', $rows);
+    }
+
+    /**
+     * @param $id
+     * @return \common\models\User
+     * @throws \yii\web\NotFoundHttpException
      */
     protected function findModel($id)
     {
-        if (($model = User::findOne(['id' => $id])) !== null) {
+        $model = User::findOne((int)$id);
+        if ($model !== null) {
             return $model;
         }
+        throw new NotFoundHttpException(Yii::t('app', 'Learner not found.'));
+    }
 
-        throw new NotFoundHttpException('The requested page does not exist.');
+    /**
+     * @param $status
+     * @return mixed|string
+     */
+    private function statusLabel($status)
+    {
+        return [User::STATUS_ACTIVE => Yii::t('app', 'Active'), User::STATUS_INACTIVE => Yii::t('app', 'Inactive'), User::STATUS_DELETED => Yii::t('app', 'Blocked')][$status] ?? Yii::t('app', 'Unknown');
+    }
+
+    /**
+     * @param       $filename
+     * @param array $rows
+     * @return \yii\console\Response|\yii\web\Response
+     * @throws \yii\web\RangeNotSatisfiableHttpException
+     */
+    private function sendCsv($filename, array $rows)
+    {
+        $stream = fopen('php://temp', 'w+');
+        fwrite($stream, "\xEF\xBB\xBF");
+        foreach ($rows as $row) {
+            fputcsv($stream, $row);
+        }
+        rewind($stream);
+        $content = stream_get_contents($stream);
+        fclose($stream);
+        return Yii::$app->response->sendContentAsFile($content, $filename, ['mimeType' => 'text/csv; charset=UTF-8', 'inline' => false]);
     }
 }

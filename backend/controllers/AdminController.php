@@ -10,6 +10,9 @@ use yii\web\Controller;
  */
 abstract class AdminController extends Controller
 {
+    /**
+     * @inheritDoc
+     */
     public function behaviors()
     {
         return array_merge(parent::behaviors(), [

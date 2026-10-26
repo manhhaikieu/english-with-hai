@@ -264,6 +264,60 @@
 
     initializeContentManager($(document));
 
+    function initializeLearnerManager($scope) {
+        var $filters = $scope.find('[data-learner-filters]');
+        if (!$filters.length) {
+            return;
+        }
+        var searchTimer;
+        $filters.off('.adminLearners').on('input.adminLearners', '[data-learner-search]', function () {
+            window.clearTimeout(searchTimer);
+            searchTimer = window.setTimeout(function () {
+                $filters.trigger('submit');
+            }, 350);
+        }).on('keydown.adminLearners', '[data-learner-search]', function (event) {
+            if (event.key === 'Enter') {
+                window.clearTimeout(searchTimer);
+            }
+        });
+        $scope.off('click.adminLearnerAccess', '[data-user-lock-toggle], [data-user-status-toggle]')
+            .on('click.adminLearnerAccess', '[data-user-lock-toggle], [data-user-status-toggle]', function () {
+                var $button = $(this);
+                if (!window.confirm(String($button.data('confirm') || ''))) {
+                    return;
+                }
+                var csrfData = {};
+                csrfData[yii.getCsrfParam()] = yii.getCsrfToken();
+                $button.prop('disabled', true).attr('aria-busy', 'true');
+                $.ajax({
+                    url: String($button.data('url')),
+                    type: 'POST',
+                    dataType: 'json',
+                    data: csrfData
+                }).done(function () {
+                    $.pjax.reload({
+                        container: '#learner-directory-results',
+                        push: false,
+                        replace: false,
+                        scrollTo: false,
+                        timeout: 10000
+                    });
+                }).fail(function (xhr) {
+                    var response = xhr.responseJSON || {};
+                    window.alert(String(response.message || $button.data('error-message') || 'Unable to update learner status.'));
+                    $button.prop('disabled', false).attr('aria-busy', 'false');
+                });
+            });
+        $scope.find('[data-learner-avatar]').each(function () {
+            var image = this;
+            $(image).off('.adminLearners').one('error.adminLearners', function () {
+                $(image).attr('hidden', true);
+            });
+        });
+    }
+
+    initializeLearnerManager($(document));
+
     $(document)
         .on('pjax:beforeSend', '#activity-library-results', function () {
             $(this).addClass('is-loading').attr('aria-busy', 'true');
@@ -271,5 +325,12 @@
         .on('pjax:end', '#activity-library-results', function () {
             var $region = $(this).removeClass('is-loading').attr('aria-busy', 'false');
             initializeContentManager($region);
+        })
+        .on('pjax:beforeSend', '#learner-directory-results', function () {
+            $(this).addClass('is-loading').attr('aria-busy', 'true');
+        })
+        .on('pjax:end', '#learner-directory-results', function () {
+            var $region = $(this).removeClass('is-loading').attr('aria-busy', 'false');
+            initializeLearnerManager($region);
         });
 })(jQuery);

@@ -37,7 +37,7 @@ Bản beta phải có luồng bắt đầu → làm bài → chấm → lưu →
 | Speaking | Hoàn thành beta | Có microphone, consent, transcript xác nhận, rubric, fallback và lưu audio opt-in |
 | Cá nhân hóa | Hoàn thành | Có learner profile theo skill/level, error aggregation, deterministic recommendation, history và review queue |
 | Admin cơ bản | Hoàn thành | Login admin, branding EnglishWithHai, layout responsive và CRUD nền tảng |
-| Admin vận hành 4 kỹ năng | Đang triển khai | Dashboard, content management và AI operations đã hoàn thành; learner/progress/attempt tiếp tục ở Ngày 9 |
+| Admin vận hành 4 kỹ năng | Hoàn thành | Dashboard, content management, learner journey, progress/attempt và AI operations đã hoàn thành |
 | QA/release | Một phần | Python, Listening, Writing, Speaking, learner dashboard và Admin dashboard đã có automated test/E2E; Reading còn thiếu E2E |
 
 ### 2.2. Phần đã hoàn thành
@@ -449,7 +449,7 @@ Luồng generate qua FastAPI có xác nhận rõ ràng, ghi token như request k
 
 Đã kiểm tra: migration chạy thành công trên database dev và test; 31 PHP unit test/16.250 assertions; Chrome E2E kiểm tra menu content, GridView, manual create, learner preview, publish, duplicate draft, AI action availability, access control và responsive layout. Generate Gemini thật không chạy trong E2E để không tiêu quota ngoài ý muốn.
 
-### Ngày 9 — Admin learners, progress và AI operations
+### Ngày 9 — Admin learners, progress và AI operations — Hoàn thành
 
 - Nâng cấp User search; ẩn trường nhạy cảm.
 - User detail gồm enrollment, progress, skill profile và attempts.
@@ -461,7 +461,13 @@ Luồng generate qua FastAPI có xác nhận rõ ràng, ghi token như request k
 
 Definition of Done: admin tra cứu được hành trình học và chẩn đoán được lỗi AI mà không lộ secret.
 
-Tiến độ AI Operations: đã tạo `ai_usage_log`, cấu hình model text/TTS, audit đổi model và ngưỡng cảnh báo token theo ngày. FastAPI trả token input/output/thinking/cache/total từ Gemini `usageMetadata`, công bố allowlist model qua capabilities và chỉ nhận model override đã cho phép. Admin có trang lọc 7/30/90 ngày, KPI token/request/error/quota/latency, breakdown theo model/endpoint, nhật ký request đã loại bỏ prompt/answer/secret, kiểm tra kết nối và switch model bằng POST + CSRF. Phần quản lý learner/progress và export CSV của Ngày 9 vẫn chưa triển khai.
+Đã hoàn thành AI Operations: có `ai_usage_log`, cấu hình model text/TTS, audit đổi model và ngưỡng cảnh báo token theo ngày. FastAPI trả token input/output/thinking/cache/total từ Gemini `usageMetadata`, công bố allowlist model qua capabilities và chỉ nhận model override đã cho phép. Admin có trang lọc 7/30/90 ngày, KPI token/request/error/quota/latency, breakdown theo model/endpoint, nhật ký request đã loại bỏ prompt/answer/secret, kiểm tra kết nối và switch model bằng POST + CSRF.
+
+Đã hoàn thành quản trị learner: danh sách chỉ cho tìm kiếm các trường an toàn và không hiển thị auth key/password hash/reset token; trang chi tiết tổng hợp enrollment, skill profile, progress và attempt. Admin có thể khóa/mở khóa hoặc cấp/thu hồi quyền quản trị bằng POST + CSRF, có xác nhận, chặn tự khóa/tự thu hồi và chặn mất quản trị viên hoạt động cuối cùng; mọi thay đổi được audit.
+
+Đã bổ sung GridView/bộ lọc riêng cho attempt theo learner, skill, level, ngày và khoảng điểm; detail attempt hiển thị answer/feedback cùng AI metadata đã lọc secret. Progress có bộ lọc, cảnh báo tham chiếu activity bất thường và thao tác rebuild từ lịch sử attempt bằng POST có xác nhận/audit. CSV learner, attempt và progress chỉ xuất trường báo cáo an toàn, giới hạn tối đa 10.000 dòng và tiếp tục đi qua quyền admin.
+
+Đã kiểm tra: 37 PHP unit test/16.266 assertions; Chrome E2E kiểm tra learner journey, không lộ trường xác thực/AI secret, khóa rồi mở lại tài khoản, attempt detail, progress GridView, CSV download, rebuild progress, song ngữ VN/EN, cỡ chữ tối thiểu 13px và responsive. Hai trang learner/progress đã được đối chiếu trực quan ở 1440px.
 
 ### Ngày 10 — QA, bảo mật, dữ liệu mẫu và bàn giao
 
@@ -608,12 +614,12 @@ Chỉ xem là hoàn thành khi:
 | Ngày 6 | Hoàn thành | Learner profile; điểm mạnh/yếu; lỗi thường gặp; deterministic recommendation; review queue; lịch sử và attempt detail; ownership; Chrome E2E | Profile được làm mới khi mở dashboard; chưa có notification/streak/gamification |
 | Ngày 7 | Hoàn thành | EnglishWithHai admin layout; CSS/JS asset; responsive sidebar; AdminDashboardService + DTO; KPI/charts; recent activity/content; FastAPI health/capabilities; unit + Chrome E2E | — |
 | Ngày 8 | Hoàn thành | Search/GridView; ActiveForm theo 4 skill; preview; draft/publish/archive; duplicate; generate AI draft; chống ghi đè bài đã có attempt; bulk POST/CSRF; audit log | Generate Gemini thật không chạy trong E2E để tránh tiêu quota |
-| Ngày 9 | Đang thực hiện | AI usage log; token metadata; model text/TTS allowlist + switch; token budget; connection check; audit; AI Operations UI | Còn quản lý learner/progress và export CSV |
+| Ngày 9 | Hoàn thành | AI usage/token/model operations; learner journey; attempt/progress filter + detail; khóa/phân quyền; rebuild progress; audit; CSV an toàn | — |
 | Ngày 10 | Chưa bắt đầu | QA, bảo mật và bàn giao |  |
 
 ## 16. Việc tiếp theo
 
-1. Tiếp tục Ngày 9: nâng cấp quản lý learner và trang chi tiết gồm enrollment, progress, skill profile và attempts.
-2. Bổ sung attempt/progress GridView, detail an toàn, rebuild progress có xác nhận/audit và export CSV giới hạn quyền/dữ liệu.
-3. Hoàn thiện cảnh báo AI theo chuỗi lỗi/429 và bộ lọc chi tiết nếu cần.
+1. Bắt đầu Ngày 10: chạy QA bảo mật, ownership, timeout/429/5xx/malformed JSON và fallback trên toàn bộ bốn kỹ năng.
+2. Kiểm tra migration rollback, backup, secret, MIME/duration/audio và responsive đầy đủ trước bản beta.
+3. Hoàn thiện setup, runbook và troubleshooting cho Yii2/FastAPI.
 4. Sau mỗi ngày cập nhật bảng trạng thái, kiểm tra cả hai repository, secret, test và file dư.

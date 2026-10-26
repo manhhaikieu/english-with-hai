@@ -128,9 +128,8 @@ function assert(condition, message) {
             page.waitForNavigation({waitUntil: 'networkidle'}),
             page.locator('.admin-view-all').first().click()
         ]);
-        assert(await page.locator('.admin-readonly-page').count() === 1, 'Attempt drill-down page did not open.');
-        assert((await page.textContent('.admin-topbar-page-title h1')).includes('All learner attempts'), 'Attempt title was not moved to the shared header.');
-        assert(await page.locator('.admin-readonly-page > .admin-section-heading h1:visible').count() === 0, 'Attempt page still repeats its title in the body.');
+        assert(await page.locator('.admin-data-grid-panel').count() === 1, 'Attempt drill-down page did not open.');
+        assert((await page.textContent('.admin-topbar-page-title h1')).includes('Learner attempts'), 'Attempt title was not moved to the shared header.');
         await page.goBack({waitUntil: 'networkidle'});
 
         await Promise.all([
@@ -164,6 +163,115 @@ function assert(condition, message) {
         ]);
         assert((await page.textContent('.admin-topbar-page-title h1')).includes('Learners'), 'Legacy learner title was not moved to the shared header.');
         assert(await page.locator('.user-index > h1:visible').count() === 0, 'Legacy learner page still repeats its title in the body.');
+        assert(await page.locator('[data-learner-manager]').count() === 1, 'New learner directory layout did not render.');
+        assert(await page.locator('.admin-learner-filter-pill').count() === 6, 'Learner status and role filter pills are incomplete.');
+        assert(await page.locator('.admin-learner-table-meta').count() === 1, 'Learner table summary and security notice are missing.');
+        await page.evaluate(() => { window.__learnerTopbar = document.querySelector('.admin-topbar'); });
+        await Promise.all([
+            page.waitForResponse((response) => response.url().includes('/user/index')
+                && response.request().headers()['x-pjax'] === 'true'),
+            page.locator('.admin-learner-filter-layout fieldset').last().locator('.admin-learner-filter-pill').nth(2).click()
+        ]);
+        assert(await page.evaluate(() => window.__learnerTopbar === document.querySelector('.admin-topbar')), 'Learner role filter replaced the full page instead of using AJAX.');
+        assert(await page.locator('.admin-learner-role.is-admin').count() === 0, 'Learner role filter returned an administrator.');
+        await Promise.all([
+            page.waitForResponse((response) => response.url().includes('/user/index')
+                && response.request().headers()['x-pjax'] === 'true'),
+            page.locator('.admin-learner-filter-layout fieldset').last().locator('.admin-learner-filter-pill').first().click()
+        ]);
+        await page.screenshot({path: '/tmp/english-with-hai-admin-learners.png', fullPage: true});
+        const learnerPageText = await page.textContent('body');
+        ['Auth Key', 'Password Hash', 'Password Reset Token', 'Verification Token'].forEach((secretLabel) => {
+            assert(!learnerPageText.includes(secretLabel), `Learner list exposed sensitive field: ${secretLabel}`);
+        });
+        const fixtureLearnerRow = page.locator('tr').filter({hasText: 'e2e_admin_avatar_learner'}).first();
+        assert(await fixtureLearnerRow.count() === 1, 'Day 9 learner fixture was not listed.');
+        assert(await fixtureLearnerRow.locator('[data-user-status-toggle]').count() === 1, 'Learner status is not a separate toggle.');
+        assert(await fixtureLearnerRow.locator('[data-user-lock-toggle]').count() === 1, 'Block action is not shown beside the learner view action.');
+        let statusConfirmation = '';
+        page.once('dialog', async (dialog) => {
+            statusConfirmation = dialog.message();
+            await dialog.accept();
+        });
+        await Promise.all([
+            page.waitForResponse((response) => response.url().includes('/user/toggle-status') && response.request().method() === 'POST'),
+            page.waitForResponse((response) => response.url().includes('/user/index') && response.request().headers()['x-pjax'] === 'true'),
+            fixtureLearnerRow.locator('[data-user-status-toggle]').click()
+        ]);
+        assert(statusConfirmation.includes('inactive'), 'Changing learner status did not show the inactive access warning.');
+        assert((await fixtureLearnerRow.textContent()).includes('Inactive'), 'Learner status did not change to inactive.');
+        page.once('dialog', (dialog) => dialog.accept());
+        await Promise.all([
+            page.waitForResponse((response) => response.url().includes('/user/toggle-status') && response.request().method() === 'POST'),
+            page.waitForResponse((response) => response.url().includes('/user/index') && response.request().headers()['x-pjax'] === 'true'),
+            fixtureLearnerRow.locator('[data-user-status-toggle]').click()
+        ]);
+        assert((await fixtureLearnerRow.textContent()).includes('Active'), 'Learner status was not restored to active.');
+        let blockConfirmation = '';
+        page.once('dialog', async (dialog) => {
+            blockConfirmation = dialog.message();
+            await dialog.accept();
+        });
+        await Promise.all([
+            page.waitForResponse((response) => response.url().includes('/user/toggle-lock') && response.request().method() === 'POST'),
+            page.waitForResponse((response) => response.url().includes('/user/index') && response.request().headers()['x-pjax'] === 'true'),
+            fixtureLearnerRow.locator('[data-user-lock-toggle]').click()
+        ]);
+        assert(blockConfirmation.includes('cannot sign in'), 'Blocking a learner did not show the access warning.');
+        assert((await fixtureLearnerRow.textContent()).includes('Blocked'), 'Learner was not marked blocked after blocking.');
+        page.once('dialog', (dialog) => dialog.accept());
+        await Promise.all([
+            page.waitForResponse((response) => response.url().includes('/user/toggle-lock') && response.request().method() === 'POST'),
+            page.waitForResponse((response) => response.url().includes('/user/index') && response.request().headers()['x-pjax'] === 'true'),
+            fixtureLearnerRow.locator('[data-user-lock-toggle]').click()
+        ]);
+        assert((await fixtureLearnerRow.textContent()).includes('Active'), 'Learner was not restored after unblocking.');
+        await Promise.all([
+            page.waitForNavigation({waitUntil: 'networkidle'}),
+            fixtureLearnerRow.locator('a[href*="user/view"]').click()
+        ]);
+        assert(await page.locator('.admin-learner-kpis').count() === 1, 'Learner journey summary did not render.');
+        assert((await page.textContent('body')).includes('Enrolled courses'), 'Learner enrollments were not rendered.');
+        assert((await page.textContent('body')).includes('Skill profiles'), 'Learner skill profile was not rendered.');
+        assert((await page.textContent('body')).includes('Learning progress'), 'Learner progress was not rendered.');
+        assert((await page.textContent('body')).includes('Recent attempts'), 'Learner attempts were not rendered.');
+        page.once('dialog', (dialog) => dialog.accept());
+        await Promise.all([
+            page.waitForNavigation({waitUntil: 'networkidle'}),
+            page.locator('a[href*="user/toggle-lock"]').click()
+        ]);
+        assert((await page.textContent('body')).includes('Unlock account'), 'Learner lock action did not update account status.');
+        page.once('dialog', (dialog) => dialog.accept());
+        await Promise.all([
+            page.waitForNavigation({waitUntil: 'networkidle'}),
+            page.locator('a[href*="user/toggle-lock"]').click()
+        ]);
+        assert((await page.textContent('body')).includes('Lock account'), 'Learner unlock action did not restore account access.');
+        await page.screenshot({path: '/tmp/english-with-hai-admin-learner.png', fullPage: true});
+        await Promise.all([
+            page.waitForNavigation({waitUntil: 'networkidle'}),
+            page.locator('.admin-detail-section').last().locator('a[href*="skill-attempt/view"]').first().click()
+        ]);
+        assert(await page.locator('.admin-json-panel').count() === 3, 'Safe attempt detail did not render its structured sections.');
+        assert(!(await page.textContent('body')).includes('must-never-render'), 'Attempt detail exposed a sensitive AI metadata value.');
+        await page.goto(`${baseUrl}/skill-progress/index`, {waitUntil: 'networkidle'});
+        assert(await page.locator('.admin-data-grid-panel').count() === 1, 'Skill progress management page did not render.');
+        assert(await page.locator('a[href*="skill-progress/rebuild"]').count() > 0, 'Progress rebuild action is missing.');
+        assert(await page.locator('a[href*="skill-progress/export"]').count() === 1, 'Progress CSV export action is missing.');
+        const [progressDownload] = await Promise.all([
+            page.waitForEvent('download'),
+            page.locator('a[href*="skill-progress/export"]').click()
+        ]);
+        assert((await progressDownload.suggestedFilename()).startsWith('progress-'), 'Progress export did not return a CSV download.');
+        page.once('dialog', (dialog) => dialog.accept());
+        await Promise.all([
+            page.waitForNavigation({waitUntil: 'networkidle'}),
+            page.locator('a[href*="skill-progress/rebuild"]').first().click()
+        ]);
+        assert((await page.textContent('body')).includes('Learner progress rebuilt'), 'Progress rebuild did not complete successfully.');
+        await page.screenshot({path: '/tmp/english-with-hai-admin-progress.png', fullPage: true});
+        await page.goto(`${baseUrl}/user/index`, {waitUntil: 'networkidle'});
+        assert(await page.locator('a[href*="user/export"]').count() === 1, 'Learner CSV export action is missing.');
 
         await Promise.all([
             page.waitForNavigation({waitUntil: 'networkidle'}),
@@ -335,6 +443,11 @@ function assert(condition, message) {
             await page.getAttribute('html', 'lang') === 'vi-VN',
             'Admin language switch did not return to Vietnamese.'
         );
+
+        await page.goto(`${baseUrl}/skill-progress/index`, {waitUntil: 'networkidle'});
+        assert((await page.textContent('.admin-topbar-page-title h1')).includes('Tiến độ kỹ năng'), 'Trang tiến độ chưa dùng tiếng Việt.');
+        assert((await page.textContent('body')).includes('Tái tạo'), 'Thao tác tái tạo tiến độ chưa được dịch sang tiếng Việt.');
+        assert(!(await page.textContent('body')).includes('Multiple Choice'), 'Loại bài trong tiến độ vẫn hiển thị tiếng Anh ở chế độ tiếng Việt.');
 
         await page.goto(`${baseUrl}/skill-activity/index`, {waitUntil: 'networkidle'});
         const vietnameseActivityTypes = await page.locator('select[name="SkillActivitySearch[activity_type]"] option').allTextContents();

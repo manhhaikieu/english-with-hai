@@ -30,6 +30,8 @@ $navigation   = [
         'items' => [
             ['controller' => 'skill-activity', 'label' => Yii::t('app', 'Content'), 'icon' => 'CT', 'url' => ['/skill-activity/index']],
             ['controller' => 'user', 'label' => Yii::t('app', 'Learners'), 'icon' => 'LR', 'url' => ['/user/index']],
+            ['controller' => 'skill-attempt', 'label' => Yii::t('app', 'Attempts'), 'icon' => 'AT', 'url' => ['/skill-attempt/index']],
+            ['controller' => 'skill-progress', 'label' => Yii::t('app', 'Skill progress'), 'icon' => 'SP', 'url' => ['/skill-progress/index']],
             ['controller' => 'course', 'label' => Yii::t('app', 'Courses'), 'icon' => 'CO', 'url' => ['/course/index']],
             ['controller' => 'user-course', 'label' => Yii::t('app', 'Enrollments'), 'icon' => 'EN', 'url' => ['/user-course/index']],
         ],
@@ -52,6 +54,7 @@ $topbarEyebrowByController = [
     'site' => Yii::t('app', 'Overview'),
     'skill-activity' => Yii::t('app', 'Learning management'),
     'skill-attempt' => Yii::t('app', 'Learning management'),
+    'skill-progress' => Yii::t('app', 'Learning management'),
     'user' => Yii::t('app', 'Learning management'),
     'course' => Yii::t('app', 'Learning management'),
     'user-course' => Yii::t('app', 'Learning management'),
