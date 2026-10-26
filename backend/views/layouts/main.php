@@ -10,102 +10,144 @@ use yii\bootstrap5\Html;
 use yii\helpers\Url;
 
 AppAsset::register($this);
+$controllerId = Yii::$app->controller->id;
+$user         = Yii::$app->user->identity;
+$username     = $user === null ? '' : (string)$user->username;
+$initial      = $username === '' ? 'A' : mb_strtoupper(mb_substr($username, 0, 1, 'UTF-8'), 'UTF-8');
+$navigation   = [
+    [
+        'label' => Yii::t('app', 'Overview'),
+        'items' => [
+            ['controller' => 'site', 'label' => Yii::t('app', 'Dashboard'), 'icon' => 'OV', 'url' => ['/site/index']],
+        ],
+    ],
+    [
+        'label' => Yii::t('app', 'Learning management'),
+        'items' => [
+            ['controller' => 'user', 'label' => Yii::t('app', 'Learners'), 'icon' => 'LR', 'url' => ['/user/index']],
+            ['controller' => 'course', 'label' => Yii::t('app', 'Courses'), 'icon' => 'CO', 'url' => ['/course/index']],
+            ['controller' => 'user-course', 'label' => Yii::t('app', 'Enrollments'), 'icon' => 'EN', 'url' => ['/user-course/index']],
+        ],
+    ],
+    [
+        'label' => Yii::t('app', 'Legacy vocabulary'),
+        'items' => [
+            ['controller' => 'word', 'label' => Yii::t('app', 'Words'), 'icon' => 'WO', 'url' => ['/word/index']],
+            ['controller' => 'user-word-progress', 'label' => Yii::t('app', 'Word progress'), 'icon' => 'WP', 'url' => ['/user-word-progress/index']],
+        ],
+    ],
+];
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
-<html lang="<?= Yii::$app->language ?>" class="h-100">
+<html lang="<?= Html::encode(Yii::$app->language) ?>">
 <head>
-    <meta charset="<?= Yii::$app->charset ?>">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta charset="<?= Html::encode(Yii::$app->charset) ?>">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <?php $this->registerCsrfMetaTags() ?>
-    <title><?= Html::encode($this->title) ?></title>
-    <!-- Fonts and Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+    <title><?= Html::encode($this->title) ?> · EnglishWithHai Admin</title>
     <?php $this->head() ?>
 </head>
-<body>
+<body class="admin-body">
 <?php $this->beginBody() ?>
 
 <?php if (!Yii::$app->user->isGuest): ?>
-    <!-- Sidebar -->
-    <div class="sidebar">
-        <div class="brand">
-            CONCEPT
-        </div>
-        
-        <div class="menu-label mt-3">Menu</div>
-        
-        <a href="<?= Url::to(['/site/index']) ?>" class="nav-link <?= Yii::$app->controller->id == 'site' ? 'active' : '' ?>">
-            <span class="material-symbols-outlined">dashboard</span>
-            Dashboard
-        </a>
-        <a href="<?= Url::to(['/user/index']) ?>" class="nav-link <?= Yii::$app->controller->id == 'user' ? 'active' : '' ?>">
-            <span class="material-symbols-outlined">group</span>
-            Users
-        </a>
-        <a href="<?= Url::to(['/course/index']) ?>" class="nav-link <?= Yii::$app->controller->id == 'course' ? 'active' : '' ?>">
-            <span class="material-symbols-outlined">school</span>
-            Courses
-        </a>
-        <a href="<?= Url::to(['/word/index']) ?>" class="nav-link <?= Yii::$app->controller->id == 'word' ? 'active' : '' ?>">
-            <span class="material-symbols-outlined">menu_book</span>
-            Words
-        </a>
-        <a href="<?= Url::to(['/user-course/index']) ?>" class="nav-link <?= Yii::$app->controller->id == 'user-course' ? 'active' : '' ?>">
-            <span class="material-symbols-outlined">collections_bookmark</span>
-            User Courses
-        </a>
-        <a href="<?= Url::to(['/user-word-progress/index']) ?>" class="nav-link <?= Yii::$app->controller->id == 'user-word-progress' ? 'active' : '' ?>">
-            <span class="material-symbols-outlined">monitoring</span>
-            User Progress
-        </a>
-        
-        <div class="menu-label mt-4">Account</div>
-        <?= Html::beginForm(['/site/logout'], 'post', ['class' => 'm-0 p-0']) ?>
-            <button type="submit" class="nav-link bg-transparent border-0 w-100 text-start" style="cursor:pointer">
-                <span class="material-symbols-outlined text-danger">logout</span>
-                Logout
-            </button>
-        <?= Html::endForm() ?>
-    </div>
-
-    <!-- Main Wrapper -->
-    <div class="main-wrapper">
-        <!-- Topbar -->
-        <div class="topbar">
-            <div class="topbar-left">
-                <span class="text-concept-blue fw-bold fs-4">CONCEPT</span>
+    <div class="admin-shell" id="admin-shell">
+        <aside class="admin-sidebar" id="admin-sidebar" aria-label="Administration navigation">
+            <div class="admin-brand-row">
+                <a class="admin-brand" href="<?= Url::to(['/site/index']) ?>">
+                    <span class="admin-brand-mark" aria-hidden="true">e</span>
+                    <span>
+                        <strong>EnglishWithHai</strong>
+                        <small><?= Html::encode(Yii::t('app', 'Administration')) ?></small>
+                    </span>
+                </a>
+                <button type="button" class="admin-sidebar-close" data-admin-sidebar-close aria-label="<?= Html::encode(Yii::t('app', 'Close navigation')) ?>">×</button>
             </div>
-            <div class="topbar-right d-flex align-items-center gap-4">
-                <input type="text" class="search-box" placeholder="Search..">
-                <span class="material-symbols-outlined text-muted" style="cursor:pointer;">notifications</span>
-                <span class="material-symbols-outlined text-muted" style="cursor:pointer;">grid_view</span>
-                <div class="user-profile">
-                    <?php if (Yii::$app->user->identity->avatar): ?>
-                        <img src="<?= Html::encode(Yii::$app->user->identity->avatar) ?>" alt="User Avatar">
-                    <?php else: ?>
-                        <img src="https://ui-avatars.com/api/?name=<?= urlencode(Yii::$app->user->identity->username) ?>&background=007bff&color=fff" alt="User Avatar">
-                    <?php endif; ?>
+
+            <nav class="admin-navigation">
+                <?php foreach ($navigation as $group): ?>
+                    <section class="admin-nav-group" aria-label="<?= Html::encode($group['label']) ?>">
+                        <h2><?= Html::encode($group['label']) ?></h2>
+                        <?php foreach ($group['items'] as $item): ?>
+                            <a
+                                href="<?= Url::to($item['url']) ?>"
+                                class="admin-nav-link<?= $controllerId === $item['controller'] ? ' is-active' : '' ?>"
+                                <?= $controllerId === $item['controller'] ? 'aria-current="page"' : '' ?>
+                            >
+                                <span class="admin-nav-icon" aria-hidden="true"><?= Html::encode($item['icon']) ?></span>
+                                <span><?= Html::encode($item['label']) ?></span>
+                            </a>
+                        <?php endforeach; ?>
+                    </section>
+                <?php endforeach; ?>
+            </nav>
+
+            <div class="admin-sidebar-account">
+                <?= Html::beginForm(['/site/logout'], 'post') ?>
+                    <button type="submit" class="admin-nav-link admin-logout-button">
+                        <span class="admin-nav-icon" aria-hidden="true">↗</span>
+                        <span><?= Html::encode(Yii::t('app', 'Sign out')) ?></span>
+                    </button>
+                <?= Html::endForm() ?>
+            </div>
+        </aside>
+
+        <button type="button" class="admin-sidebar-overlay" data-admin-sidebar-close aria-label="<?= Html::encode(Yii::t('app', 'Close navigation')) ?>"></button>
+
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="admin-topbar-heading">
+                    <button
+                        type="button"
+                        class="admin-sidebar-toggle"
+                        data-admin-sidebar-toggle
+                        aria-controls="admin-sidebar"
+                        aria-expanded="false"
+                        aria-label="<?= Html::encode(Yii::t('app', 'Open navigation')) ?>"
+                    >
+                        <span aria-hidden="true">☰</span>
+                    </button>
+                    <div>
+                        <small><?= Html::encode(Yii::t('app', 'EnglishWithHai Admin')) ?></small>
+                        <strong><?= Html::encode($this->title ?: Yii::t('app', 'Administration')) ?></strong>
+                    </div>
                 </div>
-            </div>
-        </div>
 
-        <!-- Content Area -->
-        <div class="content-area">
-            <?= Breadcrumbs::widget([
-                'links' => isset($this->params['breadcrumbs']) ? $this->params['breadcrumbs'] : [],
-            ]) ?>
-            <?= Alert::widget() ?>
-            <?= $content ?>
+                <div class="admin-topbar-actions">
+                    <?= $this->render('_language_switcher') ?>
+                    <div class="admin-account-summary">
+                        <div class="admin-account-copy">
+                            <strong><?= Html::encode($username) ?></strong>
+                            <span><?= Html::encode(Yii::t('app', 'Administrator')) ?></span>
+                        </div>
+                        <?php if (trim((string)$user->avatar) !== ''): ?>
+                            <?= Html::img($user->avatar, [
+                                'class' => 'admin-avatar-image',
+                                'alt' => Yii::t('app', '{username} avatar', ['username' => $username]),
+                                'referrerpolicy' => 'no-referrer',
+                            ]) ?>
+                        <?php else: ?>
+                            <span class="admin-avatar-fallback" aria-label="<?= Html::encode($username) ?>"><?= Html::encode($initial) ?></span>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </header>
+
+            <main class="admin-content" id="main-content">
+                <?php if (!empty($this->params['breadcrumbs'])): ?>
+                    <div class="admin-breadcrumbs">
+                        <?= Breadcrumbs::widget(['links' => $this->params['breadcrumbs']]) ?>
+                    </div>
+                <?php endif; ?>
+                <?= Alert::widget() ?>
+                <?= $content ?>
+            </main>
         </div>
     </div>
 <?php else: ?>
-    <!-- Login layout (No sidebar) -->
-    <div class="container-fluid p-0">
-        <?= Alert::widget() ?>
-        <?= $content ?>
-    </div>
+    <?= Alert::widget() ?>
+    <?= $content ?>
 <?php endif; ?>
 
 <?php $this->endBody() ?>

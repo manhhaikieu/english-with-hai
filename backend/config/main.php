@@ -11,7 +11,7 @@ return [
     'id'                  => 'app-backend',
     'basePath'            => dirname(__DIR__),
     'controllerNamespace' => 'backend\controllers',
-    'bootstrap'           => ['log'],
+    'bootstrap'           => ['log', \common\components\LanguageSelector::class],
     'modules'             => [],
     'components'          => [
         'request'      => [
@@ -47,6 +47,9 @@ return [
         ],
         'errorHandler' => [
             'errorAction' => 'site/error',
+        ],
+        'adminDashboard' => [
+            'class' => \backend\services\AdminDashboardService::class,
         ],
         'urlManager'   => [
             'enablePrettyUrl' => true,

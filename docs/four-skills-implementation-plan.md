@@ -36,9 +36,9 @@ Bản beta phải có luồng bắt đầu → làm bài → chấm → lưu →
 | Writing | Hoàn thành | Có sentence/paragraph, hint nhiều cấp, rubric chuẩn hóa, learner error và tiến độ dùng chung |
 | Speaking | Hoàn thành beta | Có microphone, consent, transcript xác nhận, rubric, fallback và lưu audio opt-in |
 | Cá nhân hóa | Hoàn thành | Có learner profile theo skill/level, error aggregation, deterministic recommendation, history và review queue |
-| Admin cơ bản | Đã có sẵn | Có login admin và CRUD cũ; chưa quản trị 4 kỹ năng/AI |
-| Admin vận hành 4 kỹ năng | Chưa triển khai | Cần dashboard, content, progress, attempt và AI operations |
-| QA/release | Một phần | Python, Listening, Writing và Speaking đã có automated test/E2E; Reading và Admin còn thiếu |
+| Admin cơ bản | Hoàn thành | Login admin, branding EnglishWithHai, layout responsive và CRUD nền tảng |
+| Admin vận hành 4 kỹ năng | Đang triển khai | Dashboard/KPI/health hoàn thành; content, progress, attempt và AI operations tiếp tục ở Ngày 8–9 |
+| QA/release | Một phần | Python, Listening, Writing, Speaking, learner dashboard và Admin dashboard đã có automated test/E2E; Reading còn thiếu E2E |
 
 ### 2.2. Phần đã hoàn thành
 
@@ -92,7 +92,7 @@ Bản beta phải có luồng bắt đầu → làm bài → chấm → lưu →
 
 ### 2.3. Giới hạn cần ghi nhận
 
-- Kho nội dung thủ công hiện mới có seed A1; các level khác phụ thuộc activity do Gemini sinh.
+- Kho nội dung local đã có 300 bài cho mỗi kỹ năng Reading, Listening, Writing và Speaking, phủ 6 topic × 5 level × 10 bài.
 - Chưa có test Yii2 tự động cho Reading, ownership, transaction, reload và previous/next.
 - Endpoint giải thích Reading được gộp vào evaluate, khác với bản kế hoạch cũ nhưng giảm request và token.
 - Speaking đánh giá dựa trên transcript và metadata thời lượng; chưa chấm accent/âm vị chính xác và chưa phải speech-to-text realtime production-grade.
@@ -328,7 +328,7 @@ Không tạo endpoint `/explain` riêng nếu evaluate đã trả explanation đ
 
 ## 8. Lộ trình mới — 10 ngày triển khai
 
-Kế hoạch được mở rộng từ 7 lên 10 ngày vì bổ sung Admin Dashboard. Ngày 1–5 đã hoàn thành; còn 5 ngày triển khai.
+Kế hoạch được mở rộng từ 7 lên 10 ngày vì bổ sung Admin Dashboard. Ngày 1–7 đã hoàn thành; còn 3 ngày triển khai.
 
 ### Ngày 1 — Nền tảng dùng chung — Hoàn thành
 
@@ -413,7 +413,7 @@ Definition of Done: người học thấy điểm mạnh/yếu, lịch sử và 
 
 Đã kiểm tra: migration chạy thành công trên database dev và test; 13 PHP unit test/39 assertions toàn bộ service suite; Chrome E2E cho profile, recommendation, lỗi thường gặp, review queue, lịch sử, attempt detail, đánh dấu đã ôn và chặn user xem attempt của user khác. Listening, Writing và Speaking E2E vẫn qua sau thay đổi.
 
-### Ngày 7 — Admin foundation và dashboard
+### Ngày 7 — Admin foundation và dashboard — Hoàn thành
 
 - Refactor backend layout theo EnglishWithHai.
 - Loại bỏ inline CSS; tạo SCSS/CSS asset riêng.
@@ -424,6 +424,12 @@ Definition of Done: người học thấy điểm mạnh/yếu, lịch sử và 
 - Không query hoặc xử lý dữ liệu trong view.
 
 Definition of Done: admin đăng nhập và theo dõi được tình trạng học tập/toàn hệ thống trên một dashboard chuyên nghiệp.
+
+Đã hoàn thành: refactor toàn bộ backend layout theo EnglishWithHai; bỏ branding CONCEPT, external avatar fallback và toàn bộ inline CSS; thêm CSS/JS asset riêng, sidebar/topbar responsive cùng navigation có trạng thái active và accessibility state. Admin có switch VN/EN dùng chung cookie ngôn ngữ với trang người học và toàn bộ dashboard/login đã hỗ trợ i18n. `AdminDashboardService` trả `AdminDashboardData` đã chuẩn hóa, controller chỉ điều phối và view không thực hiện query.
+
+Dashboard hiện có 6 KPI, attempt chart 14 ngày, điểm trung bình theo 4 skill, phân bố người học theo skill/CEFR, inventory activity theo status/source, completion rate theo skill/level, recent attempts, recent content và FastAPI live/ready/capabilities card. Health check có timeout ngắn, không lộ key và tự chuyển disabled/degraded/offline mà không làm dashboard crash.
+
+Đã kiểm tra: service chạy với MySQL dev có 1.211 activity; 3 unit test/30 assertions cho KPI, time series, score, completion, recent lists và AI disabled; toàn bộ PHP unit suite 27 test/16.222 assertions; Chrome E2E kiểm tra chuyển VN → EN → VN, branding, 6 KPI, biểu đồ, inventory, completion, secret safety, avatar nội bộ và sidebar desktop/mobile. Preview local đã được kiểm tra trực quan ở 1440px.
 
 ### Ngày 8 — Admin content management
 
@@ -592,14 +598,14 @@ Chỉ xem là hoàn thành khi:
 | Ngày 4 | Hoàn thành | Sentence/paragraph; ActiveForm + jQuery; topic/level/word limit; hint nhiều cấp; rubric/error code; learner error; fallback; progress/reload; Chrome E2E | — |
 | Ngày 5 | Hoàn thành | MediaRecorder/consent; transcript xác nhận; Gemini STT; rubric + fluency proxy; fallback; attempt/progress; private audio opt-in; Chrome E2E | Chưa chấm phát âm âm vị; STT chưa realtime |
 | Ngày 6 | Hoàn thành | Learner profile; điểm mạnh/yếu; lỗi thường gặp; deterministic recommendation; review queue; lịch sử và attempt detail; ownership; Chrome E2E | Profile được làm mới khi mở dashboard; chưa có notification/streak/gamification |
-| Ngày 7 | Chưa bắt đầu | Admin foundation và dashboard | Backend cũ cần refactor branding/layout |
+| Ngày 7 | Hoàn thành | EnglishWithHai admin layout; CSS/JS asset; responsive sidebar; AdminDashboardService + DTO; KPI/charts; recent activity/content; FastAPI health/capabilities; unit + Chrome E2E | AI usage log chi tiết và nút kiểm tra kết nối chuyển sang Ngày 9 |
 | Ngày 8 | Chưa bắt đầu | Admin content management |  |
 | Ngày 9 | Chưa bắt đầu | Admin learners/progress/AI ops |  |
 | Ngày 10 | Chưa bắt đầu | QA, bảo mật và bàn giao |  |
 
 ## 16. Việc tiếp theo
 
-1. Bắt đầu Ngày 7: refactor backend layout và xây `AdminDashboardService`.
-2. Thêm KPI, biểu đồ attempt/score/skill và health/capabilities của FastAPI cho admin.
-3. Sau mỗi ngày cập nhật bảng trạng thái và ghi rõ nợ kỹ thuật.
-4. Trước mỗi commit kiểm tra cả hai repository, secret, test và file dư.
+1. Bắt đầu Ngày 8: xây Search Model/GridView và Form Model cho `SkillActivity`.
+2. Thêm preview, duplicate, draft/active/archive, bulk action và generate qua FastAPI an toàn.
+3. Tạo audit log cho thay đổi nội dung và giữ nguyên activity đã có attempt.
+4. Sau mỗi ngày cập nhật bảng trạng thái, kiểm tra cả hai repository, secret, test và file dư.

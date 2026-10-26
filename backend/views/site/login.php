@@ -1,48 +1,50 @@
 <?php
 
 /** @var yii\web\View $this */
-/** @var yii\bootstrap5\ActiveForm $form */
-/** @var \common\models\LoginForm $model */
+/** @var common\models\LoginForm $model */
 
 use yii\bootstrap5\ActiveForm;
 use yii\bootstrap5\Html;
 
-$this->title = 'Login';
+$this->title = Yii::t('app', 'Admin sign in');
 ?>
-<div class="site-login d-flex align-items-center justify-content-center" style="min-height: 100vh; background-color: #f8f9fa;">
-    <div class="card shadow-lg border-0 rounded-4" style="width: 100%; max-width: 400px;">
-        <div class="card-body p-5">
-            <div class="text-center mb-4">
-                <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
-                    <i class="bi bi-shield-lock-fill" style="font-size: 1.5rem;"></i>
-                </div>
-                <h3 class="fw-bold text-dark">Admin Login</h3>
-                <p class="text-muted small">Sign in to manage EnglishWithHai</p>
-            </div>
-
-            <?php $form = ActiveForm::begin(['id' => 'login-form']); ?>
-
-                <div class="mb-3">
-                    <?= $form->field($model, 'username', [
-                        'inputOptions' => ['class' => 'form-control form-control-lg bg-light border-0', 'placeholder' => 'Username', 'autofocus' => true]
-                    ])->label(false) ?>
-                </div>
-
-                <div class="mb-4">
-                    <?= $form->field($model, 'password', [
-                        'inputOptions' => ['class' => 'form-control form-control-lg bg-light border-0', 'placeholder' => 'Password']
-                    ])->passwordInput()->label(false) ?>
-                </div>
-
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <?= $form->field($model, 'rememberMe')->checkbox(['class' => 'form-check-input'])->label('Remember me', ['class' => 'form-check-label text-muted small']) ?>
-                </div>
-
-                <div class="d-grid">
-                    <?= Html::submitButton('Sign In', ['class' => 'btn btn-primary btn-lg fw-bold rounded-3', 'name' => 'login-button']) ?>
-                </div>
-
-            <?php ActiveForm::end(); ?>
+<div class="admin-login-card">
+    <div class="admin-login-brand">
+        <span class="admin-brand-mark" aria-hidden="true">e</span>
+        <div>
+            <strong>EnglishWithHai</strong>
+            <span><?= Html::encode(Yii::t('app', 'Administration')) ?></span>
         </div>
     </div>
+
+    <div class="admin-login-heading">
+        <span class="admin-login-lock" aria-hidden="true">✓</span>
+        <h1><?= Html::encode(Yii::t('app', 'Welcome back')) ?></h1>
+        <p><?= Html::encode(Yii::t('app', 'Sign in with an administrator account to monitor learning activity and system health.')) ?></p>
+    </div>
+
+    <?php $form = ActiveForm::begin([
+        'id' => 'login-form',
+        'options' => ['class' => 'admin-login-form'],
+    ]); ?>
+        <?= $form->field($model, 'username')->textInput([
+            'autocomplete' => 'username',
+            'autofocus' => true,
+            'placeholder' => Yii::t('app', 'Administrator username'),
+        ]) ?>
+
+        <?= $form->field($model, 'password')->passwordInput([
+            'autocomplete' => 'current-password',
+            'placeholder' => Yii::t('app', 'Password'),
+        ]) ?>
+
+        <?= $form->field($model, 'rememberMe')->checkbox() ?>
+
+        <?= Html::submitButton(Yii::t('app', 'Sign in to dashboard'), [
+            'class' => 'btn admin-primary-button',
+            'name' => 'login-button',
+        ]) ?>
+    <?php ActiveForm::end(); ?>
+
+    <p class="admin-login-note"><?= Html::encode(Yii::t('app', 'Access is restricted to authorized EnglishWithHai administrators.')) ?></p>
 </div>

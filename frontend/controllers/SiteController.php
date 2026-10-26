@@ -18,7 +18,7 @@ use frontend\models\SignupForm;
 use frontend\models\ContactForm;
 use frontend\models\DashboardViewModel;
 use frontend\models\ProfileForm;
-use frontend\components\LanguageSelector;
+use common\components\LanguageSelector;
 use frontend\services\LearnerDashboardService;
 use frontend\services\SkillPracticeService;
 use DomainException;
