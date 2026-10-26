@@ -69,6 +69,18 @@ function assert(condition, message) {
             (await page.textContent('.admin-brand')).includes('EnglishWithHai'),
             'Admin layout did not render the EnglishWithHai brand.'
         );
+        assert(await page.locator('[data-admin-sidebar-collapse]:visible').count() === 1, 'Desktop sidebar collapse control was not rendered.');
+        await page.click('[data-admin-sidebar-collapse]');
+        assert(await page.locator('#admin-shell.is-sidebar-collapsed').count() === 1, 'Desktop sidebar did not collapse.');
+        await page.waitForFunction(() => Math.round(document.querySelector('.admin-sidebar').getBoundingClientRect().width) === 92);
+        assert(await page.locator('.admin-sidebar').evaluate((element) => Math.round(element.getBoundingClientRect().width)) === 92, 'Collapsed sidebar did not use its compact width.');
+        assert(await page.getAttribute('[data-admin-sidebar-collapse]', 'aria-expanded') === 'false', 'Collapsed sidebar did not expose its accessibility state.');
+        assert(await page.evaluate(() => window.localStorage.getItem('englishWithHai.adminSidebarCollapsed')) === '1', 'Collapsed sidebar state was not persisted.');
+        await page.reload({waitUntil: 'networkidle'});
+        assert(await page.locator('#admin-shell.is-sidebar-collapsed').count() === 1, 'Collapsed sidebar state was not restored after reload.');
+        await page.click('[data-admin-sidebar-collapse]');
+        assert(await page.locator('#admin-shell.is-sidebar-collapsed').count() === 0, 'Desktop sidebar did not expand again.');
+        assert(await page.evaluate(() => window.localStorage.getItem('englishWithHai.adminSidebarCollapsed')) === '0', 'Expanded sidebar state was not persisted.');
         assert(
             await page.locator('.admin-kpi-card').count() === 6,
             'Admin dashboard did not render all six KPI cards.'

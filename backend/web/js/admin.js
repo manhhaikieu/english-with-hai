@@ -3,6 +3,8 @@
 
     var $shell = $('#admin-shell');
     var $toggle = $('[data-admin-sidebar-toggle]');
+    var $collapseToggle = $('[data-admin-sidebar-collapse]');
+    var sidebarStorageKey = 'englishWithHai.adminSidebarCollapsed';
 
     if (!$shell.length) {
         return;
@@ -12,6 +14,35 @@
         $shell.toggleClass('is-sidebar-open', isOpen);
         $toggle.attr('aria-expanded', isOpen ? 'true' : 'false');
     }
+
+    function setSidebarCollapsed(isCollapsed, persist) {
+        if (window.matchMedia('(max-width: 991.98px)').matches) {
+            isCollapsed = false;
+        }
+
+        $('html').toggleClass('admin-sidebar-collapsed', isCollapsed);
+        $shell.toggleClass('is-sidebar-collapsed', isCollapsed);
+        $collapseToggle.attr('aria-expanded', isCollapsed ? 'false' : 'true');
+        var label = String($collapseToggle.data(isCollapsed ? 'expand-label' : 'collapse-label') || '');
+        $collapseToggle.attr({'aria-label': label, title: label});
+        $collapseToggle.find('[data-admin-sidebar-collapse-icon]').text(isCollapsed ? '›' : '‹');
+
+        if (persist) {
+            try {
+                window.localStorage.setItem(sidebarStorageKey, isCollapsed ? '1' : '0');
+            } catch (error) {}
+        }
+    }
+
+    var storedCollapsed = false;
+    try {
+        storedCollapsed = window.localStorage.getItem(sidebarStorageKey) === '1';
+    } catch (error) {}
+    setSidebarCollapsed(storedCollapsed, false);
+
+    $collapseToggle.on('click', function () {
+        setSidebarCollapsed(!$shell.hasClass('is-sidebar-collapsed'), true);
+    });
 
     $toggle.on('click', function () {
         setSidebarOpen(!$shell.hasClass('is-sidebar-open'));
@@ -36,6 +67,11 @@
     $(window).on('resize', function () {
         if (!window.matchMedia('(max-width: 991.98px)').matches) {
             setSidebarOpen(false);
+            var storedCollapsed = false;
+            try {
+                storedCollapsed = window.localStorage.getItem(sidebarStorageKey) === '1';
+            } catch (error) {}
+            setSidebarCollapsed(storedCollapsed, false);
         }
     });
 

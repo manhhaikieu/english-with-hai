@@ -92,11 +92,22 @@ $topbarEyebrow = (string)($this->params['topbarEyebrow']
             <div class="admin-brand-row">
                 <a class="admin-brand" href="<?= Url::to(['/site/index']) ?>">
                     <span class="admin-brand-mark" aria-hidden="true">e</span>
-                    <span>
+                    <span class="admin-brand-copy">
                         <strong>EnglishWithHai</strong>
                         <small><?= Html::encode(Yii::t('app', 'Administration')) ?></small>
                     </span>
                 </a>
+                <button
+                    type="button"
+                    class="admin-sidebar-collapse"
+                    data-admin-sidebar-collapse
+                    data-expand-label="<?= Html::encode(Yii::t('app', 'Expand navigation')) ?>"
+                    data-collapse-label="<?= Html::encode(Yii::t('app', 'Collapse navigation')) ?>"
+                    aria-controls="admin-sidebar"
+                    aria-expanded="true"
+                    aria-label="<?= Html::encode(Yii::t('app', 'Collapse navigation')) ?>"
+                    title="<?= Html::encode(Yii::t('app', 'Collapse navigation')) ?>"
+                ><span data-admin-sidebar-collapse-icon aria-hidden="true">‹</span></button>
                 <button type="button" class="admin-sidebar-close" data-admin-sidebar-close aria-label="<?= Html::encode(Yii::t('app', 'Close navigation')) ?>">×</button>
             </div>
 
@@ -108,10 +119,11 @@ $topbarEyebrow = (string)($this->params['topbarEyebrow']
                             <a
                                 href="<?= Url::to($item['url']) ?>"
                                 class="admin-nav-link<?= $controllerId === $item['controller'] ? ' is-active' : '' ?>"
+                                title="<?= Html::encode($item['label']) ?>"
                                 <?= $controllerId === $item['controller'] ? 'aria-current="page"' : '' ?>
                             >
                                 <span class="admin-nav-icon" aria-hidden="true"><?= Html::encode($item['icon']) ?></span>
-                                <span><?= Html::encode($item['label']) ?></span>
+                                <span class="admin-nav-label"><?= Html::encode($item['label']) ?></span>
                             </a>
                         <?php endforeach; ?>
                     </section>
@@ -122,7 +134,7 @@ $topbarEyebrow = (string)($this->params['topbarEyebrow']
                 <?= Html::beginForm(['/site/logout'], 'post') ?>
                     <button type="submit" class="admin-nav-link admin-logout-button">
                         <span class="admin-nav-icon" aria-hidden="true">↗</span>
-                        <span><?= Html::encode(Yii::t('app', 'Sign out')) ?></span>
+                        <span class="admin-nav-label"><?= Html::encode(Yii::t('app', 'Sign out')) ?></span>
                     </button>
                 <?= Html::endForm() ?>
             </div>

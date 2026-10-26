@@ -58,6 +58,7 @@ textarea {
     color: #fff;
     background: var(--admin-sidebar);
     border-right: 1px solid rgba(255, 255, 255, .07);
+    transition: width .22s ease, transform .22s ease;
 }
 
 .admin-brand-row {
@@ -114,13 +115,33 @@ textarea {
 }
 
 .admin-sidebar-close,
-.admin-sidebar-toggle {
+.admin-sidebar-toggle,
+.admin-sidebar-collapse {
     display: none;
     align-items: center;
     justify-content: center;
     color: inherit;
     background: transparent;
     border: 0;
+}
+
+.admin-sidebar-collapse {
+    display: inline-flex;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 9px;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.admin-sidebar-collapse:hover,
+.admin-sidebar-collapse:focus-visible {
+    color: var(--admin-accent);
+    background: rgba(255, 255, 255, .08);
+    outline: none;
 }
 
 .admin-navigation {
@@ -206,6 +227,54 @@ textarea {
 .admin-main {
     min-height: 100vh;
     margin-left: 276px;
+    transition: margin-left .22s ease;
+}
+
+@media (min-width: 992px) {
+    html.admin-sidebar-collapsed .admin-sidebar {
+        width: 92px;
+        overflow-x: hidden;
+    }
+
+    html.admin-sidebar-collapsed .admin-main {
+        margin-left: 92px;
+    }
+
+    html.admin-sidebar-collapsed .admin-brand-row {
+        gap: 4px;
+        padding-inline: 8px;
+    }
+
+    html.admin-sidebar-collapsed .admin-brand {
+        gap: 0;
+    }
+
+    html.admin-sidebar-collapsed .admin-brand-mark {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+    }
+
+    html.admin-sidebar-collapsed .admin-brand-copy,
+    html.admin-sidebar-collapsed .admin-nav-group h2,
+    html.admin-sidebar-collapsed .admin-nav-label {
+        display: none;
+    }
+
+    html.admin-sidebar-collapsed .admin-navigation,
+    html.admin-sidebar-collapsed .admin-sidebar-account {
+        padding-inline: 10px;
+    }
+
+    html.admin-sidebar-collapsed .admin-nav-group {
+        margin-top: 14px;
+    }
+
+    html.admin-sidebar-collapsed .admin-nav-link {
+        justify-content: center;
+        gap: 0;
+        padding-inline: 8px;
+    }
 }
 
 .admin-topbar {
@@ -1624,6 +1693,10 @@ progress::-moz-progress-bar {
         cursor: pointer;
     }
 
+    .admin-sidebar-collapse {
+        display: none;
+    }
+
     .admin-sidebar-toggle {
         width: 40px;
         height: 40px;
@@ -1780,6 +1853,7 @@ progress::-moz-progress-bar {
 @media (prefers-reduced-motion: reduce) {
     .admin-sidebar,
     .admin-sidebar-overlay,
+    .admin-main,
     .admin-nav-link {
         transition: none;
     }

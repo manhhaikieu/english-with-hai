@@ -738,6 +738,8 @@ return [
     'Administration' => 'Quản trị',
     'Close navigation' => 'Đóng menu',
     'Open navigation' => 'Mở menu',
+    'Collapse navigation' => 'Thu gọn menu',
+    'Expand navigation' => 'Mở rộng menu',
     'Sign out' => 'Đăng xuất',
     'EnglishWithHai Admin' => 'Quản trị EnglishWithHai',
     'Administrator' => 'Quản trị viên',
