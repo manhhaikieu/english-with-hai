@@ -34,6 +34,12 @@ $navigation   = [
         ],
     ],
     [
+        'label' => Yii::t('app', 'Operations'),
+        'items' => [
+            ['controller' => 'ai-operations', 'label' => Yii::t('app', 'AI Operations'), 'icon' => 'AI', 'url' => ['/ai-operations/index']],
+        ],
+    ],
+    [
         'label' => Yii::t('app', 'Legacy vocabulary'),
         'items' => [
             ['controller' => 'word', 'label' => Yii::t('app', 'Words'), 'icon' => 'WO', 'url' => ['/word/index']],

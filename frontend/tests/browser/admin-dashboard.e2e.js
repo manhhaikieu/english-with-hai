@@ -144,6 +144,18 @@ function assert(condition, message) {
             'Internal avatar fallback was not rendered.'
         );
 
+        await Promise.all([
+            page.waitForNavigation({waitUntil: 'networkidle'}),
+            page.click('.admin-nav-link[href*="ai-operations"]')
+        ]);
+        assert(await page.locator('.admin-ai-ops').count() === 1, 'AI Operations page did not open.');
+        assert((await page.textContent('body')).includes('165'), 'AI token usage was not rendered from the usage log.');
+        assert((await page.textContent('body')).includes('fixture-model'), 'AI model usage was not rendered.');
+        assert(!(await page.textContent('body')).includes('/api/v1/system/capabilities'), 'System capability checks were counted as AI usage.');
+        assert(await page.locator('.admin-ai-settings-form select:disabled').count() === 2, 'Model switches were not disabled while AI is unavailable.');
+        assert(!(await page.textContent('body')).includes('test-internal-key'), 'AI Operations exposed the internal API key.');
+        await page.goBack({waitUntil: 'networkidle'});
+
         const pageText = await page.textContent('body');
         assert(!pageText.includes('Bearer '), 'Dashboard exposed an authorization header.');
         assert(

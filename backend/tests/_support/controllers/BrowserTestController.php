@@ -3,6 +3,7 @@
 namespace backend\tests\_support\controllers;
 
 use common\models\Course;
+use common\models\AiUsageLog;
 use common\models\SkillActivity;
 use common\models\SkillAttempt;
 use common\models\User;
@@ -19,6 +20,8 @@ class BrowserTestController extends Controller
     private const USERNAME = 'e2e_admin_dashboard';
     private const LEARNER_USERNAME = 'e2e_admin_avatar_learner';
     private const AVATAR_FILENAME = 'e2e-admin-avatar.png';
+    private const AI_REQUEST_ID = 'e2e-admin-ai-usage';
+    private const AI_SYSTEM_REQUEST_ID = 'e2e-admin-ai-system-check';
 
     public function actionDashboard()
     {
@@ -35,6 +38,45 @@ class BrowserTestController extends Controller
             if (!$admin->save()) {
                 throw new RuntimeException('Unable to create the admin dashboard browser fixture.');
             }
+        }
+
+        AiUsageLog::deleteAll(['request_id' => [self::AI_REQUEST_ID, self::AI_SYSTEM_REQUEST_ID]]);
+        $usage = new AiUsageLog([
+            'request_id' => self::AI_REQUEST_ID,
+            'user_id' => (int)$admin->id,
+            'endpoint' => '/api/v1/writing/evaluate',
+            'method' => 'POST',
+            'skill' => 'writing',
+            'provider' => 'gemini',
+            'model' => 'fixture-model',
+            'input_tokens' => 120,
+            'output_tokens' => 40,
+            'thinking_tokens' => 5,
+            'cached_tokens' => 20,
+            'total_tokens' => 165,
+            'latency_ms' => 420,
+            'status' => 'success',
+            'http_status' => 200,
+            'attempt_count' => 1,
+            'created_at' => time(),
+        ]);
+        if (!$usage->save()) {
+            throw new RuntimeException('Unable to create the admin AI usage fixture.');
+        }
+        $systemCheck = new AiUsageLog([
+            'request_id' => self::AI_SYSTEM_REQUEST_ID,
+            'user_id' => (int)$admin->id,
+            'endpoint' => '/api/v1/system/capabilities',
+            'method' => 'GET',
+            'skill' => null,
+            'latency_ms' => 3,
+            'status' => 'success',
+            'http_status' => 200,
+            'attempt_count' => 1,
+            'created_at' => time(),
+        ]);
+        if (!$systemCheck->save()) {
+            throw new RuntimeException('Unable to create the admin AI system-check fixture.');
         }
 
         $learner = User::findOne(['username' => self::LEARNER_USERNAME]);
@@ -92,6 +134,7 @@ class BrowserTestController extends Controller
     public function actionCleanup()
     {
         Yii::$app->user->logout();
+        AiUsageLog::deleteAll(['request_id' => [self::AI_REQUEST_ID, self::AI_SYSTEM_REQUEST_ID]]);
         $learner = User::findOne(['username' => self::LEARNER_USERNAME]);
         if ($learner !== null) {
             SkillAttempt::deleteAll(['user_id' => (int)$learner->id]);

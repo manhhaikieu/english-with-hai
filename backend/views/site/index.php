@@ -108,6 +108,7 @@ $skillLabels = [
             </dl>
             <?php if ($dashboard->aiStatus['skills']): ?><h3 class="admin-capability-title"><?= Html::encode(Yii::t('app', 'Scoring by skill')) ?></h3><div class="admin-capability-list"><?php foreach ($dashboard->aiStatus['skills'] as $capability): ?><span><?= Html::encode($capability['name']) ?> · <?= Html::encode(Yii::t('app', $capability['status'])) ?></span><?php endforeach; ?></div><?php endif; ?>
             <?php if ($dashboard->aiStatus['levels']): ?><p class="admin-supported-levels"><?= Html::encode(Yii::t('app', 'Supported CEFR: {levels}', ['levels' => implode(', ', $dashboard->aiStatus['levels'])])) ?></p><?php endif; ?>
+            <?= Html::a(Yii::t('app', 'View token usage and models'), ['/ai-operations/index'], ['class' => 'admin-ai-ops-link']) ?>
         </section>
     </div>
 

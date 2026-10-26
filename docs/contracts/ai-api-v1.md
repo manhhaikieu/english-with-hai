@@ -24,13 +24,20 @@ Mọi endpoint mới từ Ngày 1 trở đi trả response:
     "provider": "gemini",
     "model": "configured-by-ai-backend",
     "prompt_version": "reading-generate-v1",
-    "latency_ms": 850
+    "latency_ms": 850,
+    "input_tokens": 420,
+    "output_tokens": 180,
+    "thinking_tokens": 24,
+    "cached_tokens": 0,
+    "total_tokens": 624
   },
   "error": null
 }
 ```
 
-`provider`, `model`, `prompt_version` và `latency_ms` được phép là `null` đối với endpoint không gọi AI.
+`provider`, `model`, `prompt_version`, `latency_ms` và các trường token được phép là `null` đối với endpoint không gọi AI hoặc provider không trả usage. Token lấy từ Gemini `usageMetadata`, không ước lượng từ độ dài chuỗi.
+
+Yii2 có thể gửi `X-AI-Model` trên request nội bộ. FastAPI chỉ chấp nhận model nằm trong allowlist `AI_GEMINI_ALLOWED_MODELS` hoặc `AI_GEMINI_TTS_ALLOWED_MODELS`; tên ngoài allowlist bị từ chối. `GET /api/v1/system/capabilities` trả model mặc định và hai allowlist để Admin tạo dropdown an toàn.
 
 ## Error envelope
 

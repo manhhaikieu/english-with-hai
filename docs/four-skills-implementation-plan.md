@@ -455,6 +455,8 @@ Definition of Done: admin tạo, duyệt, xem trước, publish và archive nộ
 
 Definition of Done: admin tra cứu được hành trình học và chẩn đoán được lỗi AI mà không lộ secret.
 
+Tiến độ AI Operations: đã tạo `ai_usage_log`, cấu hình model text/TTS, audit đổi model và ngưỡng cảnh báo token theo ngày. FastAPI trả token input/output/thinking/cache/total từ Gemini `usageMetadata`, công bố allowlist model qua capabilities và chỉ nhận model override đã cho phép. Admin có trang lọc 7/30/90 ngày, KPI token/request/error/quota/latency, breakdown theo model/endpoint, nhật ký request đã loại bỏ prompt/answer/secret, kiểm tra kết nối và switch model bằng POST + CSRF. Phần quản lý learner/progress và export CSV của Ngày 9 vẫn chưa triển khai.
+
 ### Ngày 10 — QA, bảo mật, dữ liệu mẫu và bàn giao
 
 - Unit/integration test Python và Yii2.
@@ -598,9 +600,9 @@ Chỉ xem là hoàn thành khi:
 | Ngày 4 | Hoàn thành | Sentence/paragraph; ActiveForm + jQuery; topic/level/word limit; hint nhiều cấp; rubric/error code; learner error; fallback; progress/reload; Chrome E2E | — |
 | Ngày 5 | Hoàn thành | MediaRecorder/consent; transcript xác nhận; Gemini STT; rubric + fluency proxy; fallback; attempt/progress; private audio opt-in; Chrome E2E | Chưa chấm phát âm âm vị; STT chưa realtime |
 | Ngày 6 | Hoàn thành | Learner profile; điểm mạnh/yếu; lỗi thường gặp; deterministic recommendation; review queue; lịch sử và attempt detail; ownership; Chrome E2E | Profile được làm mới khi mở dashboard; chưa có notification/streak/gamification |
-| Ngày 7 | Hoàn thành | EnglishWithHai admin layout; CSS/JS asset; responsive sidebar; AdminDashboardService + DTO; KPI/charts; recent activity/content; FastAPI health/capabilities; unit + Chrome E2E | AI usage log chi tiết và nút kiểm tra kết nối chuyển sang Ngày 9 |
+| Ngày 7 | Hoàn thành | EnglishWithHai admin layout; CSS/JS asset; responsive sidebar; AdminDashboardService + DTO; KPI/charts; recent activity/content; FastAPI health/capabilities; unit + Chrome E2E | — |
 | Ngày 8 | Chưa bắt đầu | Admin content management |  |
-| Ngày 9 | Chưa bắt đầu | Admin learners/progress/AI ops |  |
+| Ngày 9 | Đang thực hiện | AI usage log; token metadata; model text/TTS allowlist + switch; token budget; connection check; audit; AI Operations UI | Còn quản lý learner/progress và export CSV |
 | Ngày 10 | Chưa bắt đầu | QA, bảo mật và bàn giao |  |
 
 ## 16. Việc tiếp theo

@@ -4,6 +4,7 @@ namespace frontend\services;
 
 use common\components\AiApiClient;
 use common\models\Course;
+use common\models\AiModelSetting;
 use common\models\SkillActivity;
 use common\models\SpeechAudioCache;
 use common\models\SpeechAudioUsage;
@@ -35,7 +36,10 @@ class ListeningAudioService
         $activity   = $this->findListeningActivity($courseId, $activityId);
         $transcript = $this->getTranscript($activity);
         $speechRate = $this->normalizeSpeechRate($speechRate);
-        $model      = $this->getConfigValue('model', self::DEFAULT_MODEL);
+        $model      = AiModelSetting::getValue(
+            AiModelSetting::TTS_MODEL,
+            $this->getConfigValue('model', self::DEFAULT_MODEL)
+        );
         $voice      = $this->getConfigValue('voice', self::DEFAULT_VOICE);
         $language   = $this->getConfigValue('language', self::DEFAULT_LANGUAGE);
         $contentHash = $this->createContentHash(

@@ -4,8 +4,11 @@ namespace common\components;
 
 use common\models\SkillActivity;
 use common\models\SkillAttempt;
+use common\models\AiModelSetting;
+use common\models\AiUsageLog;
 use common\models\WritingAttempt;
 use RuntimeException;
+use Throwable;
 use Yii;
 use yii\httpclient\Client;
 
@@ -42,39 +45,52 @@ class AiWritingEvaluationService
         array $context = []
     ) {
         $requestId = $this->generateRequestId();
-        $response  = (new Client())->createRequest()
-            ->setMethod('POST')
-            ->setUrl($this->config['endpoint'])
-            ->setFormat(Client::FORMAT_JSON)
-            ->addHeaders([
-                'Authorization' => 'Bearer ' . $this->config['internalApiKey'],
-                'Accept'        => 'application/json',
-            ])
-            ->setData([
-                'request_id'       => $requestId,
-                'source_text'      => $sourceText,
-                'reference_answer' => $referenceAnswer,
-                'learner_answer'   => $learnerAnswer,
-                'focus_word'       => $focusWord ?: null,
-                'level'            => $level ?: null,
-                'locale'           => $this->getSupportedLocale(),
-                'activity_type'    => (string)($context['activity_type'] ?? SkillActivity::TYPE_WRITING_SENTENCE),
-                'prompt'           => (string)($context['prompt'] ?? ''),
-                'word_limit_min'   => isset($context['word_limit_min']) ? (int)$context['word_limit_min'] : null,
-                'word_limit_max'   => isset($context['word_limit_max']) ? (int)$context['word_limit_max'] : null,
-            ])
-            ->setOptions([
-                'timeout'        => (int)($this->config['timeout'] ?? 15),
-                'userAgent'      => 'EnglishWithHai/1.0',
-                'followLocation' => false,
-            ])
-            ->send();
+        $startedAt = microtime(true);
+        $model     = trim((string)AiModelSetting::getValue(AiModelSetting::TEXT_MODEL, ''));
+        $response  = null;
+        try {
+            $response = (new Client())->createRequest()
+                                      ->setMethod('POST')
+                                      ->setUrl($this->config['endpoint'])
+                                      ->setFormat(Client::FORMAT_JSON)
+                                      ->addHeaders(array_filter([
+                                          'Authorization' => 'Bearer ' . $this->config['internalApiKey'],
+                                          'Accept'        => 'application/json',
+                                          'X-AI-Model'    => $model,
+                                      ]))
+                                      ->setData([
+                                          'request_id'       => $requestId,
+                                          'source_text'      => $sourceText,
+                                          'reference_answer' => $referenceAnswer,
+                                          'learner_answer'   => $learnerAnswer,
+                                          'focus_word'       => $focusWord ?: null,
+                                          'level'            => $level ?: null,
+                                          'locale'           => $this->getSupportedLocale(),
+                                          'activity_type'    => (string)($context['activity_type'] ?? SkillActivity::TYPE_WRITING_SENTENCE),
+                                          'prompt'           => (string)($context['prompt'] ?? ''),
+                                          'word_limit_min'   => isset($context['word_limit_min']) ? (int)$context['word_limit_min'] : null,
+                                          'word_limit_max'   => isset($context['word_limit_max']) ? (int)$context['word_limit_max'] : null,
+                                      ])
+                                      ->setOptions([
+                                          'timeout'        => (int)($this->config['timeout'] ?? 15),
+                                          'userAgent'      => 'EnglishWithHai/1.0',
+                                          'followLocation' => false,
+                                      ])
+                                      ->send();
 
-        if (!$response->isOk) {
-            throw new RuntimeException('AI writing service returned HTTP ' . $response->statusCode . '.');
+            if (!$response->isOk) {
+                throw new RuntimeException('AI writing service returned HTTP ' . $response->statusCode . '.');
+            }
+
+            $result = $this->normalizeResponse($response->data, $requestId);
+            $this->logUsage($requestId, $result, 'success', (int)$response->statusCode, null, $startedAt, $model);
+            return $result;
+        } catch (Throwable $exception) {
+            $statusCode = $response === null ? null : (int)$response->statusCode;
+            $this->logUsage($requestId, [], $statusCode === 429 ? 'quota' : 'error', $statusCode,
+                'writing_evaluation_failed', $startedAt, $model);
+            throw $exception;
         }
-
-        return $this->normalizeResponse($response->data, $requestId);
     }
 
     /**
@@ -123,7 +139,46 @@ class AiWritingEvaluationService
             'promptVersion'      => (string)($metadata['prompt_version'] ?? ''),
             'latencyMs'          => isset($metadata['latency_ms']) ? (int)$metadata['latency_ms'] : null,
             'requestId'          => $requestId,
+            'inputTokens'        => isset($metadata['input_tokens']) ? (int)$metadata['input_tokens'] : null,
+            'outputTokens'       => isset($metadata['output_tokens']) ? (int)$metadata['output_tokens'] : null,
+            'thinkingTokens'     => isset($metadata['thinking_tokens']) ? (int)$metadata['thinking_tokens'] : null,
+            'cachedTokens'       => isset($metadata['cached_tokens']) ? (int)$metadata['cached_tokens'] : null,
+            'totalTokens'        => isset($metadata['total_tokens']) ? (int)$metadata['total_tokens'] : null,
         ];
+    }
+
+    /**
+     * @param       $requestId
+     * @param array $result
+     * @param       $status
+     * @param       $httpStatus
+     * @param       $errorCode
+     * @param       $startedAt
+     * @param       $fallbackModel
+     * @return void
+     */
+    private function logUsage($requestId, array $result, $status, $httpStatus, $errorCode, $startedAt, $fallbackModel)
+    {
+        AiUsageLog::recordSafely([
+            'request_id'      => $requestId,
+            'user_id'         => Yii::$app->has('user') && !Yii::$app->user->isGuest ? (int)Yii::$app->user->id : null,
+            'endpoint'        => '/api/v1/writing/evaluate',
+            'method'          => 'POST',
+            'skill'           => 'writing',
+            'provider'        => $result['provider'] ?? null,
+            'model'           => $result['model'] ?? ($fallbackModel ?: null),
+            'prompt_version'  => $result['promptVersion'] ?? null,
+            'input_tokens'    => $result['inputTokens'] ?? null,
+            'output_tokens'   => $result['outputTokens'] ?? null,
+            'thinking_tokens' => $result['thinkingTokens'] ?? null,
+            'cached_tokens'   => $result['cachedTokens'] ?? null,
+            'total_tokens'    => $result['totalTokens'] ?? null,
+            'latency_ms'      => $result['latencyMs'] ?? (int)round((microtime(true) - $startedAt) * 1000),
+            'status'          => $status,
+            'http_status'     => $httpStatus,
+            'error_code'      => $errorCode,
+            'attempt_count'   => 1,
+        ]);
     }
 
     /**
@@ -142,7 +197,7 @@ class AiWritingEvaluationService
             if ($message === '') {
                 continue;
             }
-            $category = trim((string)($item['category'] ?? WritingEvaluationService::CATEGORY_GRAMMAR))
+            $category  = trim((string)($item['category'] ?? WritingEvaluationService::CATEGORY_GRAMMAR))
                 ?: WritingEvaluationService::CATEGORY_GRAMMAR;
             $details[] = [
                 'category'    => $category,

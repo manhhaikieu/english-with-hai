@@ -3,6 +3,8 @@
 namespace common\components;
 
 use common\exceptions\AiApiException;
+use common\models\AiModelSetting;
+use common\models\AiUsageLog;
 use Throwable;
 use Yii;
 use yii\base\Component;
@@ -114,17 +116,22 @@ class AiApiClient extends Component
 
         $requestId = $requestId ?: $this->generateRequestId();
         $lastError = null;
+        $startedAt = microtime(true);
+        $model = $this->resolveModel($path);
 
         for ($attempt = 1; $attempt <= $this->maxAttempts; $attempt++) {
             try {
                 $request = (new Client())->createRequest()
                     ->setMethod($method)
                     ->setUrl($this->baseUrl . '/' . ltrim($path, '/'))
-                    ->addHeaders([
+                    ->addHeaders(array_filter([
                         'Authorization' => 'Bearer ' . $this->internalApiKey,
                         'Accept'        => 'application/json',
                         'X-Request-ID'  => $requestId,
-                    ])
+                        'X-AI-Model'    => $model,
+                    ], static function ($value) {
+                        return $value !== null && $value !== '';
+                    }))
                     ->setOptions([
                         'timeout'        => $this->timeout,
                         'userAgent'      => 'EnglishWithHai/1.0',
@@ -137,7 +144,15 @@ class AiApiClient extends Component
 
                 $response = $request->send();
                 if ($response->isOk) {
-                    return $this->normalizeEnvelope($response->data, $requestId);
+                    $result = $this->normalizeEnvelope($response->data, $requestId);
+                    $this->logUsage($method, $path, $requestId, $result['metadata'], [
+                        'status' => 'success',
+                        'http_status' => (int)$response->statusCode,
+                        'attempt_count' => $attempt,
+                        'fallback_model' => $model,
+                        'elapsed_ms' => round((microtime(true) - $startedAt) * 1000),
+                    ]);
+                    return $result;
                 }
 
                 $lastError = $this->createHttpException($response->statusCode, $response->data);
@@ -154,6 +169,14 @@ class AiApiClient extends Component
             }
 
             if (!$lastError->isRetryable() || $attempt >= $this->maxAttempts) {
+                $this->logUsage($method, $path, $requestId, [], [
+                    'status' => $lastError->getStatusCode() === 429 ? 'quota' : 'error',
+                    'http_status' => $lastError->getStatusCode(),
+                    'error_code' => $lastError->getErrorCode(),
+                    'attempt_count' => $attempt,
+                    'fallback_model' => $model,
+                    'elapsed_ms' => round((microtime(true) - $startedAt) * 1000),
+                ]);
                 throw $lastError;
             }
 
@@ -161,6 +184,70 @@ class AiApiClient extends Component
         }
 
         throw $lastError ?: new AiApiException('The internal AI API is unavailable.');
+    }
+
+    /**
+     * @param $path
+     * @return string
+     */
+    private function resolveModel($path)
+    {
+        $key = strpos((string)$path, '/listening/speech') !== false
+            ? AiModelSetting::TTS_MODEL
+            : AiModelSetting::TEXT_MODEL;
+        return trim((string)AiModelSetting::getValue($key, ''));
+    }
+
+    /**
+     * @param       $method
+     * @param       $path
+     * @param       $requestId
+     * @param array $metadata
+     * @param array $context
+     * @return void
+     */
+    private function logUsage($method, $path, $requestId, array $metadata, array $context)
+    {
+        if (!$this->isUsageEndpoint($path, $matches)) {
+            return;
+        }
+
+        $userId = null;
+        if (Yii::$app !== null && Yii::$app->has('user') && !Yii::$app->user->isGuest) {
+            $userId = (int)Yii::$app->user->id;
+        }
+
+        AiUsageLog::recordSafely([
+            'request_id' => (string)$requestId,
+            'user_id' => $userId,
+            'endpoint' => '/' . ltrim((string)$path, '/'),
+            'method' => strtoupper((string)$method),
+            'skill' => $matches[1] ?? null,
+            'provider' => $metadata['provider'] ?? null,
+            'model' => $metadata['model'] ?? ($context['fallback_model'] ?: null),
+            'prompt_version' => $metadata['prompt_version'] ?? null,
+            'input_tokens' => $metadata['input_tokens'] ?? null,
+            'output_tokens' => $metadata['output_tokens'] ?? null,
+            'thinking_tokens' => $metadata['thinking_tokens'] ?? null,
+            'cached_tokens' => $metadata['cached_tokens'] ?? null,
+            'total_tokens' => $metadata['total_tokens'] ?? null,
+            'latency_ms' => $metadata['latency_ms'] ?? $context['elapsed_ms'],
+            'status' => $context['status'],
+            'http_status' => $context['http_status'],
+            'error_code' => $context['error_code'] ?? null,
+            'attempt_count' => $context['attempt_count'],
+        ]);
+    }
+
+    /**
+     * @param $path
+     * @param $matches
+     * @return bool
+     */
+    private function isUsageEndpoint($path, &$matches = null)
+    {
+        $matches = [];
+        return preg_match('#/api/v1/(reading|listening|writing|speaking)/#', (string)$path, $matches) === 1;
     }
 
     /**

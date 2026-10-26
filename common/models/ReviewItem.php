@@ -15,7 +15,7 @@ class ReviewItem extends ActiveRecord
     public const STATUS_DISMISSED = 'dismissed';
 
     /**
-     * @return string
+     * {@inheritdoc}
      */
     public static function tableName()
     {
@@ -23,7 +23,7 @@ class ReviewItem extends ActiveRecord
     }
 
     /**
-     * @return \class-string[]
+     * {@inheritdoc}
      */
     public function behaviors()
     {
@@ -31,7 +31,7 @@ class ReviewItem extends ActiveRecord
     }
 
     /**
-     * @return array|\mixed[][]|\yii\validators\Validator[]
+     * {@inheritdoc}
      */
     public function rules()
     {

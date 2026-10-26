@@ -36,7 +36,7 @@ class LearnerError extends ActiveRecord
     }
 
     /**
-     * @return \class-string[]
+     * {@inheritdoc}
      */
     public function behaviors()
     {
@@ -44,7 +44,7 @@ class LearnerError extends ActiveRecord
     }
 
     /**
-     * @return array|\mixed[][]|\yii\validators\Validator[]
+     * {@inheritdoc}
      */
     public function rules()
     {
