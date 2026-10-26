@@ -14,6 +14,10 @@ $controllerId = Yii::$app->controller->id;
 $user         = Yii::$app->user->identity;
 $username     = $user === null ? '' : (string)$user->username;
 $initial      = $username === '' ? 'A' : mb_strtoupper(mb_substr($username, 0, 1, 'UTF-8'), 'UTF-8');
+$avatar       = $user === null ? '' : trim((string)$user->avatar);
+$avatarUrl    = $avatar === '' ? '' : (strpos($avatar, '/uploads/avatars/') === 0
+    ? Url::to(['/site/avatar', 'id' => $user->id])
+    : $avatar);
 $navigation   = [
     [
         'label' => Yii::t('app', 'Overview'),
@@ -121,8 +125,8 @@ $navigation   = [
                             <strong><?= Html::encode($username) ?></strong>
                             <span><?= Html::encode(Yii::t('app', 'Administrator')) ?></span>
                         </div>
-                        <?php if (trim((string)$user->avatar) !== ''): ?>
-                            <?= Html::img($user->avatar, [
+                        <?php if ($avatarUrl !== ''): ?>
+                            <?= Html::img($avatarUrl, [
                                 'class' => 'admin-avatar-image',
                                 'alt' => Yii::t('app', '{username} avatar', ['username' => $username]),
                                 'referrerpolicy' => 'no-referrer',

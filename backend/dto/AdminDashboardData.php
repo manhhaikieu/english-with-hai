@@ -28,6 +28,12 @@ class AdminDashboardData
     /** @var array */
     public $aiStatus;
 
+    /** @var array[] */
+    public $alerts;
+
+    /** @var array */
+    public $contentSummary;
+
     public function __construct(
         array $kpis,
         array $charts,
@@ -35,7 +41,9 @@ class AdminDashboardData
         array $completionBreakdown,
         array $recentAttempts,
         array $recentContent,
-        array $aiStatus
+        array $aiStatus,
+        array $alerts = [],
+        array $contentSummary = []
     ) {
         $this->kpis                = $kpis;
         $this->charts              = $charts;
@@ -44,5 +52,7 @@ class AdminDashboardData
         $this->recentAttempts      = $recentAttempts;
         $this->recentContent       = $recentContent;
         $this->aiStatus            = $aiStatus;
+        $this->alerts              = $alerts;
+        $this->contentSummary      = $contentSummary;
     }
 }

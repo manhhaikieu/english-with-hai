@@ -59,6 +59,12 @@ function assert(condition, message) {
             'English language option was not marked active.'
         );
 
+        const undersizedDesktopText = await page.locator('body *:visible').evaluateAll((elements) => elements
+            .filter((element) => element.textContent.trim() !== '' && parseFloat(getComputedStyle(element).fontSize) < 13)
+            .slice(0, 10)
+            .map((element) => `${element.tagName}.${element.className}:${getComputedStyle(element).fontSize}`));
+        assert(undersizedDesktopText.length === 0, `Desktop text below 13px: ${undersizedDesktopText.join(', ')}`);
+
         assert(
             (await page.textContent('.admin-brand')).includes('EnglishWithHai'),
             'Admin layout did not render the EnglishWithHai brand.'
@@ -67,10 +73,23 @@ function assert(condition, message) {
             await page.locator('.admin-kpi-card').count() === 6,
             'Admin dashboard did not render all six KPI cards.'
         );
-        assert(
-            await page.locator('.admin-mini-bar-row').count() === 14,
-            'Attempt history chart did not render a 14-day series.'
-        );
+        assert(await page.locator('[data-chart-point]').count() === 14, 'Attempt chart did not render all 14 data points.');
+        assert(await page.locator('.admin-column-value').count() === 14, 'Attempt totals were not attached to each column.');
+        assert(await page.locator('[data-chart-point] > strong').count() === 0, 'The detached attempt total row is still present.');
+        assert(await page.locator('[data-chart-legend]').count() === 4, 'Attempt chart did not render all four skill legends.');
+        assert(await page.locator('[data-skill-value]').count() === 56, 'Attempt chart did not render a four-skill breakdown for every day.');
+        const tooltipSegment = page.locator('[data-chart-point]:not(.is-older) [data-skill-value]:not([data-skill-value="0"])').first();
+        await tooltipSegment.evaluate((element) => element.dispatchEvent(new MouseEvent('mouseover', {bubbles: true})));
+        assert(await page.locator('[data-chart-tooltip].is-visible').count() === 1, 'Skill tooltip did not appear on hover.');
+        assert((await page.textContent('[data-chart-tooltip]')).includes('Reading'), 'Skill tooltip did not include its title.');
+        assert((await page.textContent('[data-chart-tooltip]')).includes('attempt'), 'Skill tooltip did not include its attempt count.');
+        await tooltipSegment.evaluate((element) => element.dispatchEvent(new MouseEvent('mouseout', {bubbles: true})));
+        assert(await page.locator('[data-chart-tooltip].is-visible').count() === 0, 'Skill tooltip did not close after hover ended.');
+        assert(await page.locator('[data-chart-point]:visible').count() === 7, 'Attempt chart did not default to 7 days.');
+        await page.click('[data-chart-period="14"]');
+        assert(await page.locator('[data-chart-point]:visible').count() === 14, '14-day chart switch did not reveal the full series.');
+        await page.click('[data-chart-period="7"]');
+        assert(await page.locator('[data-chart-point]:visible').count() === 7, '7-day chart switch did not restore the compact series.');
         assert(
             await page.locator('.admin-score-row').count() === 4,
             'Average score chart did not render all four skills.'
@@ -79,6 +98,35 @@ function assert(condition, message) {
             await page.locator('[data-activity-skill]').count() === 4,
             'Activity inventory did not render all four skills.'
         );
+        assert(await page.locator('.admin-inventory-table tfoot').count() === 1, 'Content inventory total row was not rendered.');
+        assert(await page.locator('.admin-view-all').count() === 2, 'Dashboard drill-down links were not rendered.');
+        assert(await page.locator('[data-dashboard-refresh]').count() === 1, 'Dashboard refresh action was not rendered.');
+        const learnerAvatar = page.locator('[data-learner-avatar]').first();
+        assert(await learnerAvatar.count() === 1, 'A learner avatar was not rendered in recent attempts.');
+        assert(
+            await learnerAvatar.evaluate((image) => image.complete && image.naturalWidth > 0),
+            'The learner avatar route did not return a valid image.'
+        );
+        assert(
+            (await learnerAvatar.getAttribute('src')).includes('/site/avatar'),
+            'The learner avatar did not use the protected admin route.'
+        );
+
+        await Promise.all([
+            page.waitForNavigation({waitUntil: 'networkidle'}),
+            page.locator('.admin-view-all').first().click()
+        ]);
+        assert(await page.locator('.admin-readonly-page').count() === 1, 'Attempt drill-down page did not open.');
+        assert((await page.textContent('h1')).includes('All learner attempts'), 'Attempt drill-down rendered the wrong page.');
+        await page.goBack({waitUntil: 'networkidle'});
+
+        await Promise.all([
+            page.waitForNavigation({waitUntil: 'networkidle'}),
+            page.locator('.admin-view-all').nth(1).click()
+        ]);
+        assert(await page.locator('.admin-readonly-page').count() === 1, 'Activity drill-down page did not open.');
+        assert((await page.textContent('h1')).includes('All skill activities'), 'Activity drill-down rendered the wrong page.');
+        await page.goBack({waitUntil: 'networkidle'});
         assert(
             await page.locator('.admin-completion-table tbody tr').count() === 4,
             'CEFR completion table did not render all four skills.'
@@ -103,7 +151,11 @@ function assert(condition, message) {
             'Dashboard exposed the internal API key.'
         );
 
-        await page.screenshot({path: '/tmp/english-with-hai-admin-dashboard.png', fullPage: true});
+        await Promise.all([
+            page.waitForNavigation({waitUntil: 'networkidle'}),
+            page.click('[data-dashboard-refresh]')
+        ]);
+        assert(await page.locator('[data-admin-dashboard]').count() === 1, 'Refresh action did not return to the dashboard.');
 
         await Promise.all([
             page.waitForNavigation({waitUntil: 'networkidle'}),
@@ -114,7 +166,15 @@ function assert(condition, message) {
             'Admin language switch did not return to Vietnamese.'
         );
 
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.screenshot({path: '/tmp/english-with-hai-admin-dashboard.png', fullPage: true});
+
         await page.setViewportSize({width: 390, height: 844});
+        const undersizedMobileText = await page.locator('body *:visible').evaluateAll((elements) => elements
+            .filter((element) => element.textContent.trim() !== '' && parseFloat(getComputedStyle(element).fontSize) < 13)
+            .slice(0, 10)
+            .map((element) => `${element.tagName}.${element.className}:${getComputedStyle(element).fontSize}`));
+        assert(undersizedMobileText.length === 0, `Mobile text below 13px: ${undersizedMobileText.join(', ')}`);
         assert(
             await page.isVisible('[data-admin-language-switcher]'),
             'Language switch was not visible on a mobile viewport.'
@@ -134,7 +194,7 @@ function assert(condition, message) {
             'Responsive sidebar overlay did not close navigation.'
         );
 
-        console.log('Admin dashboard browser E2E passed: VN/EN switch, access control, branding, KPI, charts, AI fallback, secret safety, and responsive navigation.');
+        console.log('Admin dashboard browser E2E passed: language switch, refresh, 7/14-day chart, drill-downs, access control, AI fallback, and responsive navigation.');
     } finally {
         const cleanup = await browser.newPage();
         await cleanup.goto(`${baseUrl}/browser-test/cleanup`).catch(() => {});

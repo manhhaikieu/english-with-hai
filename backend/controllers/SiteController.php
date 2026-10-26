@@ -4,13 +4,16 @@ namespace backend\controllers;
 
 use common\components\LanguageSelector;
 use common\models\LoginForm;
+use common\models\User;
 use Yii;
 use yii\filters\VerbFilter;
 use yii\filters\AccessControl;
+use yii\helpers\FileHelper;
 use yii\helpers\Url;
 use yii\web\BadRequestHttpException;
 use yii\web\Cookie;
 use yii\web\Controller;
+use yii\web\NotFoundHttpException;
 use yii\web\Response;
 
 /**
@@ -37,7 +40,7 @@ class SiteController extends Controller
                         'roles'   => ['?'],
                     ],
                     [
-                        'actions'       => ['logout', 'index'],
+                        'actions'       => ['logout', 'index', 'avatar'],
                         'allow'         => true,
                         'roles'         => ['@'],
                         'matchCallback' => static function () {
@@ -78,6 +81,39 @@ class SiteController extends Controller
     {
         return $this->render('index', [
             'dashboard' => Yii::$app->adminDashboard->getDashboardData(),
+        ]);
+    }
+
+    /**
+     * Serves a learner avatar stored by the frontend profile form.
+     *
+     * Keeping this behind the admin access rule prevents the backend from
+     * exposing arbitrary files while still allowing the dashboard to display
+     * uploads that live under the frontend document root.
+     *
+     * @param int $id
+     * @return Response
+     * @throws NotFoundHttpException
+     */
+    public function actionAvatar($id)
+    {
+        $user = User::findOne((int)$id);
+        $avatar = $user === null ? '' : trim((string)$user->avatar);
+
+        if (!preg_match('#^/uploads/avatars/[A-Za-z0-9_-]+\.(?:jpe?g|png|webp)$#i', $avatar)) {
+            throw new NotFoundHttpException(Yii::t('app', 'Avatar not found.'));
+        }
+
+        $path = Yii::getAlias('@frontend/web') . $avatar;
+        if (!is_file($path)) {
+            throw new NotFoundHttpException(Yii::t('app', 'Avatar not found.'));
+        }
+
+        Yii::$app->response->headers->set('Cache-Control', 'private, max-age=3600');
+
+        return Yii::$app->response->sendFile($path, basename($path), [
+            'inline' => true,
+            'mimeType' => FileHelper::getMimeType($path),
         ]);
     }
 

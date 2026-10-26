@@ -58,13 +58,32 @@ class AdminDashboardServiceTest extends TestCase
         $this->assertSame(3, $kpis['attempts-thirty-days']['value']);
 
         $this->assertCount(14, $dashboard->charts['attemptsByDay']);
+        $this->assertSame(2, $dashboard->charts['attemptsSevenDayTotal']);
+        $this->assertSame(3, $dashboard->charts['attemptsFourteenDayTotal']);
+        $this->assertSame([
+            'reading' => 1,
+            'listening' => 0,
+            'writing' => 1,
+            'speaking' => 0,
+        ], $dashboard->charts['attemptsSevenDayBySkill']);
+        $this->assertSame([
+            'reading' => 2,
+            'listening' => 0,
+            'writing' => 1,
+            'speaking' => 0,
+        ], $dashboard->charts['attemptsFourteenDayBySkill']);
         $this->assertSame('26/10', $dashboard->charts['attemptsByDay'][13]['label']);
         $this->assertSame(1, $dashboard->charts['attemptsByDay'][13]['value']);
+        $this->assertSame(1, $dashboard->charts['attemptsByDay'][13]['skills']['reading']);
 
         $scores = array_column($dashboard->charts['averageScoreBySkill'], null, 'skill');
         $this->assertSame(70.0, $scores['reading']['average']);
         $this->assertSame(2, $scores['reading']['attempts']);
         $this->assertNull($scores['writing']['average']);
+        $this->assertSame(2, $dashboard->contentSummary['total']);
+        $this->assertSame(1, $dashboard->contentSummary['active']);
+        $this->assertSame(1, $dashboard->contentSummary['ai']);
+        $this->assertNotEmpty($dashboard->alerts);
     }
 
     public function testDashboardBuildsContentCompletionAndRecentLists()
@@ -89,6 +108,8 @@ class AdminDashboardServiceTest extends TestCase
 
         $this->assertCount(3, $dashboard->recentAttempts);
         $this->assertSame('Lan', $dashboard->recentAttempts[0]['learner']);
+        $this->assertSame(1, $dashboard->recentAttempts[0]['learnerId']);
+        $this->assertSame('/uploads/avatars/lan.png', $dashboard->recentAttempts[0]['avatar']);
         $this->assertSame('80/100', $dashboard->recentAttempts[0]['scoreDisplay']);
         $this->assertCount(2, $dashboard->recentContent);
         $this->assertSame('Introduce yourself', $dashboard->recentContent[0]['title']);
@@ -114,6 +135,7 @@ class AdminDashboardServiceTest extends TestCase
         $this->db->createCommand()->createTable('user', [
             'id' => $schema->createColumnSchemaBuilder('pk'),
             'username' => $schema->createColumnSchemaBuilder('string')->notNull(),
+            'avatar' => $schema->createColumnSchemaBuilder('string'),
         ])->execute();
         $this->db->createCommand()->createTable('course', [
             'id' => $schema->createColumnSchemaBuilder('pk'),
@@ -155,9 +177,9 @@ class AdminDashboardServiceTest extends TestCase
 
     private function insertFixtures()
     {
-        $this->db->createCommand()->batchInsert('user', ['id', 'username'], [
-            [1, 'Lan'],
-            [2, 'Minh'],
+        $this->db->createCommand()->batchInsert('user', ['id', 'username', 'avatar'], [
+            [1, 'Lan', '/uploads/avatars/lan.png'],
+            [2, 'Minh', null],
         ])->execute();
         $this->db->createCommand()->insert('course', ['id' => 1, 'title' => 'English Basics'])->execute();
         $this->db->createCommand()->batchInsert('user_course', ['id', 'user_id', 'course_id'], [

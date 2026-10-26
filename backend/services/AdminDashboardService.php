@@ -71,19 +71,119 @@ class AdminDashboardService extends Component
             'thirtyDays' => $this->countAttemptsSince($attemptThresholds['thirtyDays']),
         ];
 
+        $attemptSeries       = $this->getAttemptSeries(14);
+        $averageScores       = $this->getAverageScoresBySkill();
+        $learnerDistribution = $this->getLearnersBySkillLevel();
+        $activityBreakdown   = $this->getActivityBreakdown();
+
         return new AdminDashboardData(
             $this->buildKpis($totals, $activeUsers, $attemptCounts),
             [
-                'attemptsByDay'        => $this->getAttemptSeries(14),
-                'averageScoreBySkill'  => $this->getAverageScoresBySkill(),
-                'learnersBySkillLevel' => $this->getLearnersBySkillLevel(),
+                'attemptsByDay'            => $attemptSeries,
+                'attemptsSevenDayTotal'    => array_sum(array_column(array_slice($attemptSeries, -7), 'value')),
+                'attemptsFourteenDayTotal' => array_sum(array_column($attemptSeries, 'value')),
+                'attemptsSevenDayBySkill'  => $this->getAttemptSkillTotals(array_slice($attemptSeries, -7)),
+                'attemptsFourteenDayBySkill' => $this->getAttemptSkillTotals($attemptSeries),
+                'averageScoreBySkill'      => $averageScores,
+                'learnersBySkillLevel'     => $learnerDistribution,
             ],
-            $this->getActivityBreakdown(),
+            $activityBreakdown,
             $this->getCompletionBreakdown(),
             $this->getRecentAttempts(),
             $this->getRecentContent(),
-            $this->getAiStatus()
+            $this->getAiStatus(),
+            $this->buildAlerts($attemptCounts, $averageScores, $learnerDistribution, $activityBreakdown),
+            $this->buildContentSummary($activityBreakdown)
         );
+    }
+
+    /**
+     * @param array $attemptCounts
+     * @param array $averageScores
+     * @param array $learnerDistribution
+     * @param array $activityBreakdown
+     * @return array
+     */
+    private function buildAlerts(
+        array $attemptCounts,
+        array $averageScores,
+        array $learnerDistribution,
+        array $activityBreakdown
+    ) {
+        $alerts = [];
+        if ($attemptCounts['today'] === 0) {
+            $alerts[] = [
+                'key'    => 'no-attempts-today',
+                'title'  => $this->translate('No attempts have been submitted today'),
+                'detail' => $this->translate('The most recent attempt was at {time}', [
+                    'time' => $this->getLatestAttemptTime(),
+                ]),
+                'url'    => ['/skill-attempt/index'],
+            ];
+        }
+
+        $scoresBySkill = array_column($averageScores, null, 'skill');
+        foreach ($activityBreakdown as $row) {
+            if ($row['active'] > 0 && (int)($scoresBySkill[$row['skill']]['attempts'] ?? 0) === 0) {
+                $alerts[] = [
+                    'key'    => 'ungraded-' . $row['skill'],
+                    'title'  => $this->translate('{skill} practice has no graded submissions',
+                        ['skill' => $row['label']]),
+                    'detail' => $this->translate('{count} active activities are waiting for score data',
+                        ['count' => $row['active']]),
+                    'url'    => ['/skill-activity/index', 'skill' => $row['skill']],
+                ];
+                break;
+            }
+        }
+
+        $missingLevels = [];
+        foreach (['A2', 'B1', 'B2'] as $level) {
+            $levelTotal = 0;
+            foreach ($learnerDistribution as $row) {
+                $levelTotal += (int)($row['levels'][$level] ?? 0);
+            }
+            if ($levelTotal === 0) {
+                $missingLevels[] = $level;
+            }
+        }
+        if ($missingLevels) {
+            $alerts[] = [
+                'key'    => 'cefr-gap',
+                'title'  => $this->translate('No learners are currently at {levels}',
+                    ['levels' => implode(', ', $missingLevels)]),
+                'detail' => $this->translate('CEFR coverage is concentrated in the remaining levels'),
+                'url'    => ['/user/index'],
+            ];
+        }
+
+        return array_slice($alerts, 0, 3);
+    }
+
+    /**
+     * @param array $rows
+     * @return int[]
+     */
+    private function buildContentSummary(array $rows)
+    {
+        $summary = ['total' => 0, 'active' => 0, 'draft' => 0, 'archived' => 0, 'ai' => 0];
+        foreach ($rows as $row) {
+            foreach ($summary as $key => $value) {
+                $summary[$key] += (int)$row[$key];
+            }
+        }
+
+        return $summary;
+    }
+
+    /**
+     * @return false|string
+     */
+    private function getLatestAttemptTime()
+    {
+        $timestamp = (new Query())->from('{{%skill_attempt}}')->max('created_at', $this->db);
+
+        return $timestamp ? $this->formatDateTime((int)$timestamp) : $this->translate('No attempts yet');
     }
 
     /**
@@ -187,26 +287,35 @@ class AdminDashboardService extends Component
     {
         $days       = max(1, (int)$days);
         $start      = $this->startOfDay($this->now - ($days - 1) * 86400);
-        $counts     = [];
-        $timestamps = (new Query())
-            ->select('created_at')
+        $counts = [];
+        $rows   = (new Query())
+            ->select(['created_at', 'skill'])
             ->from('{{%skill_attempt}}')
             ->where(['>=', 'created_at', $start])
-            ->column($this->db);
+            ->all($this->db);
 
-        foreach ($timestamps as $timestamp) {
-            $key          = date('Y-m-d', (int)$timestamp);
-            $counts[$key] = ($counts[$key] ?? 0) + 1;
+        foreach ($rows as $row) {
+            $key   = date('Y-m-d', (int)$row['created_at']);
+            $skill = (string)$row['skill'];
+            if (!in_array($skill, SkillActivity::getSkills(), true)) {
+                continue;
+            }
+            $counts[$key][$skill] = ($counts[$key][$skill] ?? 0) + 1;
         }
 
         $series = [];
         for ($index = 0; $index < $days; $index++) {
             $timestamp = $start + $index * 86400;
             $key       = date('Y-m-d', $timestamp);
-            $series[]  = [
+            $skillCounts = [];
+            foreach (SkillActivity::getSkills() as $skill) {
+                $skillCounts[$skill] = (int)($counts[$key][$skill] ?? 0);
+            }
+            $series[] = [
                 'date'  => $key,
                 'label' => date('d/m', $timestamp),
-                'value' => (int)($counts[$key] ?? 0),
+                'value' => array_sum($skillCounts),
+                'skills' => $skillCounts,
             ];
         }
 
@@ -217,6 +326,22 @@ class AdminDashboardService extends Component
         unset($item);
 
         return $series;
+    }
+
+    /**
+     * @param array $series
+     * @return int[]
+     */
+    private function getAttemptSkillTotals(array $series)
+    {
+        $totals = array_fill_keys(SkillActivity::getSkills(), 0);
+        foreach ($series as $point) {
+            foreach ($totals as $skill => $total) {
+                $totals[$skill] += (int)($point['skills'][$skill] ?? 0);
+            }
+        }
+
+        return $totals;
     }
 
     /**
@@ -318,6 +443,9 @@ class AdminDashboardService extends Component
                 'draft'    => (int)($row['draft'] ?? 0),
                 'archived' => (int)($row['archived'] ?? 0),
                 'ai'       => (int)($row['ai'] ?? 0),
+                'activePercent' => (int)($row['total'] ?? 0) === 0
+                    ? 0
+                    : round((int)($row['active'] ?? 0) * 100 / (int)$row['total'], 1),
             ];
         }
 
@@ -384,7 +512,9 @@ class AdminDashboardService extends Component
                 'attempt.level',
                 'attempt.score',
                 'attempt.created_at',
+                'attempt.user_id',
                 'user.username',
+                'user.avatar',
                 'course.title AS course_title',
             ])
             ->from(['attempt' => '{{%skill_attempt}}'])
@@ -398,7 +528,9 @@ class AdminDashboardService extends Component
             $score = $row['score'] === null ? null : (int)$row['score'];
             return [
                 'id'           => (int)$row['id'],
+                'learnerId'    => (int)$row['user_id'],
                 'learner'      => (string)($row['username'] ?: $this->translate('Unknown learner')),
+                'avatar'       => trim((string)($row['avatar'] ?? '')),
                 'course'       => (string)($row['course_title'] ?: $this->translate('Unknown course')),
                 'skill'        => $this->skillLabel($row['skill']),
                 'level'        => (string)$row['level'],
@@ -433,6 +565,7 @@ class AdminDashboardService extends Component
                         'id'    => $row['id'],
                     ]),
                 'skill'  => $this->skillLabel($row['skill']),
+                'skillKey' => (string)$row['skill'],
                 'level'  => (string)$row['level'],
                 'topic'  => (string)$row['topic'],
                 'status' => (string)$row['status'],
