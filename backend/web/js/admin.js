@@ -123,4 +123,117 @@
         $button.prop('disabled', true).attr('aria-busy', 'true');
         window.location.reload();
     });
+
+    var activityTypes = {
+        reading: ['multiple_choice'],
+        listening: ['listen_and_choose'],
+        writing: ['sentence_translation', 'paragraph'],
+        speaking: ['read_aloud', 'short_answer', 'role_play']
+    };
+    var $activityEditor = $('[data-activity-editor]');
+    if ($activityEditor.length) {
+        var $skill = $activityEditor.find('[data-activity-skill]');
+        var $type = $activityEditor.find('[data-activity-type]');
+        var updateActivityFields = function () {
+            var selectedSkill = $skill.val();
+            var allowedTypes = activityTypes[selectedSkill] || [];
+            $type.find('option').each(function () {
+                $(this).prop('hidden', allowedTypes.indexOf(this.value) === -1);
+            });
+            if (allowedTypes.indexOf($type.val()) === -1) {
+                $type.val(allowedTypes[0] || '');
+            }
+            $activityEditor.find('[data-activity-section]').each(function () {
+                var skills = String($(this).data('activity-section') || '').split(/\s+/);
+                $(this).prop('hidden', skills.indexOf(selectedSkill) === -1);
+            });
+        };
+        $skill.on('change', updateActivityFields);
+        updateActivityFields();
+    }
+
+    function initializeContentManager($scope) {
+        var $contentFilters = $scope.find('[data-content-filters]');
+        if ($contentFilters.length) {
+            $contentFilters.off('.adminContent').on('change.adminContent', '[data-content-filter]', function () {
+                $contentFilters.trigger('submit');
+            });
+        }
+
+        var $contentBulk = $scope.find('[data-content-bulk]');
+        if (!$contentBulk.length) {
+            return;
+        }
+
+        var $selectAll = $contentBulk.find('[data-select-all]');
+        var $selectionLabel = $contentBulk.find('[data-content-selection-label]');
+        var $bulkActions = $contentBulk.find('[data-bulk-action]');
+
+        function updateContentSelection() {
+            var $checkboxes = $contentBulk.find('[data-activity-select]');
+            var $selected = $checkboxes.filter(':checked');
+            var count = $selected.length;
+            var template = String($selectionLabel.data('template') || '{count} activities selected');
+
+            $selectionLabel.text(count === 0
+                ? ($('html').attr('lang') === 'vi-VN' ? 'Chưa chọn bài nào' : 'No activities selected')
+                : template.replace('{count}', count));
+            $bulkActions.prop('disabled', count === 0);
+            $selectAll.prop('checked', $checkboxes.length > 0 && count === $checkboxes.length);
+            $selectAll.prop('indeterminate', count > 0 && count < $checkboxes.length);
+            $checkboxes.each(function () {
+                $(this).closest('[data-content-row]').toggleClass('is-selected', this.checked);
+            });
+        }
+
+        $selectAll.off('.adminContent').on('change.adminContent', function () {
+            $contentBulk.find('[data-activity-select]').prop('checked', this.checked);
+            updateContentSelection();
+        });
+        $contentBulk.off('.adminContent')
+            .on('change.adminContent', '[data-activity-select]', updateContentSelection)
+            .on('click.adminContent', '[data-status-toggle]', function () {
+                var $button = $(this);
+                if (!window.confirm(String($button.data('confirm') || ''))) {
+                    return;
+                }
+
+                var csrfData = {};
+                csrfData[yii.getCsrfParam()] = yii.getCsrfToken();
+                $button.prop('disabled', true).attr('aria-busy', 'true');
+                $.ajax({
+                    url: String($button.data('url')),
+                    type: 'POST',
+                    dataType: 'json',
+                    data: csrfData
+                }).done(function () {
+                    $.pjax.reload({
+                        container: '#activity-library-results',
+                        push: false,
+                        replace: false,
+                        scrollTo: false,
+                        timeout: 10000
+                    });
+                }).fail(function () {
+                    $button.prop('disabled', false).attr('aria-busy', 'false');
+                    window.alert(String($button.data('error-message') || 'Unable to update activity status.'));
+                });
+            })
+            .on('click.adminContent', '[data-clear-selection]', function () {
+                $contentBulk.find('[data-activity-select], [data-select-all]').prop('checked', false);
+                updateContentSelection();
+            });
+        updateContentSelection();
+    }
+
+    initializeContentManager($(document));
+
+    $(document)
+        .on('pjax:beforeSend', '#activity-library-results', function () {
+            $(this).addClass('is-loading').attr('aria-busy', 'true');
+        })
+        .on('pjax:end', '#activity-library-results', function () {
+            var $region = $(this).removeClass('is-loading').attr('aria-busy', 'false');
+            initializeContentManager($region);
+        });
 })(jQuery);

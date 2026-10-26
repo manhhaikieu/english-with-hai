@@ -8,6 +8,7 @@ use yii\grid\GridView;
 use yii\helpers\Html;
 
 $this->title = Yii::t('app', 'All learner attempts');
+$this->params['topbarEyebrow'] = Yii::t('app', 'Learner activity');
 $this->params['breadcrumbs'][] = $this->title;
 $labels = array_combine(SkillActivity::getSkills(), array_map(static function ($skill) {
     return Yii::t('app', ucfirst($skill));

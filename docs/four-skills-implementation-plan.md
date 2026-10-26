@@ -37,7 +37,7 @@ Bản beta phải có luồng bắt đầu → làm bài → chấm → lưu →
 | Speaking | Hoàn thành beta | Có microphone, consent, transcript xác nhận, rubric, fallback và lưu audio opt-in |
 | Cá nhân hóa | Hoàn thành | Có learner profile theo skill/level, error aggregation, deterministic recommendation, history và review queue |
 | Admin cơ bản | Hoàn thành | Login admin, branding EnglishWithHai, layout responsive và CRUD nền tảng |
-| Admin vận hành 4 kỹ năng | Đang triển khai | Dashboard/KPI/health hoàn thành; content, progress, attempt và AI operations tiếp tục ở Ngày 8–9 |
+| Admin vận hành 4 kỹ năng | Đang triển khai | Dashboard, content management và AI operations đã hoàn thành; learner/progress/attempt tiếp tục ở Ngày 9 |
 | QA/release | Một phần | Python, Listening, Writing, Speaking, learner dashboard và Admin dashboard đã có automated test/E2E; Reading còn thiếu E2E |
 
 ### 2.2. Phần đã hoàn thành
@@ -431,7 +431,7 @@ Dashboard hiện có 6 KPI dạng ma trận, dải cảnh báo vận hành dựa
 
 Đã kiểm tra: service chạy với MySQL dev có hơn 1.200 activity; 3 unit test cho KPI, time series, cảnh báo, tổng kho nội dung, score, completion, recent lists và AI disabled; toàn bộ PHP unit suite 27 test/16.228 assertions; Chrome E2E kiểm tra chuyển VN → EN → VN, refresh, chuyển biểu đồ 7/14 ngày, hai trang drill-down, branding, inventory, completion, secret safety, avatar nội bộ và sidebar desktop/mobile. Preview local đã được đối chiếu trực quan ở 1440px với layout dashboard mới.
 
-### Ngày 8 — Admin content management
+### Ngày 8 — Admin content management — Hoàn thành
 
 - Search Model + GridView cho SkillActivity.
 - ActiveForm tạo/sửa activity theo từng skill.
@@ -442,6 +442,12 @@ Dashboard hiện có 6 KPI dạng ma trận, dải cảnh báo vận hành dựa
 - Tạo audit log cho thay đổi nội dung.
 
 Definition of Done: admin tạo, duyệt, xem trước, publish và archive nội dung an toàn.
+
+Đã hoàn thành: thay danh sách activity chỉ đọc bằng `SkillActivitySearch` + GridView có filter course, skill, type, level, topic, source và status; thêm trình biên soạn ActiveForm có trường cấu trúc riêng cho Reading, Listening, Writing và Speaking, không yêu cầu admin sửa raw JSON. Admin có thể tạo/sửa, xem preview theo dạng thẻ người học, publish/archive, duplicate thành draft và bulk publish/archive bằng POST + CSRF.
+
+Luồng generate qua FastAPI có xác nhận rõ ràng, ghi token như request kỹ năng bình thường, luôn lưu nội dung mới ở trạng thái draft và tái sử dụng activity nếu `content_hash` đã tồn tại. Activity đã có attempt không bị ghi đè nội dung: khi sửa, hệ thống giữ nguyên bản cũ và tạo một revision draft mới. Migration `admin_audit_log` ghi admin, action, entity, metadata an toàn và thời gian cho create/update/revision/generate/duplicate/publish/archive.
+
+Đã kiểm tra: migration chạy thành công trên database dev và test; 31 PHP unit test/16.250 assertions; Chrome E2E kiểm tra menu content, GridView, manual create, learner preview, publish, duplicate draft, AI action availability, access control và responsive layout. Generate Gemini thật không chạy trong E2E để không tiêu quota ngoài ý muốn.
 
 ### Ngày 9 — Admin learners, progress và AI operations
 
@@ -601,13 +607,13 @@ Chỉ xem là hoàn thành khi:
 | Ngày 5 | Hoàn thành | MediaRecorder/consent; transcript xác nhận; Gemini STT; rubric + fluency proxy; fallback; attempt/progress; private audio opt-in; Chrome E2E | Chưa chấm phát âm âm vị; STT chưa realtime |
 | Ngày 6 | Hoàn thành | Learner profile; điểm mạnh/yếu; lỗi thường gặp; deterministic recommendation; review queue; lịch sử và attempt detail; ownership; Chrome E2E | Profile được làm mới khi mở dashboard; chưa có notification/streak/gamification |
 | Ngày 7 | Hoàn thành | EnglishWithHai admin layout; CSS/JS asset; responsive sidebar; AdminDashboardService + DTO; KPI/charts; recent activity/content; FastAPI health/capabilities; unit + Chrome E2E | — |
-| Ngày 8 | Chưa bắt đầu | Admin content management |  |
+| Ngày 8 | Hoàn thành | Search/GridView; ActiveForm theo 4 skill; preview; draft/publish/archive; duplicate; generate AI draft; chống ghi đè bài đã có attempt; bulk POST/CSRF; audit log | Generate Gemini thật không chạy trong E2E để tránh tiêu quota |
 | Ngày 9 | Đang thực hiện | AI usage log; token metadata; model text/TTS allowlist + switch; token budget; connection check; audit; AI Operations UI | Còn quản lý learner/progress và export CSV |
 | Ngày 10 | Chưa bắt đầu | QA, bảo mật và bàn giao |  |
 
 ## 16. Việc tiếp theo
 
-1. Bắt đầu Ngày 8: xây Search Model/GridView và Form Model cho `SkillActivity`.
-2. Thêm preview, duplicate, draft/active/archive, bulk action và generate qua FastAPI an toàn.
-3. Tạo audit log cho thay đổi nội dung và giữ nguyên activity đã có attempt.
+1. Tiếp tục Ngày 9: nâng cấp quản lý learner và trang chi tiết gồm enrollment, progress, skill profile và attempts.
+2. Bổ sung attempt/progress GridView, detail an toàn, rebuild progress có xác nhận/audit và export CSV giới hạn quyền/dữ liệu.
+3. Hoàn thiện cảnh báo AI theo chuỗi lỗi/429 và bộ lọc chi tiết nếu cần.
 4. Sau mỗi ngày cập nhật bảng trạng thái, kiểm tra cả hai repository, secret, test và file dư.

@@ -8,6 +8,8 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 
 $this->title  = Yii::t('app', 'AI Operations');
+$this->params['topbarTitle'] = Yii::t('app', 'Token usage and model control');
+$this->params['topbarEyebrow'] = Yii::t('app', 'AI operations');
 $summary      = $data['summary'];
 $capabilities = $data['capabilities'];
 $formatNumber = static function ($value) {

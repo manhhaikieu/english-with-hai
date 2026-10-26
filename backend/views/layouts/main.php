@@ -28,6 +28,7 @@ $navigation   = [
     [
         'label' => Yii::t('app', 'Learning management'),
         'items' => [
+            ['controller' => 'skill-activity', 'label' => Yii::t('app', 'Content'), 'icon' => 'CT', 'url' => ['/skill-activity/index']],
             ['controller' => 'user', 'label' => Yii::t('app', 'Learners'), 'icon' => 'LR', 'url' => ['/user/index']],
             ['controller' => 'course', 'label' => Yii::t('app', 'Courses'), 'icon' => 'CO', 'url' => ['/course/index']],
             ['controller' => 'user-course', 'label' => Yii::t('app', 'Enrollments'), 'icon' => 'EN', 'url' => ['/user-course/index']],
@@ -47,6 +48,30 @@ $navigation   = [
         ],
     ],
 ];
+$topbarEyebrowByController = [
+    'site' => Yii::t('app', 'Overview'),
+    'skill-activity' => Yii::t('app', 'Learning management'),
+    'skill-attempt' => Yii::t('app', 'Learning management'),
+    'user' => Yii::t('app', 'Learning management'),
+    'course' => Yii::t('app', 'Learning management'),
+    'user-course' => Yii::t('app', 'Learning management'),
+    'ai-operations' => Yii::t('app', 'Operations'),
+    'word' => Yii::t('app', 'Legacy vocabulary'),
+    'user-word-progress' => Yii::t('app', 'Legacy vocabulary'),
+];
+$indexTitleByController = [];
+foreach ($navigation as $navigationGroup) {
+    foreach ($navigationGroup['items'] as $navigationItem) {
+        $indexTitleByController[$navigationItem['controller']] = $navigationItem['label'];
+    }
+}
+$defaultTopbarTitle = Yii::$app->controller->action->id === 'index'
+    ? ($indexTitleByController[$controllerId] ?? $this->title)
+    : $this->title;
+$topbarTitle = trim((string)($this->params['topbarTitle'] ?? $defaultTopbarTitle));
+$topbarEyebrow = (string)($this->params['topbarEyebrow']
+    ?? $topbarEyebrowByController[$controllerId]
+    ?? Yii::t('app', 'Administration'));
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
@@ -118,6 +143,14 @@ $navigation   = [
                     >
                         <span aria-hidden="true">☰</span>
                     </button>
+                    <?php if ($topbarTitle !== ''): ?>
+                        <div class="admin-topbar-page-title">
+                            <?php if ($topbarEyebrow !== ''): ?>
+                                <small><?= Html::encode($topbarEyebrow) ?></small>
+                            <?php endif; ?>
+                            <h1><?= Html::encode($topbarTitle) ?></h1>
+                        </div>
+                    <?php endif; ?>
                 </div>
 
                 <div class="admin-topbar-actions">
@@ -140,7 +173,7 @@ $navigation   = [
                 </div>
             </header>
 
-            <main class="admin-content" id="main-content">
+            <main class="admin-content<?= $topbarTitle !== '' ? ' has-topbar-title' : '' ?>" id="main-content">
                 <?php if (!empty($this->params['breadcrumbs'])): ?>
                     <div class="admin-breadcrumbs">
                         <?= Breadcrumbs::widget(['links' => $this->params['breadcrumbs']]) ?>

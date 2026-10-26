@@ -34,7 +34,7 @@ function assert(condition, message) {
             'Admin dashboard did not use Vietnamese as its default language.'
         );
         assert(
-            (await page.textContent('.admin-page-heading h1')).includes('Chào mừng'),
+            (await page.textContent('.admin-topbar-page-title h1')).includes('Chào mừng'),
             'Vietnamese dashboard copy was not rendered.'
         );
         assert(
@@ -51,7 +51,7 @@ function assert(condition, message) {
             'Admin language switch did not activate English.'
         );
         assert(
-            (await page.textContent('.admin-page-heading h1')).includes('Good to see you'),
+            (await page.textContent('.admin-topbar-page-title h1')).includes('Good to see you'),
             'English dashboard copy was not rendered after switching.'
         );
         assert(
@@ -117,15 +117,17 @@ function assert(condition, message) {
             page.locator('.admin-view-all').first().click()
         ]);
         assert(await page.locator('.admin-readonly-page').count() === 1, 'Attempt drill-down page did not open.');
-        assert((await page.textContent('h1')).includes('All learner attempts'), 'Attempt drill-down rendered the wrong page.');
+        assert((await page.textContent('.admin-topbar-page-title h1')).includes('All learner attempts'), 'Attempt title was not moved to the shared header.');
+        assert(await page.locator('.admin-readonly-page > .admin-section-heading h1:visible').count() === 0, 'Attempt page still repeats its title in the body.');
         await page.goBack({waitUntil: 'networkidle'});
 
         await Promise.all([
             page.waitForNavigation({waitUntil: 'networkidle'}),
             page.locator('.admin-view-all').nth(1).click()
         ]);
-        assert(await page.locator('.admin-readonly-page').count() === 1, 'Activity drill-down page did not open.');
-        assert((await page.textContent('h1')).includes('All skill activities'), 'Activity drill-down rendered the wrong page.');
+        assert(await page.locator('[data-activity-manager]').count() === 1, 'Activity content management page did not open.');
+        assert((await page.textContent('.admin-topbar-page-title h1')).includes('Content management'), 'Content title was not moved to the shared header.');
+        assert(await page.locator('[data-activity-manager] > .admin-section-heading h1:visible').count() === 0, 'Content page still repeats its title in the body.');
         await page.goBack({waitUntil: 'networkidle'});
         assert(
             await page.locator('.admin-completion-table tbody tr').count() === 4,
@@ -143,6 +145,150 @@ function assert(condition, message) {
             await page.locator('.admin-avatar-fallback').count() === 1,
             'Internal avatar fallback was not rendered.'
         );
+
+        await Promise.all([
+            page.waitForNavigation({waitUntil: 'networkidle'}),
+            page.click('.admin-nav-link[href*="user/index"]')
+        ]);
+        assert((await page.textContent('.admin-topbar-page-title h1')).includes('Learners'), 'Legacy learner title was not moved to the shared header.');
+        assert(await page.locator('.user-index > h1:visible').count() === 0, 'Legacy learner page still repeats its title in the body.');
+
+        await Promise.all([
+            page.waitForNavigation({waitUntil: 'networkidle'}),
+            page.click('.admin-nav-link[href*="skill-activity"]')
+        ]);
+        assert(await page.locator('[data-activity-manager]').count() === 1, 'Content management page did not open.');
+        assert((await page.textContent('.admin-topbar-page-title small')).includes('Four-skill library'), 'Content eyebrow was not moved to the shared header.');
+        assert(await page.locator('.admin-content-skill-tab').count() === 5, 'Content management did not render all skill summary tabs.');
+        assert(await page.locator('.admin-content-filter-grid select').count() === 4, 'Content management did not render the primary filters.');
+        assert(await page.locator('[data-content-row]').count() > 0, 'Content management did not render activities.');
+        assert(await page.locator('[data-content-row]').count() <= 10, 'Content management did not use the compact ten-row page size.');
+        await page.evaluate(() => { window.__contentTopbar = document.querySelector('.admin-topbar'); });
+        await Promise.all([
+            page.waitForResponse((response) => response.url().includes('/skill-activity/index')
+                && response.request().headers()['x-pjax'] === 'true'),
+            page.click('.admin-content-skill-tab.is-reading')
+        ]);
+        assert(await page.evaluate(() => window.__contentTopbar === document.querySelector('.admin-topbar')), 'Skill filter replaced the full page instead of using AJAX.');
+        assert(await page.locator('[data-content-row]').count() > 0, 'Reading skill filter returned no activities.');
+        assert(await page.locator('[data-content-row] .admin-content-skill-chip:not(.is-reading)').count() === 0, 'Skill tab did not filter the activity query.');
+        await page.goto(`${baseUrl}/skill-activity/index`, {waitUntil: 'networkidle'});
+        await page.evaluate(() => { window.__contentTopbar = document.querySelector('.admin-topbar'); });
+        await Promise.all([
+            page.waitForResponse((response) => response.url().includes('/skill-activity/index')
+                && response.request().headers()['x-pjax'] === 'true'),
+            page.locator('select[name="SkillActivitySearch[level]"]').selectOption('A1')
+        ]);
+        assert(await page.evaluate(() => window.__contentTopbar === document.querySelector('.admin-topbar')), 'Select filter replaced the full page instead of using AJAX.');
+        assert(await page.locator('[data-content-row] .admin-content-level-chip').evaluateAll((chips) => chips.every((chip) => chip.textContent.trim() === 'A1')), 'AJAX level filter returned the wrong activities.');
+        await Promise.all([
+            page.waitForResponse((response) => response.url().includes('/skill-activity/index')
+                && response.request().headers()['x-pjax'] === 'true'),
+            page.locator('select[name="SkillActivitySearch[level]"]').selectOption('')
+        ]);
+        assert(await page.locator('a[href*="skill-activity/create"]').count() === 1, 'Manual activity authoring action is missing.');
+        assert(await page.locator('a[href*="skill-activity/generate"]').count() === 1, 'AI activity generation action is missing.');
+        await page.locator('[data-activity-select]').nth(0).check();
+        await page.locator('[data-activity-select]').nth(1).check();
+        assert((await page.textContent('[data-content-selection-label]')).includes('2'), 'Bulk toolbar did not report the selected activity count.');
+        assert(await page.locator('[data-content-row].is-selected').count() === 2, 'Selected activity rows were not highlighted.');
+        await page.screenshot({path: '/tmp/english-with-hai-admin-content.png', fullPage: true});
+        await page.setViewportSize({width: 390, height: 844});
+        assert(await page.locator('.admin-content-filter-grid select:visible').count() === 4, 'Content filters were not usable on mobile.');
+        assert(await page.locator('.admin-content-table-scroll').evaluate((element) => element.scrollWidth > element.clientWidth), 'Content table did not become horizontally scrollable on mobile.');
+        await page.setViewportSize({width: 1440, height: 1000});
+        await page.click('[data-clear-selection]');
+        assert(await page.locator('[data-activity-select]:checked').count() === 0, 'Clear selection did not reset bulk selection.');
+
+        await Promise.all([
+            page.waitForNavigation({waitUntil: 'networkidle'}),
+            page.locator('a[href*="skill-activity/generate"]').click()
+        ]);
+        assert(await page.locator('#skillactivitygenerateform-course_id').count() === 0, 'AI generation still exposed a course selector.');
+        await page.goto(`${baseUrl}/skill-activity/index`, {waitUntil: 'networkidle'});
+
+        await Promise.all([
+            page.waitForNavigation({waitUntil: 'networkidle'}),
+            page.locator('a[href*="skill-activity/create"]').click()
+        ]);
+        assert(await page.locator('#skillactivityform-course_id').count() === 0, 'Manual authoring still exposed a course selector.');
+        await page.fill('#skillactivityform-title', 'E2E Admin Content Activity');
+        await page.fill('#skillactivityform-instruction', 'Read the short text and choose the correct answer.');
+        await page.fill('#skillactivityform-body_text', 'Anna studies English at the community library every Saturday morning.');
+        await page.fill('#skillactivityform-focus_words', 'studies, library, Saturday');
+        await page.fill('#skillactivityform-question_rows', 'Where does Anna study? | At the library | At the hospital | 1 | The text says Anna studies at the community library.');
+        await Promise.all([
+            page.waitForNavigation({waitUntil: 'networkidle'}),
+            page.click('.admin-activity-editor button[type="submit"]')
+        ]);
+        assert(await page.locator('.admin-learner-preview-card').count() === 1, 'New activity did not open in learner preview.');
+        assert((await page.textContent('h1')).includes('E2E Admin Content Activity'), 'New activity title was not saved.');
+        page.once('dialog', (dialog) => dialog.accept());
+        await Promise.all([
+            page.waitForNavigation({waitUntil: 'networkidle'}),
+            page.locator('a[href*="publish"]').click()
+        ]);
+        assert((await page.textContent('.admin-preview-badges')).toLowerCase().includes('active'), 'Publishing did not activate the activity.');
+        const publishedPreviewUrl = page.url();
+        await page.goto(`${baseUrl}/skill-activity/index?SkillActivitySearch%5Btitle%5D=E2E%20Admin%20Content%20Activity`, {waitUntil: 'networkidle'});
+        const createdActivityRow = page.locator('[data-content-row]').filter({hasText: 'E2E Admin Content Activity'}).first();
+        assert(await createdActivityRow.count() === 1, 'Published E2E activity was not found in content management.');
+        let cancelledConfirmation = '';
+        page.once('dialog', async (dialog) => {
+            cancelledConfirmation = dialog.message();
+            await dialog.dismiss();
+        });
+        await createdActivityRow.locator('[data-status-toggle]').click();
+        assert(cancelledConfirmation.includes('no longer appear'), 'Status toggle did not ask for confirmation before changing.');
+        assert((await createdActivityRow.textContent()).toLowerCase().includes('active'), 'Cancelling the confirmation still changed the activity status.');
+
+        let disableConfirmation = '';
+        page.once('dialog', async (dialog) => {
+            disableConfirmation = dialog.message();
+            await dialog.accept();
+        });
+        await Promise.all([
+            page.waitForResponse((response) => response.url().includes('/skill-activity/toggle-status')
+                && response.request().method() === 'POST'),
+            page.waitForResponse((response) => response.url().includes('/skill-activity/index')
+                && response.request().headers()['x-pjax'] === 'true'),
+            createdActivityRow.locator('[data-status-toggle]').click()
+        ]);
+        assert(disableConfirmation.includes('no longer appear'), 'Disabling an activity did not show the learner visibility confirmation.');
+        assert((await createdActivityRow.textContent()).toLowerCase().includes('inactive'), 'Status toggle did not mark the activity inactive.');
+
+        let enableConfirmation = '';
+        page.once('dialog', async (dialog) => {
+            enableConfirmation = dialog.message();
+            await dialog.accept();
+        });
+        await Promise.all([
+            page.waitForResponse((response) => response.url().includes('/skill-activity/toggle-status')
+                && response.request().method() === 'POST'),
+            page.waitForResponse((response) => response.url().includes('/skill-activity/index')
+                && response.request().headers()['x-pjax'] === 'true'),
+            createdActivityRow.locator('[data-status-toggle]').click()
+        ]);
+        assert(enableConfirmation.includes('available in learner practice'), 'Reactivating an activity did not show the learner visibility confirmation.');
+        assert((await createdActivityRow.textContent()).toLowerCase().includes('active'), 'Status toggle did not reactivate the activity.');
+
+        await page.goto(publishedPreviewUrl, {waitUntil: 'networkidle'});
+        page.once('dialog', (dialog) => dialog.accept());
+        await Promise.all([
+            page.waitForNavigation({waitUntil: 'networkidle'}),
+            page.locator('a[href*="duplicate"]').click()
+        ]);
+        assert((await page.inputValue('#skillactivityform-title')).includes('(Copy)'), 'Duplicate did not create an editable draft copy.');
+        assert(await page.locator('#skillactivityform-status').inputValue() === 'draft', 'Duplicate was not saved as a draft.');
+        await page.goto(`${baseUrl}/skill-activity/index`, {waitUntil: 'networkidle'});
+
+        await page.locator('.admin-content-row-menu summary').first().click();
+        await Promise.all([
+            page.waitForNavigation({waitUntil: 'networkidle'}),
+            page.locator('.admin-row-actions a[href*="preview"]').first().click()
+        ]);
+        assert(await page.locator('.admin-learner-preview-card').count() === 1, 'Learner activity preview did not render.');
+        await page.goto(`${baseUrl}/site/index`, {waitUntil: 'networkidle'});
 
         await Promise.all([
             page.waitForNavigation({waitUntil: 'networkidle'}),
@@ -177,6 +323,17 @@ function assert(condition, message) {
             await page.getAttribute('html', 'lang') === 'vi-VN',
             'Admin language switch did not return to Vietnamese.'
         );
+
+        await page.goto(`${baseUrl}/skill-activity/index`, {waitUntil: 'networkidle'});
+        const vietnameseActivityTypes = await page.locator('select[name="SkillActivitySearch[activity_type]"] option').allTextContents();
+        ['Trắc nghiệm', 'Nghe và chọn', 'Dịch câu', 'Viết đoạn văn', 'Đọc thành tiếng', 'Trả lời ngắn', 'Đóng vai'].forEach((label) => {
+            assert(vietnameseActivityTypes.includes(label), `Vietnamese activity type label is missing: ${label}`);
+        });
+        assert(
+            await page.locator('[data-content-row] td:nth-child(5)').evaluateAll((cells) => cells.every((cell) => !/Multiple Choice|Listen And Choose|Sentence Translation|Paragraph|Read Aloud|Short Answer|Role Play/.test(cell.textContent))),
+            'Content table still displayed English activity type labels in Vietnamese mode.'
+        );
+        await page.goto(`${baseUrl}/site/index`, {waitUntil: 'networkidle'});
 
         await page.evaluate(() => window.scrollTo(0, 0));
         await page.screenshot({path: '/tmp/english-with-hai-admin-dashboard.png', fullPage: true});

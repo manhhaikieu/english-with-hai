@@ -8,6 +8,8 @@ use yii\helpers\Url;
 
 $this->title = Yii::t('app', 'Dashboard');
 $username    = (string)Yii::$app->user->identity->username;
+$this->params['topbarEyebrow'] = Yii::t('app', 'System overview');
+$this->params['topbarTitle'] = Yii::t('app', 'Good to see you, {username}', ['username' => $username]);
 $skillIcons  = ['reading' => '▣', 'listening' => '◉', 'writing' => '⌁', 'speaking' => '●'];
 $skillLabels = [
         'reading'   => Yii::t('app', 'Reading'),
@@ -17,10 +19,8 @@ $skillLabels = [
 ];
 ?>
 <div class="admin-dashboard" data-admin-dashboard>
-    <header class="admin-page-heading">
+    <header class="admin-page-heading admin-dashboard-subheading">
         <div>
-            <span class="admin-eyebrow"><?= Html::encode(Yii::t('app', 'System overview')) ?></span>
-            <h1><?= Html::encode(Yii::t('app', 'Good to see you, {username}', ['username' => $username])) ?></h1>
             <p><?= Html::encode(Yii::t('app', 'Monitor learning activity, content coverage and the internal AI service from one place.')) ?></p>
         </div>
         <div class="admin-heading-actions">

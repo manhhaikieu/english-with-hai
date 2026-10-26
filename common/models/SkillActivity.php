@@ -36,6 +36,7 @@ class SkillActivity extends ActiveRecord
 
     public const STATUS_DRAFT    = 'draft';
     public const STATUS_ACTIVE   = 'active';
+    public const STATUS_INACTIVE = 'inactive';
     public const STATUS_ARCHIVED = 'archived';
 
     public const TYPE_WRITING_SENTENCE  = 'sentence_translation';
@@ -102,7 +103,12 @@ class SkillActivity extends ActiveRecord
             ['skill', 'in', 'range' => self::getSkills()],
             ['level', 'in', 'range' => self::getLevels()],
             ['source', 'string', 'max' => 32],
-            ['status', 'in', 'range' => [self::STATUS_DRAFT, self::STATUS_ACTIVE, self::STATUS_ARCHIVED]],
+            ['status', 'in', 'range' => [
+                self::STATUS_DRAFT,
+                self::STATUS_ACTIVE,
+                self::STATUS_INACTIVE,
+                self::STATUS_ARCHIVED,
+            ]],
             ['activity_type', 'string', 'max' => 32],
             ['topic', 'string', 'max' => self::TOPIC_MAX_LENGTH],
             ['content_hash', 'string', 'length' => 64],

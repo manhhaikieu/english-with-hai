@@ -3,6 +3,7 @@
 namespace backend\tests\_support\controllers;
 
 use common\models\Course;
+use common\models\AdminAuditLog;
 use common\models\AiUsageLog;
 use common\models\SkillActivity;
 use common\models\SkillAttempt;
@@ -22,9 +23,11 @@ class BrowserTestController extends Controller
     private const AVATAR_FILENAME = 'e2e-admin-avatar.png';
     private const AI_REQUEST_ID = 'e2e-admin-ai-usage';
     private const AI_SYSTEM_REQUEST_ID = 'e2e-admin-ai-system-check';
+    private const CONTENT_ACTIVITY_TITLE = 'E2E Admin Content Activity';
 
     public function actionDashboard()
     {
+        $this->cleanupContentFixture();
         $admin = User::findOne(['username' => self::USERNAME]);
         if ($admin === null) {
             $admin = new User([
@@ -135,6 +138,7 @@ class BrowserTestController extends Controller
     {
         Yii::$app->user->logout();
         AiUsageLog::deleteAll(['request_id' => [self::AI_REQUEST_ID, self::AI_SYSTEM_REQUEST_ID]]);
+        $this->cleanupContentFixture();
         $learner = User::findOne(['username' => self::LEARNER_USERNAME]);
         if ($learner !== null) {
             SkillAttempt::deleteAll(['user_id' => (int)$learner->id]);
@@ -146,5 +150,17 @@ class BrowserTestController extends Controller
         }
 
         return $this->asJson(['success' => true]);
+    }
+
+    private function cleanupContentFixture()
+    {
+        $activityIds = SkillActivity::find()
+            ->select('id')
+            ->where(['like', 'content_json', self::CONTENT_ACTIVITY_TITLE])
+            ->column();
+        if ($activityIds) {
+            AdminAuditLog::deleteAll(['entity_type' => 'skill_activity', 'entity_id' => $activityIds]);
+            SkillActivity::deleteAll(['id' => $activityIds]);
+        }
     }
 }
