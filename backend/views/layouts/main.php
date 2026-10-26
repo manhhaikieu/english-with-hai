@@ -118,10 +118,6 @@ $navigation   = [
                     >
                         <span aria-hidden="true">☰</span>
                     </button>
-                    <div>
-                        <small><?= Html::encode(Yii::t('app', 'EnglishWithHai Admin')) ?></small>
-                        <strong><?= Html::encode($this->title ?: Yii::t('app', 'Administration')) ?></strong>
-                    </div>
                 </div>
 
                 <div class="admin-topbar-actions">

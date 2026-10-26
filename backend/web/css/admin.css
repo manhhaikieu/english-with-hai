@@ -213,11 +213,11 @@ textarea {
     top: 0;
     z-index: 1020;
     display: flex;
-    min-height: 86px;
+    min-height: 64px;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    padding: 14px clamp(20px, 3vw, 44px);
+    padding: 10px clamp(20px, 3vw, 44px);
     background: rgba(255, 255, 255, .92);
     border-bottom: 1px solid var(--admin-border);
     backdrop-filter: blur(16px);
@@ -336,7 +336,7 @@ textarea {
     width: 100%;
     max-width: 1720px;
     margin: 0 auto;
-    padding: 32px clamp(18px, 3vw, 44px) 56px;
+    padding: 24px clamp(18px, 3vw, 44px) 56px;
 }
 
 .admin-period-tabs {
@@ -1622,7 +1622,7 @@ progress::-moz-progress-bar {
 
 @media (max-width: 767.98px) {
     .admin-topbar {
-        min-height: 72px;
+        min-height: 64px;
     }
 
     .admin-account-copy {
@@ -1634,7 +1634,7 @@ progress::-moz-progress-bar {
     }
 
     .admin-content {
-        padding-top: 22px;
+        padding-top: 18px;
     }
 
     .admin-page-heading {
