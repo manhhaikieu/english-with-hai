@@ -830,5 +830,11 @@
         })
         .on('pjax:end', '#word-directory-results', function () {
             $(this).removeClass('is-loading').attr('aria-busy', 'false');
+        })
+        .on('pjax:beforeSend', '#word-progress-results', function () {
+            $(this).addClass('is-loading').attr('aria-busy', 'true');
+        })
+        .on('pjax:end', '#word-progress-results', function () {
+            $(this).removeClass('is-loading').attr('aria-busy', 'false');
         });
 })(jQuery);

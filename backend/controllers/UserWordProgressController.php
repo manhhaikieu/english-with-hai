@@ -41,8 +41,10 @@ class UserWordProgressController extends AdminController
         $dataProvider = $searchModel->search($this->request->queryParams);
 
         return $this->render('index', [
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
+            'searchModel'   => $searchModel,
+            'dataProvider'  => $dataProvider,
+            'counts'        => $searchModel->getSummaryCounts(),
+            'courseOptions' => $searchModel->getCourseOptions(),
         ]);
     }
 
