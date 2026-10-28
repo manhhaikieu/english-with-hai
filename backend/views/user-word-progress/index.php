@@ -15,7 +15,7 @@ $this->title = Yii::t('app', 'Vocabulary progress');
 $this->params['topbarTitle'] = $this->title;
 $this->params['topbarEyebrow'] = Yii::t('app', 'Vocabulary');
 $this->params['breadcrumbs'][] = $this->title;
-$eyeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6Z"></path><circle cx="12" cy="12" r="2.75"></circle></svg>';
+$eyeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.75"></circle></svg>';
 $levelLabels = [1 => Yii::t('app', 'Relearning'), 2 => Yii::t('app', 'Learning'), 3 => Yii::t('app', 'Remembering'), 4 => Yii::t('app', 'Strong'), 5 => Yii::t('app', 'Mastered')];
 ?>
 <div class="admin-word-progress-page">
