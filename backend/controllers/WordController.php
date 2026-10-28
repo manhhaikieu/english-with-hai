@@ -2,10 +2,14 @@
 
 namespace backend\controllers;
 
+use common\components\CourseImageStorage;
 use common\models\Word;
 use backend\models\WordSearch;
+use Yii;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
+use yii\helpers\FileHelper;
+use yii\web\UploadedFile;
 
 /**
  * WordController implements the CRUD actions for Word model.
@@ -21,9 +25,10 @@ class WordController extends AdminController
             parent::behaviors(),
             [
                 'verbs' => [
-                    'class' => VerbFilter::className(),
+                    'class'   => VerbFilter::className(),
                     'actions' => [
                         'delete' => ['POST'],
+                        'image'  => ['GET', 'HEAD'],
                     ],
                 ],
             ]
@@ -37,12 +42,13 @@ class WordController extends AdminController
      */
     public function actionIndex()
     {
-        $searchModel = new WordSearch();
+        $searchModel  = new WordSearch();
         $dataProvider = $searchModel->search($this->request->queryParams);
 
         return $this->render('index', [
-            'searchModel' => $searchModel,
+            'searchModel'  => $searchModel,
             'dataProvider' => $dataProvider,
+            'counts'       => $searchModel->getSummaryCounts(),
         ]);
     }
 
@@ -90,14 +96,62 @@ class WordController extends AdminController
      */
     public function actionUpdate($id)
     {
-        $model = $this->findModel($id);
+        $model                  = $this->findModel($id);
+        $model->audio_mode      = $model->usesSynthesizedAudio() ? 'speech' : 'url';
+        $model->speech_language = $model->getSpeechLanguage();
+        $model->audio_url       = $model->getRecordedAudioUrl();
 
-        if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
-            return $this->redirect(['view', 'id' => $model->id]);
+        if ($this->request->isPost && $model->load($this->request->post())) {
+            $model->image_upload = UploadedFile::getInstance($model, 'image_upload');
+            $model->audio        = $model->audio_mode === 'speech'
+                ? Word::AUDIO_SPEECH_PREFIX . $model->speech_language
+                : trim((string)$model->audio_url);
+            if ($model->image_upload !== null) {
+                $model->image = null;
+            }
+            if ($model->validate()) {
+                $uploadedPath = null;
+                if ($model->image_upload !== null) {
+                    $stored = (new CourseImageStorage())->store($model->image_upload);
+                    if ($stored === null) {
+                        $model->addError('image_upload', Yii::t('app', 'Unable to save the uploaded image.'));
+                    } else {
+                        $uploadedPath = $stored['path'];
+                        $model->setManagedImageKey($stored['key']);
+                    }
+                }
+                if (!$model->hasErrors() && $model->save(false)) {
+                    Yii::$app->session->setFlash('success',
+                        Yii::t('app', 'Vocabulary word #{id} was updated.', ['id' => $model->id]));
+                    return $this->redirect(['update', 'id' => $model->id]);
+                }
+                if ($uploadedPath !== null && is_file($uploadedPath)) {
+                    @unlink($uploadedPath);
+                }
+            }
         }
 
         return $this->render('update', [
             'model' => $model,
+        ]);
+    }
+
+    /**
+     * @param $key
+     * @return \yii\console\Response|\yii\web\Response
+     * @throws \yii\base\InvalidConfigException
+     * @throws \yii\web\NotFoundHttpException
+     */
+    public function actionImage($key)
+    {
+        $path = (new CourseImageStorage())->resolve($key);
+        if ($path === null) {
+            throw new NotFoundHttpException('The requested image does not exist.');
+        }
+        Yii::$app->response->headers->set('Cache-Control', 'public, max-age=31536000, immutable');
+        return Yii::$app->response->sendFile($path, basename($path), [
+            'mimeType' => FileHelper::getMimeType($path),
+            'inline'   => true,
         ]);
     }
 

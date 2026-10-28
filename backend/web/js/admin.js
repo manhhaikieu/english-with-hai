@@ -561,6 +561,68 @@
         $courseWordAudioButton = $();
     }
 
+    function initializeWordEditor($scope) {
+        $scope.find('[data-word-editor]').each(function () {
+            var $editor = $(this);
+            if ($editor.data('wordEditorReady')) return;
+            $editor.data('wordEditorReady', true);
+            var $form = $editor.find('[data-word-editor-form]');
+            var hasFileChange = false;
+
+            function value(selector) { return String($editor.find(selector).val() || ''); }
+            function checkedValue(selector) { return String($editor.find(selector + ':checked').val() || ''); }
+            function refreshPanels() {
+                var mode = checkedValue('[data-audio-mode]') || 'speech';
+                $editor.find('[data-audio-panel]').prop('hidden', true).filter('[data-audio-panel="' + mode + '"]').prop('hidden', false);
+                $editor.find('[data-preview-audio]')
+                    .attr('data-course-word-audio', mode === 'url' ? value('[data-audio-url]') : '')
+                    .attr('data-course-word-language', checkedValue('[data-speech-language]') || 'en-US');
+            }
+            function refreshPreview() {
+                var word = value('[data-word-input]');
+                $editor.find('[data-preview-word]').text(word || '—');
+                $editor.find('[data-preview-phonetic]').text(value('[data-phonetic-input]') || '—');
+                $editor.find('[data-preview-definition]').text(value('[data-definition-input]') || '—');
+                $editor.find('[data-preview-audio]').attr('data-course-word-text', word);
+                ['definition', 'example', 'example_translation'].forEach(function (name) {
+                    var $input = $editor.find('[name="Word[' + name + ']"]');
+                    $editor.find('[data-word-count="' + name + '"]').text(String($input.val() || '').length);
+                });
+                refreshPanels();
+            }
+            function refreshImage(url) {
+                var $preview = $editor.find('[data-image-preview]');
+                var $image = $preview.find('img');
+                if (!$image.length) $image = $('<img alt="" data-preview-image>').appendTo($preview.empty());
+                if (url) $image.attr('src', url).prop('hidden', false); else $image.prop('hidden', true);
+            }
+
+            refreshPreview();
+            var initialState = $form.serialize();
+            function refreshDirty() {
+                var dirty = hasFileChange || $form.serialize() !== initialState || $editor.attr('data-has-errors') === '1';
+                $editor.find('.admin-word-editor-actions').toggleClass('has-changes', dirty);
+                $editor.find('[data-word-editor-status]').text(dirty ? $editor.attr('data-dirty-label') : $editor.attr('data-clean-label'));
+                $editor.find('[data-word-editor-submit]').prop('disabled', !dirty);
+            }
+            $editor.on('input.adminWordEditor change.adminWordEditor', 'input, textarea, select', function () { refreshPreview(); refreshDirty(); });
+            $editor.on('click.adminWordEditor', '[data-word-image-tab]', function () {
+                var tab = $(this).attr('data-word-image-tab');
+                $editor.find('[data-word-image-tab]').removeClass('is-active');
+                $(this).addClass('is-active');
+                $editor.find('[data-word-image-panel]').prop('hidden', true).filter('[data-word-image-panel="' + tab + '"]').prop('hidden', false);
+            });
+            $editor.on('input.adminWordEditor', '[data-image-url]', function () { refreshImage(String($(this).val() || '').trim()); });
+            $editor.on('change.adminWordEditor', '[data-image-upload]', function () {
+                var file = this.files && this.files[0];
+                hasFileChange = !!file;
+                if (file) refreshImage(URL.createObjectURL(file));
+                refreshDirty();
+            });
+            refreshDirty();
+        });
+    }
+
     function initializeEnrollmentEditor($scope) {
         $scope.find('[data-enrollment-editor]').each(function () {
             var $editor = $(this);
@@ -675,6 +737,7 @@
 
     initializeEnrollmentDirectory($(document));
     initializeEnrollmentEditor($(document));
+    initializeWordEditor($(document));
 
     function speakCourseWord($button) {
         var text = String($button.attr('data-course-word-text') || '').trim();
@@ -760,5 +823,12 @@
         .on('pjax:end', '#enrollment-directory-results', function () {
             var $region = $(this).removeClass('is-loading').attr('aria-busy', 'false');
             initializeEnrollmentDirectory($region);
+        })
+        .on('pjax:beforeSend', '#word-directory-results', function () {
+            resetCourseWordAudio();
+            $(this).addClass('is-loading').attr('aria-busy', 'true');
+        })
+        .on('pjax:end', '#word-directory-results', function () {
+            $(this).removeClass('is-loading').attr('aria-busy', 'false');
         });
 })(jQuery);

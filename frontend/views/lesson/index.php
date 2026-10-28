@@ -650,7 +650,7 @@ $this->registerCss("
             'audio' => $word->audio ?: '',
             'example' => $word->example ?: '',
             'example_translation' => $word->example_translation ?: '',
-            'image' => $word->image ?: '',
+            'image' => $word->getImageUrl(),
             'level' => $level
         ];
     }, $words)) ?>;
@@ -1101,7 +1101,7 @@ $this->registerCss("
         // Clean text: remove anything in parentheses (like pinyin or translations)
         let cleanText = text.replace(/\s*\([^)]*\)/g, '').trim();
         
-        if (audioUrl) {
+        if (audioUrl && !audioUrl.startsWith('speech:')) {
             const player = document.getElementById("srsAudioPlayer");
             player.src = audioUrl;
             player.play().catch(e => playGoogleTTS(cleanText));

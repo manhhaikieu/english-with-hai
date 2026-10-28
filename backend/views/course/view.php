@@ -130,7 +130,7 @@ $courseImage = $model->getImageUrl();
                         <?php
                         $displayPhonetic = $vocabularyQuality->normalizePhonetic($word->phonetic);
                         $hasVerifiedDefinition = $vocabularyQuality->looksLikeVietnameseDefinition($word->definition);
-                        $audioUrl = trim((string)$word->audio);
+                        $audioUrl = $word->getRecordedAudioUrl();
                         $hasPlayableAudio = $audioUrl !== '' && (
                             preg_match('#^https?://#i', $audioUrl)
                             || strpos($audioUrl, '//') === 0
@@ -142,7 +142,7 @@ $courseImage = $model->getImageUrl();
                         $speechText = preg_match('/[\x{3400}-\x{9FFF}]/u', $word->word)
                             ? trim((string)preg_replace('/\s*\([^()]*\)\s*$/u', '', $word->word))
                             : trim((string)$word->word);
-                        $speechLanguage = preg_match('/[\x{3400}-\x{9FFF}]/u', $word->word) ? 'zh-CN' : 'en-US';
+                        $speechLanguage = $word->getSpeechLanguage();
                         ?>
                         <tr>
                             <td><?= $wordProvider->pagination->offset + $index + 1 ?></td>
