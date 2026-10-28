@@ -561,6 +561,121 @@
         $courseWordAudioButton = $();
     }
 
+    function initializeEnrollmentEditor($scope) {
+        $scope.find('[data-enrollment-editor]').each(function () {
+            var $editor = $(this);
+            if ($editor.data('enrollmentEditorReady')) {
+                return;
+            }
+            $editor.data('enrollmentEditorReady', true);
+            var $form = $editor.find('[data-enrollment-editor-form]');
+            var enrolledByUser = {};
+            try {
+                enrolledByUser = JSON.parse(String($editor.attr('data-enrolled-courses') || '{}'));
+            } catch (error) {
+                enrolledByUser = {};
+            }
+
+            function selectedValue(selector) {
+                return String($editor.find(selector + ':checked').val() || '');
+            }
+
+            function refreshSelectedCards() {
+                $editor.find('.admin-enrollment-choice, .admin-enrollment-course-choice, .admin-course-access-option')
+                    .removeClass('is-selected')
+                    .has('input:checked')
+                    .addClass('is-selected');
+            }
+
+            function refreshCourseAvailability() {
+                var userId = selectedValue('[data-editor-learner]');
+                var enrolledIds = (enrolledByUser[userId] || []).map(String);
+                $editor.find('[data-course-choice]').each(function () {
+                    var $choice = $(this);
+                    var $input = $choice.find('[data-editor-course]');
+                    var enrolled = enrolledIds.indexOf(String($choice.attr('data-course-id'))) !== -1;
+                    $choice.toggleClass('is-enrolled', enrolled);
+                    $choice.find('[data-enrolled-badge]').prop('hidden', !enrolled);
+                    $input.prop('disabled', enrolled && !$input.prop('checked'));
+                });
+            }
+
+            function updateSummary() {
+                var $learner = $editor.find('[data-editor-learner]:checked').closest('[data-learner-choice]');
+                var $course = $editor.find('[data-editor-course]:checked').closest('[data-course-choice]');
+                var method = selectedValue('[data-enrollment-method]');
+                $editor.find('[data-summary-learner-name]').text($learner.attr('data-learner-name') || '—');
+                $editor.find('[data-summary-learner-email]').text($learner.attr('data-learner-email') || '—');
+                $editor.find('[data-summary-learner-initial]').text($learner.attr('data-learner-initial') || '—');
+                $editor.find('[data-summary-course-title]').text($course.attr('data-course-title') || '—');
+                $editor.find('[data-summary-course-badge]').text($course.attr('data-course-badge') || '—');
+                $editor.find('[data-summary-method]')
+                    .toggleClass('is-free', method !== 'code')
+                    .toggleClass('is-code', method === 'code')
+                    .text(method === 'code' ? $editor.attr('data-code-label') : $editor.attr('data-free-label'));
+                $editor.find('[data-enrollment-code-field]').prop('hidden', method !== 'code');
+
+                var dateValue = String($editor.find('[name="UserCourseForm[enrolled_at]"]').val() || '');
+                if (dateValue) {
+                    var parts = dateValue.split('T');
+                    var dateParts = parts[0].split('-');
+                    if (dateParts.length === 3) {
+                        $editor.find('[data-summary-created]').text(dateParts[2] + '/' + dateParts[1] + '/' + dateParts[0] + ' · ' + (parts[1] || '00:00'));
+                    }
+                }
+            }
+
+            refreshCourseAvailability();
+            refreshSelectedCards();
+            updateSummary();
+            var initialState = $form.serialize();
+
+            function refreshDirtyState() {
+                var dirty = $form.serialize() !== initialState || $editor.attr('data-has-errors') === '1';
+                $editor.find('.admin-enrollment-editor-actions').toggleClass('has-changes', dirty);
+                $editor.find('[data-enrollment-editor-status]').text(dirty
+                    ? $editor.attr('data-dirty-label')
+                    : $editor.attr('data-clean-label'));
+                $editor.find('[data-enrollment-editor-submit]').prop('disabled', !dirty);
+            }
+
+            $editor.on('change.adminEnrollmentEditor input.adminEnrollmentEditor', '[data-editor-learner], [data-editor-course], [data-enrollment-method], [name="UserCourseForm[enrolled_at]"], [name="UserCourseForm[enrollment_code]"]', function () {
+                refreshCourseAvailability();
+                refreshSelectedCards();
+                updateSummary();
+                refreshDirtyState();
+            });
+            $editor.on('input.adminEnrollmentEditor', '[data-enrollment-course-search]', function () {
+                var query = String($(this).val() || '').trim().toLocaleLowerCase();
+                var visible = 0;
+                $editor.find('[data-course-choice]').each(function () {
+                    var matches = query === '' || String($(this).attr('data-search-value') || '').indexOf(query) !== -1;
+                    $(this).prop('hidden', !matches);
+                    if (matches) {
+                        visible += 1;
+                    }
+                });
+                $editor.find('[data-course-empty]').prop('hidden', visible !== 0);
+            });
+            refreshDirtyState();
+        });
+    }
+
+    function initializeEnrollmentDirectory($scope) {
+        $scope.find('[data-enrollment-image]').each(function () {
+            var image = this;
+            $(image).off('.adminEnrollments').one('error.adminEnrollments', function () {
+                $(image).prop('hidden', true);
+            });
+            if (image.complete && image.naturalWidth === 0) {
+                $(image).prop('hidden', true);
+            }
+        });
+    }
+
+    initializeEnrollmentDirectory($(document));
+    initializeEnrollmentEditor($(document));
+
     function speakCourseWord($button) {
         var text = String($button.attr('data-course-word-text') || '').trim();
         if (!text || !window.speechSynthesis || !window.SpeechSynthesisUtterance) {
@@ -638,5 +753,12 @@
         })
         .on('pjax:end', '#course-word-results', function () {
             $(this).removeClass('is-loading').attr('aria-busy', 'false');
+        })
+        .on('pjax:beforeSend', '#enrollment-directory-results', function () {
+            $(this).addClass('is-loading').attr('aria-busy', 'true');
+        })
+        .on('pjax:end', '#enrollment-directory-results', function () {
+            var $region = $(this).removeClass('is-loading').attr('aria-busy', 'false');
+            initializeEnrollmentDirectory($region);
         });
 })(jQuery);

@@ -4,6 +4,7 @@ namespace backend\models;
 
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
+use common\models\Course;
 use common\models\UserCourse;
 
 /**
@@ -11,6 +12,9 @@ use common\models\UserCourse;
  */
 class UserCourseSearch extends UserCourse
 {
+    public $query;
+    public $access_source;
+
     /**
      * {@inheritdoc}
      */
@@ -18,6 +22,8 @@ class UserCourseSearch extends UserCourse
     {
         return [
             [['id', 'user_id', 'course_id', 'created_at', 'updated_at'], 'integer'],
+            ['query', 'string', 'max' => 160],
+            ['access_source', 'in', 'range' => ['free', 'code'], 'skipOnEmpty' => true],
         ];
     }
 
@@ -40,12 +46,26 @@ class UserCourseSearch extends UserCourse
      */
     public function search($params, $formName = null)
     {
-        $query = UserCourse::find();
+        $query = UserCourse::find()->alias('enrollment')
+                           ->joinWith(['user user', 'course course']);
 
         // add conditions that should always apply here
 
         $dataProvider = new ActiveDataProvider([
-            'query' => $query,
+            'query'      => $query,
+            'pagination' => ['pageSize' => 15],
+            'sort'       => [
+                'defaultOrder' => ['created_at' => SORT_DESC, 'id' => SORT_DESC],
+                'attributes'   => [
+                    'id'         => ['asc' => ['enrollment.id' => SORT_ASC], 'desc' => ['enrollment.id' => SORT_DESC]],
+                    'user_id'    => ['asc' => ['user.username' => SORT_ASC], 'desc' => ['user.username' => SORT_DESC]],
+                    'course_id'  => ['asc' => ['course.title' => SORT_ASC], 'desc' => ['course.title' => SORT_DESC]],
+                    'created_at' => [
+                        'asc'  => ['enrollment.created_at' => SORT_ASC],
+                        'desc' => ['enrollment.created_at' => SORT_DESC],
+                    ],
+                ],
+            ],
         ]);
 
         $this->load($params, $formName);
@@ -58,13 +78,56 @@ class UserCourseSearch extends UserCourse
 
         // grid filtering conditions
         $query->andFilterWhere([
-            'id' => $this->id,
-            'user_id' => $this->user_id,
-            'course_id' => $this->course_id,
-            'created_at' => $this->created_at,
-            'updated_at' => $this->updated_at,
+            'enrollment.id'         => $this->id,
+            'enrollment.user_id'    => $this->user_id,
+            'enrollment.course_id'  => $this->course_id,
+            'enrollment.created_at' => $this->created_at,
+            'enrollment.updated_at' => $this->updated_at,
         ]);
 
+        $term = trim((string)$this->query);
+        if ($term !== '') {
+            $conditions = [
+                'or',
+                ['like', 'user.username', $term],
+                ['like', 'user.email', $term],
+                ['like', 'course.title', $term],
+                ['like', 'course.title_en', $term],
+            ];
+            if (ctype_digit($term)) {
+                $conditions[] = ['enrollment.id' => (int)$term];
+                $conditions[] = ['enrollment.user_id' => (int)$term];
+            }
+            $query->andWhere($conditions);
+        }
+        if ($this->access_source === 'code') {
+            $query->andWhere(['not', ['enrollment.invite_code_id' => null]]);
+        } elseif ($this->access_source === 'free') {
+            $query->andWhere(['enrollment.invite_code_id' => null]);
+        }
+
         return $dataProvider;
+    }
+
+    /**
+     * @return int[]
+     */
+    public function getSummaryCounts()
+    {
+        $startOfDay = strtotime('today');
+        return [
+            'total'    => (int)UserCourse::find()->count(),
+            'today'    => (int)UserCourse::find()->andWhere(['>=', 'created_at', $startOfDay])->count(),
+            'learners' => (int)UserCourse::find()->select('user_id')->distinct()->count(),
+            'courses'  => (int)UserCourse::find()->select('course_id')->distinct()->count(),
+        ];
+    }
+
+    /**
+     * @return array
+     */
+    public function getCourseOptions()
+    {
+        return Course::find()->select(['title', 'id'])->orderBy(['title' => SORT_ASC])->indexBy('id')->column();
     }
 }
