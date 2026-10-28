@@ -21,6 +21,7 @@ $categoryConfig = [
 ];
 
 $userId = Yii::$app->user->isGuest ? null : (int)Yii::$app->user->id;
+$promptCourseId = Yii::$app->user->isGuest ? 0 : (int)Yii::$app->session->getFlash('courseEnrollmentPrompt', 0);
 $enrolledCourseIds = array_map('intval', $enrolledCourseIds ?? []);
 $courseCards = [];
 
@@ -145,12 +146,12 @@ $filterCategories = [
                 <div class="course-owned-grid">
                     <?php foreach ($myCourses as $card): ?>
                         <?php $course = $card['course']; ?>
-                        <?php $hasImage = trim((string)$course->image) !== ''; ?>
+                        <?php $imageUrl = $course->getImageUrl(); $hasImage = $imageUrl !== ''; ?>
                         <article class="course-owned-card is-tone-<?= Html::encode($card['config']['tone']) ?><?= $hasImage ? ' has-image' : '' ?>">
                             <div class="course-owned-visual">
                                 <?php if ($hasImage): ?>
                                     <img
-                                        src="<?= Html::encode($course->image) ?>"
+                                        src="<?= Html::encode($imageUrl) ?>"
                                         alt="<?= Html::encode($course->localizedTitle) ?>"
                                         loading="lazy"
                                         onerror="this.closest('.course-owned-card').classList.remove('has-image'); this.remove();"
@@ -232,12 +233,12 @@ $filterCategories = [
                     <div class="course-explore-grid">
                         <?php foreach ($exploreCourses as $card): ?>
                             <?php $course = $card['course']; ?>
-                            <?php $hasImage = trim((string)$course->image) !== ''; ?>
+                            <?php $imageUrl = $course->getImageUrl(); $hasImage = $imageUrl !== ''; ?>
                             <article class="course-explore-card is-tone-<?= Html::encode($card['config']['tone']) ?><?= $hasImage ? ' has-image' : '' ?>">
                                 <div class="course-explore-cover">
                                     <?php if ($hasImage): ?>
                                         <img
-                                            src="<?= Html::encode($course->image) ?>"
+                                            src="<?= Html::encode($imageUrl) ?>"
                                             alt="<?= Html::encode($course->localizedTitle) ?>"
                                             loading="lazy"
                                             onerror="this.closest('.course-explore-card').classList.remove('has-image'); this.remove();"
@@ -263,22 +264,22 @@ $filterCategories = [
                                             <a href="<?= Url::to(['/site/login']) ?>" class="course-outline-button"><?= Html::encode(Yii::t('app', 'Sign in to enroll')) ?></a>
                                         </div>
                                     <?php else: ?>
-                                        <?= Html::beginForm(['/course/enroll', 'id' => (int)$course->id], 'post', ['class' => 'course-enroll-form']) ?>
+                                        <div class="course-explore-footer">
+                                            <span><?= Html::encode(Yii::t('app', '{count} vocabulary words', ['count' => $card['totalWords']])) ?></span>
                                             <?php if ($course->requiresEnrollmentCode()): ?>
-                                                <label for="course-code-<?= (int)$course->id ?>"><?= Html::encode(Yii::t('app', 'Enrollment code')) ?></label>
-                                                <?= Html::passwordInput('enrollment_code', '', [
-                                                    'id' => 'course-code-' . (int)$course->id,
-                                                    'placeholder' => Yii::t('app', 'Enter enrollment code'),
-                                                    'required' => true,
-                                                    'autocomplete' => 'off',
-                                                    'aria-label' => Yii::t('app', 'Course enrollment code'),
-                                                ]) ?>
+                                                <button type="button" class="course-primary-button"
+                                                        data-course-enrollment-open
+                                                        data-course-id="<?= (int)$course->id ?>"
+                                                        data-course-title="<?= Html::encode($course->localizedTitle) ?>"
+                                                        data-course-action="<?= Html::encode(Url::to(['/course/enroll', 'id' => (int)$course->id])) ?>">
+                                                    <?= Html::encode(Yii::t('app', 'Enroll')) ?>
+                                                </button>
+                                            <?php else: ?>
+                                                <?= Html::beginForm(['/course/enroll', 'id' => (int)$course->id], 'post', ['class' => 'course-enroll-form is-free']) ?>
+                                                    <button type="submit" class="course-primary-button"><?= Html::encode(Yii::t('app', 'Enroll')) ?></button>
+                                                <?= Html::endForm() ?>
                                             <?php endif; ?>
-                                            <div class="course-explore-footer">
-                                                <span><?= Html::encode(Yii::t('app', '{count} vocabulary words', ['count' => $card['totalWords']])) ?></span>
-                                                <button type="submit" class="course-primary-button"><?= Html::encode(Yii::t('app', $course->requiresEnrollmentCode() ? 'Confirm code' : 'Enroll')) ?></button>
-                                            </div>
-                                        <?= Html::endForm() ?>
+                                        </div>
                                     <?php endif; ?>
                                 </div>
                             </article>
@@ -289,3 +290,65 @@ $filterCategories = [
         <?php endif; ?>
     </div>
 </main>
+
+<?php if (!Yii::$app->user->isGuest): ?>
+    <div class="course-enrollment-modal" data-course-enrollment-modal hidden>
+        <button type="button" class="course-enrollment-backdrop" data-course-enrollment-close aria-label="<?= Html::encode(Yii::t('app', 'Close')) ?>"></button>
+        <section role="dialog" aria-modal="true" aria-labelledby="course-enrollment-title">
+            <button type="button" class="course-enrollment-close" data-course-enrollment-close aria-label="<?= Html::encode(Yii::t('app', 'Close')) ?>">×</button>
+            <span class="material-symbols-outlined notranslate" translate="no">lock</span>
+            <p><?= Html::encode(Yii::t('app', 'Protected course')) ?></p>
+            <h2 id="course-enrollment-title" data-course-enrollment-title></h2>
+            <small><?= Html::encode(Yii::t('app', 'Enter an active enrollment code supplied by your teacher or course administrator.')) ?></small>
+            <?= Html::beginForm(['/course/enroll'], 'post', ['data-course-enrollment-form' => true]) ?>
+                <label for="course-enrollment-code"><?= Html::encode(Yii::t('app', 'Enrollment code')) ?></label>
+                <?= Html::passwordInput('enrollment_code', '', [
+                        'id' => 'course-enrollment-code',
+                        'placeholder' => Yii::t('app', 'Enter enrollment code'),
+                        'required' => true,
+                        'autocomplete' => 'off',
+                        'data-course-enrollment-code' => true,
+                ]) ?>
+                <div>
+                    <button type="button" class="course-outline-button" data-course-enrollment-close><?= Html::encode(Yii::t('app', 'Cancel')) ?></button>
+                    <button type="submit" class="course-primary-button"><?= Html::encode(Yii::t('app', 'Confirm enrollment')) ?></button>
+                </div>
+            <?= Html::endForm() ?>
+        </section>
+    </div>
+<?php
+$this->registerJs(<<<JS
+(function () {
+    var modal = document.querySelector('[data-course-enrollment-modal]');
+    if (!modal) return;
+    var form = modal.querySelector('[data-course-enrollment-form]');
+    var input = modal.querySelector('[data-course-enrollment-code]');
+    var title = modal.querySelector('[data-course-enrollment-title]');
+    function openModal(button) {
+        form.action = button.dataset.courseAction;
+        title.textContent = button.dataset.courseTitle || '';
+        modal.hidden = false;
+        document.body.classList.add('has-course-modal');
+        window.setTimeout(function () { input.focus(); }, 30);
+    }
+    function closeModal() {
+        modal.hidden = true;
+        document.body.classList.remove('has-course-modal');
+        input.value = '';
+    }
+    document.querySelectorAll('[data-course-enrollment-open]').forEach(function (button) {
+        button.addEventListener('click', function () { openModal(button); });
+    });
+    modal.querySelectorAll('[data-course-enrollment-close]').forEach(function (button) {
+        button.addEventListener('click', closeModal);
+    });
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !modal.hidden) closeModal();
+    });
+    var promptButton = document.querySelector('[data-course-enrollment-open][data-course-id="{$promptCourseId}"]');
+    if (promptButton) openModal(promptButton);
+})();
+JS
+);
+?>
+<?php endif; ?>

@@ -2,11 +2,14 @@
 
 namespace frontend\controllers;
 
+use common\components\CourseImageStorage;
+use common\models\CourseInviteCode;
 use Yii;
 use yii\web\Controller;
 use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
 use yii\web\NotFoundHttpException;
+use yii\helpers\FileHelper;
 use common\models\Course;
 use common\models\UserCourse;
 
@@ -27,7 +30,7 @@ class CourseController extends Controller
                 'class' => AccessControl::class,
                 'rules' => [
                     [
-                        'actions' => ['index'],
+                        'actions' => ['index', 'image'],
                         'allow' => true,
                     ],
                     [
@@ -41,6 +44,7 @@ class CourseController extends Controller
                 'class' => VerbFilter::class,
                 'actions' => [
                     'enroll' => ['post'],
+                    'image' => ['GET', 'HEAD'],
                 ],
             ],
         ];
@@ -74,6 +78,23 @@ class CourseController extends Controller
             'courses' => $courses,
             'activeCategory' => $category,
             'enrolledCourseIds' => array_map('intval', $enrolledCourseIds),
+        ]);
+    }
+
+    /**
+     * Public image endpoint used by learner-facing course cards.
+     */
+    public function actionImage($key)
+    {
+        $path = (new CourseImageStorage())->resolve($key);
+        if ($path === null) {
+            throw new NotFoundHttpException(Yii::t('app', 'The requested image does not exist.'));
+        }
+
+        Yii::$app->response->headers->set('Cache-Control', 'public, max-age=31536000, immutable');
+        return Yii::$app->response->sendFile($path, basename($path), [
+            'mimeType' => FileHelper::getMimeType($path),
+            'inline'   => true,
         ]);
     }
 
@@ -121,17 +142,41 @@ class CourseController extends Controller
             return $this->redirect(['/course/enrolled']);
         }
 
-        $code = trim((string) Yii::$app->request->post('enrollment_code', ''));
-        if (!$course->validateEnrollmentCode($code)) {
-            Yii::$app->session->setFlash('error', Yii::t('app', 'The course enrollment code is incorrect.'));
-            return $this->redirect(['/course/index']);
+        $inviteCode = null;
+        if ($course->requiresEnrollmentCode()) {
+            $code       = trim((string) Yii::$app->request->post('enrollment_code', ''));
+            $inviteCode = CourseInviteCode::findUsableForCourse((int)$course->id, $code);
+            if ($inviteCode === null) {
+                Yii::$app->session->setFlash('error', Yii::t('app', 'The enrollment code is incorrect, expired, or no longer available.'));
+                Yii::$app->session->setFlash('courseEnrollmentPrompt', (int)$course->id);
+                return $this->redirect(['/course/index', '#' => 'explore-courses']);
+            }
         }
 
         $enrollment = new UserCourse();
-        $enrollment->user_id = $userId;
-        $enrollment->course_id = $id;
+        $enrollment->user_id        = $userId;
+        $enrollment->course_id      = $id;
+        $enrollment->invite_code_id = $inviteCode ? $inviteCode->id : null;
 
-        if (!$enrollment->save()) {
+        $transaction = Yii::$app->db->beginTransaction();
+        try {
+            if (!$enrollment->save()) {
+                throw new \RuntimeException('Unable to save course enrollment.');
+            }
+            if ($inviteCode !== null) {
+                $updated = CourseInviteCode::updateAllCounters(['usage_count' => 1], [
+                    'and',
+                    ['id' => $inviteCode->id, 'is_active' => true],
+                    ['or', ['expires_at' => null], ['>=', 'expires_at', time()]],
+                    ['or', ['max_uses' => null], ['>', 'max_uses', new \yii\db\Expression('[[usage_count]]')]],
+                ]);
+                if ($updated !== 1) {
+                    throw new \RuntimeException('The enrollment code usage limit was reached.');
+                }
+            }
+            $transaction->commit();
+        } catch (\Throwable $exception) {
+            $transaction->rollBack();
             Yii::error(['enrollmentErrors' => $enrollment->getErrors()], __METHOD__);
             Yii::$app->session->setFlash('error', Yii::t('app', 'Unable to enroll in the course. Please try again.'));
             return $this->redirect(['/course/index']);

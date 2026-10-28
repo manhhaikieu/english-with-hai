@@ -2,9 +2,12 @@
 
 namespace common\models;
 
+use common\components\CourseImageStorage;
 use Yii;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
+use yii\helpers\Url;
+use yii\validators\UrlValidator;
 
 /**
  * This is the model class for table "{{%course}}".
@@ -16,6 +19,7 @@ use yii\db\ActiveRecord;
  * @property string|null $description_en
  * @property string|null $image
  * @property string|null $enrollment_code_hash
+ * @property string      $access_mode
  * @property int|null    $created_at
  * @property int|null    $updated_at
  *
@@ -23,6 +27,10 @@ use yii\db\ActiveRecord;
  */
 class Course extends ActiveRecord
 {
+    public const ACCESS_FREE = 'free';
+    public const ACCESS_CODE = 'code';
+    public const IMAGE_STORAGE_PREFIX = 'course-media:';
+
     public const CATEGORY_BASIC_ENGLISH       = 'Basic English';
     public const CATEGORY_BASIC_CHINESE       = 'Basic Chinese';
     public const CATEGORY_COMMUNICATION       = 'Communication & Office';
@@ -31,6 +39,18 @@ class Course extends ActiveRecord
 
     /** @var string|null Plain text code accepted only when an administrator updates a course. */
     public $enrollment_code;
+
+    /** @var \yii\web\UploadedFile|null Illustration uploaded from the admin course form. */
+    public $image_upload;
+
+    /** @var string|null Label for a newly-created invite code. */
+    public $invite_code_label;
+
+    /** @var string|null Optional expiry date for a newly-created invite code. */
+    public $invite_code_expires_on;
+
+    /** @var int|null Optional usage limit for a newly-created invite code. */
+    public $invite_code_max_uses;
 
     /**
      * {@inheritdoc}
@@ -60,7 +80,12 @@ class Course extends ActiveRecord
             [['description', 'description_en'], 'string'],
             [['created_at', 'updated_at'], 'integer'],
             [['title', 'title_en', 'image', 'enrollment_code_hash'], 'string', 'max' => 255],
-            ['image', 'url', 'defaultScheme' => 'https', 'skipOnEmpty' => true],
+            ['image', 'validateImageReference'],
+            ['image_upload', 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'webp'], 'checkExtensionByMimeType' => true, 'maxSize' => 5 * 1024 * 1024, 'skipOnEmpty' => true],
+            ['access_mode', 'in', 'range' => [self::ACCESS_FREE, self::ACCESS_CODE], 'skipOnEmpty' => true],
+            ['invite_code_label', 'string', 'max' => 120],
+            ['invite_code_expires_on', 'date', 'format' => 'php:Y-m-d', 'skipOnEmpty' => true],
+            ['invite_code_max_uses', 'integer', 'min' => 1, 'skipOnEmpty' => true],
             ['enrollment_code', 'trim'],
             ['enrollment_code', 'string', 'min' => 6, 'max' => 100],
         ];
@@ -78,6 +103,11 @@ class Course extends ActiveRecord
             'description'     => Yii::t('app', 'Description'),
             'description_en'  => Yii::t('app', 'English Description'),
             'image'           => Yii::t('app', 'Illustration'),
+            'image_upload'    => Yii::t('app', 'Upload image'),
+            'access_mode'     => Yii::t('app', 'Enrollment access'),
+            'invite_code_label' => Yii::t('app', 'Code label'),
+            'invite_code_expires_on' => Yii::t('app', 'Expiry date'),
+            'invite_code_max_uses' => Yii::t('app', 'Usage limit'),
             'enrollment_code' => Yii::t('app', 'New enrollment code'),
             'created_at'      => Yii::t('app', 'Created At'),
             'updated_at'      => Yii::t('app', 'Updated At'),
@@ -90,27 +120,137 @@ class Course extends ActiveRecord
             return false;
         }
 
-        if ($this->enrollment_code !== null && $this->enrollment_code !== '') {
-            $this->enrollment_code_hash = Yii::$app->security->generatePasswordHash($this->enrollment_code);
+        $managedKey = $this->extractManagedImageKey($this->image);
+        if ($managedKey !== null) {
+            $this->image = self::IMAGE_STORAGE_PREFIX . $managedKey;
+        }
+
+        if ($this->access_mode === self::ACCESS_FREE) {
+            $this->enrollment_code_hash = null;
         }
 
         return true;
     }
 
-    public function requiresEnrollmentCode(): bool
+    /**
+     * Accepts either a normal remote URL or an application-managed image reference.
+     */
+    public function validateImageReference($attribute)
     {
-        return !empty($this->enrollment_code_hash);
+        $value = trim((string)$this->$attribute);
+        if ($value === '' || $this->extractManagedImageKey($value) !== null) {
+            return;
+        }
+
+        if (strncmp($value, self::IMAGE_STORAGE_PREFIX, strlen(self::IMAGE_STORAGE_PREFIX)) === 0) {
+            $this->addError($attribute, Yii::t('app', 'The stored course image reference is invalid.'));
+            return;
+        }
+
+        $validator = new UrlValidator(['defaultScheme' => 'https']);
+        if (!$validator->validate($value)) {
+            $this->addError($attribute, Yii::t('yii', '{attribute} is not a valid URL.', [
+                'attribute' => $this->getAttributeLabel($attribute),
+            ]));
+        }
     }
 
+    /**
+     * @return bool
+     */
+    public function isManagedImage(): bool
+    {
+        return strncmp((string)$this->image, self::IMAGE_STORAGE_PREFIX, strlen(self::IMAGE_STORAGE_PREFIX)) === 0;
+    }
+
+    /**
+     * @return string|null
+     */
+    public function getManagedImageKey(): ?string
+    {
+        return $this->extractManagedImageKey($this->image);
+    }
+
+    /**
+     * Returns a browser URL while keeping the database value independent of a domain.
+     */
+    public function getImageUrl(): string
+    {
+        $image = trim((string)$this->image);
+        $key   = $this->extractManagedImageKey($image);
+        if ($key === null) {
+            return $image;
+        }
+
+        $route = Url::to(['/course/image', 'key' => $key]);
+        $base  = rtrim((string)(Yii::$app->params['courseImages']['publicBaseUrl'] ?? ''), '/');
+        return $base === '' ? $route : $base . $route;
+    }
+
+    /**
+     * @param $value
+     * @return string|null
+     */
+    private function extractManagedImageKey($value): ?string
+    {
+        $value   = trim((string)$value);
+        $storage = new CourseImageStorage();
+        if (strncmp($value, self::IMAGE_STORAGE_PREFIX, strlen(self::IMAGE_STORAGE_PREFIX)) === 0) {
+            return $storage->normalizeKey(substr($value, strlen(self::IMAGE_STORAGE_PREFIX)));
+        }
+
+        $parts = parse_url($value);
+        if (!is_array($parts)) {
+            return null;
+        }
+
+        parse_str($parts['query'] ?? '', $query);
+        $isImageRoute = isset($parts['path']) && preg_match('#/course/image$#', $parts['path']);
+        $queryRoute   = isset($query['r']) ? trim((string)$query['r'], '/') : '';
+        if (!$isImageRoute && $queryRoute !== 'course/image') {
+            return null;
+        }
+
+        return $storage->normalizeKey($query['key'] ?? null);
+    }
+
+    /**
+     * @return bool
+     */
+    public function requiresEnrollmentCode(): bool
+    {
+        return $this->access_mode === self::ACCESS_CODE || !empty($this->enrollment_code_hash);
+    }
+
+    /**
+     * @param string|null $code
+     * @return bool
+     */
     public function validateEnrollmentCode(?string $code): bool
     {
         if (!$this->requiresEnrollmentCode()) {
             return true;
         }
 
-        return is_string($code)
-               && $code !== ''
-               && Yii::$app->security->validatePassword($code, $this->enrollment_code_hash);
+        if (!is_string($code) || $code === '') {
+            return false;
+        }
+
+        if (!empty($this->enrollment_code_hash)
+            && Yii::$app->security->validatePassword($code, $this->enrollment_code_hash)) {
+            return true;
+        }
+
+        return CourseInviteCode::findUsableForCourse((int)$this->id, $code) !== null;
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getInviteCodes()
+    {
+        return $this->hasMany(CourseInviteCode::class, ['course_id' => 'id'])
+            ->orderBy(['created_at' => SORT_DESC, 'id' => SORT_DESC]);
     }
 
     /**

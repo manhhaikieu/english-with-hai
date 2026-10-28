@@ -31,6 +31,10 @@ composer.phar
 
 # phpunit itself is not needed
 phpunit.phar
+
+# Local environment configuration (copy from .env.example).
+/.env
+/.env.local
 # local phpunit config
 /phpunit.xml
 
@@ -47,3 +51,6 @@ phpunit.phar
 
 # local backend configuration
 /backend/config/main.php
+
+# Runtime uploads are stored outside release assets and must use persistent storage in production.
+/backend/web/uploads/

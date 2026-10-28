@@ -48,4 +48,10 @@ return [
             ?: '@storage/private/speaking-audio',
         'maxFileSize' => \common\models\SkillActivity::SPEAKING_AUDIO_MAX_FILE_SIZE,
     ],
+    'courseImages' => [
+        // Mount this directory as persistent storage in production.
+        'storagePath' => getenv('COURSE_IMAGE_STORAGE_PATH') ?: '@storage/course-images',
+        // Optional frontend origin, e.g. https://learn.example.com. Empty uses the current application.
+        'publicBaseUrl' => rtrim((string)(getenv('COURSE_IMAGE_PUBLIC_BASE_URL') ?: ''), '/'),
+    ],
 ];

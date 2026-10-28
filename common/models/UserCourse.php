@@ -12,6 +12,7 @@ use yii\db\ActiveRecord;
  * @property int $id
  * @property int $user_id
  * @property int $course_id
+ * @property int|null $invite_code_id
  * @property int|null $created_at
  * @property int|null $updated_at
  *
@@ -45,7 +46,7 @@ class UserCourse extends ActiveRecord
     {
         return [
             [['user_id', 'course_id'], 'required'],
-            [['user_id', 'course_id', 'created_at', 'updated_at'], 'integer'],
+            [['user_id', 'course_id', 'invite_code_id', 'created_at', 'updated_at'], 'integer'],
             [['user_id', 'course_id'], 'unique', 'targetAttribute' => ['user_id', 'course_id']],
             [['course_id'], 'exist', 'skipOnError' => true, 'targetClass' => Course::class, 'targetAttribute' => ['course_id' => 'id']],
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['user_id' => 'id']],

@@ -318,6 +318,229 @@
 
     initializeLearnerManager($(document));
 
+    function initializeCourseDirectory($scope) {
+        var $filters = $scope.find('[data-course-search-form]');
+        if ($filters.length) {
+            var searchTimer;
+            $filters.off('.adminCourses').on('input.adminCourses', '[data-course-search]', function () {
+                window.clearTimeout(searchTimer);
+                searchTimer = window.setTimeout(function () {
+                    $filters.trigger('submit');
+                }, 350);
+            }).on('keydown.adminCourses', '[data-course-search]', function (event) {
+                if (event.key === 'Enter') {
+                    window.clearTimeout(searchTimer);
+                }
+            });
+        }
+
+        $scope.find('[data-course-image]').each(function () {
+            var image = this;
+            $(image).off('.adminCourses').one('error.adminCourses', function () {
+                $(image).prop('hidden', true);
+            });
+            if (image.complete && image.naturalWidth === 0) {
+                $(image).prop('hidden', true);
+            }
+        });
+    }
+
+    initializeCourseDirectory($(document));
+
+    var $courseModal = $('[data-course-modal]');
+    if ($courseModal.length) {
+        var $courseDialog = $courseModal.find('.admin-course-dialog');
+        var $courseDescription = $courseModal.find('[data-course-description]');
+        var $courseDescriptionCount = $courseModal.find('[data-course-description-count]');
+        var $coursePreview = $courseModal.find('[data-course-image-preview]');
+        var lastCourseModalTrigger = null;
+
+        function updateCourseDescriptionCount() {
+            $courseDescriptionCount.text(String($courseDescription.val() || '').length);
+        }
+
+        function setCourseImageTab(tab) {
+            $courseModal.find('[data-course-image-tab]').each(function () {
+                var active = $(this).data('course-image-tab') === tab;
+                $(this).toggleClass('is-active', active).attr('aria-selected', active ? 'true' : 'false');
+            });
+            $courseModal.find('[data-course-image-panel]').each(function () {
+                $(this).prop('hidden', $(this).data('course-image-panel') !== tab);
+            });
+        }
+
+        function updateCoursePreview(source) {
+            $coursePreview.find('img').remove();
+            if (!source) {
+                $coursePreview.removeClass('has-image');
+                return;
+            }
+            $('<img>', {src: source, alt: ''}).one('load', function () {
+                $coursePreview.addClass('has-image');
+            }).one('error', function () {
+                $(this).remove();
+                $coursePreview.removeClass('has-image');
+            }).prependTo($coursePreview);
+        }
+
+        function openCourseModal(trigger) {
+            lastCourseModalTrigger = trigger || document.activeElement;
+            $courseModal.prop('hidden', false).attr('aria-hidden', 'false');
+            window.requestAnimationFrame(function () {
+                $courseModal.addClass('is-open');
+                $('body').addClass('admin-modal-open');
+                $courseDialog.find('input:visible, textarea:visible, button:visible').first().trigger('focus');
+            });
+        }
+
+        function closeCourseModal() {
+            $courseModal.removeClass('is-open').attr('aria-hidden', 'true');
+            $('body').removeClass('admin-modal-open');
+            window.setTimeout(function () {
+                $courseModal.prop('hidden', true);
+            }, 180);
+            if (lastCourseModalTrigger) {
+                $(lastCourseModalTrigger).trigger('focus');
+            }
+        }
+
+        $(document).on('click.adminCourses', '[data-course-modal-open]', function () {
+            openCourseModal(this);
+        });
+        $courseModal.on('click.adminCourses', '[data-course-modal-close]', closeCourseModal)
+            .on('click.adminCourses', '[data-course-image-tab]', function () {
+                setCourseImageTab($(this).data('course-image-tab'));
+            })
+            .on('input.adminCourses', '[data-course-description]', updateCourseDescriptionCount)
+            .on('input.adminCourses', '[data-course-image-url]', function () {
+                updateCoursePreview(String($(this).val() || '').trim());
+            })
+            .on('change.adminCourses', '[data-course-image-upload]', function () {
+                var file = this.files && this.files[0];
+                updateCoursePreview(file ? window.URL.createObjectURL(file) : '');
+            });
+        $(document).on('keydown.adminCourses', function (event) {
+            if (event.key === 'Escape' && $courseModal.hasClass('is-open')) {
+                closeCourseModal();
+            }
+        });
+
+        updateCourseDescriptionCount();
+        updateCoursePreview(String($courseModal.find('[data-course-image-url]').val() || '').trim());
+        if ($courseModal.find('.field-course-image_upload.has-error').length) {
+            setCourseImageTab('upload');
+        }
+    }
+
+    var $courseEditor = $('[data-course-editor]');
+    if ($courseEditor.length) {
+        var $editorForm = $courseEditor.find('[data-course-editor-form]');
+        var $editorSave = $courseEditor.find('[data-editor-save]');
+        var $editorStatus = $courseEditor.find('[data-editor-status]');
+        var $editorThumb = $courseEditor.find('[data-editor-thumb]');
+        var $editorPreviewMedia = $courseEditor.find('[data-editor-preview-media]');
+        var editorLanguage = String($courseEditor.data('preview-language') || 'vi');
+        var initialEditorState = $editorForm.serialize();
+        var editorHasErrors = $courseEditor.data('has-errors') === 1;
+
+        function editorText(type, language) {
+            var primary = String($courseEditor.find('[data-editor-' + type + '="' + language + '"]').val() || '').trim();
+            var fallbackLanguage = language === 'vi' ? 'en' : 'vi';
+            return primary || String($courseEditor.find('[data-editor-' + type + '="' + fallbackLanguage + '"]').val() || '').trim();
+        }
+
+        function editorBadge(title) {
+            var numeric = String(title).match(/\b\d{3,4}\b/);
+            if (numeric) {
+                return numeric[0];
+            }
+            var words = String(title).trim().split(/\s+/).filter(Boolean).slice(0, 4);
+            return words.map(function (word) { return Array.from(word)[0] || ''; }).join('').toUpperCase() || '—';
+        }
+
+        function updateEditorCopy() {
+            var title = editorText('title', editorLanguage);
+            var description = editorText('description', editorLanguage);
+            $courseEditor.find('[data-editor-preview-title]').text(title || '—');
+            $courseEditor.find('[data-editor-preview-description]').text(description || '—');
+            $courseEditor.find('[data-editor-badge], [data-editor-preview-badge]').text(editorBadge(title));
+            $courseEditor.find('[data-editor-count]').each(function () {
+                var language = $(this).data('editor-count');
+                $(this).text(String($courseEditor.find('[data-editor-description="' + language + '"]').val() || '').length);
+            });
+        }
+
+        function setEditorImage(source) {
+            $editorThumb.find('img').remove();
+            $editorPreviewMedia.find('img').remove();
+            if (!source) {
+                return;
+            }
+            [$editorThumb, $editorPreviewMedia].forEach(function ($target) {
+                $('<img>', {src: source, alt: ''}).one('error', function () {
+                    $(this).remove();
+                }).appendTo($target);
+            });
+        }
+
+        function setEditorImageTab(tab) {
+            $courseEditor.find('[data-editor-image-tab]').each(function () {
+                var active = $(this).data('editor-image-tab') === tab;
+                $(this).toggleClass('is-active', active).attr('aria-selected', active ? 'true' : 'false');
+            });
+            $courseEditor.find('[data-editor-image-panel]').each(function () {
+                $(this).prop('hidden', $(this).data('editor-image-panel') !== tab);
+            });
+        }
+
+        function updateEditorAccess() {
+            var access = String($courseEditor.find('[data-editor-access]:checked').val() || 'free');
+            $courseEditor.find('.admin-course-access-option').each(function () {
+                $(this).toggleClass('is-selected', $(this).find('[data-editor-access]').is(':checked'));
+            });
+            $courseEditor.find('[data-editor-code-field]').prop('hidden', access !== 'code');
+            $courseEditor.find('[data-editor-preview-access]').text(access === 'code'
+                ? ($('html').attr('lang') === 'vi-VN' ? 'Cần mã' : 'Code required')
+                : ($('html').attr('lang') === 'vi-VN' ? 'Miễn phí' : 'Free'));
+        }
+
+        function updateEditorDirtyState() {
+            var hasFile = Boolean($courseEditor.find('[data-editor-image-upload]').val());
+            var dirty = editorHasErrors || hasFile || $editorForm.serialize() !== initialEditorState;
+            $editorSave.prop('disabled', !dirty);
+            $editorStatus.text(dirty
+                ? ($('html').attr('lang') === 'vi-VN' ? 'Có thay đổi chưa lưu' : 'Unsaved changes')
+                : ($('html').attr('lang') === 'vi-VN' ? 'Không có thay đổi' : 'No unsaved changes'));
+            $courseEditor.find('.admin-course-editor-actions').toggleClass('has-changes', dirty);
+        }
+
+        $courseEditor.on('input.adminCourseEditor change.adminCourseEditor', 'input, textarea', function () {
+            updateEditorCopy();
+            updateEditorAccess();
+            updateEditorDirtyState();
+        }).on('click.adminCourseEditor', '[data-editor-language]', function () {
+            editorLanguage = $(this).data('editor-language');
+            $courseEditor.find('[data-editor-language]').removeClass('is-active').attr('aria-pressed', 'false');
+            $(this).addClass('is-active').attr('aria-pressed', 'true');
+            updateEditorCopy();
+        }).on('click.adminCourseEditor', '[data-editor-image-tab]', function () {
+            setEditorImageTab($(this).data('editor-image-tab'));
+        }).on('input.adminCourseEditor', '[data-editor-image-url]', function () {
+            setEditorImage(String($(this).val() || '').trim());
+        }).on('change.adminCourseEditor', '[data-editor-image-upload]', function () {
+            var file = this.files && this.files[0];
+            setEditorImage(file ? window.URL.createObjectURL(file) : String($courseEditor.find('[data-editor-image-url]').val() || '').trim());
+        });
+
+        updateEditorCopy();
+        updateEditorAccess();
+        updateEditorDirtyState();
+        setEditorImage(String($courseEditor.find('[data-editor-image-url]').val() || '').trim());
+        if ($courseEditor.find('.field-course-image_upload.has-error').length) {
+            setEditorImageTab('upload');
+        }
+    }
+
     $(document)
         .on('pjax:beforeSend', '#activity-library-results', function () {
             $(this).addClass('is-loading').attr('aria-busy', 'true');
@@ -332,5 +555,12 @@
         .on('pjax:end', '#learner-directory-results', function () {
             var $region = $(this).removeClass('is-loading').attr('aria-busy', 'false');
             initializeLearnerManager($region);
+        })
+        .on('pjax:beforeSend', '#course-directory-results', function () {
+            $(this).addClass('is-loading').attr('aria-busy', 'true');
+        })
+        .on('pjax:end', '#course-directory-results', function () {
+            var $region = $(this).removeClass('is-loading').attr('aria-busy', 'false');
+            initializeCourseDirectory($region);
         });
 })(jQuery);
