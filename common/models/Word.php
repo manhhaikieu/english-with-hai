@@ -21,6 +21,7 @@ use yii\db\ActiveRecord;
  * @property int|null $updated_at
  *
  * @property UserWordProgress[] $userWordProgresses
+ * @property WordSource[] $sources
  */
 class Word extends ActiveRecord
 {
@@ -93,5 +94,13 @@ class Word extends ActiveRecord
     {
         return $this->hasMany(Course::class, ['id' => 'course_id'])
             ->viaTable('{{%course_word}}', ['word_id' => 'id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSources()
+    {
+        return $this->hasMany(WordSource::class, ['word_id' => 'id']);
     }
 }

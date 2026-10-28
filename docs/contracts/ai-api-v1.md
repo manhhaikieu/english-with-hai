@@ -93,6 +93,12 @@ Các endpoint:
 - `POST /api/v1/listening/generate`
 - `POST /api/v1/writing/generate`
 - `POST /api/v1/speaking/generate`
+- `POST /api/v1/vocabulary/suggest`
+
+`POST /api/v1/vocabulary/suggest` nhận thông tin khóa học, chủ đề, cấp độ, số lượng và
+`candidate_pool` do Yii tổng hợp từ kho tần suất cùng Datamuse. Gemini chỉ được xếp hạng các từ
+trong pool, không được tự tạo từ mới. Response trả `suggestions` gồm `word`, `definition_vi` và
+`reason`; Yii tiếp tục đối chiếu từ với pool trước khi cho admin duyệt và lưu.
 
 Dùng schema [activity-generation-request.schema.json](schemas/activity-generation-request.schema.json). Response dùng success envelope; `data` chứa activity đã chuẩn hóa để Yii2 lưu vào `skill_activity`.
 

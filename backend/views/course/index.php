@@ -39,11 +39,16 @@ $deleteIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="c
         <div>
             <p><?= Html::encode(Yii::t('app', 'Create, edit and remove courses learners can enroll in.')) ?></p>
         </div>
+        <div class="admin-course-intro-actions">
+        <?= Html::a('<span aria-hidden="true">✦</span> ' . Html::encode(Yii::t('app', 'Create course with AI')), ['ai-create'], [
+                'class' => 'admin-secondary-button admin-course-ai-create-button',
+        ]) ?>
         <?= Html::button('<span aria-hidden="true">＋</span> ' . Html::encode(Yii::t('app', 'Create course')), [
                 'type'                   => 'button',
                 'class'                  => 'admin-primary-button admin-course-create-button',
                 'data-course-modal-open' => true,
         ]) ?>
+        </div>
     </header>
 
     <?php Pjax::begin([

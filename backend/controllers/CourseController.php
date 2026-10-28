@@ -5,7 +5,12 @@ namespace backend\controllers;
 use common\components\CourseImageStorage;
 use common\models\Course;
 use common\models\CourseInviteCode;
+use common\models\Word;
 use backend\models\CourseSearch;
+use backend\models\AiCourseCreateForm;
+use backend\models\CourseVocabularySearch;
+use backend\services\VocabularySuggestionService;
+use backend\services\WordSourceService;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
 use yii\helpers\FileHelper;
@@ -28,9 +33,13 @@ class CourseController extends AdminController
                 'verbs' => [
                     'class'   => VerbFilter::className(),
                     'actions' => [
-                        'delete' => ['POST'],
-                        'image'  => ['GET', 'HEAD'],
-                        'revoke-code' => ['POST'],
+                        'delete'              => ['POST'],
+                        'image'               => ['GET', 'HEAD'],
+                        'revoke-code'         => ['POST'],
+                        'attach-word'         => ['POST'],
+                        'detach-word'         => ['POST'],
+                        'suggest-words'       => ['POST'],
+                        'add-suggested-words' => ['POST'],
                     ],
                 ],
             ]
@@ -73,6 +82,67 @@ class CourseController extends AdminController
             'dataProvider' => $dataProvider,
             'createModel'  => $createModel,
         ]);
+    }
+
+    /**
+     * Creates an AI-assisted course shell and prepares the first review batch.
+     */
+    public function actionAiCreate()
+    {
+        $form = new AiCourseCreateForm();
+        if ($this->request->isPost && $form->load($this->request->post()) && $form->validate()) {
+            $topic = trim((string)$form->topic);
+            $title = trim((string)$form->title);
+            if ($title === '') {
+                $title = Yii::t('app', 'Vocabulary: {topic}', ['topic' => $topic]);
+            }
+            $course = new Course([
+                'title' => $title,
+                'description' => Yii::t('app', '{level} vocabulary course about {topic}, with a target of {count} reviewed words.', [
+                    'level' => $form->level,
+                    'topic' => $topic,
+                    'count' => Yii::$app->formatter->asInteger($form->word_count),
+                ]),
+                'access_mode' => Course::ACCESS_FREE,
+                'generation_topic' => $topic,
+                'target_level' => $form->level,
+                'target_word_count' => (int)$form->word_count,
+                'generation_source' => 'ai_assisted',
+            ]);
+            if ($course->save()) {
+                try {
+                    $batchSize = min(50, (int)$form->word_count);
+                    $suggestions = (new VocabularySuggestionService())->suggest(
+                        $course,
+                        $topic,
+                        $form->level,
+                        $batchSize
+                    );
+                    Yii::$app->session->set($this->suggestionSessionKey($course->id), $suggestions);
+                    Yii::$app->session->setFlash('success', Yii::t('app',
+                        'AI-assisted course created. Review the first {count} suggested words before adding them.', [
+                            'count' => count($suggestions['items']),
+                        ]));
+                } catch (\Throwable $exception) {
+                    Yii::error($exception, __METHOD__);
+                    Yii::$app->session->setFlash('warning', Yii::t('app',
+                        'The course was created, but its first vocabulary batch could not be prepared. Generate suggestions from the course page.'));
+                }
+                return $this->redirect([
+                    'view',
+                    'id' => $course->id,
+                    'source_tab' => 'suggestions',
+                    '#' => 'available-words',
+                ]);
+            }
+            foreach ($course->getErrors() as $attribute => $errors) {
+                foreach ($errors as $error) {
+                    $form->addError($attribute === 'title' ? 'title' : 'topic', $error);
+                }
+            }
+        }
+
+        return $this->render('ai-create', ['model' => $form]);
     }
 
     /**
@@ -122,8 +192,237 @@ class CourseController extends AdminController
      */
     public function actionView($id)
     {
+        $model            = $this->findModel($id);
+        $vocabularySearch = new CourseVocabularySearch($model);
+        $vocabularySearch->loadFilters($this->request->queryParams);
+
         return $this->render('view', [
-            'model' => $this->findModel($id),
+            'model'             => $model,
+            'query'             => $vocabularySearch->q,
+            'availableQuery'    => $vocabularySearch->available_q,
+            'wordProvider'      => $vocabularySearch->getCourseWordProvider(),
+            'availableProvider' => $vocabularySearch->getAvailableWordProvider(),
+            'suggestionSet'     => Yii::$app->session->get($this->suggestionSessionKey($model->id), [
+                'items' => [],
+                'meta'  => [],
+            ]),
+            'sourceTab'         => in_array($this->request->get('source_tab'), ['suggestions', 'library'], true)
+                ? $this->request->get('source_tab')
+                : 'suggestions',
+        ]);
+    }
+
+    /**
+     * @param $id
+     * @return \yii\web\Response
+     * @throws \yii\web\NotFoundHttpException
+     */
+    public function actionSuggestWords($id)
+    {
+        $course = $this->findModel($id);
+        $topic  = trim((string)$this->request->post('topic', ''));
+        $level  = strtoupper(trim((string)$this->request->post('level', 'A2')));
+        $count  = max(5, min(50, (int)$this->request->post('count', 25)));
+
+        try {
+            $suggestions = (new VocabularySuggestionService())->suggest($course, $topic, $level, $count);
+            Yii::$app->session->set($this->suggestionSessionKey($course->id), $suggestions);
+            if (!$suggestions['items']) {
+                Yii::$app->session->setFlash('warning',
+                    Yii::t('app', 'No suitable vocabulary suggestions were found. Try a more specific topic.'));
+            } elseif (!empty($suggestions['meta']['aiUsed'])) {
+                Yii::$app->session->setFlash('success',
+                    Yii::t('app', 'AI ranked {count} vocabulary suggestions for review.', [
+                        'count' => count($suggestions['items']),
+                    ]));
+            } else {
+                Yii::$app->session->setFlash('success', Yii::t('app',
+                    'Prepared {count} vocabulary suggestions from verified sources. AI ranking is currently unavailable.',
+                    [
+                        'count' => count($suggestions['items']),
+                    ]));
+            }
+        } catch (\Throwable $exception) {
+            Yii::error($exception, __METHOD__);
+            Yii::$app->session->setFlash('error',
+                Yii::t('app', 'Vocabulary suggestions are temporarily unavailable. Please try again.'));
+        }
+
+        return $this->redirect(['view', 'id' => $course->id, 'source_tab' => 'suggestions', '#' => 'available-words']);
+    }
+
+    /**
+     * @param $id
+     * @return \yii\web\Response
+     * @throws \yii\web\NotFoundHttpException
+     */
+    public function actionAddSuggestedWords($id)
+    {
+        $course         = $this->findModel($id);
+        $selected       = $this->request->post('suggestions', []);
+        $suggestionSet  = Yii::$app->session->get($this->suggestionSessionKey($course->id), []);
+        $items          = is_array($suggestionSet['items'] ?? null) ? $suggestionSet['items'] : [];
+        $selected       = is_array($selected) ? array_slice(array_values(array_unique($selected)), 0, 50) : [];
+        $selectedLookup = array_fill_keys($selected, true);
+
+        if (!$selectedLookup || !$items) {
+            Yii::$app->session->setFlash('warning', Yii::t('app', 'Select at least one suggested word to add.'));
+            return $this->redirect([
+                'view',
+                'id'         => $course->id,
+                'source_tab' => 'suggestions',
+                '#'          => 'available-words',
+            ]);
+        }
+
+        $service           = new VocabularySuggestionService();
+        $wordSourceService = new WordSourceService();
+        $added             = 0;
+        $skipped           = 0;
+        $remaining         = [];
+        $transaction       = Yii::$app->db->beginTransaction();
+        try {
+            foreach ($items as $suggestion) {
+                $key = (string)($suggestion['key'] ?? '');
+                if (!isset($selectedLookup[$key])) {
+                    $remaining[] = $suggestion;
+                    continue;
+                }
+                if (empty($suggestion['reviewable'])) {
+                    $skipped++;
+                    $remaining[] = $suggestion;
+                    continue;
+                }
+
+                $word = !empty($suggestion['existingId']) ? Word::findOne((int)$suggestion['existingId']) : null;
+                if ($word === null) {
+                    $word = Word::find()
+                                ->andWhere('LOWER([[word]]) = :word', [
+                                    ':word' => mb_strtolower(trim((string)$suggestion['word']), 'UTF-8'),
+                                ])
+                                ->one();
+                }
+                if ($word === null) {
+                    $suggestion   = $service->enrich($suggestion);
+                    $definitionVi = trim((string)($suggestion['definitionVi'] ?? ''));
+                    $definition   = $definitionVi !== ''
+                        ? $definitionVi
+                        : trim((string)($suggestion['definition'] ?? ''));
+                    if ($definition === '') {
+                        $skipped++;
+                        $remaining[] = $suggestion;
+                        continue;
+                    }
+                    $word = new Word([
+                        'word'       => trim((string)$suggestion['word']),
+                        'phonetic'   => mb_substr(trim((string)($suggestion['phonetic'] ?? '')), 0, 255, 'UTF-8'),
+                        'definition' => $definition,
+                        'audio'      => mb_substr(trim((string)($suggestion['audio'] ?? '')), 0, 255, 'UTF-8'),
+                        'example'    => trim((string)($suggestion['example'] ?? '')) ?: null,
+                    ]);
+                    if (!$word->save()) {
+                        $skipped++;
+                        $remaining[] = $suggestion;
+                        Yii::warning(['word' => $suggestion['word'], 'errors' => $word->getErrors()], __METHOD__);
+                        continue;
+                    }
+                } else {
+                    $service->repairWordFromSuggestion($word, $suggestion);
+                }
+
+                Yii::$app->db->createCommand()->upsert('{{%course_word}}', [
+                    'course_id' => $course->id,
+                    'word_id'   => $word->id,
+                ])->execute();
+                $wordSourceService->recordSuggestion($word, $suggestion, $suggestionSet['meta'] ?? []);
+                $added++;
+            }
+            $transaction->commit();
+        } catch (\Throwable $exception) {
+            $transaction->rollBack();
+            Yii::error($exception, __METHOD__);
+            Yii::$app->session->setFlash('error', Yii::t('app', 'Unable to add the selected vocabulary words.'));
+            return $this->redirect([
+                'view',
+                'id'         => $course->id,
+                'source_tab' => 'suggestions',
+                '#'          => 'available-words',
+            ]);
+        }
+
+        $suggestionSet['items'] = $remaining;
+        Yii::$app->session->set($this->suggestionSessionKey($course->id), $suggestionSet);
+        Yii::$app->session->setFlash($added > 0 ? 'success' : 'warning', Yii::t('app',
+            '{added} words added to the course; {skipped} skipped because required dictionary data was missing.', [
+                'added'   => $added,
+                'skipped' => $skipped,
+            ]));
+        return $this->redirect(['view', 'id' => $course->id, 'source_tab' => 'suggestions', '#' => 'available-words']);
+    }
+
+    /**
+     * @param $courseId
+     * @return string
+     */
+    private function suggestionSessionKey($courseId)
+    {
+        return 'course-vocabulary-suggestions-' . (int)$courseId . '-' . (int)Yii::$app->user->id;
+    }
+
+    /**
+     * @param $id
+     * @param $word_id
+     * @return \yii\web\Response
+     * @throws \yii\db\Exception
+     * @throws \yii\web\NotFoundHttpException
+     */
+    public function actionAttachWord($id, $word_id)
+    {
+        $course = $this->findModel($id);
+        $word   = Word::findOne($word_id);
+        if ($word === null) {
+            throw new NotFoundHttpException('The requested word does not exist.');
+        }
+
+        Yii::$app->db->createCommand()->upsert('{{%course_word}}', [
+            'course_id' => $course->id,
+            'word_id'   => $word->id,
+        ])->execute();
+        Yii::$app->session->setFlash('success', Yii::t('app', 'Word added to the course.'));
+        return $this->redirect([
+            'view',
+            'id'          => $course->id,
+            'source_tab'  => 'library',
+            'available_q' => trim((string)$this->request->post('available_q', '')),
+            '#'           => 'available-words',
+        ]);
+    }
+
+    /**
+     * @param $id
+     * @param $word_id
+     * @return \yii\web\Response
+     * @throws \yii\db\Exception
+     * @throws \yii\web\NotFoundHttpException
+     */
+    public function actionDetachWord($id, $word_id)
+    {
+        $course = $this->findModel($id);
+        $word   = Word::findOne($word_id);
+        if ($word === null) {
+            throw new NotFoundHttpException('The requested word does not exist.');
+        }
+
+        Yii::$app->db->createCommand()->delete('{{%course_word}}', [
+            'course_id' => $course->id,
+            'word_id'   => $word->id,
+        ])->execute();
+        Yii::$app->session->setFlash('success', Yii::t('app', 'Word removed from the course.'));
+        return $this->redirect([
+            'view',
+            'id' => $course->id,
+            'q'  => trim((string)$this->request->post('q', '')),
+            '#'  => 'course-words',
         ]);
     }
 

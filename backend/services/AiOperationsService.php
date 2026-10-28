@@ -37,7 +37,7 @@ class AiOperationsService extends Component
         $rows         = (new Query())
             ->from('{{%ai_usage_log}}')
             ->where(['>=', 'created_at', $start])
-            ->andWhere(['in', 'skill', ['reading', 'listening', 'writing', 'speaking']])
+            ->andWhere(['in', 'skill', ['reading', 'listening', 'writing', 'speaking', 'vocabulary']])
             ->orderBy(['created_at' => SORT_DESC, 'id' => SORT_DESC])
             ->all($this->db);
         $capabilities = $this->getCapabilities();

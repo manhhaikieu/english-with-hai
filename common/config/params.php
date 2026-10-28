@@ -54,4 +54,9 @@ return [
         // Optional frontend origin, e.g. https://learn.example.com. Empty uses the current application.
         'publicBaseUrl' => rtrim((string)(getenv('COURSE_IMAGE_PUBLIC_BASE_URL') ?: ''), '/'),
     ],
+    'vocabularySuggestions' => [
+        'datamuseEndpoint' => getenv('VOCABULARY_DATAMUSE_ENDPOINT') ?: 'https://api.datamuse.com/words',
+        'dictionaryEndpoint' => getenv('VOCABULARY_DICTIONARY_ENDPOINT') ?: 'https://api.dictionaryapi.dev/api/v2/entries/en/',
+        'timeout' => max(2, min(15, (int)(getenv('VOCABULARY_SOURCE_TIMEOUT') ?: 6))),
+    ],
 ];

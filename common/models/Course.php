@@ -17,6 +17,10 @@ use yii\validators\UrlValidator;
  * @property string|null $title_en
  * @property string|null $description
  * @property string|null $description_en
+ * @property string|null $generation_topic
+ * @property string|null $target_level
+ * @property int|null    $target_word_count
+ * @property string|null $generation_source
  * @property string|null $image
  * @property string|null $enrollment_code_hash
  * @property string      $access_mode
@@ -78,8 +82,15 @@ class Course extends ActiveRecord
         return [
             [['title'], 'required'],
             [['description', 'description_en'], 'string'],
-            [['created_at', 'updated_at'], 'integer'],
+            [['created_at', 'updated_at', 'target_word_count'], 'integer'],
             [['title', 'title_en', 'image', 'enrollment_code_hash'], 'string', 'max' => 255],
+            ['generation_topic', 'string', 'max' => 160],
+            ['target_level', 'in', 'range' => array_merge(
+                \common\models\WordFrequency::getLevels(),
+                ['A1-C2', 'A2-C2', 'A1-A2', 'B1-B2', 'C1-C2']
+            ), 'skipOnEmpty' => true],
+            ['target_word_count', 'integer', 'min' => 10, 'max' => 1000, 'skipOnEmpty' => true],
+            ['generation_source', 'in', 'range' => ['ai_assisted'], 'skipOnEmpty' => true],
             ['image', 'validateImageReference'],
             ['image_upload', 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'webp'], 'checkExtensionByMimeType' => true, 'maxSize' => 5 * 1024 * 1024, 'skipOnEmpty' => true],
             ['access_mode', 'in', 'range' => [self::ACCESS_FREE, self::ACCESS_CODE], 'skipOnEmpty' => true],

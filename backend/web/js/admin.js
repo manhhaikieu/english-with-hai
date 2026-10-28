@@ -541,7 +541,76 @@
         }
     }
 
+    var courseWordAudio = null;
+    var courseWordUtterance = null;
+    var $courseWordAudioButton = $();
+
+    function resetCourseWordAudio() {
+        if (courseWordAudio) {
+            courseWordAudio.pause();
+            courseWordAudio.currentTime = 0;
+        }
+        if (courseWordUtterance && window.speechSynthesis) {
+            courseWordUtterance.onend = null;
+            courseWordUtterance.onerror = null;
+            window.speechSynthesis.cancel();
+        }
+        $courseWordAudioButton.removeClass('is-playing').attr('aria-pressed', 'false');
+        courseWordAudio = null;
+        courseWordUtterance = null;
+        $courseWordAudioButton = $();
+    }
+
+    function speakCourseWord($button) {
+        var text = String($button.attr('data-course-word-text') || '').trim();
+        if (!text || !window.speechSynthesis || !window.SpeechSynthesisUtterance) {
+            resetCourseWordAudio();
+            return;
+        }
+        courseWordAudio = null;
+        courseWordUtterance = new window.SpeechSynthesisUtterance(text);
+        courseWordUtterance.lang = String($button.attr('data-course-word-language') || 'en-US');
+        courseWordUtterance.rate = 0.88;
+        courseWordUtterance.onend = resetCourseWordAudio;
+        courseWordUtterance.onerror = resetCourseWordAudio;
+        $button.addClass('is-playing').attr('aria-pressed', 'true');
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(courseWordUtterance);
+    }
+
     $(document)
+        .on('click.adminCourseWordAudio', '[data-course-word-audio]', function () {
+            var $button = $(this);
+            var source = String($button.attr('data-course-word-audio') || '').trim();
+            if ($courseWordAudioButton.is($button) && (courseWordAudio || courseWordUtterance)) {
+                resetCourseWordAudio();
+                return;
+            }
+            resetCourseWordAudio();
+            $courseWordAudioButton = $button;
+            if (!source) {
+                speakCourseWord($button);
+                return;
+            }
+            var fallbackStarted = false;
+            var useSpeechFallback = function () {
+                if (fallbackStarted || !$courseWordAudioButton.is($button)) {
+                    return;
+                }
+                fallbackStarted = true;
+                if (courseWordAudio) {
+                    courseWordAudio.pause();
+                }
+                speakCourseWord($button);
+            };
+            courseWordAudio = new window.Audio(source);
+            courseWordAudio.preload = 'none';
+            courseWordAudio.addEventListener('ended', resetCourseWordAudio, {once: true});
+            courseWordAudio.addEventListener('error', useSpeechFallback, {once: true});
+            courseWordAudio.play().then(function () {
+                $button.addClass('is-playing').attr('aria-pressed', 'true');
+            }).catch(useSpeechFallback);
+        })
         .on('pjax:beforeSend', '#activity-library-results', function () {
             $(this).addClass('is-loading').attr('aria-busy', 'true');
         })
@@ -562,5 +631,12 @@
         .on('pjax:end', '#course-directory-results', function () {
             var $region = $(this).removeClass('is-loading').attr('aria-busy', 'false');
             initializeCourseDirectory($region);
+        })
+        .on('pjax:beforeSend', '#course-word-results', function () {
+            resetCourseWordAudio();
+            $(this).addClass('is-loading').attr('aria-busy', 'true');
+        })
+        .on('pjax:end', '#course-word-results', function () {
+            $(this).removeClass('is-loading').attr('aria-busy', 'false');
         });
 })(jQuery);

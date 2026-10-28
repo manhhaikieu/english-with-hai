@@ -75,6 +75,8 @@ $topbarTitle = trim((string)($this->params['topbarTitle'] ?? $defaultTopbarTitle
 $topbarEyebrow = (string)($this->params['topbarEyebrow']
     ?? $topbarEyebrowByController[$controllerId]
     ?? Yii::t('app', 'Administration'));
+$breadcrumbsInTopbar = !empty($this->params['breadcrumbsInTopbar'])
+    && !empty($this->params['breadcrumbs']);
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
@@ -158,7 +160,11 @@ $topbarEyebrow = (string)($this->params['topbarEyebrow']
                     >
                         <span aria-hidden="true">☰</span>
                     </button>
-                    <?php if ($topbarTitle !== ''): ?>
+                    <?php if ($breadcrumbsInTopbar): ?>
+                        <div class="admin-topbar-breadcrumbs">
+                            <?= Breadcrumbs::widget(['links' => $this->params['breadcrumbs']]) ?>
+                        </div>
+                    <?php elseif ($topbarTitle !== ''): ?>
                         <div class="admin-topbar-page-title">
                             <?php if ($topbarEyebrow !== ''): ?>
                                 <small><?= Html::encode($topbarEyebrow) ?></small>
@@ -189,7 +195,7 @@ $topbarEyebrow = (string)($this->params['topbarEyebrow']
             </header>
 
             <main class="admin-content<?= $topbarTitle !== '' ? ' has-topbar-title' : '' ?>" id="main-content">
-                <?php if (!empty($this->params['breadcrumbs'])): ?>
+                <?php if (!$breadcrumbsInTopbar && !empty($this->params['breadcrumbs'])): ?>
                     <div class="admin-breadcrumbs">
                         <?= Breadcrumbs::widget(['links' => $this->params['breadcrumbs']]) ?>
                     </div>

@@ -15,7 +15,7 @@ class AiApiClientUsageTrackingTest extends TestCase
         $method = $reflection->getMethod('isUsageEndpoint');
         $method->setAccessible(true);
 
-        foreach (['reading', 'listening', 'writing', 'speaking'] as $skill) {
+        foreach (['reading', 'listening', 'writing', 'speaking', 'vocabulary'] as $skill) {
             $matches = null;
             $arguments = ['/api/v1/' . $skill . '/evaluate', &$matches];
             $this->assertTrue($method->invokeArgs($client, $arguments));

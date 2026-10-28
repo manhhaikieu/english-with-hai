@@ -247,7 +247,7 @@ class AiApiClient extends Component
     private function isUsageEndpoint($path, &$matches = null)
     {
         $matches = [];
-        return preg_match('#/api/v1/(reading|listening|writing|speaking)/#', (string)$path, $matches) === 1;
+        return preg_match('#/api/v1/(reading|listening|writing|speaking|vocabulary)/#', (string)$path, $matches) === 1;
     }
 
     /**
