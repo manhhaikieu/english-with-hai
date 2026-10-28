@@ -43,7 +43,7 @@ $navigation   = [
         ],
     ],
     [
-        'label' => Yii::t('app', 'Legacy vocabulary'),
+        'label' => Yii::t('app', 'Vocabulary'),
         'items' => [
             ['controller' => 'word', 'label' => Yii::t('app', 'Words'), 'icon' => 'WO', 'url' => ['/word/index']],
             ['controller' => 'user-word-progress', 'label' => Yii::t('app', 'Word progress'), 'icon' => 'WP', 'url' => ['/user-word-progress/index']],
@@ -59,8 +59,8 @@ $topbarEyebrowByController = [
     'course' => Yii::t('app', 'Learning management'),
     'user-course' => Yii::t('app', 'Learning management'),
     'ai-operations' => Yii::t('app', 'Operations'),
-    'word' => Yii::t('app', 'Legacy vocabulary'),
-    'user-word-progress' => Yii::t('app', 'Legacy vocabulary'),
+    'word' => Yii::t('app', 'Vocabulary'),
+    'user-word-progress' => Yii::t('app', 'Vocabulary'),
 ];
 $indexTitleByController = [];
 foreach ($navigation as $navigationGroup) {

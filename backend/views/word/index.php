@@ -12,7 +12,7 @@ use yii\widgets\Pjax;
 
 $this->title                   = Yii::t('app', 'Vocabulary library');
 $this->params['topbarTitle']   = $this->title;
-$this->params['topbarEyebrow'] = Yii::t('app', 'Legacy vocabulary');
+$this->params['topbarEyebrow'] = Yii::t('app', 'Vocabulary');
 $this->params['breadcrumbs'][] = $this->title;
 
 $speakerIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4h4l5 4V6l-5 4H5Z"></path><path d="M17 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"></path></svg>';

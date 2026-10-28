@@ -22,7 +22,7 @@ $speaker                             = '<svg viewBox="0 0 24 24" aria-hidden="tr
     <header class="admin-word-editor-heading">
         <?= Html::a('‹ ' . Html::encode(Yii::t('app', 'Vocabulary list')), ['index'],
                 ['class' => 'admin-course-back-link']) ?>
-        <small><?= Html::encode(Yii::t('app', 'Legacy vocabulary')) ?></small>
+        <small><?= Html::encode(Yii::t('app', 'Vocabulary')) ?></small>
         <h1><?= Html::encode($this->title) ?></h1>
         <p><?= Html::encode(Yii::t('app', 'Update the content, pronunciation, and illustration for “{word}”.',
                     ['word' => $model->word])) ?></p>
