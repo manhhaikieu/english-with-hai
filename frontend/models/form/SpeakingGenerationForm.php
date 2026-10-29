@@ -2,6 +2,7 @@
 
 namespace frontend\models\form;
 
+use common\models\ContentTopic;
 use common\models\SkillActivity;
 use yii\base\Model;
 
@@ -32,6 +33,7 @@ class SpeakingGenerationForm extends Model
             ['activity_type', 'in', 'range' => SkillActivity::getSpeakingActivityTypes()],
             ['topic', 'trim'],
             ['topic', 'string', 'min' => SkillActivity::TOPIC_MIN_LENGTH, 'max' => SkillActivity::TOPIC_MAX_LENGTH],
+            ['topic', 'in', 'range' => array_keys(ContentTopic::activeOptions())],
         ];
     }
 

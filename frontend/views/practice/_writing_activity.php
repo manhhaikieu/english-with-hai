@@ -207,8 +207,7 @@ $maximumWords    = $activityView['wordLimitMax'] ?: ($isParagraph
                 ])->label(false) ?>
                 <?= $generationForm->field($generationModel, 'topic', [
                     'options' => ['class' => 'reading-topic-field'],
-                ])->textInput([
-                    'placeholder' => Yii::t('app', 'Example: daily routine, travel, work'),
+                ])->dropDownList($topicOptions, [
                     'aria-label' => Yii::t('app', 'Writing topic'),
                 ])->label(false) ?>
                 <button type="submit">

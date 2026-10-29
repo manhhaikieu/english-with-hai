@@ -3,6 +3,7 @@
 namespace frontend\services;
 
 use common\models\Course;
+use common\models\ContentTopic;
 use common\models\SkillActivity;
 use common\models\SkillPreference;
 use common\models\SkillProgress;
@@ -165,8 +166,16 @@ class SkillPracticeService
 
         $topicOptions  = $this->buildTopicOptions();
         $selectedTopic = trim((string)$topic);
+        $selectedTopicId = null;
         if ($selectedTopic !== '') {
-            $selectedTopic = SkillActivity::normalizePracticeTopic($selectedTopic);
+            $catalogTopic = ContentTopic::findByIdentifier($selectedTopic);
+            if ($catalogTopic !== null) {
+                $selectedTopicId = (int)$catalogTopic->id;
+                $selectedTopic = $catalogTopic->name_en;
+            } else {
+                $selectedTopic = SkillActivity::normalizePracticeTopic($selectedTopic);
+                $selectedTopicId = ContentTopic::resolveId($selectedTopic);
+            }
         }
         if (in_array($skill, [
                 SkillActivity::SKILL_READING,
@@ -178,11 +187,11 @@ class SkillPracticeService
         ) {
             $activities = array_values(array_filter(
                 $activities,
-                static function (SkillActivity $activity) use ($selectedTopic) {
-                    return SkillActivity::normalizePracticeTopic(
-                        $activity->topic,
-                        $activity->content_json
-                    ) === $selectedTopic;
+                static function (SkillActivity $activity) use ($selectedTopic, $selectedTopicId) {
+                    if ($selectedTopicId !== null) {
+                        return (int)$activity->topic_id === (int)$selectedTopicId;
+                    }
+                    return SkillActivity::normalizePracticeTopic($activity->topic, $activity->content_json) === $selectedTopic;
                 }
             ));
             if (!$activities && $generationError === null) {
@@ -657,7 +666,7 @@ class SkillPracticeService
      */
     private function buildTopicOptions()
     {
-        return SkillActivity::getPracticeTopics();
+        return ContentTopic::activeOptions();
     }
 
     /**

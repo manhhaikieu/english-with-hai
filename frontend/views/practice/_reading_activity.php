@@ -189,8 +189,7 @@ use yii\widgets\ActiveForm;
                 <?= Html::activeHiddenInput($generationModel, 'level') ?>
                 <?= $generationForm->field($generationModel, 'topic', [
                     'options' => ['class' => 'reading-topic-field'],
-                ])->textInput([
-                    'placeholder' => Yii::t('app', 'Example: travel, work, daily life'),
+                ])->dropDownList($topicOptions, [
                     'aria-label'  => Yii::t('app', 'Reading topic'),
                 ])->label(false) ?>
                 <button type="submit">

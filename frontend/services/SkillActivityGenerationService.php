@@ -5,6 +5,7 @@ namespace frontend\services;
 use common\components\AiApiClient;
 use common\exceptions\AiApiException;
 use common\models\Course;
+use common\models\ContentTopic;
 use common\models\SkillActivity;
 use RuntimeException;
 use Yii;
@@ -15,30 +16,29 @@ use Yii;
 class SkillActivityGenerationService
 {
     /**
-     * @param Course $course
-     * @param string $skill
-     * @param string $level
+     * @param Course      $course
+     * @param string      $skill
+     * @param string      $level
      * @param string|null $topic
-     * @param array $constraints
+     * @param array       $constraints
      * @return SkillActivity
      * @throws AiApiException
      */
     public function generate(
         Course $course,
-        $skill,
-        $level,
-        $topic = null,
-        array $constraints = [],
-        $requestedActivityType = null
-    )
-    {
-        $activityType = $requestedActivityType === null
+               $skill,
+               $level,
+               $topic = null,
+        array  $constraints = [],
+               $requestedActivityType = null
+    ) {
+        $activityType   = $requestedActivityType === null
             ? $this->getActivityType($skill)
             : (string)$requestedActivityType;
-        $isWritingType = $skill === SkillActivity::SKILL_WRITING
-            && in_array($activityType, SkillActivity::getWritingActivityTypes(), true);
+        $isWritingType  = $skill === SkillActivity::SKILL_WRITING
+                          && in_array($activityType, SkillActivity::getWritingActivityTypes(), true);
         $isSpeakingType = $skill === SkillActivity::SKILL_SPEAKING
-            && in_array($activityType, SkillActivity::getSpeakingActivityTypes(), true);
+                          && in_array($activityType, SkillActivity::getSpeakingActivityTypes(), true);
         if (!$isWritingType && !$isSpeakingType) {
             $activityType = $this->getActivityType($skill);
         }
@@ -46,11 +46,21 @@ class SkillActivityGenerationService
         if ($topic === '') {
             $topic = SkillActivity::TOPIC_DAILY_LIFE;
         }
-        $topic = mb_substr($topic, 0, SkillActivity::TOPIC_MAX_LENGTH, 'UTF-8');
+        $topic        = mb_substr($topic, 0, SkillActivity::TOPIC_MAX_LENGTH, 'UTF-8');
+        $contentTopic = ContentTopic::findByIdentifier($topic);
+        if ($contentTopic === null || $contentTopic->status !== ContentTopic::STATUS_ACTIVE) {
+            throw new RuntimeException(Yii::t('app', 'The selected topic is not available.'));
+        }
 
         $defaultConstraints = [
             'question_count' => $this->getQuestionCount($skill, $level),
             'course_title'   => (string)$course->getLocalizedTitle(),
+            'topic_context'  => [
+                'code'        => $contentTopic->code,
+                'description' => $contentTopic->description,
+                'keywords'    => $contentTopic->keywords,
+                'guidance'    => $contentTopic->ai_prompt,
+            ],
         ];
 
         /** @var AiApiClient $client */
@@ -59,7 +69,7 @@ class SkillActivityGenerationService
             'skill'         => $skill,
             'activity_type' => $activityType,
             'level'         => $level,
-            'topic'         => $topic,
+            'topic'         => $contentTopic->name_en,
             'locale'        => Yii::$app->language === 'en-US' ? 'en-US' : 'vi-VN',
             'constraints'   => array_merge($defaultConstraints, $constraints),
         ]);
@@ -89,7 +99,7 @@ class SkillActivityGenerationService
             $level,
             $contentJson,
         ]));
-        $existing = SkillActivity::findOne(['content_hash' => $contentHash]);
+        $existing    = SkillActivity::findOne(['content_hash' => $contentHash]);
         if ($existing !== null) {
             return $existing;
         }
@@ -99,10 +109,8 @@ class SkillActivityGenerationService
             'skill'         => $skill,
             'activity_type' => $activityType,
             'level'         => $level,
-            'topic'         => SkillActivity::normalizePracticeTopic(
-                (string)($data['topic'] ?? $topic),
-                $contentJson
-            ),
+            'topic'         => $contentTopic->name_en,
+            'topic_id'      => $contentTopic->id,
             'content_json'  => $contentJson,
             'source'        => SkillActivity::SOURCE_AI,
             'status'        => SkillActivity::STATUS_ACTIVE,

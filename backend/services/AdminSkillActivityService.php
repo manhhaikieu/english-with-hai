@@ -5,6 +5,7 @@ namespace backend\services;
 use backend\models\SkillActivityForm;
 use backend\models\SkillActivityGenerateForm;
 use common\models\AdminAuditLog;
+use common\models\ContentTopic;
 use common\models\SkillActivity;
 use RuntimeException;
 use Yii;
@@ -23,6 +24,7 @@ class AdminSkillActivityService
             return null;
         }
         $courseId   = $activity === null ? null : $activity->course_id;
+        $topic      = $this->findTopic($form->topic);
         $content    = $form->buildContent();
         $encoded    = $this->encodeContent($content);
         $attributes = [
@@ -30,7 +32,8 @@ class AdminSkillActivityService
             'skill'         => $form->skill,
             'activity_type' => $form->activity_type,
             'level'         => $form->level,
-            'topic'         => $form->topic,
+            'topic'         => $topic->name_en,
+            'topic_id'      => $topic->id,
             'content_json'  => $encoded,
             'source'        => SkillActivity::SOURCE_MANUAL,
             'status'        => $activity === null ? SkillActivity::STATUS_DRAFT : $form->status,
@@ -79,6 +82,7 @@ class AdminSkillActivityService
             'activity_type' => $activity->activity_type,
             'level'         => $activity->level,
             'topic'         => $activity->topic,
+            'topic_id'      => $activity->topic_id,
             'content_json'  => $encoded,
             'source'        => SkillActivity::SOURCE_MANUAL,
             'status'        => SkillActivity::STATUS_DRAFT,
@@ -147,15 +151,22 @@ class AdminSkillActivityService
         if (!$form->validate()) {
             return null;
         }
+        $requestedTopic = $this->findTopic($form->topic);
         $result = Yii::$app->get('aiApi')->post('/api/v1/' . $form->skill . '/generate', [
             'skill'         => $form->skill,
             'activity_type' => $form->activity_type,
             'level'         => $form->level,
-            'topic'         => $form->topic,
+            'topic'         => $requestedTopic->name_en,
             'locale'        => Yii::$app->language === 'en-US' ? 'en-US' : 'vi-VN',
             'constraints'   => [
                 'question_count' => in_array($form->level, ['A1', 'A2'], true) ? 3 : (in_array($form->level,
                     ['B1', 'B2'], true) ? 4 : 5),
+                'topic_context' => [
+                    'code' => $requestedTopic->code,
+                    'description' => $requestedTopic->description,
+                    'keywords' => $requestedTopic->keywords,
+                    'guidance' => $requestedTopic->ai_prompt,
+                ],
             ],
         ]);
         $data   = $result['data'] ?? [];
@@ -173,13 +184,15 @@ class AdminSkillActivityService
                 ['content_hash' => $hash]);
             return $existing;
         }
+        $normalizedTopic = SkillActivity::normalizePracticeTopic((string)($data['topic'] ?? $requestedTopic->name_en), $encoded);
+        $topic = $this->findTopic($normalizedTopic);
         $activity = new SkillActivity([
             'course_id'     => null,
             'skill'         => $form->skill,
             'activity_type' => $form->activity_type,
             'level'         => $form->level,
-            'topic'         => SkillActivity::normalizePracticeTopic((string)($data['topic'] ?? $form->topic),
-                $encoded),
+            'topic'         => $topic->name_en,
+            'topic_id'      => $topic->id,
             'content_json'  => $encoded,
             'source'        => SkillActivity::SOURCE_AI,
             'status'        => SkillActivity::STATUS_DRAFT,
@@ -203,7 +216,7 @@ class AdminSkillActivityService
      */
     private function contentChanged(SkillActivity $activity, array $attributes)
     {
-        foreach (['course_id', 'skill', 'activity_type', 'level', 'topic', 'content_json'] as $name) {
+        foreach (['course_id', 'skill', 'activity_type', 'level', 'topic_id', 'content_json'] as $name) {
             if ((string)$activity->$name !== (string)$attributes[$name]) {
                 return true;
             }
@@ -235,5 +248,18 @@ class AdminSkillActivityService
     private function hash($courseId, $skill, $type, $level, $contentJson)
     {
         return hash('sha256', implode('|', [$courseId, $skill, $type, $level, $contentJson]));
+    }
+
+    /**
+     * @param $identifier
+     * @return array|\yii\db\ActiveRecord|\yii\db\T
+     */
+    private function findTopic($identifier)
+    {
+        $topic = ContentTopic::findByIdentifier($identifier);
+        if ($topic === null || $topic->status !== ContentTopic::STATUS_ACTIVE) {
+            throw new RuntimeException('Unsupported or inactive content topic.');
+        }
+        return $topic;
     }
 }

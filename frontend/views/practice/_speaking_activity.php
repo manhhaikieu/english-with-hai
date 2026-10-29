@@ -246,8 +246,7 @@ $prompt = $activity->activity_type === SkillActivity::TYPE_SPEAKING_READ_ALOUD
                 <?= Html::activeHiddenInput($generationModel, 'course_id') ?>
                 <?= Html::activeHiddenInput($generationModel, 'level') ?>
                 <?= $generationForm->field($generationModel, 'activity_type')->dropDownList($modeLabels)->label(false) ?>
-                <?= $generationForm->field($generationModel, 'topic')->textInput([
-                    'placeholder' => Yii::t('app', 'Example: travel, work, daily life'),
+                <?= $generationForm->field($generationModel, 'topic')->dropDownList($topicOptions, [
                     'aria-label' => Yii::t('app', 'Speaking topic'),
                 ])->label(false) ?>
                 <button type="submit">

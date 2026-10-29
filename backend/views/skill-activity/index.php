@@ -7,6 +7,7 @@
 
 use backend\models\SkillActivityForm;
 use common\models\SkillActivity;
+use common\models\ContentTopic;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\LinkPager;
@@ -30,7 +31,7 @@ $statusLabels = [
     SkillActivity::STATUS_ARCHIVED => Yii::t('app', 'archived'),
 ];
 $typeOptions = SkillActivityForm::flatActivityTypes();
-$topicOptions = SkillActivity::getPracticeTopics();
+$topicOptions = ContentTopic::activeOptions();
 $totalActivities = array_sum($skillCounts);
 $currentSkill = (string)$searchModel->skill;
 $queryParams = Yii::$app->request->get();
@@ -148,7 +149,7 @@ $skillUrl = static function ($skill) use ($queryParams, $skillQuery) {
                         <tr data-content-row>
                             <td class="admin-content-check-cell"><?= Html::checkbox('selection[]', false, ['value' => $model->id, 'data-activity-select' => true, 'aria-label' => Yii::t('app', 'Select activity #{id}', ['id' => $model->id])]) ?></td>
                             <td class="admin-content-id"><?= Html::encode($model->id) ?></td>
-                            <td class="admin-content-title-cell"><strong><?= Html::encode($title) ?></strong><span><?= Html::encode(Yii::t('app', '{topic} · Source: {source}', ['topic' => SkillActivity::getPracticeTopicLabel($model->topic, $model->content_json), 'source' => $source])) ?></span></td>
+                            <td class="admin-content-title-cell"><strong><?= Html::encode($title) ?></strong><span><?= Html::encode(Yii::t('app', '{topic} · Source: {source}', ['topic' => $model->getTopicLabel(), 'source' => $source])) ?></span></td>
                             <td><span class="admin-content-skill-chip is-<?= Html::encode($model->skill) ?>"><i aria-hidden="true"></i><?= Html::encode($skillLabels[$model->skill] ?? ucfirst($model->skill)) ?></span></td>
                             <td><?= Html::encode(Yii::t('app', ucwords(str_replace('_', ' ', $model->activity_type)))) ?></td>
                             <td><span class="admin-content-level-chip"><?= Html::encode($model->level) ?></span></td>

@@ -3,6 +3,7 @@
 namespace backend\models;
 
 use common\models\SkillActivity;
+use common\models\ContentTopic;
 use Yii;
 use yii\base\Model;
 
@@ -22,7 +23,7 @@ class SkillActivityGenerateForm extends Model
             [['skill', 'activity_type', 'level', 'topic'], 'required'],
             ['skill', 'in', 'range' => SkillActivity::getSkills()],
             ['level', 'in', 'range' => SkillActivity::getLevels()],
-            ['topic', 'in', 'range' => array_keys(SkillActivity::getPracticeTopics())],
+            ['topic', 'in', 'range' => array_keys(ContentTopic::activeOptions())],
             ['activity_type', 'validateActivityType'],
         ];
     }

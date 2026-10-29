@@ -15,7 +15,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Preview');
 ?>
 <div class="admin-activity-preview">
     <header class="admin-section-heading">
-        <div><span class="admin-eyebrow"><?= Html::encode(Yii::t('app', 'Learner preview')) ?></span><h1><?= Html::encode($this->title) ?></h1><p><?= Html::encode(Yii::t('app', '{skill} · {type} · {level} · {topic}', ['skill' => Yii::t('app', ucfirst($model->skill)), 'type' => Yii::t('app', ucwords(str_replace('_', ' ', $model->activity_type))), 'level' => $model->level, 'topic' => $model->topic])) ?></p></div>
+        <div><span class="admin-eyebrow"><?= Html::encode(Yii::t('app', 'Learner preview')) ?></span><h1><?= Html::encode($this->title) ?></h1><p><?= Html::encode(Yii::t('app', '{skill} · {type} · {level} · {topic}', ['skill' => Yii::t('app', ucfirst($model->skill)), 'type' => Yii::t('app', ucwords(str_replace('_', ' ', $model->activity_type))), 'level' => $model->level, 'topic' => $model->getTopicLabel()])) ?></p></div>
         <div class="admin-heading-actions"><?= Html::a(Yii::t('app', 'Edit'), ['update', 'id' => $model->id], ['class' => 'admin-secondary-button']) ?><?php if ($model->status !== SkillActivity::STATUS_ACTIVE): ?><?= Html::a(Yii::t('app', 'Publish'), ['publish', 'id' => $model->id], ['class' => 'admin-primary-button', 'data-method' => 'post', 'data-confirm' => Yii::t('app', 'Publish this activity?')]) ?><?php endif; ?></div>
     </header>
     <div class="admin-preview-layout">

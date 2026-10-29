@@ -5,6 +5,7 @@
 
 use backend\models\SkillActivityForm;
 use common\models\SkillActivity;
+use common\models\ContentTopic;
 use yii\bootstrap5\ActiveForm;
 use yii\helpers\Html;
 
@@ -17,7 +18,7 @@ $skillOptions = array_combine(SkillActivity::getSkills(), array_map(static funct
         <?= $form->field($model, 'skill')->dropDownList($skillOptions, ['data-activity-skill' => true]) ?>
         <?= $form->field($model, 'activity_type')->dropDownList(SkillActivityForm::flatActivityTypes(), ['data-activity-type' => true]) ?>
         <?= $form->field($model, 'level')->dropDownList(array_combine(SkillActivity::getLevels(), SkillActivity::getLevels())) ?>
-        <?= $form->field($model, 'topic')->dropDownList(SkillActivity::getPracticeTopics()) ?>
+        <?= $form->field($model, 'topic')->dropDownList(ContentTopic::activeOptions()) ?>
     </div>
     <?= $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
     <?= $form->field($model, 'instruction')->textarea(['rows' => 3]) ?>

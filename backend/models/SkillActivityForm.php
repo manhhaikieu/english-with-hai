@@ -3,6 +3,7 @@
 namespace backend\models;
 
 use common\models\SkillActivity;
+use common\models\ContentTopic;
 use Yii;
 use yii\base\Model;
 
@@ -36,6 +37,7 @@ class SkillActivityForm extends Model
             [['body_text', 'prompt', 'reference_answer', 'focus_words', 'question_rows'], 'string'],
             [['title'], 'string', 'max' => 255],
             [['topic'], 'string', 'min' => 2, 'max' => SkillActivity::TOPIC_MAX_LENGTH],
+            ['topic', 'in', 'range' => array_keys(ContentTopic::activeOptions())],
             ['skill', 'in', 'range' => SkillActivity::getSkills()],
             ['level', 'in', 'range' => SkillActivity::getLevels()],
             [
@@ -138,7 +140,7 @@ class SkillActivityForm extends Model
             'skill'            => $activity->skill,
             'activity_type'    => $activity->activity_type,
             'level'            => $activity->level,
-            'topic'            => $activity->topic,
+            'topic'            => $activity->contentTopic === null ? $activity->topic : $activity->contentTopic->name_en,
             'status'           => $activity->status,
             'title'            => $content['title'] ?? '',
             'instruction'      => $content['instruction'] ?? '',

@@ -15,6 +15,7 @@ use Yii;
  * @property string $activity_type
  * @property string $level
  * @property string $topic
+ * @property int $topic_id
  * @property string $content_json
  * @property string $source
  * @property string $status
@@ -98,8 +99,8 @@ class SkillActivity extends ActiveRecord
     public function rules()
     {
         return [
-            [['skill', 'activity_type', 'level', 'topic', 'content_json', 'source', 'status', 'content_hash'], 'required'],
-            [['course_id', 'created_at', 'updated_at'], 'integer'],
+            [['skill', 'activity_type', 'level', 'topic', 'topic_id', 'content_json', 'source', 'status', 'content_hash'], 'required'],
+            [['course_id', 'topic_id', 'created_at', 'updated_at'], 'integer'],
             ['content_json', 'string'],
             ['skill', 'in', 'range' => self::getSkills()],
             ['level', 'in', 'range' => self::getLevels()],
@@ -115,7 +116,29 @@ class SkillActivity extends ActiveRecord
             ['content_hash', 'string', 'length' => 64],
             ['content_hash', 'unique'],
             ['course_id', 'exist', 'skipOnEmpty' => true, 'targetClass' => Course::class, 'targetAttribute' => ['course_id' => 'id']],
+            ['topic_id', 'exist', 'targetClass' => ContentTopic::class, 'targetAttribute' => ['topic_id' => 'id']],
         ];
+    }
+
+    /**
+     * @return bool
+     */
+    public function beforeValidate()
+    {
+        if (!$this->topic_id && trim((string)$this->topic) !== '') {
+            try {
+                $this->topic_id = ContentTopic::resolveId($this->topic);
+            } catch (\Throwable $exception) {
+                // The taxonomy migration may not have run yet in bootstrap or migration contexts.
+            }
+        }
+        if ($this->topic_id && trim((string)$this->topic) === '') {
+            $topic = ContentTopic::findOne($this->topic_id);
+            if ($topic !== null) {
+                $this->topic = $topic->name_en;
+            }
+        }
+        return parent::beforeValidate();
     }
 
     /**
@@ -170,6 +193,14 @@ class SkillActivity extends ActiveRecord
     public static function normalizePracticeTopic($topic, $content = '')
     {
         $topic = trim((string)$topic);
+        try {
+            $catalogTopic = ContentTopic::findByIdentifier($topic);
+            if ($catalogTopic !== null) {
+                return $catalogTopic->name_en;
+            }
+        } catch (\Throwable $exception) {
+            // Fall back to the built-in taxonomy when the catalog is unavailable.
+        }
         $topics = self::getPracticeTopics();
         foreach ($topics as $key => $label) {
             if (strcasecmp($topic, $key) === 0 || strcasecmp($topic, $label) === 0) {
@@ -219,6 +250,14 @@ class SkillActivity extends ActiveRecord
      */
     public static function getPracticeTopicLabel($topic, $content = '')
     {
+        try {
+            $catalogTopic = ContentTopic::findByIdentifier($topic);
+            if ($catalogTopic !== null) {
+                return $catalogTopic->getLocalizedName();
+            }
+        } catch (\Throwable $exception) {
+            // Fall back to the built-in translations.
+        }
         $category = self::normalizePracticeTopic($topic, $content);
         $topics = self::getPracticeTopics();
 
@@ -264,6 +303,32 @@ class SkillActivity extends ActiveRecord
     public function getCourse()
     {
         return $this->hasOne(Course::class, ['id' => 'course_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getContentTopic()
+    {
+        return $this->hasOne(ContentTopic::class, ['id' => 'topic_id']);
+    }
+
+    /**
+     * @return string
+     */
+    public function getTopicCode()
+    {
+        return $this->contentTopic === null ? (string)$this->topic : (string)$this->contentTopic->code;
+    }
+
+    /**
+     * @return string
+     */
+    public function getTopicLabel()
+    {
+        return $this->contentTopic === null
+            ? self::getPracticeTopicLabel($this->topic, $this->content_json)
+            : $this->contentTopic->getLocalizedName();
     }
 
     /**

@@ -3,6 +3,7 @@
 namespace backend\models;
 
 use common\models\SkillActivity;
+use common\models\ContentTopic;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 
@@ -35,7 +36,7 @@ class SkillActivitySearch extends SkillActivity
      */
     public function search(array $params)
     {
-        $query    = SkillActivity::find()->with('course')->orderBy(['created_at' => SORT_DESC, 'id' => SORT_DESC]);
+        $query    = SkillActivity::find()->with(['course', 'contentTopic'])->orderBy(['created_at' => SORT_DESC, 'id' => SORT_DESC]);
         $provider = new ActiveDataProvider([
             'query'      => $query,
             'pagination' => ['pageSize' => 10],
@@ -56,7 +57,10 @@ class SkillActivitySearch extends SkillActivity
             'source'        => $this->source,
             'status'        => $this->status,
         ]);
-        $query->andFilterWhere(['like', 'topic', $this->topic]);
+        if (trim((string)$this->topic) !== '') {
+            $topicId = ContentTopic::resolveId($this->topic);
+            $query->andWhere(['topic_id' => $topicId ?: -1]);
+        }
         $searchTerm = trim((string)$this->title);
         if ($searchTerm !== '') {
             $titleCondition = ['like', 'content_json', $searchTerm];

@@ -5,6 +5,7 @@
 
 use backend\models\SkillActivityForm;
 use common\models\SkillActivity;
+use common\models\ContentTopic;
 use yii\bootstrap5\ActiveForm;
 use yii\helpers\Html;
 
@@ -21,7 +22,7 @@ $this->params['breadcrumbs'][] = $this->title;
             <?= $form->field($model, 'skill')->dropDownList(array_combine(SkillActivity::getSkills(), array_map(static function ($skill) { return Yii::t('app', ucfirst($skill)); }, SkillActivity::getSkills())), ['data-activity-skill' => true]) ?>
             <?= $form->field($model, 'activity_type')->dropDownList(SkillActivityForm::flatActivityTypes(), ['data-activity-type' => true]) ?>
             <?= $form->field($model, 'level')->dropDownList(array_combine(SkillActivity::getLevels(), SkillActivity::getLevels())) ?>
-            <?= $form->field($model, 'topic')->dropDownList(SkillActivity::getPracticeTopics()) ?>
+            <?= $form->field($model, 'topic')->dropDownList(ContentTopic::activeOptions()) ?>
         </div>
         <p class="admin-ai-warning"><?= Html::encode(Yii::t('app', 'This action calls Gemini and may consume tokens. Duplicate generated content will reuse the existing activity.')) ?></p>
         <div class="admin-form-actions"><?= Html::submitButton(Yii::t('app', 'Generate draft'), ['class' => 'admin-primary-button', 'data-confirm' => Yii::t('app', 'Generate a new AI activity now?')]) ?><?= Html::a(Yii::t('app', 'Cancel'), ['index'], ['class' => 'admin-secondary-button']) ?></div>
