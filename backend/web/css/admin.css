@@ -200,15 +200,24 @@ textarea {
     flex: 0 0 30px;
     align-items: center;
     justify-content: center;
-    background: rgba(255, 255, 255, .08);
+    background: transparent;
     border-radius: 9px;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: .04em;
 }
 
 .admin-nav-link.is-active .admin-nav-icon {
-    background: rgba(255, 255, 255, .42);
+    background: rgba(255, 255, 255, .28);
+}
+
+.admin-nav-icon svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
 }
 
 .admin-sidebar-account {

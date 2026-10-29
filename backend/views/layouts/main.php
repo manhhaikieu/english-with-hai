@@ -22,34 +22,48 @@ $navigation   = [
     [
         'label' => Yii::t('app', 'Overview'),
         'items' => [
-            ['controller' => 'site', 'label' => Yii::t('app', 'Dashboard'), 'icon' => 'OV', 'url' => ['/site/index']],
+            ['controller' => 'site', 'label' => Yii::t('app', 'Dashboard'), 'icon' => 'dashboard', 'url' => ['/site/index']],
         ],
     ],
     [
         'label' => Yii::t('app', 'Learning management'),
         'items' => [
-            ['controller' => 'skill-activity', 'label' => Yii::t('app', 'Content'), 'icon' => 'CT', 'url' => ['/skill-activity/index']],
-            ['controller' => 'content-catalog', 'label' => Yii::t('app', 'Content catalog'), 'icon' => 'TX', 'url' => ['/content-catalog/index']],
-            ['controller' => 'user', 'label' => Yii::t('app', 'Learners'), 'icon' => 'LR', 'url' => ['/user/index']],
-            ['controller' => 'skill-attempt', 'label' => Yii::t('app', 'Attempts'), 'icon' => 'AT', 'url' => ['/skill-attempt/index']],
-            ['controller' => 'skill-progress', 'label' => Yii::t('app', 'Skill progress'), 'icon' => 'SP', 'url' => ['/skill-progress/index']],
-            ['controller' => 'course', 'label' => Yii::t('app', 'Courses'), 'icon' => 'CO', 'url' => ['/course/index']],
-            ['controller' => 'user-course', 'label' => Yii::t('app', 'Enrollments'), 'icon' => 'EN', 'url' => ['/user-course/index']],
+            ['controller' => 'skill-activity', 'label' => Yii::t('app', 'Content'), 'icon' => 'content', 'url' => ['/skill-activity/index']],
+            ['controller' => 'content-catalog', 'label' => Yii::t('app', 'Content catalog'), 'icon' => 'catalog', 'url' => ['/content-catalog/index']],
+            ['controller' => 'user', 'label' => Yii::t('app', 'Learners'), 'icon' => 'learners', 'url' => ['/user/index']],
+            ['controller' => 'skill-attempt', 'label' => Yii::t('app', 'Attempts'), 'icon' => 'attempts', 'url' => ['/skill-attempt/index']],
+            ['controller' => 'skill-progress', 'label' => Yii::t('app', 'Skill progress'), 'icon' => 'skill-progress', 'url' => ['/skill-progress/index']],
+            ['controller' => 'course', 'label' => Yii::t('app', 'Courses'), 'icon' => 'courses', 'url' => ['/course/index']],
+            ['controller' => 'user-course', 'label' => Yii::t('app', 'Enrollments'), 'icon' => 'enrollments', 'url' => ['/user-course/index']],
         ],
     ],
     [
         'label' => Yii::t('app', 'Operations'),
         'items' => [
-            ['controller' => 'ai-operations', 'label' => Yii::t('app', 'AI Operations'), 'icon' => 'AI', 'url' => ['/ai-operations/index']],
+            ['controller' => 'ai-operations', 'label' => Yii::t('app', 'AI Operations'), 'icon' => 'ai', 'url' => ['/ai-operations/index']],
         ],
     ],
     [
         'label' => Yii::t('app', 'Vocabulary'),
         'items' => [
-            ['controller' => 'word', 'label' => Yii::t('app', 'Words'), 'icon' => 'WO', 'url' => ['/word/index']],
-            ['controller' => 'user-word-progress', 'label' => Yii::t('app', 'Word progress'), 'icon' => 'WP', 'url' => ['/user-word-progress/index']],
+            ['controller' => 'word', 'label' => Yii::t('app', 'Words'), 'icon' => 'words', 'url' => ['/word/index']],
+            ['controller' => 'user-word-progress', 'label' => Yii::t('app', 'Word progress'), 'icon' => 'word-progress', 'url' => ['/user-word-progress/index']],
         ],
     ],
+];
+$navigationIcons = [
+    'dashboard' => '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+    'content' => '<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></svg>',
+    'catalog' => '<svg viewBox="0 0 24 24"><path d="M3.5 7.5V4h3.5L20 17l-3 3L4 7z"/><circle cx="7" cy="7" r="1"/></svg>',
+    'learners' => '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 20v-2a5.5 5.5 0 0 1 11 0v2M16 5.5a3 3 0 0 1 0 5.8M17 14a5 5 0 0 1 3.5 4.8V20"/></svg>',
+    'attempts' => '<svg viewBox="0 0 24 24"><path d="M3 12h4l2-7 4 14 2-7h6"/></svg>',
+    'skill-progress' => '<svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>',
+    'courses' => '<svg viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>',
+    'enrollments' => '<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 13l2 2 4-5"/></svg>',
+    'ai' => '<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3M9 10h.01M15 10h.01M9 14h6"/></svg>',
+    'words' => '<svg viewBox="0 0 24 24"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H11v18H7.5A3.5 3.5 0 0 0 4 23zM20 5.5A3.5 3.5 0 0 0 16.5 2H13v18h3.5A3.5 3.5 0 0 1 20 23z"/></svg>',
+    'word-progress' => '<svg viewBox="0 0 24 24"><path d="M3 18 9 12l4 4 8-10"/><path d="M15 6h6v6"/></svg>',
+    'logout' => '<svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/></svg>',
 ];
 $topbarEyebrowByController = [
     'site' => Yii::t('app', 'Overview'),
@@ -129,7 +143,7 @@ $breadcrumbsInTopbar = !empty($this->params['breadcrumbsInTopbar'])
                                 title="<?= Html::encode($item['label']) ?>"
                                 <?= $controllerId === $item['controller'] ? 'aria-current="page"' : '' ?>
                             >
-                                <span class="admin-nav-icon" aria-hidden="true"><?= Html::encode($item['icon']) ?></span>
+                                <span class="admin-nav-icon" aria-hidden="true"><?= $navigationIcons[$item['icon']] ?></span>
                                 <span class="admin-nav-label"><?= Html::encode($item['label']) ?></span>
                             </a>
                         <?php endforeach; ?>
@@ -140,7 +154,7 @@ $breadcrumbsInTopbar = !empty($this->params['breadcrumbsInTopbar'])
             <div class="admin-sidebar-account">
                 <?= Html::beginForm(['/site/logout'], 'post') ?>
                     <button type="submit" class="admin-nav-link admin-logout-button">
-                        <span class="admin-nav-icon" aria-hidden="true">↗</span>
+                        <span class="admin-nav-icon" aria-hidden="true"><?= $navigationIcons['logout'] ?></span>
                         <span class="admin-nav-label"><?= Html::encode(Yii::t('app', 'Sign out')) ?></span>
                     </button>
                 <?= Html::endForm() ?>
