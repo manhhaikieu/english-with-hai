@@ -11,7 +11,7 @@ class ListeningActivityLibraryTest extends TestCase
     public function testLibraryContainsTenActivitiesPerTopicAndLevel()
     {
         $activities = ListeningActivityLibrary::build();
-        $this->assertCount(300, $activities);
+        $this->assertCount(360, $activities);
 
         $counts = [];
         $titles = [];
@@ -23,7 +23,7 @@ class ListeningActivityLibraryTest extends TestCase
             $transcripts[] = $activity['content']['transcript'];
         }
 
-        $this->assertCount(300, array_unique($titles));
+        $this->assertCount(360, array_unique($titles));
         $this->assertCount(300, array_unique($transcripts));
         foreach (array_keys(SkillActivity::getPracticeTopics()) as $topic) {
             foreach (SkillActivity::getLevels() as $level) {
@@ -40,6 +40,7 @@ class ListeningActivityLibraryTest extends TestCase
             'B1' => [170, 230, 4, 1.0],
             'B2' => [230, 310, 4, 1.0],
             'C1' => [340, 450, 5, 1.25],
+            'C2' => [340, 480, 5, 1.35],
         ];
 
         foreach (ListeningActivityLibrary::build() as $activity) {

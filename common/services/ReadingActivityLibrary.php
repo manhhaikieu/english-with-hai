@@ -523,6 +523,7 @@ class ReadingActivityLibrary
             'B1' => 'From Concern to Action',
             'B2' => 'Evidence, Trade-offs, and Change',
             'C1' => 'A Critical and Systemic Analysis',
+            'C2' => 'A Mastery-Level Critical Synthesis',
         ];
 
         return $subtitles[$level] . ' ' . ($index + 1);

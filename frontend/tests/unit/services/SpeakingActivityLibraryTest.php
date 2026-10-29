@@ -11,7 +11,7 @@ class SpeakingActivityLibraryTest extends TestCase
     public function testLibraryContainsTenBalancedActivitiesPerTopicAndLevel()
     {
         $activities = SpeakingActivityLibrary::build();
-        $this->assertCount(300, $activities);
+        $this->assertCount(360, $activities);
 
         $counts = [];
         $modeCounts = [];
@@ -24,7 +24,7 @@ class SpeakingActivityLibraryTest extends TestCase
             $titles[] = $activity['content']['title'];
         }
 
-        $this->assertCount(300, array_unique($titles));
+        $this->assertCount(360, array_unique($titles));
         foreach (array_keys(SkillActivity::getPracticeTopics()) as $topic) {
             foreach (SkillActivity::getLevels() as $level) {
                 $key = $topic . '|' . $level;
@@ -38,7 +38,7 @@ class SpeakingActivityLibraryTest extends TestCase
 
     public function testEveryActivityMeetsItsSpeakingProfile()
     {
-        $targetSeconds = ['A1' => 30, 'A2' => 40, 'B1' => 60, 'B2' => 75, 'C1' => 90];
+        $targetSeconds = ['A1' => 30, 'A2' => 40, 'B1' => 60, 'B2' => 75, 'C1' => 90, 'C2' => 105];
         foreach (SpeakingActivityLibrary::build() as $activity) {
             $content = $activity['content'];
             $this->assertSame($targetSeconds[$activity['level']], $content['target_seconds']);

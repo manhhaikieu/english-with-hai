@@ -11,7 +11,7 @@ class ReadingActivityLibraryTest extends TestCase
     public function testLibraryContainsTenActivitiesPerTopicAndLevel()
     {
         $activities = ReadingActivityLibrary::build();
-        $this->assertCount(300, $activities);
+        $this->assertCount(360, $activities);
 
         $counts = [];
         foreach ($activities as $activity) {

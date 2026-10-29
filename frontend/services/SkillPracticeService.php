@@ -549,6 +549,9 @@ class SkillPracticeService
         if ($level === 'C1') {
             return 1.25;
         }
+        if ($level === 'C2') {
+            return 1.35;
+        }
 
         return 1.0;
     }

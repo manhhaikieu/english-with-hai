@@ -11,7 +11,7 @@ class WritingActivityLibraryTest extends TestCase
     public function testLibraryContainsTenBalancedActivitiesPerTopicAndLevel()
     {
         $activities = WritingActivityLibrary::build();
-        $this->assertCount(300, $activities);
+        $this->assertCount(360, $activities);
 
         $counts = [];
         $modeCounts = [];
@@ -24,7 +24,7 @@ class WritingActivityLibraryTest extends TestCase
             $titles[] = $activity['content']['title'];
         }
 
-        $this->assertCount(300, array_unique($titles));
+        $this->assertCount(360, array_unique($titles));
         foreach (array_keys(SkillActivity::getPracticeTopics()) as $topic) {
             foreach (SkillActivity::getLevels() as $level) {
                 $key = $topic . '|' . $level;

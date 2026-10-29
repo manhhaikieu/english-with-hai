@@ -559,6 +559,7 @@ class SpeakingPracticeService
             'B1' => 100,
             'B2' => 115,
             'C1' => 130,
+            'C2' => 145,
         ];
         return max(1.0, $this->countWords($transcript) * 60 / ($targetWpm[$level] ?? 100));
     }

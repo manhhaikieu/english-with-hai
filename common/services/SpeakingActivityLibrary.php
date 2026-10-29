@@ -141,6 +141,7 @@ class SpeakingActivityLibrary
             'B1' => 'Explain one problem, describe a practical response, and give your opinion with a reason.',
             'B2' => 'Compare two possible approaches, identify a trade-off, and recommend a justified next step.',
             'C1' => 'Develop a nuanced position, address a counterargument, and draw a defensible conclusion from limited evidence.',
+            'C2' => 'Synthesize competing perspectives, expose implicit assumptions, and deliver a precise, rhetorically controlled conclusion.',
         ];
         $prompt = 'Speak about ' . strtolower($theme) . '. ' . $promptDetails[$level];
         $reference = self::buildModelResponse($theme, $level, $person, $place, false);
@@ -166,6 +167,7 @@ class SpeakingActivityLibrary
             'B1' => 'Explain the situation, respond to one concern, and suggest a practical compromise.',
             'B2' => 'Clarify competing priorities, acknowledge a trade-off, and negotiate a workable plan.',
             'C1' => 'Present a qualified recommendation, challenge one assumption diplomatically, and negotiate an evidence-based resolution.',
+            'C2' => 'Reframe the dispute, address unstated assumptions, and negotiate a nuanced resolution with precise rhetorical control.',
         ];
         $prompt = 'Role-play this situation: You are discussing ' . strtolower($theme) . ' with '
             . $person . ' at ' . $place . '. ' . $actions[$level];
@@ -258,7 +260,7 @@ class SpeakingActivityLibrary
 
     private static function targetSeconds($level)
     {
-        return ['A1' => 30, 'A2' => 40, 'B1' => 60, 'B2' => 75, 'C1' => 90][$level];
+        return ['A1' => 30, 'A2' => 40, 'B1' => 60, 'B2' => 75, 'C1' => 90, 'C2' => 105][$level];
     }
 
     private static function readAloudWordRange($level)
@@ -269,6 +271,7 @@ class SpeakingActivityLibrary
             'B1' => [80, 115],
             'B2' => [115, 155],
             'C1' => [150, 200],
+            'C2' => [150, 210],
         ][$level];
     }
 
@@ -280,6 +283,7 @@ class SpeakingActivityLibrary
             'B1' => [70, 105],
             'B2' => [80, 130],
             'C1' => [100, 170],
+            'C2' => [100, 180],
         ][$level];
     }
 
@@ -291,6 +295,7 @@ class SpeakingActivityLibrary
             'B1' => ['look into', 'carry out', 'in my view', 'follow up'],
             'B2' => ['while', 'trade-off', 'however', 'therefore', 'limited trial'],
             'C1' => ['contingent', 'conversely', 'nevertheless', 'iterative', 'accountability'],
+            'C2' => ['presupposition', 'notwithstanding', 'reframe', 'synthesis', 'rhetorical control'],
         ][$level];
     }
 
@@ -302,6 +307,7 @@ class SpeakingActivityLibrary
             'B1' => 'Reasons, opinions, compound and complex sentences, and common phrasal verbs.',
             'B2' => 'Balanced comparison, qualifications, negotiation, and explicit trade-offs.',
             'C1' => 'Academic register, hedging, counterargument, synthesis, diplomatic challenge, and nuanced inference.',
+            'C2' => 'Mastery-level fluency, idiomatic precision, implicit meaning, rhetorical flexibility, and controlled synthesis.',
         ];
 
         return self::modeLabel($activityType) . ': ' . $profiles[$level];

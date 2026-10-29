@@ -153,6 +153,7 @@ class SkillActivityGenerationService
             'B1' => 4,
             'B2' => 4,
             'C1' => 5,
+            'C2' => 5,
         ];
 
         return $counts[$level] ?? 3;

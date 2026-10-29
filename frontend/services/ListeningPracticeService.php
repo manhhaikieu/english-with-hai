@@ -491,6 +491,7 @@ class ListeningPracticeService
             'B1' => 1.0,
             'B2' => 1.0,
             'C1' => 1.25,
+            'C2' => 1.35,
         ];
 
         return $rates[$level] ?? 1.0;

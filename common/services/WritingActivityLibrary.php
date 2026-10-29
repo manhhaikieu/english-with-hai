@@ -299,6 +299,7 @@ class WritingActivityLibrary
             'B1' => 'Compound and complex sentences, reasons, opinions, and common phrasal verbs.',
             'B2' => 'Balanced argument, varied clauses, qualifications, and explicit trade-offs.',
             'C1' => 'Academic register, inversion, hedging, counterargument, synthesis, and nuanced inference.',
+            'C2' => 'Mastery-level register, precise rhetorical control, implicit meaning, synthesis, and stylistic flexibility.',
         ];
 
         return ucfirst($mode) . ': ' . $profiles[$level];

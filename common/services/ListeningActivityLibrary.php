@@ -390,6 +390,7 @@ class ListeningActivityLibrary
             'B1' => [170, 230],
             'B2' => [230, 310],
             'C1' => [340, 450],
+            'C2' => [340, 480],
         ];
 
         return $ranges[$level];
@@ -403,6 +404,7 @@ class ListeningActivityLibrary
             'B1' => 1.0,
             'B2' => 1.0,
             'C1' => 1.25,
+            'C2' => 1.35,
         ][$level];
     }
 
@@ -444,6 +446,7 @@ class ListeningActivityLibrary
             'B1' => ['A Community Report', 'Evidence from a Small Trial'],
             'B2' => ['An Extended Field Report', 'Evaluating a Local Experiment'],
             'C1' => ['A Critical Audio Essay', 'Evidence, Systems, and Adaptation'],
+            'C2' => ['A Mastery-Level Audio Analysis', 'Synthesising Complex Evidence'],
         ];
 
         return $formats[$level][$index % 2];

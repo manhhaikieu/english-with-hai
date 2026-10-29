@@ -71,6 +71,7 @@ class SkillActivity extends ActiveRecord
         'B1' => [80, 120],
         'B2' => [110, 160],
         'C1' => [140, 200],
+        'C2' => [140, 220],
     ];
 
     /**
@@ -135,7 +136,7 @@ class SkillActivity extends ActiveRecord
      */
     public static function getLevels()
     {
-        return ['A1', 'A2', 'B1', 'B2', 'C1'];
+        return ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
     }
 
     /**
