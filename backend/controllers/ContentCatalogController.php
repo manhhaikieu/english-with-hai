@@ -40,7 +40,12 @@ class ContentCatalogController extends AdminController
     public function actionIndex($tab = 'topics', $edit = null)
     {
         $tab        = in_array($tab, ['topics', 'levels', 'types'], true) ? $tab : 'topics';
-        $topicModel = $edit === null ? new ContentTopic() : $this->findTopic($edit);
+        if ($edit === null) {
+            $topicModel = new ContentTopic();
+            $topicModel->sort_order = (int)ContentTopic::find()->max('sort_order') + 10;
+        } else {
+            $topicModel = $this->findTopic($edit);
+        }
 
         return $this->render('index', [
             'tab'           => $tab,

@@ -1489,4 +1489,8 @@ return [
     'Activity types by skill' => 'Loại bài theo kỹ năng',
     'Each activity type has its own content schema, validation and learner interface, so it must be implemented in code.' => 'Mỗi loại bài có cấu trúc dữ liệu, kiểm tra và giao diện học riêng nên phải được phát triển trong mã nguồn.',
     'The selected topic is not available.' => 'Chủ đề đã chọn hiện không khả dụng.',
+    'Manage the shared classification system for learning content. Topics are editable here; levels and activity types are controlled in code to protect practice logic.' => 'Quản lý hệ thống phân loại dùng chung cho nội dung học tập. Chủ đề chỉnh sửa tại đây; cấp độ và loại bài được kiểm soát trong mã nguồn để bảo vệ logic luyện tập.',
+    'Stable identifier used by integrations and URLs. The identifier is English.' => 'Định danh ổn định dùng cho tích hợp và đường dẫn. Tự điền từ tên tiếng Anh.',
+    'The smaller number appears first.' => 'Số nhỏ hơn sẽ hiển thị trước.',
+    'activities' => 'bài luyện',
 ];

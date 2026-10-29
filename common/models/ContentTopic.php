@@ -48,7 +48,7 @@ class ContentTopic extends ActiveRecord
         return [
             [['code', 'name_vi', 'name_en'], 'required'],
             [['code', 'name_vi', 'name_en', 'description', 'keywords', 'ai_prompt'], 'trim'],
-            [['description', 'keywords', 'ai_prompt'], 'string'],
+            [['description', 'keywords', 'ai_prompt'], 'string', 'max' => 500],
             [['sort_order'], 'integer', 'min' => 0],
             [['code'], 'string', 'max' => 64],
             [
