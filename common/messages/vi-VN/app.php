@@ -1493,4 +1493,12 @@ return [
     'Stable identifier used by integrations and URLs. The identifier is English.' => 'Định danh ổn định dùng cho tích hợp và đường dẫn. Tự điền từ tên tiếng Anh.',
     'The smaller number appears first.' => 'Số nhỏ hơn sẽ hiển thị trước.',
     'activities' => 'bài luyện',
+    'Brand logo' => 'Logo thương hiệu',
+    'Update brand logo' => 'Cập nhật logo thương hiệu',
+    'Brand logo updated.' => 'Đã cập nhật logo thương hiệu.',
+    'Unable to update brand logo.' => 'Không thể cập nhật logo thương hiệu.',
+    'Brand logo not found.' => 'Không tìm thấy logo thương hiệu.',
+    'The logo must not exceed 2 MB.' => 'Logo không được vượt quá 2 MB.',
+    'The logo dimensions must not exceed 2048 × 2048 pixels.' => 'Kích thước logo không được vượt quá 2048 × 2048 pixel.',
+    'Please select a PNG, JPG, or WebP image.' => 'Vui lòng chọn ảnh PNG, JPG hoặc WebP.',
 ];

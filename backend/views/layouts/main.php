@@ -4,6 +4,8 @@
 /** @var string $content */
 
 use backend\assets\AppAsset;
+use backend\models\BrandLogoUploadForm;
+use common\components\BrandLogoStorage;
 use common\widgets\Alert;
 use yii\bootstrap5\Breadcrumbs;
 use yii\bootstrap5\Html;
@@ -18,6 +20,11 @@ $avatar       = $user === null ? '' : trim((string)$user->avatar);
 $avatarUrl    = $avatar === '' ? '' : (strpos($avatar, '/uploads/avatars/') === 0
     ? Url::to(['/site/avatar', 'id' => $user->id])
     : $avatar);
+$brandLogoForm = new BrandLogoUploadForm();
+$brandLogo = (new BrandLogoStorage())->current();
+$brandLogoUrl = $brandLogo === null
+    ? ''
+    : Url::to(['/site/logo', 'v' => $brandLogo['key']]);
 $navigation   = [
     [
         'label' => Yii::t('app', 'Overview'),
@@ -111,13 +118,46 @@ $breadcrumbsInTopbar = !empty($this->params['breadcrumbsInTopbar'])
     <div class="admin-shell" id="admin-shell">
         <aside class="admin-sidebar" id="admin-sidebar" aria-label="Administration navigation">
             <div class="admin-brand-row">
-                <a class="admin-brand" href="<?= Url::to(['/site/index']) ?>">
-                    <span class="admin-brand-mark" aria-hidden="true">e</span>
-                    <span class="admin-brand-copy">
+                <div class="admin-brand">
+                    <?= Html::beginForm(['/site/update-logo'], 'post', [
+                        'class' => 'admin-brand-logo-form',
+                        'enctype' => 'multipart/form-data',
+                        'data-brand-logo-form' => true,
+                    ]) ?>
+                        <label
+                            class="admin-brand-mark admin-brand-logo-control"
+                            title="<?= Html::encode(Yii::t('app', 'Update brand logo')) ?>"
+                            aria-label="<?= Html::encode(Yii::t('app', 'Update brand logo')) ?>"
+                            tabindex="0"
+                            data-brand-logo-control
+                        >
+                            <?php if ($brandLogoUrl !== ''): ?>
+                                <img class="admin-brand-logo-image" src="<?= Html::encode($brandLogoUrl) ?>" alt="">
+                            <?php else: ?>
+                                <span aria-hidden="true">e</span>
+                            <?php endif; ?>
+                            <span class="admin-brand-logo-edit" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M12 5h3l1.5 2H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3.5L9 5z"/><circle cx="12" cy="13" r="4"/></svg>
+                            </span>
+                            <?= Html::activeFileInput($brandLogoForm, 'logo', [
+                                'class' => 'visually-hidden',
+                                'accept' => 'image/png,image/jpeg,image/webp',
+                                'data-brand-logo-upload' => true,
+                                'data-max-size' => 2 * 1024 * 1024,
+                                'data-max-width' => 2048,
+                                'data-max-height' => 2048,
+                                'data-size-error' => Yii::t('app', 'The logo must not exceed 2 MB.'),
+                                'data-dimensions-error' => Yii::t('app', 'The logo dimensions must not exceed 2048 × 2048 pixels.'),
+                                'data-type-error' => Yii::t('app', 'Please select a PNG, JPG, or WebP image.'),
+                            ]) ?>
+                        </label>
+                        <?= Html::hiddenInput('returnUrl', Yii::$app->request->url) ?>
+                    <?= Html::endForm() ?>
+                    <a class="admin-brand-copy" href="<?= Url::to(['/site/index']) ?>">
                         <strong>EnglishWithHai</strong>
                         <small><?= Html::encode(Yii::t('app', 'Administration')) ?></small>
-                    </span>
-                </a>
+                    </a>
+                </div>
                 <button
                     type="button"
                     class="admin-sidebar-collapse"

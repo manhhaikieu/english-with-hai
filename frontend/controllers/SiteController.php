@@ -12,6 +12,7 @@ use yii\filters\VerbFilter;
 use yii\filters\AccessControl;
 use common\models\LoginForm;
 use common\models\SkillActivity;
+use common\components\BrandLogoStorage;
 use frontend\models\PasswordResetRequestForm;
 use frontend\models\ResetPasswordForm;
 use frontend\models\SignupForm;
@@ -24,7 +25,10 @@ use frontend\services\SkillPracticeService;
 use DomainException;
 use Throwable;
 use yii\helpers\Url;
+use yii\helpers\FileHelper;
 use yii\web\Cookie;
+use yii\web\NotFoundHttpException;
+use yii\web\Response;
 use yii\web\UploadedFile;
 
 /**
@@ -170,6 +174,27 @@ class SiteController extends Controller
         }
 
         return $this->redirect($returnUrl);
+    }
+
+    /**
+     * Serves the shared brand logo from storage outside the public web root.
+     *
+     * @return Response
+     * @throws NotFoundHttpException
+     */
+    public function actionLogo()
+    {
+        $logo = (new BrandLogoStorage())->current();
+        if ($logo === null) {
+            throw new NotFoundHttpException(Yii::t('app', 'Brand logo not found.'));
+        }
+
+        Yii::$app->response->headers->set('Cache-Control', 'public, max-age=86400');
+
+        return Yii::$app->response->sendFile($logo['path'], $logo['key'], [
+            'inline' => true,
+            'mimeType' => FileHelper::getMimeType($logo['path']),
+        ]);
     }
 
     /**

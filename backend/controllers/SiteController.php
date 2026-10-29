@@ -2,7 +2,10 @@
 
 namespace backend\controllers;
 
+use backend\models\BrandLogoUploadForm;
+use common\components\BrandLogoStorage;
 use common\components\LanguageSelector;
+use common\models\AdminAuditLog;
 use common\models\LoginForm;
 use common\models\User;
 use Yii;
@@ -15,6 +18,7 @@ use yii\web\Cookie;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
+use yii\web\UploadedFile;
 
 /**
  * Site controller
@@ -40,7 +44,7 @@ class SiteController extends Controller
                         'roles'   => ['?'],
                     ],
                     [
-                        'actions'       => ['logout', 'index', 'avatar'],
+                        'actions'       => ['logout', 'index', 'avatar', 'logo', 'update-logo'],
                         'allow'         => true,
                         'roles'         => ['@'],
                         'matchCallback' => static function () {
@@ -55,6 +59,7 @@ class SiteController extends Controller
                 'actions' => [
                     'logout' => ['post'],
                     'language' => ['post'],
+                    'update-logo' => ['post'],
                 ],
             ],
         ];
@@ -115,6 +120,60 @@ class SiteController extends Controller
             'inline' => true,
             'mimeType' => FileHelper::getMimeType($path),
         ]);
+    }
+
+    /**
+     * Serves the current brand logo from storage outside the public web root.
+     *
+     * @return Response
+     * @throws NotFoundHttpException
+     */
+    public function actionLogo()
+    {
+        $logo = (new BrandLogoStorage())->current();
+        if ($logo === null) {
+            throw new NotFoundHttpException(Yii::t('app', 'Brand logo not found.'));
+        }
+
+        Yii::$app->response->headers->set('Cache-Control', 'private, max-age=86400');
+
+        return Yii::$app->response->sendFile($logo['path'], $logo['key'], [
+            'inline' => true,
+            'mimeType' => FileHelper::getMimeType($logo['path']),
+        ]);
+    }
+
+    /**
+     * Replaces the shared brand logo used by the admin sidebar.
+     *
+     * @return Response
+     */
+    public function actionUpdateLogo()
+    {
+        $model = new BrandLogoUploadForm();
+        $model->logo = UploadedFile::getInstance($model, 'logo');
+        $storedLogo = null;
+
+        if ($model->validate()) {
+            $storedLogo = (new BrandLogoStorage())->store($model->logo);
+        }
+
+        if ($storedLogo !== null) {
+            Yii::$app->session->setFlash('success', Yii::t('app', 'Brand logo updated.'));
+            AdminAuditLog::recordSafely('brand_logo_update', 'site_branding', 0, [
+                'file' => $storedLogo['key'],
+            ]);
+        } else {
+            $message = $model->getFirstError('logo') ?: Yii::t('app', 'Unable to update brand logo.');
+            Yii::$app->session->setFlash('error', $message);
+        }
+
+        $returnUrl = (string)Yii::$app->request->post('returnUrl', Yii::$app->homeUrl);
+        if (!Url::isRelative($returnUrl)) {
+            $returnUrl = Yii::$app->homeUrl;
+        }
+
+        return $this->redirect($returnUrl);
     }
 
     /**

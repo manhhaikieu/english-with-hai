@@ -3,6 +3,7 @@ use frontend\assets\AppAsset;
 use frontend\assets\MochiThemeAsset;
 use frontend\widgets\CourseNavigation;
 use frontend\widgets\ProfileModal;
+use common\components\BrandLogoStorage;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
@@ -13,6 +14,10 @@ MochiThemeAsset::register($this);
 
 $isGuest = Yii::$app->user->isGuest;
 $currentRoute = Yii::$app->controller->route;
+$brandLogo = (new BrandLogoStorage())->current();
+$brandLogoUrl = $brandLogo === null
+    ? ''
+    : Url::to(['/site/logo', 'v' => $brandLogo['key']]);
 $accountInitial = $isGuest
     ? ''
     : mb_strtoupper(mb_substr((string)Yii::$app->user->identity->username, 0, 1, 'UTF-8'), 'UTF-8');
@@ -33,8 +38,16 @@ $accountInitial = $isGuest
 <header class="site-desktop-header">
     <div class="site-header-inner">
         <a href="<?= Url::to(['/site/index']) ?>" class="site-brand">
-            <span class="site-brand-mark" aria-hidden="true">e</span>
-            <span>EnglishWithHai</span>
+            <?php if ($brandLogoUrl !== ''): ?>
+                <img
+                    class="site-brand-logo"
+                    src="<?= Html::encode($brandLogoUrl) ?>"
+                    alt="EnglishWithHai"
+                >
+            <?php else: ?>
+                <span class="site-brand-mark" aria-hidden="true">e</span>
+                <span>EnglishWithHai</span>
+            <?php endif; ?>
         </a>
         
         <nav class="site-main-nav">

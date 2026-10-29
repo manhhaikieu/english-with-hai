@@ -40,6 +40,64 @@
     } catch (error) {}
     setSidebarCollapsed(storedCollapsed, false);
 
+    $(document).on('change.adminBrandLogo', '[data-brand-logo-upload]', function () {
+        if (!this.files || !this.files.length) {
+            return;
+        }
+
+        var input = this;
+        var file = input.files[0];
+        var $input = $(input);
+        var allowedTypes = ['image/png', 'image/jpeg', 'image/webp'];
+        var maxSize = Number($input.data('max-size')) || 2 * 1024 * 1024;
+        var maxWidth = Number($input.data('max-width')) || 2048;
+        var maxHeight = Number($input.data('max-height')) || 2048;
+
+        function rejectUpload(message) {
+            input.value = '';
+            window.alert(String(message || 'Unable to update brand logo.'));
+        }
+
+        function submitUpload() {
+            var $form = $input.closest('[data-brand-logo-form]');
+            $form.addClass('is-uploading').attr('aria-busy', 'true');
+            $form.trigger('submit');
+        }
+
+        if (allowedTypes.indexOf(file.type) === -1) {
+            rejectUpload($input.data('type-error'));
+            return;
+        }
+
+        if (file.size > maxSize) {
+            rejectUpload($input.data('size-error'));
+            return;
+        }
+
+        var objectUrl = window.URL.createObjectURL(file);
+        var image = new Image();
+        image.onload = function () {
+            window.URL.revokeObjectURL(objectUrl);
+            if (image.naturalWidth > maxWidth || image.naturalHeight > maxHeight) {
+                rejectUpload($input.data('dimensions-error'));
+                return;
+            }
+            submitUpload();
+        };
+        image.onerror = function () {
+            window.URL.revokeObjectURL(objectUrl);
+            rejectUpload($input.data('type-error'));
+        };
+        image.src = objectUrl;
+    });
+
+    $(document).on('keydown.adminBrandLogo', '[data-brand-logo-control]', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            $(this).find('[data-brand-logo-upload]').trigger('click');
+        }
+    });
+
     $collapseToggle.on('click', function () {
         setSidebarCollapsed(!$shell.hasClass('is-sidebar-collapsed'), true);
     });

@@ -54,6 +54,10 @@ return [
         // Optional frontend origin, e.g. https://learn.example.com. Empty uses the current application.
         'publicBaseUrl' => rtrim((string)(getenv('COURSE_IMAGE_PUBLIC_BASE_URL') ?: ''), '/'),
     ],
+    'brandLogo' => [
+        // Mount this directory as persistent storage in production.
+        'storagePath' => getenv('BRAND_LOGO_STORAGE_PATH') ?: '@storage/branding',
+    ],
     'vocabularySuggestions' => [
         'datamuseEndpoint' => getenv('VOCABULARY_DATAMUSE_ENDPOINT') ?: 'https://api.datamuse.com/words',
         'dictionaryEndpoint' => getenv('VOCABULARY_DICTIONARY_ENDPOINT') ?: 'https://api.dictionaryapi.dev/api/v2/entries/en/',

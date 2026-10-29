@@ -99,6 +99,13 @@
   text-transform: lowercase;
 }
 
+.site-brand-logo {
+  display: block;
+  width: 245px;
+  height: 56px;
+  object-fit: cover;
+}
+
 .site-main-nav {
   gap: 4px;
 }
