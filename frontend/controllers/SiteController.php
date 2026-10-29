@@ -12,6 +12,7 @@ use yii\filters\VerbFilter;
 use yii\filters\AccessControl;
 use common\models\LoginForm;
 use common\models\SkillActivity;
+use common\models\Word;
 use common\components\BrandLogoStorage;
 use frontend\models\PasswordResetRequestForm;
 use frontend\models\ResetPasswordForm;
@@ -198,6 +199,30 @@ class SiteController extends Controller
     }
 
     /**
+     * Serves the founder portrait from managed storage outside the web root.
+     *
+     * @return Response
+     * @throws NotFoundHttpException
+     */
+    public function actionFounderPhoto()
+    {
+        $config = Yii::$app->params['founder'] ?? [];
+        $path = Yii::getAlias((string)($config['photoPath'] ?? ''), false);
+        $mimeType = $path === false || !is_file($path) ? null : FileHelper::getMimeType($path);
+
+        if (!in_array($mimeType, ['image/jpeg', 'image/png', 'image/webp'], true)) {
+            throw new NotFoundHttpException(Yii::t('app', 'Founder photo not found.'));
+        }
+
+        Yii::$app->response->headers->set('Cache-Control', 'public, max-age=86400');
+
+        return Yii::$app->response->sendFile($path, basename($path), [
+            'inline' => true,
+            'mimeType' => $mimeType,
+        ]);
+    }
+
+    /**
      * Updates user profile
      *
      * @return mixed
@@ -263,12 +288,14 @@ class SiteController extends Controller
      */
     public function actionContact()
     {
+        $this->layout = 'mochi_layout';
+
         $model = new ContactForm();
         if ($model->load(Yii::$app->request->post()) && $model->validate()) {
             if ($model->sendEmail(Yii::$app->params['adminEmail'])) {
-                Yii::$app->session->setFlash('success', 'Thank you for contacting us. We will respond to you as soon as possible.');
+                Yii::$app->session->setFlash('success', Yii::t('app', 'Thank you for contacting us. We will respond to you as soon as possible.'));
             } else {
-                Yii::$app->session->setFlash('error', 'There was an error sending your message.');
+                Yii::$app->session->setFlash('error', Yii::t('app', 'There was an error sending your message.'));
             }
 
             return $this->refresh();
@@ -286,7 +313,23 @@ class SiteController extends Controller
      */
     public function actionAbout()
     {
-        return $this->render('about');
+        $this->layout = 'mochi_layout';
+
+        try {
+            $wordCount = (int)Word::find()->count();
+            $activityCount = (int)SkillActivity::find()
+                ->andWhere(['status' => SkillActivity::STATUS_ACTIVE])
+                ->count();
+        } catch (Throwable $exception) {
+            Yii::warning($exception, __METHOD__);
+            $wordCount = 0;
+            $activityCount = 0;
+        }
+
+        return $this->render('about', [
+            'wordCount' => $wordCount,
+            'activityCount' => $activityCount,
+        ]);
     }
 
     /**

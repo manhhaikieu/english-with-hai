@@ -4779,9 +4779,21 @@
 }
 
 .site-login-link,
+.site-header-login-link,
 .site-account-link,
 .site-logout-link {
   text-decoration: none;
+}
+
+.site-header-login-link {
+  padding: 8px 4px;
+  color: #625c4b;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.site-header-login-link:hover {
+  color: #3c2f0c;
 }
 
 .site-login-link {

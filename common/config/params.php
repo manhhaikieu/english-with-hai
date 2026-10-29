@@ -58,6 +58,14 @@ return [
         // Mount this directory as persistent storage in production.
         'storagePath' => getenv('BRAND_LOGO_STORAGE_PATH') ?: '@storage/branding',
     ],
+    'founder' => [
+        'name' => trim((string)(getenv('FOUNDER_NAME') ?: '')),
+        'photoPath' => trim((string)(getenv('FOUNDER_PHOTO_PATH') ?: '@storage/founder/portrait.jpg')),
+        'photoUrl' => trim((string)(getenv('FOUNDER_PHOTO_URL') ?: '')),
+        'instagramUrl' => trim((string)(getenv('FOUNDER_INSTAGRAM_URL') ?: '')),
+        'facebookUrl' => trim((string)(getenv('FOUNDER_FACEBOOK_URL') ?: '')),
+        'email' => trim((string)(getenv('FOUNDER_EMAIL') ?: '')),
+    ],
     'vocabularySuggestions' => [
         'datamuseEndpoint' => getenv('VOCABULARY_DATAMUSE_ENDPOINT') ?: 'https://api.datamuse.com/words',
         'dictionaryEndpoint' => getenv('VOCABULARY_DICTIONARY_ENDPOINT') ?: 'https://api.dictionaryapi.dev/api/v2/entries/en/',
