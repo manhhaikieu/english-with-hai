@@ -47,12 +47,17 @@ use yii\helpers\Url;
                 $levels = $stat['levels'];
                 $dueCount = (int)$stat['dueCount'];
                 $learnedCount = array_sum($levels);
+                $totalWordCount = (int)$stat['totalWordCount'];
                 $levelTotal = max(1, $learnedCount);
+                $learnedLabel = Yii::t('app', '{learned} / {total} words learned', [
+                    'learned' => Yii::$app->formatter->asInteger($learnedCount),
+                    'total' => Yii::$app->formatter->asInteger($totalWordCount),
+                ]);
                 ?>
                 <article class="home-course-row">
                     <div class="home-course-name">
                         <h3><?= Html::encode($course->localizedTitle) ?></h3>
-                        <span><?= Html::encode(Yii::t('app', '{count} words learned', ['count' => $learnedCount])) ?></span>
+                        <span><?= Html::encode($learnedLabel) ?></span>
                     </div>
 
                     <div class="home-course-progress">

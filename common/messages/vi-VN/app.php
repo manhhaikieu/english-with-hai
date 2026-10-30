@@ -696,6 +696,7 @@ return [
     'Level 5 · mastered' => 'Cấp 5 · đã thuộc lòng',
     'Vocabulary progress' => 'Tiến độ từ vựng',
     '{count} words learned' => '{count} từ đã học',
+    '{learned} / {total} words learned' => '{learned} / {total} từ đã học',
     '{count} due' => '{count} từ chờ ôn',
     'Your learning dashboard' => 'Tổng quan học tập của bạn',
     'A balanced plan, built from your attempts' => 'Lộ trình cân bằng dựa trên các lượt luyện tập',

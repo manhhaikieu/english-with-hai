@@ -11,6 +11,7 @@ use DateTimeZone;
 use Yii;
 use yii\base\Model;
 use yii\db\Expression;
+use yii\db\Query;
 
 final class DashboardViewModel extends Model
 {
@@ -82,6 +83,18 @@ final class DashboardViewModel extends Model
             $dueByCourse[(int)$row['course_id']] = (int)$row['total'];
         }
 
+        $wordCountRows = (new Query())
+            ->select(['course_id', 'total' => new Expression('COUNT(*)')])
+            ->from('{{%course_word}}')
+            ->where(['course_id' => $courseIds])
+            ->groupBy('course_id')
+            ->all();
+
+        $wordCountByCourse = [];
+        foreach ($wordCountRows as $row) {
+            $wordCountByCourse[(int)$row['course_id']] = (int)$row['total'];
+        }
+
         $courseStats = [];
         foreach ($courses as $courseId => $course) {
             $levels = array_fill(1, 5, 0);
@@ -93,6 +106,7 @@ final class DashboardViewModel extends Model
                 'course'   => $course,
                 'levels'   => $levels,
                 'dueCount' => $dueByCourse[$courseId] ?? 0,
+                'totalWordCount' => $wordCountByCourse[$courseId] ?? 0,
             ];
         }
 
