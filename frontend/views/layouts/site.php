@@ -35,6 +35,7 @@ $accountInitial = $isGuest
 <body class="site-body">
 <?php $this->beginBody() ?>
 
+<?php if (empty($this->params['hideSiteHeader'])): ?>
 <header class="site-desktop-header">
     <div class="site-header-inner">
         <a href="<?= Url::to(['/site/index']) ?>" class="site-brand">
@@ -55,11 +56,13 @@ $accountInitial = $isGuest
                 <a class="site-nav-link" href="<?= Url::to(['/site/index']) ?>"><?= Html::encode(Yii::t('app', 'Home')) ?></a>
                 <?= CourseNavigation::widget(['currentRoute' => $currentRoute]) ?>
                 <a class="site-nav-link" href="<?= Url::to(['/practice/index']) ?>"><?= Html::encode(Yii::t('app', 'Practice skills')) ?></a>
+                <a class="site-nav-link" href="<?= Url::to(['/grammar/index']) ?>"><?= Html::encode(Yii::t('app', 'Grammar')) ?></a>
                 <a class="site-nav-link <?= $currentRoute === 'site/about' ? 'is-active' : '' ?>" href="<?= Url::to(['/site/about']) ?>"><?= Html::encode(Yii::t('app', 'About')) ?></a>
             <?php else: ?>
                 <a class="site-nav-link <?= $currentRoute === 'site/index' ? 'is-active' : '' ?>" href="<?= Url::to(['/site/index']) ?>"><?= Html::encode(Yii::t('app', 'Home')) ?></a>
                 <?= CourseNavigation::widget(['currentRoute' => $currentRoute]) ?>
                 <a class="site-nav-link <?= strpos($currentRoute, 'practice/') === 0 && !in_array($currentRoute, ['practice/history', 'practice/attempt'], true) ? 'is-active' : '' ?>" href="<?= Url::to(['/practice/index']) ?>"><?= Html::encode(Yii::t('app', 'Practice skills')) ?></a>
+                <a class="site-nav-link <?= strpos($currentRoute, 'grammar/') === 0 ? 'is-active' : '' ?>" href="<?= Url::to(['/grammar/index']) ?>"><?= Html::encode(Yii::t('app', 'Grammar')) ?></a>
                 <a class="site-nav-link <?= in_array($currentRoute, ['practice/history', 'practice/attempt'], true) ? 'is-active' : '' ?>" href="<?= Url::to(['/practice/history']) ?>"><?= Html::encode(Yii::t('app', 'History')) ?></a>
             <?php endif; ?>
         </nav>
@@ -88,6 +91,7 @@ $accountInitial = $isGuest
 </header>
 
 <?= $this->render('_language_switcher', ['mobile' => true]) ?>
+<?php endif; ?>
 
 <?php foreach (Yii::$app->session->getAllFlashes() as $type => $message): ?>
     <?php

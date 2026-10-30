@@ -6,7 +6,8 @@
     "test:writing": "node writing-skill.e2e.js",
     "test:speaking": "node speaking-practice.e2e.js",
     "test:dashboard": "node learner-dashboard.e2e.js",
-    "test:admin": "node admin-dashboard.e2e.js"
+    "test:admin": "node admin-dashboard.e2e.js",
+    "test:grammar": "node grammar-pathway.e2e.js"
   },
   "devDependencies": {
     "playwright-core": "^1.56.1"

@@ -23,11 +23,14 @@ use yii\web\IdentityInterface;
  * @property int $created_at
  * @property int $updated_at
  * @property string|null $phone
+ * @property string $grammar_tense_scope
  * @property string|null $avatar
  * @property string $password write-only password
  */
 class User extends ActiveRecord implements IdentityInterface
 {
+    public const GRAMMAR_SCOPE_CORE = 'core';
+    public const GRAMMAR_SCOPE_FULL = 'full';
     public const STATUS_DELETED = 0;
     public const STATUS_INACTIVE = 9;
     public const STATUS_ACTIVE = 10;
@@ -68,6 +71,8 @@ class User extends ActiveRecord implements IdentityInterface
             ['is_admin', 'default', 'value' => false],
             ['is_admin', 'boolean'],
             ['phone', 'string', 'max' => 20],
+            ['grammar_tense_scope', 'default', 'value' => self::GRAMMAR_SCOPE_FULL],
+            ['grammar_tense_scope', 'in', 'range' => [self::GRAMMAR_SCOPE_CORE, self::GRAMMAR_SCOPE_FULL]],
             ['avatar', 'string', 'max' => 255],
         ];
     }

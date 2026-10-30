@@ -37,6 +37,7 @@ $navigation   = [
         'items' => [
             ['controller' => 'skill-activity', 'label' => Yii::t('app', 'Content'), 'icon' => 'content', 'url' => ['/skill-activity/index']],
             ['controller' => 'content-catalog', 'label' => Yii::t('app', 'Content catalog'), 'icon' => 'catalog', 'url' => ['/content-catalog/index']],
+            ['controller' => 'grammar-topic', 'controllers' => ['grammar-topic', 'grammar-lesson', 'grammar-question'], 'label' => Yii::t('app', 'Grammar'), 'icon' => 'grammar', 'url' => ['/grammar-topic/index']],
             ['controller' => 'user', 'label' => Yii::t('app', 'Learners'), 'icon' => 'learners', 'url' => ['/user/index']],
             ['controller' => 'skill-attempt', 'label' => Yii::t('app', 'Attempts'), 'icon' => 'attempts', 'url' => ['/skill-attempt/index']],
             ['controller' => 'skill-progress', 'label' => Yii::t('app', 'Skill progress'), 'icon' => 'skill-progress', 'url' => ['/skill-progress/index']],
@@ -62,6 +63,7 @@ $navigationIcons = [
     'dashboard' => '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
     'content' => '<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></svg>',
     'catalog' => '<svg viewBox="0 0 24 24"><path d="M3.5 7.5V4h3.5L20 17l-3 3L4 7z"/><circle cx="7" cy="7" r="1"/></svg>',
+    'grammar' => '<svg viewBox="0 0 24 24"><path d="M4 18 8.5 6 13 18M5.8 14h5.4"/><path d="M15 11.5h5M17.5 8v9.5"/></svg>',
     'learners' => '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 20v-2a5.5 5.5 0 0 1 11 0v2M16 5.5a3 3 0 0 1 0 5.8M17 14a5 5 0 0 1 3.5 4.8V20"/></svg>',
     'attempts' => '<svg viewBox="0 0 24 24"><path d="M3 12h4l2-7 4 14 2-7h6"/></svg>',
     'skill-progress' => '<svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>',
@@ -76,6 +78,9 @@ $topbarEyebrowByController = [
     'site' => Yii::t('app', 'Overview'),
     'skill-activity' => Yii::t('app', 'Learning management'),
     'content-catalog' => Yii::t('app', 'Learning management'),
+    'grammar-topic' => Yii::t('app', 'Learning management'),
+    'grammar-lesson' => Yii::t('app', 'Learning management'),
+    'grammar-question' => Yii::t('app', 'Learning management'),
     'skill-attempt' => Yii::t('app', 'Learning management'),
     'skill-progress' => Yii::t('app', 'Learning management'),
     'user' => Yii::t('app', 'Learning management'),
@@ -179,9 +184,9 @@ $breadcrumbsInTopbar = !empty($this->params['breadcrumbsInTopbar'])
                         <?php foreach ($group['items'] as $item): ?>
                             <a
                                 href="<?= Url::to($item['url']) ?>"
-                                class="admin-nav-link<?= $controllerId === $item['controller'] ? ' is-active' : '' ?>"
+                                class="admin-nav-link<?= in_array($controllerId, $item['controllers'] ?? [$item['controller']], true) ? ' is-active' : '' ?>"
                                 title="<?= Html::encode($item['label']) ?>"
-                                <?= $controllerId === $item['controller'] ? 'aria-current="page"' : '' ?>
+                                <?= in_array($controllerId, $item['controllers'] ?? [$item['controller']], true) ? 'aria-current="page"' : '' ?>
                             >
                                 <span class="admin-nav-icon" aria-hidden="true"><?= $navigationIcons[$item['icon']] ?></span>
                                 <span class="admin-nav-label"><?= Html::encode($item['label']) ?></span>
