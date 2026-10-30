@@ -237,8 +237,23 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
         if (data.level === 1) {
             showStudyView(data);
         } else {
-            // If already met before, immediately direct to Quiz mode
+            // Previously learned words go straight to the quiz, but their
+            // flashcard must still be populated for the answer review screen.
+            populateFlashcard(data);
             showQuizView(data);
+        }
+    }
+
+    function populateFlashcard(data) {
+        document.getElementById("cardWord").textContent = data.word;
+        document.getElementById("cardPhonetic").textContent = data.phonetic ? `/${data.phonetic}/` : '';
+        document.getElementById("cardDefinition").textContent = data.definition;
+        document.getElementById("cardExample").textContent = data.example;
+        document.getElementById("cardExampleTranslation").textContent = data.example_translation;
+
+        const card = document.getElementById("flashcard");
+        if (card) {
+            card.classList.remove("flipped");
         }
     }
 
@@ -247,18 +262,8 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
         document.getElementById("studyView").style.display = "block";
         document.getElementById("quizView").style.display = "none";
         document.getElementById("btnStartQuiz").style.display = "flex";
-        
-        // Populate card faces
-        document.getElementById("cardWord").textContent = data.word;
-        document.getElementById("cardPhonetic").textContent = data.phonetic ? `/${data.phonetic}/` : '';
-        document.getElementById("cardDefinition").textContent = data.definition;
-        document.getElementById("cardExample").textContent = data.example;
-        document.getElementById("cardExampleTranslation").textContent = data.example_translation;
-        
-        const card = document.getElementById("flashcard");
-        if (card) {
-            card.classList.remove("flipped");
-        }
+
+        populateFlashcard(data);
         
         // Auto audio pronunce
         setTimeout(() => {
