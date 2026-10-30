@@ -10,7 +10,6 @@ use yii\web\Response;
 use yii\web\NotFoundHttpException;
 use yii\web\BadRequestHttpException;
 use yii\web\ForbiddenHttpException;
-use yii\db\Expression;
 use common\models\Course;
 use common\models\ReviewLog;
 use common\models\Word;
@@ -73,28 +72,43 @@ class LessonController extends Controller
         $this->ensureEnrollment($userId, $courseId);
         $now = time();
 
-        // Get words that:
-        // 1. Belong to this course
-        // 2. Have never been learned by this user (no progress record yet)
-        // 3. OR are due for review (next_review_at <= current timestamp AND level < 5)
-        $words = Word::find()
-                     ->innerJoin('{{%course_word}}', '{{%word}}.id = {{%course_word}}.word_id')
-                     ->leftJoin('{{%user_word_progress}}',
-                         '{{%word}}.id = {{%user_word_progress}}.word_id AND {{%user_word_progress}}.user_id = :user_id AND {{%user_word_progress}}.course_id = :course_id',
-                         [':user_id' => $userId, ':course_id' => $courseId])
-                     ->where(['{{%course_word}}.course_id' => $courseId])
-                     ->andWhere([
-                         'or',
-                         ['{{%user_word_progress}}.id' => null],
-                         ['<=', '{{%user_word_progress}}.next_review_at', $now],
-                     ])
-            // Always serve due reviews before introducing new words.
-                     ->orderBy(new Expression(
-                'CASE WHEN {{%user_word_progress}}.[[id]] IS NULL THEN 1 ELSE 0 END ASC, '
-                . '{{%user_word_progress}}.[[next_review_at]] ASC, {{%word}}.[[id]] ASC'
-            ))
-                     ->limit(15) // Limit words per session to prevent mental fatigue
-                     ->all();
+        $sessionQuery = Word::find()
+                            ->innerJoin('{{%course_word}}', '{{%word}}.id = {{%course_word}}.word_id')
+                            ->leftJoin('{{%user_word_progress}}',
+                                '{{%word}}.id = {{%user_word_progress}}.word_id AND {{%user_word_progress}}.user_id = :user_id AND {{%user_word_progress}}.course_id = :course_id',
+                                [':user_id' => $userId, ':course_id' => $courseId])
+                            ->where(['{{%course_word}}.course_id' => $courseId]);
+
+        // A review session must match the due count shown on the dashboard.
+        // Do not fill the remaining 15 slots with unseen words while reviews are due.
+        $words = (clone $sessionQuery)
+            ->andWhere(['not', ['{{%user_word_progress}}.id' => null]])
+            ->andWhere(['<=', '{{%user_word_progress}}.next_review_at', $now])
+            ->orderBy([
+                '{{%user_word_progress}}.next_review_at' => SORT_ASC,
+                '{{%word}}.id' => SORT_ASC,
+            ])
+            ->limit(15)
+            ->all();
+
+        // When the learner is fully caught up, start a separate batch of new words.
+        $isNewWordSession = false;
+        if (empty($words)) {
+            $isNewWordSession = true;
+            $words = (clone $sessionQuery)
+                ->andWhere(['{{%user_word_progress}}.id' => null])
+                ->orderBy(['{{%word}}.id' => SORT_ASC])
+                ->limit(15)
+                ->all();
+        }
+
+        $unseenWordCount = (int)(clone $sessionQuery)
+            ->andWhere(['{{%user_word_progress}}.id' => null])
+            ->count();
+        $remainingNewWordCount = max(
+            0,
+            $unseenWordCount - ($isNewWordSession ? count($words) : 0)
+        );
 
         $progressLevels = [];
         if (!empty($words)) {
@@ -112,9 +126,10 @@ class LessonController extends Controller
         }
 
         return $this->render('index', [
-            'words'          => $words,
-            'course'         => $course,
-            'progressLevels' => $progressLevels,
+            'words'                 => $words,
+            'course'                => $course,
+            'progressLevels'        => $progressLevels,
+            'remainingNewWordCount' => $remainingNewWordCount,
         ]);
     }
 

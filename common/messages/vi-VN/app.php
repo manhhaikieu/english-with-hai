@@ -403,6 +403,7 @@ return [
     'You have reviewed all vocabulary currently due.' => 'Hiện tại bạn đã ôn tập hết toàn bộ từ vựng đến hạn.',
     'Come back when the next Golden Time review is ready!' => 'Hãy quay lại khi hệ thống kích hoạt thời điểm vàng ôn tập tiếp theo nhé!',
     'Choose Another Course' => 'Chọn khóa học khác',
+    'Learn more new words' => 'Học tiếp từ mới',
     'Click to view the definition' => 'Nhấp chuột để xem nghĩa từ',
     'Click to return to the front' => 'Nhấp chuột để quay lại mặt trước',
     'Enter the corresponding English word...' => 'Nhập từ tiếng Anh tương ứng...',

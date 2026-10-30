@@ -4,6 +4,7 @@
 /** @var common\models\Word[] $words */
 /** @var common\models\Course $course */
 /** @var array $progressLevels */
+/** @var int $remainingNewWordCount */
 
 use yii\helpers\Html;
 use yii\helpers\Json;
@@ -124,9 +125,16 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
             <div class="finish-icon"><i class="fa-solid fa-circle-check"></i></div>
             <h2 class="finish-title"><?= Html::encode(Yii::t('app', 'Review Session Complete!')) ?></h2>
             <p id="finishDetailText" class="finish-desc"></p>
-            <a href="<?= yii\helpers\Url::to(['course/index']) ?>" class="btn-restart">
-                <i class="fa-solid fa-list"></i> <?= Html::encode(Yii::t('app', 'Choose Another Course')) ?>
-            </a>
+            <?php if ($remainingNewWordCount > 0): ?>
+                <a href="<?= yii\helpers\Url::to(['lesson/index', 'course_id' => (int)$course->id]) ?>" class="btn-restart">
+                    <i class="fa-solid fa-arrow-right"></i>
+                    <?= Html::encode(Yii::t('app', 'Learn more new words')) ?>
+                </a>
+            <?php else: ?>
+                <a href="<?= yii\helpers\Url::to(['course/index']) ?>" class="btn-restart">
+                    <i class="fa-solid fa-list"></i> <?= Html::encode(Yii::t('app', 'Choose Another Course')) ?>
+                </a>
+            <?php endif; ?>
         </div>
     <?php endif; ?>
 </div>
