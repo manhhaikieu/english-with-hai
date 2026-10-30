@@ -14,6 +14,7 @@ use yii\db\ActiveRecord;
  * @property int $word_id
  * @property int $course_id
  * @property int $level
+ * @property float $memory_stability
  * @property int|null $last_reviewed_at
  * @property int|null $next_review_at
  * @property string|null $history
@@ -46,9 +47,11 @@ class UserWordProgress extends ActiveRecord
             [['user_id', 'word_id', 'course_id', 'level', 'last_reviewed_at', 'next_review_at', 'interval_days', 'correct_streak', 'lapse_count'], 'integer'],
             ['level', 'in', 'range' => [1, 2, 3, 4, 5]],
             ['ease_factor', 'number', 'min' => 1.3, 'max' => 3.0],
+            ['memory_stability', 'number', 'min' => 0.000001],
             [['history'], 'string'],
             [['level'], 'default', 'value' => 1],
             ['ease_factor', 'default', 'value' => 2.5],
+            ['memory_stability', 'default', 'value' => 1.0],
             [['interval_days', 'correct_streak', 'lapse_count'], 'default', 'value' => 0],
             [['user_id', 'word_id', 'course_id'], 'unique', 'targetAttribute' => ['user_id', 'word_id', 'course_id']],
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['user_id' => 'id']],

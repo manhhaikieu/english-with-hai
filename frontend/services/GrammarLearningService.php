@@ -2,6 +2,7 @@
 
 namespace frontend\services;
 
+use common\components\SrsService;
 use common\models\GrammarAttempt;
 use common\models\GrammarAttemptAnswer;
 use common\models\GrammarLesson;
@@ -569,21 +570,27 @@ class GrammarLearningService
         $progress->completed_lessons = $completedLessons;
         $hasCompletedTopic           = $lessonIds && $completedLessons === count($lessonIds);
         $isCorrect                   = $score >= 80;
+        $reviewedAt                  = time();
+        $currentStability            = (float)$progress->memory_stability;
+        if ($currentStability <= 0) {
+            $currentStability = SrsService::INITIAL_STABILITY_DAYS;
+        }
         $srs                         = Yii::$app->srs->calculateNextReview(
             max(1, (int)$progress->mastery_level),
+            $currentStability,
             $isCorrect,
-            $score >= 90,
-            (float)$progress->ease_factor,
-            (int)$progress->interval_days,
-            (int)$progress->correct_streak
+            null,
+            (int)$progress->correct_streak,
+            $reviewedAt,
+            (int)$progress->lapse_count
         );
         $progress->last_score        = $score;
         $progress->best_score        = max((int)$progress->best_score, $score);
         $progress->mastery_level     = $srs['level'];
-        $progress->ease_factor       = $srs['ease_factor'];
+        $progress->memory_stability  = $srs['memory_stability'];
         $progress->interval_days     = $srs['interval_days'];
         $progress->correct_streak    = $srs['correct_streak'];
-        $progress->last_practiced_at = time();
+        $progress->last_practiced_at = $reviewedAt;
         $progress->next_review_at    = $srs['next_review_at'];
         if (!$isCorrect) {
             $progress->lapse_count = (int)$progress->lapse_count + 1;

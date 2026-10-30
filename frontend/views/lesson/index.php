@@ -2,15 +2,18 @@
 
 /** @var yii\web\View $this */
 /** @var common\models\Word[] $words */
-/** @var common\models\Course $course */
-/** @var array $progressLevels */
+/** @var common\models\Course|null $course */
+/** @var int[] $sessionCourseIds */
+/** @var int[] $sessionLevels */
 /** @var int $remainingNewWordCount */
+/** @var bool $isGlobalDueSession */
 
 use yii\helpers\Html;
 use yii\helpers\Json;
 
+$sessionTitle = $course === null ? Yii::t('app', 'Golden Time') : $course->localizedTitle;
 $this->title = Yii::t('app', 'Course: {course} - Golden Time Review (SRS)', [
-    'course' => $course->localizedTitle,
+    'course' => $sessionTitle,
 ]);
 $this->params['bodyClass'] = 'lesson-srs-body';
 
@@ -33,7 +36,7 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
     <?php else: ?>
         <!-- Header session progress -->
         <div class="srs-header">
-            <h1 class="srs-title font-outfit"><?= Html::encode($course->localizedTitle) ?></h1>
+            <h1 class="srs-title font-outfit"><?= Html::encode($sessionTitle) ?></h1>
             <div class="progress-bar-container">
                 <div id="progressBar" class="progress-bar-fill"></div>
             </div>
@@ -125,7 +128,12 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
             <div class="finish-icon"><i class="fa-solid fa-circle-check"></i></div>
             <h2 class="finish-title"><?= Html::encode(Yii::t('app', 'Review Session Complete!')) ?></h2>
             <p id="finishDetailText" class="finish-desc"></p>
-            <?php if ($remainingNewWordCount > 0): ?>
+            <?php if ($isGlobalDueSession): ?>
+                <a href="<?= yii\helpers\Url::to(['site/index']) ?>" class="btn-restart">
+                    <i class="fa-solid fa-house"></i>
+                    <?= Html::encode(Yii::t('app', 'Back to dashboard')) ?>
+                </a>
+            <?php elseif ($remainingNewWordCount > 0): ?>
                 <a href="<?= yii\helpers\Url::to(['lesson/index', 'course_id' => (int)$course->id]) ?>" class="btn-restart">
                     <i class="fa-solid fa-arrow-right"></i>
                     <?= Html::encode(Yii::t('app', 'Learn more new words')) ?>
@@ -143,10 +151,10 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
 
 <script>
     // Load words list dynamically from PHP database mapping
-    const wordsList = <?= Json::htmlEncode(array_map(function($word) use ($progressLevels) {
-        $level = isset($progressLevels[$word->id]) ? (int) $progressLevels[$word->id] : 1;
+    const wordsList = <?= Json::htmlEncode(array_map(function($word, $index) use ($sessionCourseIds, $sessionLevels) {
         return [
             'id' => $word->id,
+            'course_id' => (int)$sessionCourseIds[$index],
             'word' => $word->word,
             'phonetic' => $word->phonetic ?: '',
             'definition' => $word->definition,
@@ -154,9 +162,9 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
             'example' => $word->example ?: '',
             'example_translation' => $word->example_translation ?: '',
             'image' => $word->getImageUrl(),
-            'level' => $level
+            'level' => (int)$sessionLevels[$index]
         ];
-    }, $words)) ?>;
+    }, $words, array_keys($words))) ?>;
 
     const i18n = <?= Json::htmlEncode([
         'level' => Yii::t('app', 'Level'),
@@ -526,7 +534,7 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
         formData.append("is_correct", isCorrect ? 1 : 0);
         formData.append("is_fast", isFast ? 1 : 0);
         formData.append("response_ms", Math.min(300000, Math.max(0, Date.now() - studyStartTime)));
-        formData.append("course_id", "<?= $course->id ?>");
+        formData.append("course_id", activeWord.course_id);
         formData.append("<?= Yii::$app->request->csrfParam ?>", "<?= Yii::$app->request->csrfToken ?>");
         
         fetch("<?= yii\helpers\Url::to(['lesson/review']) ?>", {

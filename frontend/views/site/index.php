@@ -27,9 +27,12 @@ if ($reviewCourse === null && $courseStats) {
     $reviewCourse = $firstStat['course'];
 }
 
-$studyUrl = $reviewCourse === null
-    ? Url::to(['/course/index'])
-    : Url::to(['/lesson/index', 'course_id' => (int)$reviewCourse->id]);
+$sessionWordCount = $totalDue;
+$studyUrl = $totalDue > 0
+    ? Url::to(['/lesson/index', 'all_due' => 1])
+    : ($reviewCourse === null
+        ? Url::to(['/course/index'])
+        : Url::to(['/lesson/index', 'course_id' => (int)$reviewCourse->id]));
 $historyUrl = $selectedCourse === null
     ? Url::to(['/practice/history'])
     : Url::to([
@@ -82,10 +85,12 @@ $historyUrl = $selectedCourse === null
                         <?= Html::encode(Yii::t('app', 'Golden Time')) ?>
                     </span>
                     <h2><?= Html::encode(Yii::t('app', '{count} words are ready to review', ['count' => $totalDue])) ?></h2>
-                    <p><?= Html::encode(Yii::t('app', 'Review at the right time to remember longer. Each session contains up to 15 due words.')) ?></p>
+                    <p><?= Html::encode(Yii::t('app', 'Review at the right time to remember longer. The session contains every word currently due.')) ?></p>
                     <a href="<?= $studyUrl ?>" class="home-primary-button">
                         <span class="material-symbols-outlined notranslate" translate="no">bolt</span>
-                        <?= Html::encode(Yii::t('app', 'Start a 15-word session')) ?>
+                        <?= Html::encode($totalDue > 0
+                            ? Yii::t('app', 'Start a {count}-word session', ['count' => $sessionWordCount])
+                            : Yii::t('app', 'Learn new words')) ?>
                     </a>
                 </div>
 

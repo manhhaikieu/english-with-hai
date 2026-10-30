@@ -55,6 +55,8 @@ class GrammarTopicProgress extends ActiveRecord
                 'integer',
             ],
             ['ease_factor', 'number', 'min' => 1.3, 'max' => 3.0],
+            ['memory_stability', 'number', 'min' => 0.000001],
+            ['memory_stability', 'default', 'value' => 1.0],
             [
                 'status',
                 'in',

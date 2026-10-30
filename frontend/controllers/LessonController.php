@@ -52,8 +52,20 @@ class LessonController extends Controller
      *
      * @return string
      */
-    public function actionIndex($course_id = null)
+    public function actionIndex($course_id = null, $all_due = null)
     {
+        $isGlobalDueSession = false;
+        if ($all_due !== null && $all_due !== '') {
+            $isGlobalDueSession = filter_var($all_due, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+            if ($isGlobalDueSession === null) {
+                throw new BadRequestHttpException(Yii::t('app', 'Invalid review session.'));
+            }
+        }
+
+        if ($isGlobalDueSession) {
+            return $this->renderGlobalDueSession();
+        }
+
         if ($course_id === null) {
             return $this->redirect(['course/index']);
         }
@@ -79,8 +91,8 @@ class LessonController extends Controller
                                 [':user_id' => $userId, ':course_id' => $courseId])
                             ->where(['{{%course_word}}.course_id' => $courseId]);
 
-        // A review session must match the due count shown on the dashboard.
-        // Do not fill the remaining 15 slots with unseen words while reviews are due.
+        // A review session contains every due word shown on the dashboard.
+        // New words are never mixed into an active review queue.
         $words = (clone $sessionQuery)
             ->andWhere(['not', ['{{%user_word_progress}}.id' => null]])
             ->andWhere(['<=', '{{%user_word_progress}}.next_review_at', $now])
@@ -88,7 +100,6 @@ class LessonController extends Controller
                 '{{%user_word_progress}}.next_review_at' => SORT_ASC,
                 '{{%word}}.id' => SORT_ASC,
             ])
-            ->limit(15)
             ->all();
 
         // When the learner is fully caught up, start a separate batch of new words.
@@ -125,11 +136,73 @@ class LessonController extends Controller
                                               ->column();
         }
 
+        $sessionCourseIds = [];
+        $sessionLevels = [];
+        foreach ($words as $index => $word) {
+            $sessionCourseIds[$index] = $courseId;
+            $sessionLevels[$index] = isset($progressLevels[$word->id])
+                ? (int)$progressLevels[$word->id]
+                : 1;
+        }
+
         return $this->render('index', [
             'words'                 => $words,
             'course'                => $course,
-            'progressLevels'        => $progressLevels,
+            'sessionCourseIds'      => $sessionCourseIds,
+            'sessionLevels'         => $sessionLevels,
             'remainingNewWordCount' => $remainingNewWordCount,
+            'isGlobalDueSession'    => false,
+        ]);
+    }
+
+    /**
+     * Builds one Golden Time session from due words across all enrolled courses.
+     *
+     * @return string
+     */
+    private function renderGlobalDueSession()
+    {
+        $userId = (int)Yii::$app->user->id;
+        $courseIds = UserCourse::find()
+            ->select('course_id')
+            ->where(['user_id' => $userId])
+            ->column();
+
+        $progressRows = [];
+        if ($courseIds) {
+            $progressRows = UserWordProgress::find()
+                ->with('word')
+                ->where([
+                    'user_id' => $userId,
+                    'course_id' => $courseIds,
+                ])
+                ->andWhere(['<=', 'next_review_at', time()])
+                ->orderBy([
+                    'next_review_at' => SORT_ASC,
+                    'id' => SORT_ASC,
+                ])
+                ->all();
+        }
+
+        $words = [];
+        $sessionCourseIds = [];
+        $sessionLevels = [];
+        foreach ($progressRows as $progress) {
+            if (!$progress->word) {
+                continue;
+            }
+            $words[] = $progress->word;
+            $sessionCourseIds[] = (int)$progress->course_id;
+            $sessionLevels[] = (int)$progress->level;
+        }
+
+        return $this->render('index', [
+            'words' => $words,
+            'course' => null,
+            'sessionCourseIds' => $sessionCourseIds,
+            'sessionLevels' => $sessionLevels,
+            'remainingNewWordCount' => 0,
+            'isGlobalDueSession' => true,
         ]);
     }
 
@@ -203,6 +276,7 @@ class LessonController extends Controller
             $progress->word_id        = $wordId;
             $progress->course_id      = $courseId;
             $progress->level          = 1; // Default starting level
+            $progress->memory_stability = \common\components\SrsService::INITIAL_STABILITY_DAYS;
             $progress->ease_factor    = 2.5;
             $progress->interval_days  = 0;
             $progress->correct_streak = 0;
@@ -214,20 +288,23 @@ class LessonController extends Controller
         // Use the SrsService component to calculate next scheduling details
         /** @var \common\components\SrsService $srsService */
         $srsService = Yii::$app->srs;
+        $reviewedAt = time();
         $srsData    = $srsService->calculateNextReview(
             $oldLevel,
+            (float)$progress->memory_stability,
             $isCorrect,
-            $isFast,
-            (float)$progress->ease_factor,
-            (int)$progress->interval_days,
-            (int)$progress->correct_streak
+            $responseMs,
+            (int)$progress->correct_streak,
+            $reviewedAt,
+            (int)$progress->lapse_count,
+            $isFast
         );
 
         // Update progress details
         $progress->level            = $srsData['level'];
-        $progress->last_reviewed_at = time();
+        $progress->last_reviewed_at = $reviewedAt;
         $progress->next_review_at   = $srsData['next_review_at'];
-        $progress->ease_factor      = $srsData['ease_factor'];
+        $progress->memory_stability = $srsData['memory_stability'];
         $progress->interval_days    = $srsData['interval_days'];
         $progress->correct_streak   = $srsData['correct_streak'];
         if (!$isCorrect) {
