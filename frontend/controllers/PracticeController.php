@@ -36,7 +36,7 @@ use yii\web\UploadedFile;
 
 class PracticeController extends Controller
 {
-    public $layout = 'mochi_layout';
+    public $layout = 'site';
 
     /**
      * {@inheritdoc}

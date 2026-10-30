@@ -19,7 +19,7 @@ use yii\web\Response;
 
 class WritingController extends Controller
 {
-    public $layout = 'mochi_layout';
+    public $layout = 'site';
 
     /**
      * {@inheritdoc}

@@ -12,7 +12,7 @@ $this->title = Yii::t('app', 'Create Account');
 ?>
 
 <div class="flex-1 flex flex-col items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-    <div class="w-full max-w-md bg-surface rounded-[2rem] p-8 md:p-10 shadow-mochi border border-white/50">
+    <div class="w-full max-w-md bg-surface rounded-[2rem] p-8 md:p-10 shadow-site border border-white/50">
         
         <div class="text-center mb-8">
             <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary-container text-primary mb-4 shadow-sm">

@@ -61,7 +61,7 @@
     var colors = {};
 
     colorNames.forEach(function (colorName) {
-        colors[colorName] = 'rgb(var(--mochi-' + colorName + ') / <alpha-value>)';
+        colors[colorName] = 'rgb(var(--site-' + colorName + ') / <alpha-value>)';
     });
 
     window.tailwind.config = {
@@ -84,12 +84,12 @@
                 },
                 fontFamily: {
                     'display-xl': ['Quicksand'],
-                    'label-bold': ['Nunito Sans'],
+                    'label-bold': ['Quicksand'],
                     'headline-lg': ['Quicksand'],
                     'headline-lg-mobile': ['Quicksand'],
-                    'body-md': ['Nunito Sans'],
-                    'label-sm': ['Nunito Sans'],
-                    'body-lg': ['Nunito Sans'],
+                    'body-md': ['Quicksand'],
+                    'label-sm': ['Quicksand'],
+                    'body-lg': ['Quicksand'],
                     'headline-md': ['Quicksand']
                 },
                 fontSize: {
@@ -98,7 +98,7 @@
                     'headline-lg': ['32px', {lineHeight: '40px', fontWeight: '700'}],
                     'headline-lg-mobile': ['28px', {lineHeight: '36px', fontWeight: '700'}],
                     'body-md': ['16px', {lineHeight: '24px', fontWeight: '400'}],
-                    'label-sm': ['12px', {lineHeight: '16px', fontWeight: '600'}],
+                    'label-sm': ['13.3333px', {lineHeight: '16px', fontWeight: '600'}],
                     'body-lg': ['18px', {lineHeight: '28px', fontWeight: '400'}],
                     'headline-md': ['24px', {lineHeight: '32px', fontWeight: '600'}]
                 }

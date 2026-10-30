@@ -55,7 +55,7 @@ $inputClass = 'w-full rounded-xl border border-outline-variant bg-white px-4 py-
                 'template' => '<div class="flex flex-col gap-3 sm:flex-row sm:items-center"><div class="overflow-hidden rounded-xl border border-outline-variant bg-[#f8f5ec] p-1">{image}</div><div class="flex-1">{input}</div></div>',
                 'options' => ['class' => $inputClass, 'placeholder' => Yii::t('app', 'Enter the code shown'), 'autocomplete' => 'off'],
             ]) ?>
-            <?= Html::submitButton(Html::encode(Yii::t('app', 'Send message')) . '<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>', ['class' => 'mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary-container px-7 py-4 font-bold text-on-primary-container mochi-shadow-hover', 'name' => 'contact-button']) ?>
+            <?= Html::submitButton(Html::encode(Yii::t('app', 'Send message')) . '<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>', ['class' => 'mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary-container px-7 py-4 font-bold text-on-primary-container site-shadow-hover', 'name' => 'contact-button']) ?>
             <?php ActiveForm::end(); ?>
         </div>
     </section>
@@ -68,7 +68,7 @@ $inputClass = 'w-full rounded-xl border border-outline-variant bg-white px-4 py-
         <div><strong class="text-xs uppercase tracking-widest text-white/70">EnglishWithHai</strong><div class="mt-4 space-y-3 text-sm text-white/55"><a class="block text-inherit" href="<?= Url::to(['/site/about']) ?>"><?= Html::encode(Yii::t('app', 'About')) ?></a><a class="block text-inherit" href="<?= Url::to(['/site/index']) ?>#learning-path"><?= Html::encode(Yii::t('app', 'How it works')) ?></a><a class="block text-white" href="<?= Url::to(['/site/contact']) ?>" aria-current="page"><?= Html::encode(Yii::t('app', 'Contact')) ?></a></div></div>
         <div><strong class="text-xs uppercase tracking-widest text-white/70"><?= Html::encode(Yii::t('app', 'Support')) ?></strong><div class="mt-4 space-y-3 text-sm text-white/55"><a class="block text-inherit" href="#"><?= Html::encode(Yii::t('app', 'Terms of service')) ?></a><a class="block text-inherit" href="#"><?= Html::encode(Yii::t('app', 'Privacy policy')) ?></a><a class="block text-inherit" href="<?= Url::to(['/site/about']) ?>#faq"><?= Html::encode(Yii::t('app', 'Frequently asked questions')) ?></a></div></div>
     </div>
-    <div class="mx-auto flex max-w-container-max flex-col gap-2 pt-6 text-xs text-white/40 md:flex-row md:justify-between"><span>© <?= date('Y') ?> EnglishWithHai. <?= Html::encode(Yii::t('app', 'All rights reserved.')) ?></span><span>Learn · Connect · Grow</span></div>
+    <div class="mx-auto grid max-w-container-max grid-cols-1 items-center gap-4 pt-6 text-xs text-white/40 md:grid-cols-[1fr_auto_1fr]"><span>© <?= date('Y') ?> EnglishWithHai. <?= Html::encode(Yii::t('app', 'All rights reserved.')) ?></span><?= $this->render('_footer_contact_links') ?><span class="md:justify-self-end">Learn · Connect · Grow</span></div>
 </footer>
 
 <nav class="fixed bottom-0 z-50 flex w-full items-center justify-around rounded-t-xl bg-surface px-4 py-2 shadow-[0_-10px_30px_rgba(0,0,0,0.05)] md:hidden" aria-label="<?= Html::encode(Yii::t('app', 'Main navigation')) ?>">

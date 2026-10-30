@@ -91,7 +91,7 @@ class SiteController extends Controller
      */
     public function actionIndex($course_id = null, $level = null)
     {
-        $this->layout = 'mochi_layout';
+        $this->layout = 'site';
         
         if (Yii::$app->user->isGuest) {
             return $this->render('landing');
@@ -251,7 +251,7 @@ class SiteController extends Controller
      */
     public function actionLogin()
     {
-        $this->layout = 'mochi_layout';
+        $this->layout = 'site';
         
         if (!Yii::$app->user->isGuest) {
             return $this->goHome();
@@ -288,7 +288,7 @@ class SiteController extends Controller
      */
     public function actionContact()
     {
-        $this->layout = 'mochi_layout';
+        $this->layout = 'site';
 
         $model = new ContactForm();
         if ($model->load(Yii::$app->request->post()) && $model->validate()) {
@@ -313,7 +313,7 @@ class SiteController extends Controller
      */
     public function actionAbout()
     {
-        $this->layout = 'mochi_layout';
+        $this->layout = 'site';
 
         try {
             $wordCount = (int)Word::find()->count();
@@ -339,7 +339,7 @@ class SiteController extends Controller
      */
     public function actionSignup()
     {
-        $this->layout = 'mochi_layout';
+        $this->layout = 'site';
         
         $model = new SignupForm();
         if ($model->load(Yii::$app->request->post()) && $model->signup()) {

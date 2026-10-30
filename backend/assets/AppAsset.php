@@ -12,6 +12,7 @@ class AppAsset extends AssetBundle
     public $basePath = '@webroot';
     public $baseUrl = '@web';
     public $css = [
+        'https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap',
         'css/admin.css',
     ];
     public $js = [

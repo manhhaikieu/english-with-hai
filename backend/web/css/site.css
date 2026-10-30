@@ -1,7 +1,7 @@
 /* Custom Admin Dashboard CSS */
 body {
     background-color: #f4f7f6;
-    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-family: 'Quicksand', sans-serif;
     overflow-x: hidden;
 }
 
@@ -34,7 +34,7 @@ body {
 
 .sidebar .menu-label {
     padding: 15px 20px 5px;
-    font-size: 11px;
+    font-size: 13.3333px;
     color: rgba(255,255,255,0.4);
     text-transform: uppercase;
     letter-spacing: 1px;

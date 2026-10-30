@@ -65,6 +65,7 @@ return [
         'instagramUrl' => trim((string)(getenv('FOUNDER_INSTAGRAM_URL') ?: '')),
         'facebookUrl' => trim((string)(getenv('FOUNDER_FACEBOOK_URL') ?: '')),
         'email' => trim((string)(getenv('FOUNDER_EMAIL') ?: '')),
+        'phone' => trim((string)(getenv('FOUNDER_PHONE') ?: '')),
     ],
     'vocabularySuggestions' => [
         'datamuseEndpoint' => getenv('VOCABULARY_DATAMUSE_ENDPOINT') ?: 'https://api.datamuse.com/words',

@@ -22,12 +22,12 @@ AppAsset::register($this);
     <title><?= Html::encode($this->title) ?></title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/jpeg" href="<?= Yii::getAlias('@web/images/logo.jpg') ?>">
     <?php $this->head() ?>
     <style>
         body {
-            font-family: 'Be Vietnam Pro', sans-serif;
+            font-family: 'Quicksand', sans-serif;
             background-color: #f8fafc;
             background-image: 
                 radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
@@ -200,7 +200,7 @@ AppAsset::register($this);
         }
     </style>
 </head>
-<body class="d-flex flex-column h-100">
+<body class="<?= Html::encode(trim('d-flex flex-column h-100 ' . ($this->params['bodyClass'] ?? ''))) ?>">
 <?php $this->beginBody() ?>
 
 <header>

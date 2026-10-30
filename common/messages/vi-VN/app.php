@@ -103,6 +103,7 @@ return [
     // Navigation and categories
     'Home' => 'Trang chủ',
     'Courses' => 'Khóa học',
+    'Open course menu' => 'Mở menu khóa học',
     'All Courses' => 'Tất cả khóa học',
     'Enrolled Courses' => 'Khóa học đã đăng ký',
     'About' => 'Giới thiệu',
@@ -121,6 +122,7 @@ return [
     'chinese' => 'tiếng trung',
 
     // Landing page
+    'Spaced Repetition System' => 'Hệ thống lặp lại ngắt quãng',
     'Learn new words faster with' => 'Học từ mới thần tốc với',
     'A smart algorithm calculates the golden time for your reviews. Remember longer, study less, and learn effectively without pressure.' => 'Thuật toán thông minh tính toán thời điểm vàng để bạn ôn tập. Ghi nhớ lâu hơn, học ít hơn và học hiệu quả mà không áp lực.',
     'Get started' => 'Bắt đầu ngay',
@@ -1136,6 +1138,7 @@ return [
     'Showing {begin}–{end} of {totalCount} progress records' => 'Hiển thị {begin}–{end} trong {totalCount} bản ghi tiến độ',
     'Username' => 'Tên đăng nhập',
     'Email' => 'Email',
+    'Phone' => 'Điện thoại',
     'Status' => 'Trạng thái',
     'Administrator' => 'Quản trị viên',
     'Created At' => 'Ngày tạo',
@@ -1659,7 +1662,7 @@ return [
     'In progress' => 'Đang học',
     'Vocabulary entries in the learning library' => 'Từ vựng trong thư viện học tập',
     'Active activities across all skills' => 'Bài luyện đang hoạt động trên mọi kỹ năng',
-    'Skills: Reading, Listening, Writing and Speaking' => 'Kỹ năng: Đọc, Nghe, Viết và Nói',
+    'Skills: Reading, Listening, Writing and Speaking' => 'Kỹ năng: Nghe, Nói, Đọc, Viết',
     'A complete CEFR learning path' => 'Lộ trình học CEFR hoàn chỉnh',
     'Three learning principles' => 'Ba nguyên tắc học tập',
     'Learning well matters more than learning a lot' => 'Học đúng cách quan trọng hơn học nhiều hơn',

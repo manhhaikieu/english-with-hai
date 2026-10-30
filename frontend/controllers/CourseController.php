@@ -18,7 +18,7 @@ use common\models\UserCourse;
  */
 class CourseController extends Controller
 {
-    public $layout = 'mochi_layout';
+    public $layout = 'site';
     
     /**
      * {@inheritdoc}

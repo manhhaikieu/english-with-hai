@@ -11,30 +11,6 @@ $this->title = Yii::t('app', 'About EnglishWithHai');
 $isGuest = Yii::$app->user->isGuest;
 $primaryUrl = $isGuest ? ['/site/signup'] : ['/site/index'];
 $primaryLabel = $isGuest ? Yii::t('app', 'Start learning for free') : Yii::t('app', 'Continue learning');
-$founder = Yii::$app->params['founder'] ?? [];
-$safeHttpUrl = static function ($value) {
-    $value = trim((string)$value);
-    $scheme = strtolower((string)parse_url($value, PHP_URL_SCHEME));
-    return filter_var($value, FILTER_VALIDATE_URL) !== false && in_array($scheme, ['http', 'https'], true)
-        ? $value
-        : '';
-};
-$founderName = trim((string)($founder['name'] ?? '')) ?: Yii::t('app', 'Founder of EnglishWithHai');
-$founderPhotoPath = Yii::getAlias((string)($founder['photoPath'] ?? ''), false);
-$founderPhotoUrl = $founderPhotoPath !== false && is_file($founderPhotoPath)
-    ? Url::to(['/site/founder-photo', 'v' => (int)filemtime($founderPhotoPath)])
-    : $safeHttpUrl($founder['photoUrl'] ?? '');
-$founderEmail = filter_var(trim((string)($founder['email'] ?? '')), FILTER_VALIDATE_EMAIL) ?: '';
-$founderLinks = array_values(array_filter([
-    ['icon' => 'public', 'label' => 'Facebook', 'url' => $safeHttpUrl($founder['facebookUrl'] ?? '')],
-    ['icon' => 'photo_camera', 'label' => 'Instagram', 'url' => $safeHttpUrl($founder['instagramUrl'] ?? '')],
-    ['icon' => 'mail', 'label' => Yii::t('app', 'Email'), 'url' => $founderEmail === '' ? '' : 'mailto:' . $founderEmail],
-], static function ($link) {
-    return $link['url'] !== '';
-}));
-$formatCount = static function ($count) {
-    return $count > 0 ? number_format((int)$count, 0, ',', '.') : '—';
-};
 $principles = [
     ['schedule', Yii::t('app', 'The right time'), Yii::t('app', 'Golden Time brings each review back near the moment you are likely to forget.')],
     ['route', Yii::t('app', 'The right level'), Yii::t('app', 'CEFR-aligned practice keeps challenge and current ability in balance.')],
@@ -87,7 +63,7 @@ $faqs = [
                     <?= Html::encode(Yii::t('app', 'EnglishWithHai was built from the belief that lasting progress needs more than content. Learners need the right timing, the right level and feedback that leads to action.')) ?>
                 </p>
                 <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="<?= Url::to($primaryUrl) ?>" class="inline-flex items-center gap-2 rounded-xl bg-primary-container px-6 py-3.5 font-label-bold text-on-primary-container mochi-shadow-hover" style="text-decoration:none;">
+                    <a href="<?= Url::to($primaryUrl) ?>" class="inline-flex items-center gap-2 rounded-xl bg-primary-container px-6 py-3.5 font-label-bold text-on-primary-container site-shadow-hover" style="text-decoration:none;">
                         <?= Html::encode($primaryLabel) ?>
                         <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
                     </a>
@@ -127,16 +103,16 @@ $faqs = [
     </section>
 
     <section class="border-y border-outline-variant bg-white px-margin-mobile py-8 md:px-gutter">
-        <div class="mx-auto grid max-w-container-max grid-cols-2 gap-y-8 md:grid-cols-4">
+        <div class="mx-auto grid max-w-[1280px] grid-cols-2 gap-y-8 md:grid-cols-4">
             <?php foreach ([
-                [$formatCount($wordCount), Yii::t('app', 'Vocabulary entries in the learning library')],
-                [$formatCount($activityCount), Yii::t('app', 'Active activities across all skills')],
+                ['10.000+', Yii::t('app', 'Vocabulary entries in the learning library')],
+                ['1.500+', Yii::t('app', 'Active activities across all skills')],
                 ['4', Yii::t('app', 'Skills: Reading, Listening, Writing and Speaking')],
                 ['A1–C2', Yii::t('app', 'A complete CEFR learning path')],
             ] as $index => $metric): ?>
-                <div class="border-l-2 border-primary-container px-5 <?= $index > 1 ? 'mt-1 md:mt-0' : '' ?>">
+                <div class="border-l-2 border-primary-container px-4 <?= $index > 1 ? 'mt-1 md:mt-0' : '' ?>">
                     <strong class="block font-headline-lg text-3xl text-on-background"><?= Html::encode($metric[0]) ?></strong>
-                    <span class="mt-1 block text-xs leading-5 text-text-muted"><?= Html::encode($metric[1]) ?></span>
+                    <span class="mt-1 block text-xs leading-5 text-text-muted xl:whitespace-nowrap"><?= Html::encode($metric[1]) ?></span>
                 </div>
             <?php endforeach; ?>
         </div>
@@ -227,49 +203,6 @@ $faqs = [
         </div>
     </section>
 
-    <section class="bg-[#f8f5ec] px-margin-mobile pb-16 md:px-gutter md:pb-20">
-        <div class="mx-auto max-w-container-max rounded-[24px] border border-outline-variant bg-white p-6 shadow-[0_14px_40px_rgba(49,39,9,.07)] md:p-8">
-            <div class="grid grid-cols-1 gap-8 md:grid-cols-[260px_1fr] md:items-stretch">
-                <div class="relative flex min-h-[280px] items-center justify-center overflow-hidden rounded-DEFAULT border border-dashed border-[#d4b54e] bg-[#fff8dc]">
-                    <?php if ($founderPhotoUrl !== ''): ?>
-                        <img src="<?= Html::encode($founderPhotoUrl) ?>" alt="<?= Html::encode($founderName) ?>" class="absolute inset-0 h-full w-full object-cover">
-                    <?php else: ?>
-                        <div class="relative text-center text-[#8b6500]">
-                            <span class="material-symbols-outlined text-6xl" aria-hidden="true">person</span>
-                            <strong class="mt-3 block text-sm"><?= Html::encode(Yii::t('app', 'Founder portrait')) ?></strong>
-                            <span class="mt-1 block text-xs opacity-70"><?= Html::encode(Yii::t('app', 'Recommended ratio: 1:1')) ?></span>
-                        </div>
-                    <?php endif; ?>
-                </div>
-
-                <div class="flex flex-col justify-center">
-                    <p class="font-label-bold text-label-bold uppercase tracking-[.18em] text-[#9b7600]"><?= Html::encode(Yii::t('app', 'Founder')) ?></p>
-                    <h2 class="mt-2 font-headline-lg text-headline-lg text-on-background"><?= Html::encode($founderName) ?></h2>
-                    <p class="mt-1 text-sm font-semibold text-text-muted"><?= Html::encode(Yii::t('app', 'The person behind EnglishWithHai')) ?></p>
-                    <blockquote class="mt-6 border-l-4 border-primary-container pl-5 text-lg font-semibold leading-8 text-on-background">
-                        “<?= Html::encode(Yii::t('app', 'Learning English should not be about cramming. Every day, a little at the right time and with the right guidance can create lasting change.')) ?>”
-                    </blockquote>
-                    <p class="mt-5 text-sm leading-7 text-text-muted"><?= Html::encode(Yii::t('app', 'EnglishWithHai began with a desire to build a clearer and more sustainable learning journey—combining Golden Time, CEFR practice across four skills and AI feedback that learners can act on.')) ?></p>
-                    <div class="mt-5 flex flex-wrap gap-2">
-                        <?php foreach ([Yii::t('app', 'Learning design'), Yii::t('app', 'English education'), Yii::t('app', 'Learning technology')] as $expertise): ?>
-                            <span class="rounded-full border border-outline-variant bg-[#faf8f1] px-3 py-1.5 text-xs font-semibold text-on-surface"><?= Html::encode($expertise) ?></span>
-                        <?php endforeach; ?>
-                    </div>
-                    <?php if ($founderLinks): ?>
-                        <div class="mt-6 flex flex-wrap gap-3">
-                            <?php foreach ($founderLinks as $link): ?>
-                                <a href="<?= Html::encode($link['url']) ?>" class="inline-flex items-center gap-2 rounded-xl border border-outline-variant px-3 py-2 text-sm font-semibold text-on-surface" style="text-decoration:none;" target="_blank" rel="noopener noreferrer">
-                                    <span class="material-symbols-outlined text-lg" aria-hidden="true"><?= Html::encode($link['icon']) ?></span>
-                                    <?= Html::encode($link['label']) ?>
-                                </a>
-                            <?php endforeach; ?>
-                        </div>
-                    <?php endif; ?>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <section id="faq" class="bg-white px-margin-mobile py-16 md:px-gutter md:py-20 scroll-mt-20">
         <div class="mx-auto grid max-w-container-max grid-cols-1 gap-12 lg:grid-cols-[.7fr_1.3fr]">
             <div><p class="font-label-bold text-label-bold uppercase tracking-[.18em] text-[#9b7600]"><?= Html::encode(Yii::t('app', 'Frequently asked questions')) ?></p><h2 class="mt-3 font-headline-lg text-headline-lg text-on-background"><?= Html::encode(Yii::t('app', 'Things you may want to know before getting started')) ?></h2><p class="mt-4 text-sm leading-6 text-text-muted"><?= Html::encode(Yii::t('app', 'Still have a question?')) ?> <a class="font-bold text-[#705800]" href="<?= Url::to(['/site/contact']) ?>"><?= Html::encode(Yii::t('app', 'Contact us.')) ?></a></p></div>
@@ -296,7 +229,7 @@ $faqs = [
         <div><strong class="text-xs uppercase tracking-widest text-white/70">EnglishWithHai</strong><div class="mt-4 space-y-3 text-sm text-white/55"><a class="block text-inherit" href="<?= Url::to(['/site/about']) ?>"><?= Html::encode(Yii::t('app', 'About')) ?></a><a class="block text-inherit" href="#learning-path"><?= Html::encode(Yii::t('app', 'How it works')) ?></a><a class="block text-inherit" href="<?= Url::to(['/site/contact']) ?>"><?= Html::encode(Yii::t('app', 'Contact')) ?></a></div></div>
         <div><strong class="text-xs uppercase tracking-widest text-white/70"><?= Html::encode(Yii::t('app', 'Support')) ?></strong><div class="mt-4 space-y-3 text-sm text-white/55"><a class="block text-inherit" href="#"><?= Html::encode(Yii::t('app', 'Terms of service')) ?></a><a class="block text-inherit" href="#"><?= Html::encode(Yii::t('app', 'Privacy policy')) ?></a><a class="block text-inherit" href="#faq"><?= Html::encode(Yii::t('app', 'Frequently asked questions')) ?></a></div></div>
     </div>
-    <div class="mx-auto flex max-w-container-max flex-col gap-2 pt-6 text-xs text-white/40 md:flex-row md:justify-between"><span>© <?= date('Y') ?> EnglishWithHai. <?= Html::encode(Yii::t('app', 'All rights reserved.')) ?></span><span>Learn · Connect · Grow</span></div>
+    <div class="mx-auto grid max-w-container-max grid-cols-1 items-center gap-4 pt-6 text-xs text-white/40 md:grid-cols-[1fr_auto_1fr]"><span>© <?= date('Y') ?> EnglishWithHai. <?= Html::encode(Yii::t('app', 'All rights reserved.')) ?></span><?= $this->render('_footer_contact_links') ?><span class="md:justify-self-end">Learn · Connect · Grow</span></div>
 </footer>
 
 <nav class="fixed bottom-0 z-50 flex w-full items-center justify-around rounded-t-xl bg-surface px-4 py-2 shadow-[0_-10px_30px_rgba(0,0,0,0.05)] md:hidden" aria-label="<?= Html::encode(Yii::t('app', 'Main navigation')) ?>">

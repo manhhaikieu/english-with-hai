@@ -457,13 +457,25 @@ class LearnerDashboardService
     {
         if ($reviewItems) {
             $item = $reviewItems[0];
+            $highlightText = '';
+            if ($item->source_type === ReviewItem::SOURCE_ERROR && $item->source_id !== null) {
+                $error = LearnerError::findOne([
+                    'id'        => (int)$item->source_id,
+                    'user_id'   => $userId,
+                    'course_id' => $courseId,
+                ]);
+                if ($error !== null) {
+                    $highlightText = $this->formatError($error)['sampleText'];
+                }
+            }
             return [
-                'skill'      => (string)$item->skill,
-                'level'      => (string)$item->level,
-                'title'      => (string)$item->title,
-                'reason'     => (string)$item->reason,
-                'activityId' => $item->activity_id === null ? null : (int)$item->activity_id,
-                'source'     => 'review_queue',
+                'skill'         => (string)$item->skill,
+                'level'         => (string)$item->level,
+                'title'         => (string)$item->title,
+                'reason'        => (string)$item->reason,
+                'highlightText' => $highlightText,
+                'activityId'    => $item->activity_id === null ? null : (int)$item->activity_id,
+                'source'        => 'review_queue',
             ];
         }
 
@@ -476,12 +488,13 @@ class LearnerDashboardService
         $preference = SkillPreference::findOne(['user_id' => $userId, 'course_id' => $courseId, 'skill' => $skill]);
         $level      = $selectedLevel ?? ($preference === null ? 'A1' : (string)$preference->level);
         return [
-            'skill'      => $skill,
-            'level'      => $level,
-            'title'      => Yii::t('app', 'Start with {skill} today', ['skill' => $this->getSkillLabel($skill)]),
-            'reason'     => Yii::t('app', 'This is your least-practiced skill in the selected course.'),
-            'activityId' => $this->findReviewActivityId($courseId, $skill, $level),
-            'source'     => 'least_practiced',
+            'skill'         => $skill,
+            'level'         => $level,
+            'title'         => Yii::t('app', 'Start with {skill} today', ['skill' => $this->getSkillLabel($skill)]),
+            'reason'        => Yii::t('app', 'This is your least-practiced skill in the selected course.'),
+            'highlightText' => '',
+            'activityId'    => $this->findReviewActivityId($courseId, $skill, $level),
+            'source'        => 'least_practiced',
         ];
     }
 

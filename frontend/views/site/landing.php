@@ -7,7 +7,7 @@ use yii\helpers\Url;
     <section class="flex flex-col md:flex-row items-center justify-between w-full gap-8">
         <div class="flex-1 flex flex-col gap-6 items-start">
             <div class="inline-block bg-primary-container text-on-primary-container font-label-bold text-label-bold px-4 py-2 rounded-full">
-                Spaced Repetition System
+                <?= Html::encode(Yii::t('app', 'Spaced Repetition System')) ?>
             </div>
             <h1 class="font-display-xl text-display-xl text-on-background">
                 <?= Html::encode(Yii::t('app', 'Learn new words faster with')) ?> <span class="text-primary">Golden Time</span>
@@ -15,14 +15,14 @@ use yii\helpers\Url;
             <p class="font-body-lg text-body-lg text-text-muted max-w-lg">
                 <?= Html::encode(Yii::t('app', 'A smart algorithm calculates the golden time for your reviews. Remember longer, study less, and learn effectively without pressure.')) ?>
             </p>
-            <a href="<?= Url::to(['/site/signup']) ?>" class="bg-primary-container text-on-primary-container font-label-bold text-label-bold px-8 py-4 rounded-full text-lg mochi-shadow-hover flex items-center gap-2" style="text-decoration: none;">
+            <a href="<?= Url::to(['/site/signup']) ?>" class="bg-primary-container text-on-primary-container font-label-bold text-label-bold px-8 py-4 rounded-full text-lg site-shadow-hover flex items-center gap-2" style="text-decoration: none;">
                 <?= Html::encode(Yii::t('app', 'Get started')) ?>
                 <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">arrow_forward</span>
             </a>
         </div>
         <div class="flex-1 w-full max-w-md relative">
             <div class="absolute inset-0 bg-primary-container rounded-full opacity-20 blur-3xl"></div>
-            <img alt="Cute yellow Mochi mascot" class="w-full h-auto relative z-10 drop-shadow-xl animate-[bounce_3s_ease-in-out_infinite]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1zN2LR254vCEtLXuETmPphIen5oA0XlXz10UaUYBWspejgVdNzj5pGKjyV6Q5KJ9mrYrAbOBxNgRsti3u18gIbVpSIuZVjR8jpogNS5JcVq1msyFCfpbFHA7-86olnpYnUhfLPIB5HJF2vt_AgfZ2kPB6CHxheND_jQzICR2hLPAGBYJqsN9bQ0V4Hax-dhVPs_Ntndy3AgPiqTq9Aeoi-Pd45JQp1fMeLdxLCqYFEBMOLNBwNwfW6xvSm-PT9GolRjZPuFF4j_30"/>
+            <img alt="EnglishWithHai learning mascot" class="w-full h-auto relative z-10 drop-shadow-xl animate-[bounce_3s_ease-in-out_infinite]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1zN2LR254vCEtLXuETmPphIen5oA0XlXz10UaUYBWspejgVdNzj5pGKjyV6Q5KJ9mrYrAbOBxNgRsti3u18gIbVpSIuZVjR8jpogNS5JcVq1msyFCfpbFHA7-86olnpYnUhfLPIB5HJF2vt_AgfZ2kPB6CHxheND_jQzICR2hLPAGBYJqsN9bQ0V4Hax-dhVPs_Ntndy3AgPiqTq9Aeoi-Pd45JQp1fMeLdxLCqYFEBMOLNBwNwfW6xvSm-PT9GolRjZPuFF4j_30"/>
         </div>
     </section>
 
@@ -33,7 +33,7 @@ use yii\helpers\Url;
             <p class="font-body-md text-body-md text-text-muted"><?= Html::encode(Yii::t('app', 'Master vocabulary in just 4 simple steps')) ?></p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 w-full">
-            <div class="bg-surface-container-lowest rounded-DEFAULT p-8 mochi-shadow flex flex-col items-center text-center gap-4 relative overflow-hidden group">
+            <div class="bg-surface-container-lowest rounded-DEFAULT p-8 site-shadow flex flex-col items-center text-center gap-4 relative overflow-hidden group">
                 <div class="absolute -right-4 -top-4 w-24 h-24 bg-level-1/10 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
                 <div class="w-16 h-16 bg-level-1/20 text-level-1 rounded-full flex items-center justify-center mb-2 z-10">
                     <span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
@@ -41,7 +41,7 @@ use yii\helpers\Url;
                 <h3 class="font-headline-md text-headline-md text-on-background z-10"><?= Html::encode(Yii::t('app', '1. Learn new words')) ?></h3>
                 <p class="font-body-md text-body-md text-text-muted z-10"><?= Html::encode(Yii::t('app', 'Learn vocabulary with smart flashcards and a focused, minimalist design.')) ?></p>
             </div>
-            <div class="bg-surface-container-lowest rounded-DEFAULT p-8 mochi-shadow flex flex-col items-center text-center gap-4 relative overflow-hidden group">
+            <div class="bg-surface-container-lowest rounded-DEFAULT p-8 site-shadow flex flex-col items-center text-center gap-4 relative overflow-hidden group">
                 <div class="absolute -right-4 -top-4 w-24 h-24 bg-level-3/10 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
                 <div class="w-16 h-16 bg-level-3/20 text-on-primary-fixed-variant rounded-full flex items-center justify-center mb-2 z-10">
                     <span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">memory</span>
@@ -49,7 +49,7 @@ use yii\helpers\Url;
                 <h3 class="font-headline-md text-headline-md text-on-background z-10"><?= Html::encode(Yii::t('app', '2. Smart scheduling')) ?></h3>
                 <p class="font-body-md text-body-md text-text-muted z-10"><?= Html::encode(Yii::t('app', 'The system analyzes your learning history to predict when you are about to forget a word.')) ?></p>
             </div>
-            <div class="bg-surface-container-lowest rounded-DEFAULT p-8 mochi-shadow flex flex-col items-center text-center gap-4 relative overflow-hidden group">
+            <div class="bg-surface-container-lowest rounded-DEFAULT p-8 site-shadow flex flex-col items-center text-center gap-4 relative overflow-hidden group">
                 <div class="absolute -right-4 -top-4 w-24 h-24 bg-[#eaf2ff] rounded-full group-hover:scale-150 transition-transform duration-500"></div>
                 <div class="w-16 h-16 bg-[#eaf2ff] text-[#1769e0] rounded-full flex items-center justify-center mb-2 z-10">
                     <span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">neurology</span>
@@ -57,7 +57,7 @@ use yii\helpers\Url;
                 <h3 class="font-headline-md text-headline-md text-on-background z-10"><?= Html::encode(Yii::t('app', '3. AI guidance')) ?></h3>
                 <p class="font-body-md text-body-md text-text-muted z-10"><?= Html::encode(Yii::t('app', 'AI analyzes your answers, explains mistakes and suggests the most useful next step.')) ?></p>
             </div>
-            <div class="bg-surface-container-lowest rounded-DEFAULT p-8 mochi-shadow flex flex-col items-center text-center gap-4 relative overflow-hidden group">
+            <div class="bg-surface-container-lowest rounded-DEFAULT p-8 site-shadow flex flex-col items-center text-center gap-4 relative overflow-hidden group">
                 <div class="absolute -right-4 -top-4 w-24 h-24 bg-level-5/10 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
                 <div class="w-16 h-16 bg-level-5/20 text-level-5 rounded-full flex items-center justify-center mb-2 z-10">
                     <span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">alarm_on</span>
@@ -70,62 +70,29 @@ use yii\helpers\Url;
 
     <!-- Four Skills -->
     <section class="w-full">
-        <div class="max-w-2xl mb-10">
+        <div class="mb-10 max-w-4xl">
             <p class="text-xs font-bold tracking-[.18em] uppercase text-[#8b6500] mb-4"><?= Html::encode(Yii::t('app', 'Four skills')) ?></p>
-            <h2 class="font-headline-lg text-headline-lg text-on-background mb-4"><?= Html::encode(Yii::t('app', 'Practice Listening, Speaking, Reading and Writing in one place')) ?></h2>
+            <h2 class="mb-4 font-headline-lg text-headline-lg text-on-background lg:whitespace-nowrap"><?= Html::encode(Yii::t('app', 'Practice Listening, Speaking, Reading and Writing in one place')) ?></h2>
             <p class="font-body-md text-body-md text-text-muted"><?= Html::encode(Yii::t('app', 'Each skill has its own practice style and feedback, always leading to a clear next step.')) ?></p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
-            <article class="lg:col-span-2 lg:row-span-2 rounded-DEFAULT border border-outline-variant bg-surface-container-lowest p-6 md:p-8 mochi-shadow flex flex-col">
-                <div class="flex items-center justify-between gap-3">
-                    <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#fff0d6] text-[#a45e00]"><span class="material-symbols-outlined" aria-hidden="true">edit</span></span>
-                    <span class="rounded-full bg-[#fff0b5] px-3 py-1.5 text-xs font-bold text-[#765800]"><?= Html::encode(Yii::t('app', 'AI scores and suggests')) ?></span>
-                </div>
-                <h3 class="mt-5 text-2xl font-bold"><?= Html::encode(Yii::t('app', 'Writing')) ?></h3>
-                <p class="mt-3 leading-7 text-text-muted"><?= Html::encode(Yii::t('app', 'Write a response, receive a structured score and a clear explanation for every mistake.')) ?></p>
-                <div class="mt-8 lg:mt-auto rounded-xl bg-[#f4f1e8] p-5">
-                    <span class="text-xs text-text-muted"><?= Html::encode(Yii::t('app', 'Example')) ?></span>
-                    <p class="mt-3 text-lg">She <del class="text-[#c84d2f]">don’t</del> <strong class="rounded bg-emerald-100 px-1.5 py-0.5 text-emerald-800">doesn’t</strong> like coffee.</p>
-                    <p class="mt-4 text-sm leading-6 text-text-muted"><?= Html::encode(Yii::t('app', '“She” is third-person singular, so use “doesn’t”.')) ?></p>
-                    <div class="mt-4 border-t border-outline-variant pt-3 text-sm font-bold text-emerald-700">↗ <?= Html::encode(Yii::t('app', 'Next step: write 3 negative sentences')) ?></div>
-                </div>
-                <a href="<?= Url::to(['/site/signup']) ?>" class="mt-4 inline-flex justify-center rounded-xl border border-outline-variant px-5 py-3 font-bold text-on-background" style="text-decoration:none;"><?= Html::encode(Yii::t('app', 'Practice Writing')) ?></a>
-            </article>
-
-            <article class="lg:col-span-3 rounded-DEFAULT border border-outline-variant bg-surface-container-lowest p-6 md:p-8 mochi-shadow">
-                <div class="grid grid-cols-1 md:grid-cols-[1fr_1.15fr] gap-6 items-center">
-                    <div>
-                        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#daf3ef] text-teal-700"><span class="material-symbols-outlined" aria-hidden="true">mic</span></span>
-                        <h3 class="mt-5 text-2xl font-bold"><?= Html::encode(Yii::t('app', 'Speaking')) ?></h3>
-                        <p class="mt-3 leading-7 text-text-muted"><?= Html::encode(Yii::t('app', 'Speak naturally, replay your recording and receive feedback on pronunciation and fluency.')) ?></p>
-                        <a href="<?= Url::to(['/site/signup']) ?>" class="mt-5 inline-flex rounded-xl border border-outline-variant px-5 py-3 font-bold text-on-background" style="text-decoration:none;"><?= Html::encode(Yii::t('app', 'Practice Speaking')) ?></a>
-                    </div>
-                    <div class="rounded-xl bg-[#dff5f1] p-5 text-teal-800" aria-label="<?= Html::encode(Yii::t('app', 'Speaking feedback illustration')) ?>">
-                        <div class="flex h-14 items-center justify-center gap-1" aria-hidden="true">
-                            <?php foreach ([18, 34, 48, 27, 42, 54, 31, 46, 22, 39, 29, 50, 33, 19] as $height): ?>
-                                <span class="w-1.5 rounded-full bg-teal-700" style="height:<?= (int) $height ?>px"></span>
-                            <?php endforeach; ?>
-                        </div>
-                        <div class="mt-5 flex flex-wrap gap-2">
-                            <?php foreach ([Yii::t('app', 'Pronunciation'), Yii::t('app', 'Fluency'), Yii::t('app', 'Delivery')] as $signal): ?>
-                                <span class="rounded-full bg-white/80 px-3 py-1.5 text-xs font-bold"><?= Html::encode($signal) ?></span>
-                            <?php endforeach; ?>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <?php foreach ([
+                ['edit', '#fff0d6', '#a45e00', 'Writing', 'Write a response, receive a structured score and a clear explanation for every mistake.', 'Practice Writing'],
+                ['mic', '#daf3ef', '#0f766e', 'Speaking', 'Speak naturally, replay your recording and receive feedback on pronunciation and fluency.', 'Practice Speaking'],
                 ['menu_book', '#e8efff', '#2856b6', 'Reading', 'Read by topic and CEFR level, with explanations for every question.', 'Practice Reading'],
                 ['headphones', '#eee8ff', '#5b38d1', 'Listening', 'Listen to clear natural audio and practice at the level you choose.', 'Practice Listening'],
             ] as $skillCard): ?>
-                <article class="rounded-DEFAULT border border-outline-variant bg-surface-container-lowest p-6 md:p-7 mochi-shadow flex flex-col">
-                    <span class="flex h-12 w-12 items-center justify-center rounded-xl" style="background:<?= Html::encode($skillCard[1]) ?>;color:<?= Html::encode($skillCard[2]) ?>"><span class="material-symbols-outlined" aria-hidden="true"><?= Html::encode($skillCard[0]) ?></span></span>
-                    <h3 class="mt-5 text-2xl font-bold"><?= Html::encode(Yii::t('app', $skillCard[3])) ?></h3>
-                    <p class="mt-3 leading-7 text-text-muted"><?= Html::encode(Yii::t('app', $skillCard[4])) ?></p>
-                    <div class="my-5 space-y-2" aria-hidden="true"><span class="block h-2 w-full rounded bg-[#f0ede4]"></span><span class="block h-2 w-4/5 rounded" style="background:<?= Html::encode($skillCard[1]) ?>"></span><span class="block h-2 w-3/5 rounded bg-[#f0ede4]"></span></div>
-                    <a href="<?= Url::to(['/site/signup']) ?>" class="mt-auto self-start rounded-xl border border-outline-variant px-5 py-3 font-bold text-on-background" style="text-decoration:none;"><?= Html::encode(Yii::t('app', $skillCard[5])) ?></a>
+                <article class="flex min-h-[280px] flex-col rounded-DEFAULT border border-outline-variant bg-surface-container-lowest p-6 site-shadow">
+                    <div class="flex items-center gap-3">
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl" style="background:<?= Html::encode($skillCard[1]) ?>;color:<?= Html::encode($skillCard[2]) ?>"><span class="material-symbols-outlined" aria-hidden="true"><?= Html::encode($skillCard[0]) ?></span></span>
+                        <h3 class="text-xl font-bold text-on-background"><?= Html::encode(Yii::t('app', $skillCard[3])) ?></h3>
+                    </div>
+                    <p class="mt-4 leading-6 text-text-muted"><?= Html::encode(Yii::t('app', $skillCard[4])) ?></p>
+                    <a href="<?= Url::to(['/site/signup']) ?>" class="mt-auto inline-flex items-center justify-between gap-2 rounded-xl border border-outline-variant px-4 py-3 font-bold text-on-background transition hover:border-[#c99a00] hover:bg-[#fff9e5]" style="text-decoration:none;">
+                        <?= Html::encode(Yii::t('app', $skillCard[5])) ?>
+                        <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+                    </a>
                 </article>
             <?php endforeach; ?>
         </div>
@@ -153,7 +120,7 @@ use yii\helpers\Url;
                         <span class="rounded-full border border-white/20 px-4 py-2 text-xs font-bold"><?= Html::encode($skill) ?></span>
                     <?php endforeach; ?>
                 </div>
-                <a href="<?= Url::to(['/site/signup']) ?>" class="mt-8 inline-flex items-center gap-2 rounded-xl bg-primary-container px-6 py-3.5 font-bold text-on-primary-container mochi-shadow-hover" style="text-decoration:none;">
+                <a href="<?= Url::to(['/site/signup']) ?>" class="mt-8 inline-flex items-center gap-2 rounded-xl bg-primary-container px-6 py-3.5 font-bold text-on-primary-container site-shadow-hover" style="text-decoration:none;">
                     <?= Html::encode(Yii::t('app', 'Experience AI-powered practice')) ?>
                     <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
                 </a>
@@ -199,8 +166,8 @@ use yii\helpers\Url;
 
     <!-- Golden Time explained -->
     <section id="golden-time" class="w-full grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center scroll-mt-24">
-        <div class="rounded-DEFAULT border border-outline-variant bg-surface-container-lowest p-5 md:p-8 mochi-shadow">
-            <div class="flex items-center justify-between gap-3 mb-4"><strong><?= Html::encode(Yii::t('app', 'Memory over time')) ?></strong><span class="rounded-full bg-[#f4f1e8] px-3 py-1 text-xs"><?= Html::encode(Yii::t('app', 'Illustration')) ?></span></div>
+        <div class="rounded-DEFAULT border border-outline-variant bg-surface-container-lowest p-5 md:p-8 site-shadow">
+            <div class="mb-4"><strong><?= Html::encode(Yii::t('app', 'Memory over time')) ?></strong></div>
             <svg viewBox="0 0 560 300" class="w-full h-auto" role="img" aria-labelledby="memory-chart-title memory-chart-desc">
                 <title id="memory-chart-title"><?= Html::encode(Yii::t('app', 'Golden Time memory curve')) ?></title>
                 <desc id="memory-chart-desc"><?= Html::encode(Yii::t('app', 'Reviewing at Golden Time raises memory strength before it fades.')) ?></desc>
@@ -224,14 +191,13 @@ use yii\helpers\Url;
                     <div class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-container font-bold text-on-primary-container"><?= $goldenStep[0] ?></span><div><h3 class="font-bold text-lg"><?= Html::encode(Yii::t('app', $goldenStep[1])) ?></h3><p class="mt-1 leading-6 text-text-muted"><?= Html::encode(Yii::t('app', $goldenStep[2])) ?></p></div></div>
                 <?php endforeach; ?>
             </div>
-            <a href="<?= Url::to(['/site/signup']) ?>" class="mt-8 inline-flex items-center gap-2 rounded-xl border border-outline-variant px-6 py-3.5 font-bold text-on-background" style="text-decoration:none;"><?= Html::encode(Yii::t('app', 'Open Golden Time')) ?><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
         </div>
     </section>
 
     <!-- A learning session -->
     <section class="w-full">
         <div class="max-w-2xl">
-            <p class="text-xs font-bold tracking-[.18em] uppercase text-[#8b6500] mb-4"><?= Html::encode(Yii::t('app', 'One learning session')) ?></p>
+            <p class="mb-4 text-base font-bold uppercase tracking-[.18em] text-[#8b6500]"><?= Html::encode(Yii::t('app', 'One learning session')) ?></p>
             <h2 class="font-headline-lg text-headline-lg text-on-background mb-4"><?= Html::encode(Yii::t('app', 'Short, complete and doable')) ?></h2>
             <p class="font-body-md text-body-md text-text-muted"><?= Html::encode(Yii::t('app', 'You do not have to finish everything. Choose the steps that fit the time you have today.')) ?></p>
         </div>
@@ -241,7 +207,7 @@ use yii\helpers\Url;
                 ['Step 2 · Main practice', 'One Reading or Listening activity', 'Choose an activity at your level, then review the explanation for every question.'],
                 ['Step 3 · Feedback', 'Write or Speak a short response', 'Receive AI suggestions and know exactly what to practice next.'],
             ] as $sessionStep): ?>
-                <article class="rounded-DEFAULT border border-outline-variant bg-surface-container-lowest p-7 mochi-shadow"><p class="text-xs font-bold uppercase tracking-wider text-[#8b6500]"><?= Html::encode(Yii::t('app', $sessionStep[0])) ?></p><h3 class="mt-4 text-xl font-bold"><?= Html::encode(Yii::t('app', $sessionStep[1])) ?></h3><p class="mt-3 leading-7 text-text-muted"><?= Html::encode(Yii::t('app', $sessionStep[2])) ?></p></article>
+                <article class="rounded-DEFAULT border border-outline-variant bg-surface-container-lowest p-7 site-shadow"><p class="text-xs font-bold uppercase tracking-wider text-[#8b6500]"><?= Html::encode(Yii::t('app', $sessionStep[0])) ?></p><h3 class="mt-4 text-xl font-bold"><?= Html::encode(Yii::t('app', $sessionStep[1])) ?></h3><p class="mt-3 leading-7 text-text-muted"><?= Html::encode(Yii::t('app', $sessionStep[2])) ?></p></article>
             <?php endforeach; ?>
         </div>
         <div class="relative mt-12 overflow-hidden rounded-xl bg-primary-container p-7 md:p-10">
@@ -285,9 +251,10 @@ use yii\helpers\Url;
             </div>
         </div>
     </div>
-    <div class="mx-auto flex max-w-container-max flex-col gap-2 pt-6 text-xs text-white/40 md:flex-row md:justify-between">
+    <div class="mx-auto grid max-w-container-max grid-cols-1 items-center gap-4 pt-6 text-xs text-white/40 md:grid-cols-[1fr_auto_1fr]">
         <span>© <?= date('Y') ?> EnglishWithHai. <?= Html::encode(Yii::t('app', 'All rights reserved.')) ?></span>
-        <span>Learn · Connect · Grow</span>
+        <?= $this->render('_footer_contact_links') ?>
+        <span class="md:justify-self-end">Learn · Connect · Grow</span>
     </div>
 </footer>
 

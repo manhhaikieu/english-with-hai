@@ -1,6 +1,6 @@
 <?php
 use frontend\assets\AppAsset;
-use frontend\assets\MochiThemeAsset;
+use frontend\assets\SiteThemeAsset;
 use frontend\widgets\CourseNavigation;
 use frontend\widgets\ProfileModal;
 use common\components\BrandLogoStorage;
@@ -10,7 +10,7 @@ use yii\helpers\Url;
 /* @var $this \yii\web\View */
 /* @var $content string */
 AppAsset::register($this);
-MochiThemeAsset::register($this);
+SiteThemeAsset::register($this);
 
 $isGuest = Yii::$app->user->isGuest;
 $currentRoute = Yii::$app->controller->route;
@@ -32,7 +32,7 @@ $accountInitial = $isGuest
     <?php $this->registerCsrfMetaTags() ?>
     <?php $this->head() ?>
 </head>
-<body class="mochi-body">
+<body class="site-body">
 <?php $this->beginBody() ?>
 
 <header class="site-desktop-header">
@@ -54,7 +54,7 @@ $accountInitial = $isGuest
             <?php if ($isGuest): ?>
                 <a class="site-nav-link" href="<?= Url::to(['/site/index']) ?>"><?= Html::encode(Yii::t('app', 'Home')) ?></a>
                 <?= CourseNavigation::widget(['currentRoute' => $currentRoute]) ?>
-                <a class="site-nav-link <?= $currentRoute === 'course/enrolled' ? 'is-active' : '' ?>" href="<?= Url::to(['/course/enrolled']) ?>"><?= Html::encode(Yii::t('app', 'Enrolled Courses')) ?></a>
+                <a class="site-nav-link" href="<?= Url::to(['/practice/index']) ?>"><?= Html::encode(Yii::t('app', 'Practice skills')) ?></a>
                 <a class="site-nav-link <?= $currentRoute === 'site/about' ? 'is-active' : '' ?>" href="<?= Url::to(['/site/about']) ?>"><?= Html::encode(Yii::t('app', 'About')) ?></a>
             <?php else: ?>
                 <a class="site-nav-link <?= $currentRoute === 'site/index' ? 'is-active' : '' ?>" href="<?= Url::to(['/site/index']) ?>"><?= Html::encode(Yii::t('app', 'Home')) ?></a>
@@ -68,7 +68,6 @@ $accountInitial = $isGuest
             <?php if ($isGuest): ?>
                 <?= $this->render('_language_switcher', ['mobile' => false]) ?>
                 <a href="<?= Url::to(['/site/login']) ?>" class="site-header-login-link"><?= Html::encode(Yii::t('app', 'Login')) ?></a>
-                <a href="<?= Url::to(['/site/signup']) ?>" class="site-login-link"><?= Html::encode(Yii::t('app', 'Start learning for free')) ?></a>
             <?php else: ?>
                 <a href="<?= Url::to(['/site/index']) ?>#golden-time" class="site-golden-time-link js-golden-time-link">
                     <span class="material-symbols-outlined notranslate" translate="no">bolt</span>

@@ -16,7 +16,7 @@ class AppAsset extends AssetBundle
         'css/site-custom.css',
     ];
     public $js = [
-        'js/mochi-navigation.js',
+        'js/site-navigation.js',
         'js/reading-practice.js',
         'js/listening-practice.js',
         'js/writing-skill-practice.js',
