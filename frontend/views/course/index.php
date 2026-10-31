@@ -22,6 +22,7 @@ $categoryConfig = [
 
 $userId = Yii::$app->user->isGuest ? null : (int)Yii::$app->user->id;
 $promptCourseId = Yii::$app->user->isGuest ? 0 : (int)Yii::$app->session->getFlash('courseEnrollmentPrompt', 0);
+$enrollmentError = Yii::$app->user->isGuest ? '' : (string)Yii::$app->session->getFlash('courseEnrollmentError', '');
 $enrolledCourseIds = array_map('intval', $enrolledCourseIds ?? []);
 $courseCards = [];
 
@@ -297,19 +298,44 @@ $filterCategories = [
         <section role="dialog" aria-modal="true" aria-labelledby="course-enrollment-title">
             <button type="button" class="course-enrollment-close" data-course-enrollment-close aria-label="<?= Html::encode(Yii::t('app', 'Close')) ?>">×</button>
             <span class="material-symbols-outlined notranslate" translate="no">lock</span>
-            <p><?= Html::encode(Yii::t('app', 'Protected course')) ?></p>
+            <p><?= Html::encode(Yii::t('app', 'This course requires an enrollment code')) ?></p>
             <h2 id="course-enrollment-title" data-course-enrollment-title></h2>
-            <small><?= Html::encode(Yii::t('app', 'Enter an active enrollment code supplied by your teacher or course administrator.')) ?></small>
+            <small><?= Html::encode(Yii::t('app', 'Enter an active enrollment code supplied by an administrator.')) ?></small>
             <?= Html::beginForm(['/course/enroll'], 'post', ['data-course-enrollment-form' => true]) ?>
                 <label for="course-enrollment-code"><?= Html::encode(Yii::t('app', 'Enrollment code')) ?></label>
-                <?= Html::passwordInput('enrollment_code', '', [
-                        'id' => 'course-enrollment-code',
-                        'placeholder' => Yii::t('app', 'Enter enrollment code'),
-                        'required' => true,
-                        'autocomplete' => 'off',
-                        'data-course-enrollment-code' => true,
-                ]) ?>
-                <div>
+                <div class="course-enrollment-field">
+                    <?= Html::passwordInput('enrollment_code', '', [
+                            'id' => 'course-enrollment-code',
+                            'placeholder' => Yii::t('app', 'Enter enrollment code'),
+                            'required' => true,
+                            'autocomplete' => 'off',
+                            'data-course-enrollment-code' => true,
+                    ]) ?>
+                    <button
+                        type="button"
+                        class="course-enrollment-visibility"
+                        data-course-enrollment-visibility
+                        data-show-label="<?= Html::encode(Yii::t('app', 'Show enrollment code')) ?>"
+                        data-hide-label="<?= Html::encode(Yii::t('app', 'Hide enrollment code')) ?>"
+                        aria-label="<?= Html::encode(Yii::t('app', 'Show enrollment code')) ?>"
+                        aria-pressed="false"
+                    >
+                        <span class="material-symbols-outlined notranslate" translate="no">visibility</span>
+                    </button>
+                </div>
+                <div
+                    class="course-enrollment-error"
+                    data-course-enrollment-error
+                    data-course-id="<?= $promptCourseId ?>"
+                    data-has-error="<?= $enrollmentError === '' ? '0' : '1' ?>"
+                    role="alert"
+                    aria-live="polite"
+                    <?= $enrollmentError === '' ? 'hidden' : '' ?>
+                >
+                    <span class="material-symbols-outlined notranslate" translate="no">error</span>
+                    <span><?= Html::encode($enrollmentError) ?></span>
+                </div>
+                <div class="course-enrollment-actions">
                     <button type="button" class="course-outline-button" data-course-enrollment-close><?= Html::encode(Yii::t('app', 'Cancel')) ?></button>
                     <button type="submit" class="course-primary-button"><?= Html::encode(Yii::t('app', 'Confirm enrollment')) ?></button>
                 </div>
@@ -323,10 +349,16 @@ $this->registerJs(<<<JS
     if (!modal) return;
     var form = modal.querySelector('[data-course-enrollment-form]');
     var input = modal.querySelector('[data-course-enrollment-code]');
+    var visibilityButton = modal.querySelector('[data-course-enrollment-visibility]');
+    var errorMessage = modal.querySelector('[data-course-enrollment-error]');
     var title = modal.querySelector('[data-course-enrollment-title]');
     function openModal(button) {
         form.action = button.dataset.courseAction;
         title.textContent = button.dataset.courseTitle || '';
+        errorMessage.hidden = !(
+            errorMessage.dataset.hasError === '1' &&
+            errorMessage.dataset.courseId === button.dataset.courseId
+        );
         modal.hidden = false;
         document.body.classList.add('has-course-modal');
         window.setTimeout(function () { input.focus(); }, 30);
@@ -335,12 +367,31 @@ $this->registerJs(<<<JS
         modal.hidden = true;
         document.body.classList.remove('has-course-modal');
         input.value = '';
+        input.type = 'password';
+        visibilityButton.setAttribute('aria-pressed', 'false');
+        visibilityButton.setAttribute('aria-label', visibilityButton.dataset.showLabel);
+        visibilityButton.querySelector('.material-symbols-outlined').textContent = 'visibility';
+        errorMessage.hidden = true;
+        errorMessage.dataset.hasError = '0';
     }
     document.querySelectorAll('[data-course-enrollment-open]').forEach(function (button) {
         button.addEventListener('click', function () { openModal(button); });
     });
     modal.querySelectorAll('[data-course-enrollment-close]').forEach(function (button) {
         button.addEventListener('click', closeModal);
+    });
+    visibilityButton.addEventListener('click', function () {
+        var isVisible = input.type === 'text';
+        input.type = isVisible ? 'password' : 'text';
+        visibilityButton.setAttribute('aria-pressed', isVisible ? 'false' : 'true');
+        visibilityButton.setAttribute('aria-label', isVisible ? visibilityButton.dataset.showLabel : visibilityButton.dataset.hideLabel);
+        visibilityButton.querySelector('.material-symbols-outlined').textContent = isVisible ? 'visibility' : 'visibility_off';
+        input.focus();
+        input.setSelectionRange(input.value.length, input.value.length);
+    });
+    input.addEventListener('input', function () {
+        errorMessage.hidden = true;
+        errorMessage.dataset.hasError = '0';
     });
     document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape' && !modal.hidden) closeModal();

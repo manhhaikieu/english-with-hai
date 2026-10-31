@@ -147,7 +147,10 @@ class CourseController extends Controller
             $code       = trim((string) Yii::$app->request->post('enrollment_code', ''));
             $inviteCode = CourseInviteCode::findUsableForCourse((int)$course->id, $code);
             if ($inviteCode === null) {
-                Yii::$app->session->setFlash('error', Yii::t('app', 'The enrollment code is incorrect, expired, or no longer available.'));
+                Yii::$app->session->setFlash(
+                    'courseEnrollmentError',
+                    Yii::t('app', 'The enrollment code is incorrect, expired, or no longer available.')
+                );
                 Yii::$app->session->setFlash('courseEnrollmentPrompt', (int)$course->id);
                 return $this->redirect(['/course/index', '#' => 'explore-courses']);
             }
