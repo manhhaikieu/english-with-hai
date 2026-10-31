@@ -16,11 +16,11 @@ use yii\helpers\Url;
         <?php if ($courseStats): ?>
             <div class="home-level-legend" aria-label="<?= Html::encode(Yii::t('app', 'Vocabulary levels')) ?>">
                 <?php foreach ([
-                    1 => Yii::t('app', 'Level 1 · new'),
-                    2 => Yii::t('app', 'Level 2 · faint memory'),
-                    3 => Yii::t('app', 'Level 3 · basic recall'),
-                    4 => Yii::t('app', 'Level 4 · strong recall'),
-                    5 => Yii::t('app', 'Level 5 · mastered'),
+                    1 => Yii::t('app', '1 · newly learned'),
+                    2 => '2',
+                    3 => '3',
+                    4 => '4',
+                    5 => Yii::t('app', '5 · mastered'),
                 ] as $level => $label): ?>
                     <span><i class="is-level-<?= $level ?>"></i><?= Html::encode($label) ?></span>
                 <?php endforeach; ?>
@@ -48,7 +48,29 @@ use yii\helpers\Url;
                 $dueCount = (int)$stat['dueCount'];
                 $learnedCount = array_sum($levels);
                 $totalWordCount = (int)$stat['totalWordCount'];
-                $levelTotal = max(1, $learnedCount);
+                $maxLevelCount = max(1, max($levels));
+                $levelDetails = [
+                    1 => [
+                        'name' => Yii::t('app', 'Newly learned'),
+                        'description' => Yii::t('app', 'New or recently forgotten words that need another review soon.'),
+                    ],
+                    2 => [
+                        'name' => Yii::t('app', 'Faint memory'),
+                        'description' => Yii::t('app', 'Words you can recognize, but the memory is not stable yet.'),
+                    ],
+                    3 => [
+                        'name' => Yii::t('app', 'Basic recall'),
+                        'description' => Yii::t('app', 'Words you can recall and should reinforce periodically.'),
+                    ],
+                    4 => [
+                        'name' => Yii::t('app', 'Strong recall'),
+                        'description' => Yii::t('app', 'Words remembered well with a longer interval before the next review.'),
+                    ],
+                    5 => [
+                        'name' => Yii::t('app', 'Mastered vocabulary'),
+                        'description' => Yii::t('app', 'Words firmly retained in long-term memory and reviewed less often.'),
+                    ],
+                ];
                 $learnedLabel = Yii::t('app', '{learned} / {total} words learned', [
                     'learned' => Yii::$app->formatter->asInteger($learnedCount),
                     'total' => Yii::$app->formatter->asInteger($totalWordCount),
@@ -64,25 +86,46 @@ use yii\helpers\Url;
                     </div>
 
                     <div class="home-course-progress">
-                        <div class="home-course-progress-bar" aria-label="<?= Html::encode(Yii::t('app', 'Vocabulary progress')) ?>">
+                        <div class="home-course-column-chart" aria-label="<?= Html::encode(Yii::t('app', 'Vocabulary progress')) ?>">
                             <?php for ($level = 1; $level <= 5; $level++): ?>
                                 <?php $count = (int)($levels[$level] ?? 0); ?>
-                                <?php if ($count > 0): ?>
-                                    <i class="is-level-<?= $level ?>" style="width: <?= ($count / $levelTotal) * 100 ?>%"></i>
-                                <?php endif; ?>
-                            <?php endfor; ?>
-                        </div>
-                        <div class="home-course-level-counts">
-                            <?php for ($level = 1; $level <= 5; $level++): ?>
-                                <span><i class="is-level-<?= $level ?>"></i><?= (int)($levels[$level] ?? 0) ?></span>
+                                <?php $height = $count > 0 ? max(10, (int)round(($count / $maxLevelCount) * 100)) : 0; ?>
+                                <span
+                                    class="home-course-column"
+                                    tabindex="0"
+                                    aria-label="<?= Html::encode(Yii::t('app', 'Level {level}: {count} words', [
+                                        'level' => $level,
+                                        'count' => $count,
+                                    ])) ?>"
+                                >
+                                    <i class="home-course-column-track" style="--column-height: <?= $height ?>%">
+                                        <strong><?= Html::encode(Yii::t('app', '{count} words', ['count' => $count])) ?></strong>
+                                        <b class="is-level-<?= $level ?>" style="height: <?= $height ?>%"></b>
+                                    </i>
+                                    <small><?= $level ?></small>
+                                    <span class="home-course-column-tooltip" role="tooltip">
+                                        <b><?= Html::encode(Yii::t('app', 'Level {level} · {name}', [
+                                            'level' => $level,
+                                            'name' => $levelDetails[$level]['name'],
+                                        ])) ?></b>
+                                        <em><?= Html::encode(Yii::t('app', '{count} words', ['count' => $count])) ?></em>
+                                        <span><?= Html::encode($levelDetails[$level]['description']) ?></span>
+                                    </span>
+                                </span>
                             <?php endfor; ?>
                         </div>
                     </div>
 
-                    <span class="home-due-badge"><?= Html::encode(Yii::t('app', '{count} due', ['count' => $dueCount])) ?></span>
-                    <a href="<?= Url::to(['/lesson/index', 'course_id' => (int)$course->id]) ?>" class="home-secondary-button">
-                        <?= Html::encode($actionLabel) ?>
-                    </a>
+                    <div class="home-course-review-action">
+                        <div class="home-course-review-summary">
+                            <span><?= Html::encode(Yii::t('app', 'Ready to review')) ?></span>
+                            <strong><?= Html::encode(Yii::t('app', '{count} words', ['count' => $dueCount])) ?></strong>
+                        </div>
+                        <a href="<?= Url::to(['/lesson/index', 'course_id' => (int)$course->id]) ?>" class="home-primary-button">
+                            <span class="material-symbols-outlined notranslate" translate="no"><?= $dueCount > 0 ? 'bolt' : 'menu_book' ?></span>
+                            <?= Html::encode($actionLabel) ?>
+                        </a>
+                    </div>
                 </article>
             <?php endforeach; ?>
         </div>
