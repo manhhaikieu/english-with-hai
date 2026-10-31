@@ -37,6 +37,9 @@ use yii\web\UploadedFile;
  */
 class SiteController extends Controller
 {
+    /** @var string Use the shared current site layout for every rendered site page. */
+    public $layout = 'site';
+
     /**@return array{access: array{class: \class-string, only: array{0: string, 1: string, 2: string}, rules: array{0: array{actions: array{0: string}, allow: true, roles: array{0: string}}, 1: array{actions: array{0: string, 1: string}, allow: true, roles: array{0: string}}}}, verbs: array{class: \class-string, actions: array{logout: array{0: string}, update-profile: array{0: string}}}}
      * {@inheritdoc}
      */
@@ -91,8 +94,6 @@ class SiteController extends Controller
      */
     public function actionIndex($course_id = null, $level = null)
     {
-        $this->layout = 'site';
-        
         if (Yii::$app->user->isGuest) {
             return $this->render('landing');
         }
@@ -251,8 +252,6 @@ class SiteController extends Controller
      */
     public function actionLogin()
     {
-        $this->layout = 'site';
-        
         if (!Yii::$app->user->isGuest) {
             return $this->goHome();
         }
@@ -288,8 +287,6 @@ class SiteController extends Controller
      */
     public function actionContact()
     {
-        $this->layout = 'site';
-
         $model = new ContactForm();
         if ($model->load(Yii::$app->request->post()) && $model->validate()) {
             if ($model->sendEmail(Yii::$app->params['adminEmail'])) {
@@ -313,8 +310,6 @@ class SiteController extends Controller
      */
     public function actionAbout()
     {
-        $this->layout = 'site';
-
         try {
             $wordCount = (int)Word::find()->count();
             $activityCount = (int)SkillActivity::find()
@@ -339,8 +334,6 @@ class SiteController extends Controller
      */
     public function actionSignup()
     {
-        $this->layout = 'site';
-        
         $model = new SignupForm();
         if ($model->load(Yii::$app->request->post()) && $model->signup()) {
             Yii::$app->session->setFlash('success', Yii::t('app', 'Registration successful. Please check your email to verify your account.'));

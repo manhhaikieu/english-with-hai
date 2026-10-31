@@ -32,7 +32,7 @@ $accountInitial = $isGuest
     <?php $this->registerCsrfMetaTags() ?>
     <?php $this->head() ?>
 </head>
-<body class="site-body">
+<body class="<?= Html::encode(trim('site-body ' . ($this->params['bodyClass'] ?? ''))) ?>">
 <?php $this->beginBody() ?>
 
 <?php if (empty($this->params['hideSiteHeader'])): ?>

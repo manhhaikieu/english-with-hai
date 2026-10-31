@@ -21,6 +21,9 @@ use common\models\UserWordProgress;
  */
 class LessonController extends Controller
 {
+    /** @var string Use the shared current site header instead of the legacy application layout. */
+    public $layout = 'site';
+
     /**
      * {@inheritdoc}
      */

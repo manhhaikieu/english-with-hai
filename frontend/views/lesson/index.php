@@ -36,19 +36,28 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
     <?php else: ?>
         <!-- Header session progress -->
         <div class="srs-header">
-            <h1 class="srs-title font-outfit"><?= Html::encode($sessionTitle) ?></h1>
-            <div class="progress-bar-container">
-                <div id="progressBar" class="progress-bar-fill"></div>
+            <a class="srs-close-button" href="<?= yii\helpers\Url::to(['site/index']) ?>" aria-label="<?= Html::encode(Yii::t('app', 'Back to dashboard')) ?>">
+                <i class="fa-solid fa-xmark"></i>
+            </a>
+            <div class="srs-header-progress">
+                <h1 class="srs-title font-outfit"><?= Html::encode($sessionTitle) ?></h1>
+                <div class="progress-bar-container">
+                    <div id="progressBar" class="progress-bar-fill"></div>
+                </div>
             </div>
-            <span id="progressText" class="progress-text">0 / <?= count($words) ?></span>
+            <div class="srs-progress-copy">
+                <strong id="progressText" class="progress-text"><?= Html::encode(Yii::t('app', 'Word')) ?> 1 / <?= count($words) ?></strong>
+                <span id="progressLevelText" class="progress-level-text"></span>
+            </div>
         </div>
 
         <!-- Main Card Area -->
         <div id="mainCard" class="srs-main-card">
             <div>
                 <!-- Top Level Indicator Badge -->
-                <div class="text-left">
+                <div class="srs-card-topbar">
                     <span id="levelBadge" class="level-badge"></span>
+                    <span id="reviewModeLabel" class="srs-review-label"><?= Html::encode(Yii::t('app', 'Memorize the word')) ?></span>
                 </div>
 
                 <!-- Timer Bar Container -->
@@ -62,6 +71,9 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
                         <div id="flashcard" class="flashcard">
                             <!-- Front face -->
                             <div class="card-face card-front">
+                                <div id="cardImageWrap" class="word-image-wrap">
+                                    <img id="cardImage" class="word-image" alt="">
+                                </div>
                                 <button class="audio-btn" onclick="playPronunciation(event)">
                                     <i class="fa-solid fa-volume-high"></i>
                                 </button>
@@ -74,6 +86,10 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
                             
                             <!-- Back face -->
                             <div class="card-face card-back">
+                                <div id="cardAnswerImageWrap" class="word-image-wrap word-image-wrap-answer">
+                                    <img id="cardAnswerImage" class="word-image" alt="">
+                                </div>
+                                <h2 id="cardAnswerWord" class="word-answer-text font-outfit"></h2>
                                 <h3 id="cardDefinition" class="word-definition"></h3>
                                 <div class="example-container">
                                     <p id="cardExample" class="word-example"></p>
@@ -94,6 +110,9 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
                     
                     <!-- Main Question Word / Sound -->
                     <div id="quizQuestionContainer" class="quiz-question-container text-center">
+                        <div id="quizImageWrap" class="word-image-wrap quiz-word-image-wrap">
+                            <img id="quizImage" class="word-image" alt="">
+                        </div>
                         <h2 id="quizQuestionText" class="quiz-question-word font-outfit"></h2>
                         <!-- Sound play buttons if in sound test -->
                         <button id="quizAudioBtn" class="audio-btn quiz-audio-button mx-auto" onclick="playPronunciation(event)">
@@ -109,6 +128,14 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
                         <input id="quizInputField" type="text" class="quiz-input-field" placeholder="<?= Html::encode(Yii::t('app', 'Enter the corresponding English word...')) ?>" autocomplete="off">
                         <p class="quiz-input-hint"><?= Html::encode(Yii::t('app', 'Type the correct spelling and press Enter to answer.')) ?></p>
                     </div>
+                </div>
+            </div>
+
+            <div id="resultBanner" class="srs-result-banner" role="status" aria-live="polite">
+                <i id="resultBannerIcon" class="fa-solid fa-circle-info"></i>
+                <div>
+                    <strong id="resultBannerTitle"></strong>
+                    <p id="resultBannerText"></p>
                 </div>
             </div>
 
@@ -159,20 +186,28 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
             'phonetic' => $word->phonetic ?: '',
             'definition' => $word->definition,
             'audio' => $word->audio ?: '',
-            'example' => $word->example ?: '',
-            'example_translation' => $word->example_translation ?: '',
+            'example' => $word->hasContextualExample() ? $word->example : '',
+            'example_translation' => $word->hasContextualExample() ? ($word->example_translation ?: '') : '',
             'image' => $word->getImageUrl(),
             'level' => (int)$sessionLevels[$index]
         ];
     }, $words, array_keys($words))) ?>;
 
     const i18n = <?= Json::htmlEncode([
-        'level' => Yii::t('app', 'Level'),
-        'level1' => Yii::t('app', 'Level 1: New'),
-        'level2' => Yii::t('app', 'Level 2: Faint memory'),
-        'level3' => Yii::t('app', 'Level 3: Basic recall'),
-        'level4' => Yii::t('app', 'Level 4: Strong recall'),
-        'level5' => Yii::t('app', 'Level 5: Mastered'),
+        'level1' => Yii::t('app', 'New word'),
+        'level2' => Yii::t('app', 'Faint memory'),
+        'level3' => Yii::t('app', 'Basic recall'),
+        'level4' => Yii::t('app', 'Strong recall'),
+        'level5' => Yii::t('app', 'Mastered'),
+        'wordProgress' => Yii::t('app', 'Word {current} / {total}'),
+        'correctTitle' => Yii::t('app', 'Correct!'),
+        'correctDetail' => Yii::t('app', 'The word has been recorded and scheduled for its next Golden Time review.'),
+        'incorrectTitle' => Yii::t('app', 'Not correct yet.'),
+        'incorrectDetail' => Yii::t('app', 'Answer: {word}, {definition}. This word will appear again soon.'),
+        'memorizeWord' => Yii::t('app', 'Memorize the word'),
+        'chooseMeaning' => Yii::t('app', 'Choose the correct meaning'),
+        'listenAndRecognize' => Yii::t('app', 'Listen and recognize the word'),
+        'rememberAndType' => Yii::t('app', 'Remember and type the word'),
         'chooseDefinition' => Yii::t('app', 'Choose the correct Vietnamese definition:'),
         'listenAndChoose' => Yii::t('app', 'Listen and choose the matching word:'),
         'typeWord' => Yii::t('app', 'Type the exact English word that means:'),
@@ -229,7 +264,12 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
         const badge = document.getElementById("levelBadge");
         if (!badge) return;
         badge.className = "level-badge level-" + level;
-        badge.innerHTML = levelLabels[level] || i18n.level + ' ' + level;
+        badge.innerHTML = levelLabels[level] || i18n.level1;
+
+        const progressLevelText = document.getElementById("progressLevelText");
+        if (progressLevelText) {
+            progressLevelText.textContent = badge.textContent.trim();
+        }
     }
 
     // Dynamic loading of review session states
@@ -244,6 +284,10 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
         // Dynamic styling resets
         const mainCard = document.getElementById("mainCard");
         mainCard.className = "srs-main-card";
+        mainCard.style.removeProperty("border-color");
+
+        const resultBanner = document.getElementById("resultBanner");
+        resultBanner.className = "srs-result-banner";
         
         // Hide next button, hide timers
         document.getElementById("btnNextWord").style.display = "none";
@@ -262,10 +306,16 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
 
     function populateFlashcard(data) {
         document.getElementById("cardWord").textContent = data.word;
+        document.getElementById("cardAnswerWord").textContent = data.word;
         document.getElementById("cardPhonetic").textContent = data.phonetic ? `/${data.phonetic}/` : '';
         document.getElementById("cardDefinition").textContent = data.definition;
-        document.getElementById("cardExample").textContent = data.example;
-        document.getElementById("cardExampleTranslation").textContent = data.example_translation;
+        setHighlightedText("cardExample", data.example, getExampleTargetWord(data.word));
+
+        const primaryMeaning = (data.definition || '').split(/[,;/]/)[0].trim();
+        setHighlightedText("cardExampleTranslation", data.example_translation, primaryMeaning);
+
+        setWordImage("cardImageWrap", "cardImage", data);
+        setWordImage("cardAnswerImageWrap", "cardAnswerImage", data);
 
         const card = document.getElementById("flashcard");
         if (card) {
@@ -273,11 +323,73 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
         }
     }
 
+    function getExampleTargetWord(word) {
+        return (word || '').replace(/\s*\(([^)]+)\)/g, ' $1').trim();
+    }
+
+    function setHighlightedText(elementId, text, phrase) {
+        const element = document.getElementById(elementId);
+        if (!element) return;
+
+        const source = text || '';
+        const target = (phrase || '').trim();
+        element.replaceChildren();
+
+        if (!target) {
+            element.textContent = source;
+            return;
+        }
+
+        const lowerSource = source.toLocaleLowerCase();
+        const lowerTarget = target.toLocaleLowerCase();
+        let cursor = 0;
+        let matchIndex = lowerSource.indexOf(lowerTarget, cursor);
+
+        if (matchIndex === -1) {
+            element.textContent = source;
+            return;
+        }
+
+        while (matchIndex !== -1) {
+            element.append(document.createTextNode(source.slice(cursor, matchIndex)));
+
+            const highlighted = document.createElement("strong");
+            highlighted.className = "srs-learned-word";
+            highlighted.textContent = source.slice(matchIndex, matchIndex + target.length);
+            element.append(highlighted);
+
+            cursor = matchIndex + target.length;
+            matchIndex = lowerSource.indexOf(lowerTarget, cursor);
+        }
+
+        element.append(document.createTextNode(source.slice(cursor)));
+    }
+
+    function setWordImage(wrapperId, imageId, data) {
+        const wrapper = document.getElementById(wrapperId);
+        const image = document.getElementById(imageId);
+        if (!wrapper || !image) return;
+
+        if (!data.image) {
+            wrapper.hidden = true;
+            image.removeAttribute("src");
+            return;
+        }
+
+        wrapper.hidden = false;
+        image.alt = data.definition || data.word;
+        image.src = data.image;
+        image.onerror = () => {
+            wrapper.hidden = true;
+        };
+    }
+
     // Mode 1: Display flashcard details
     function showStudyView(data) {
         document.getElementById("studyView").style.display = "block";
         document.getElementById("quizView").style.display = "none";
         document.getElementById("btnStartQuiz").style.display = "flex";
+        document.getElementById("reviewModeLabel").textContent = i18n.memorizeWord;
 
         populateFlashcard(data);
         
@@ -299,6 +411,7 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
         document.getElementById("quizView").style.display = "flex";
         document.getElementById("btnStartQuiz").style.display = "none";
         document.getElementById("timerContainer").style.display = "none"; // Disabled by user request
+        setWordImage("quizImageWrap", "quizImage", data);
         
         // Choose a random quiz type: 
         // 1: Choose the definition.
@@ -325,6 +438,7 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
 
     // Quiz 1: Choose the matching definition.
     function setupMultipleChoiceDefinition(data) {
+        document.getElementById("reviewModeLabel").textContent = i18n.chooseMeaning;
         document.getElementById("quizTitle").innerHTML = '<i class="fa-solid fa-circle-question"></i> ' + i18n.chooseDefinition;
         document.getElementById("quizQuestionText").textContent = data.word;
         
@@ -361,6 +475,7 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
 
     // Quiz 2: Listen and choose the spelling.
     function setupListeningChoice(data) {
+        document.getElementById("reviewModeLabel").textContent = i18n.listenAndRecognize;
         document.getElementById("quizTitle").innerHTML = '<i class="fa-solid fa-ear-listen"></i> ' + i18n.listenAndChoose;
         document.getElementById("quizQuestionText").style.display = "none";
         
@@ -399,6 +514,7 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
 
     // Quiz 3: Typing input quiz
     function setupTypingQuiz(data) {
+        document.getElementById("reviewModeLabel").textContent = i18n.rememberAndType;
         document.getElementById("quizTitle").innerHTML = '<i class="fa-solid fa-keyboard"></i> ' + i18n.typeWord;
         
         // Construct blank example if possible
@@ -406,11 +522,12 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
         question.textContent = data.definition;
         if (data.example) {
             // Replace occurrences of correct word inside example with blank lines
-            const escapedWord = data.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const exampleTargetWord = getExampleTargetWord(data.word);
+            const escapedWord = exampleTargetWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
             const regex = new RegExp('\\b' + escapedWord + '\\b', 'gi');
             const blankedExample = data.example.replace(regex, "______");
             const example = document.createElement("span");
-            example.style.cssText = "font-size:14px;color:#94a3b8;font-style:italic;display:block;margin-top:8px;";
+            example.className = "quiz-question-example";
             example.textContent = `${i18n.example} ${blankedExample}`;
             question.appendChild(example);
         }
@@ -572,18 +689,25 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
         
         const nextBtn = document.getElementById("btnNextWord");
         nextBtn.style.display = "flex";
-        
-        if (isCorrect) {
-            nextBtn.className = "action-btn btn-next-word";
-            nextBtn.innerHTML = isFast 
-                ? '<span>' + i18n.correctFast + ' <i class="fa-solid fa-circle-check"></i></span>'
-                : '<span>' + i18n.correctSlow + ' <i class="fa-solid fa-hourglass-half"></i></span>';
-        } else {
-            nextBtn.className = "action-btn btn-next-word";
-            nextBtn.style.background = "linear-gradient(135deg, #ef4444 0%, #dc2626 100%)";
-            nextBtn.style.boxShadow = "0 8px 20px rgba(239, 68, 68, 0.25)";
-            nextBtn.innerHTML = '<span>' + i18n.incorrect + ' <i class="fa-solid fa-triangle-exclamation"></i></span>';
-        }
+        nextBtn.className = "action-btn btn-next-word";
+        nextBtn.style.removeProperty("background");
+        nextBtn.style.removeProperty("box-shadow");
+        nextBtn.innerHTML = '<span><?= Html::encode(Yii::t('app', 'Continue')) ?></span> <i class="fa-solid fa-arrow-right-long"></i>';
+
+        const resultBanner = document.getElementById("resultBanner");
+        const resultIcon = document.getElementById("resultBannerIcon");
+        const resultTitle = document.getElementById("resultBannerTitle");
+        const resultText = document.getElementById("resultBannerText");
+        resultBanner.className = "srs-result-banner is-visible " + (isCorrect ? "is-correct" : "is-wrong");
+        resultIcon.className = isCorrect
+            ? "fa-solid fa-circle-check"
+            : "fa-solid fa-circle-exclamation";
+        resultTitle.textContent = isCorrect ? i18n.correctTitle : i18n.incorrectTitle;
+        resultText.textContent = isCorrect
+            ? i18n.correctDetail
+            : i18n.incorrectDetail
+                .replace("{word}", activeWord.word)
+                .replace("{definition}", activeWord.definition);
     }
 
     // Navigate to next vocabulary
@@ -680,9 +804,12 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
         const text = document.getElementById("progressText");
         
         if (fill && text) {
-            const percentage = (currentIndex / totalWords) * 100;
+            const visibleIndex = Math.min(currentIndex + 1, totalWords);
+            const percentage = totalWords > 0 ? (currentIndex / totalWords) * 100 : 0;
             fill.style.width = percentage + "%";
-            text.textContent = `${currentIndex} / ${totalWords}`;
+            text.textContent = i18n.wordProgress
+                .replace("{current}", visibleIndex)
+                .replace("{total}", totalWords);
         }
     }
 </script>

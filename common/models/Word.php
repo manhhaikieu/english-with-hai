@@ -61,6 +61,7 @@ class Word extends ActiveRecord
         return [
             [['word', 'definition'], 'required'],
             [['definition', 'example', 'example_translation'], 'string'],
+            ['example', 'validateContextualExample'],
             [['created_at', 'updated_at'], 'integer'],
             [['word', 'phonetic', 'audio', 'image'], 'string', 'max' => 255],
             ['audio_mode', 'in', 'range' => ['speech', 'url'], 'skipOnEmpty' => true],
@@ -75,6 +76,36 @@ class Word extends ActiveRecord
                 'skipOnEmpty'              => true,
             ],
         ];
+    }
+
+    /**
+     * Prevents generated placeholder copy from being stored as a learning example.
+     *
+     * @param string $attribute
+     * @return void
+     */
+    public function validateContextualExample($attribute)
+    {
+        if (self::isPlaceholderExample($this->$attribute)) {
+            $this->addError($attribute, 'Use a contextual sentence containing the vocabulary word.');
+        }
+    }
+
+    /**
+     * @param string|null $example
+     * @return bool
+     */
+    public static function isPlaceholderExample($example)
+    {
+        return preg_match('/^\s*let(?:\'|’)?s\s+learn\s+the\s+word\s*:/iu', (string)$example) === 1;
+    }
+
+    /**
+     * @return bool
+     */
+    public function hasContextualExample()
+    {
+        return trim((string)$this->example) !== '' && !self::isPlaceholderExample($this->example);
     }
 
     /**

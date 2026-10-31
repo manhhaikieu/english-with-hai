@@ -1,0 +1,5552 @@
+[
+    {
+        "id": 38,
+        "word": "nation",
+        "example": "This diverse nation celebrates many traditional festivals.",
+        "example_translation": "Quốc gia đa dạng này kỷ niệm nhiều lễ hội truyền thống."
+    },
+    {
+        "id": 39,
+        "word": "nature",
+        "example": "Walking in nature helps me relax after work.",
+        "example_translation": "Đi bộ trong thiên nhiên giúp tôi thư giãn sau giờ làm việc."
+    },
+    {
+        "id": 40,
+        "word": "near",
+        "example": "My house is near the central bus station.",
+        "example_translation": "Nhà tôi ở gần bến xe buýt trung tâm."
+    },
+    {
+        "id": 41,
+        "word": "necessary",
+        "example": "A passport is necessary for international travel.",
+        "example_translation": "Hộ chiếu là cần thiết cho việc du lịch quốc tế."
+    },
+    {
+        "id": 42,
+        "word": "need",
+        "example": "I need some fresh vegetables for dinner.",
+        "example_translation": "Tôi cần vài củ quả tươi cho bữa tối."
+    },
+    {
+        "id": 43,
+        "word": "never",
+        "example": "She has never visited a foreign country before.",
+        "example_translation": "Cô ấy chưa bao giờ đến thăm một quốc gia nước ngoài trước đây."
+    },
+    {
+        "id": 44,
+        "word": "new",
+        "example": "They bought a new car last weekend.",
+        "example_translation": "Họ đã mua một chiếc xe hơi mới vào cuối tuần trước."
+    },
+    {
+        "id": 45,
+        "word": "news",
+        "example": "I watch the evening news every single day.",
+        "example_translation": "Tôi xem bản tin buổi tối mỗi ngày."
+    },
+    {
+        "id": 46,
+        "word": "next",
+        "example": "The supermarket is next to the post office.",
+        "example_translation": "Siêu thị nằm kế bên bưu điện."
+    },
+    {
+        "id": 47,
+        "word": "nice",
+        "example": "We had a really nice picnic by the lake.",
+        "example_translation": "Chúng tôi đã có một buổi dã ngoại rất thú vị bên hồ."
+    },
+    {
+        "id": 48,
+        "word": "night",
+        "example": "The city looks beautiful with all its lights at night.",
+        "example_translation": "Thành phố trông rất đẹp với tất cả ánh đèn vào ban đêm."
+    },
+    {
+        "id": 49,
+        "word": "no",
+        "example": "There is no milk left in the fridge.",
+        "example_translation": "Không còn sữa trong tủ lạnh."
+    },
+    {
+        "id": 50,
+        "word": "north",
+        "example": "Cold winds usually come from the north in winter.",
+        "example_translation": "Gió lạnh thường thổi từ phía bắc vào mùa đông."
+    },
+    {
+        "id": 51,
+        "word": "not",
+        "example": "She is not ready to leave just yet.",
+        "example_translation": "Cô ấy chưa sẵn sàng để rời đi ngay lúc này."
+    },
+    {
+        "id": 52,
+        "word": "note",
+        "example": "Please write down this important phone number in your note.",
+        "example_translation": "Hãy ghi lại số điện thoại quan trọng này vào phần ghi chú của bạn."
+    },
+    {
+        "id": 53,
+        "word": "nothing",
+        "example": "There is nothing in the box because it is empty.",
+        "example_translation": "Không có gì trong hộp vì nó trống rỗng."
+    },
+    {
+        "id": 54,
+        "word": "now",
+        "example": "I am working on an important project right now.",
+        "example_translation": "Tôi đang làm việc trong một dự án quan trọng ngay bây giờ."
+    },
+    {
+        "id": 55,
+        "word": "number",
+        "example": "Could you please tell me your telephone number?",
+        "example_translation": "Bạn có thể cho tôi biết số điện thoại của bạn được không?"
+    },
+    {
+        "id": 57,
+        "word": "of",
+        "example": "She is a good friend of mine.",
+        "example_translation": "Cô ấy là một người bạn tốt của tôi."
+    },
+    {
+        "id": 58,
+        "word": "off",
+        "example": "Please turn off the lights before leaving the room.",
+        "example_translation": "Vui lòng tắt đèn trước khi rời khỏi phòng."
+    },
+    {
+        "id": 59,
+        "word": "offer",
+        "example": "The company decided to offer him a better position.",
+        "example_translation": "Công ty quyết định đề nghị anh ấy một vị trí tốt hơn."
+    },
+    {
+        "id": 60,
+        "word": "office",
+        "example": "My father usually arrives at his office by eight.",
+        "example_translation": "Bố tôi thường đến văn phòng trước tám giờ."
+    },
+    {
+        "id": 61,
+        "word": "often",
+        "example": "We often go jogging together in the morning.",
+        "example_translation": "Chúng tôi thường xuyên đi chạy bộ cùng nhau vào buổi sáng."
+    },
+    {
+        "id": 62,
+        "word": "oil",
+        "example": "Use a little bit of olive oil for the salad.",
+        "example_translation": "Sử dụng một chút dầu ô liu cho món salad."
+    },
+    {
+        "id": 63,
+        "word": "old",
+        "example": "My grandfather lives in a quiet old village.",
+        "example_translation": "Ông tôi sống trong một ngôi làng cổ yên tĩnh."
+    },
+    {
+        "id": 64,
+        "word": "on",
+        "example": "Your notebook is on the wooden table.",
+        "example_translation": "Quyển vở của bạn ở trên bàn gỗ."
+    },
+    {
+        "id": 65,
+        "word": "once",
+        "example": "I visited Da Nang once last year.",
+        "example_translation": "Tôi đã đến Đà Nẵng một lần vào năm ngoái."
+    },
+    {
+        "id": 66,
+        "word": "one",
+        "example": "She bought one coffee this morning.",
+        "example_translation": "Cô ấy đã mua một cốc cà phê sáng nay."
+    },
+    {
+        "id": 67,
+        "word": "only",
+        "example": "He has only ten dollars in his wallet.",
+        "example_translation": "Anh ấy chỉ có mười đô la trong ví."
+    },
+    {
+        "id": 68,
+        "word": "open",
+        "example": "Please open the window for some fresh air.",
+        "example_translation": "Làm ơn mở cửa sổ để lấy chút không khí trong lành."
+    },
+    {
+        "id": 69,
+        "word": "opportunity",
+        "example": "This job is a great opportunity for you.",
+        "example_translation": "Công việc này là một cơ hội lớn cho bạn."
+    },
+    {
+        "id": 70,
+        "word": "option",
+        "example": "We have another option to solve this issue.",
+        "example_translation": "Chúng ta có một lựa chọn khác để giải quyết vấn đề này."
+    },
+    {
+        "id": 71,
+        "word": "or",
+        "example": "Would you like to drink tea or coffee?",
+        "example_translation": "Bạn muốn uống trà hay cà phê?"
+    },
+    {
+        "id": 72,
+        "word": "order",
+        "example": "Are you ready to order your food now?",
+        "example_translation": "Bạn đã sẵn sàng gọi món ăn của mình chưa?"
+    },
+    {
+        "id": 73,
+        "word": "other",
+        "example": "She wants to buy some other shoes.",
+        "example_translation": "Cô ấy muốn mua vài đôi giày khác."
+    },
+    {
+        "id": 74,
+        "word": "our",
+        "example": "We love our new apartment very much.",
+        "example_translation": "Chúng tôi rất yêu căn hộ mới của chúng tôi."
+    },
+    {
+        "id": 75,
+        "word": "out",
+        "example": "Please take the trash out before you leave.",
+        "example_translation": "Vui lòng mang rác ra ngoài trước khi bạn đi."
+    },
+    {
+        "id": 76,
+        "word": "over",
+        "example": "The soccer match is finally over now.",
+        "example_translation": "Trận đấu bóng đá cuối cùng đã kết thúc rồi."
+    },
+    {
+        "id": 77,
+        "word": "own",
+        "example": "He wants to own a red sports car.",
+        "example_translation": "Anh ấy muốn sở hữu một chiếc xe thể thao màu đỏ."
+    },
+    {
+        "id": 79,
+        "word": "pain",
+        "example": "She felt a sharp pain in her back.",
+        "example_translation": "Cô ấy cảm thấy một cơn đau nhói ở lưng."
+    },
+    {
+        "id": 80,
+        "word": "paper",
+        "example": "Please write your name on a piece of paper.",
+        "example_translation": "Hãy viết tên bạn lên một tờ giấy."
+    },
+    {
+        "id": 81,
+        "word": "parent",
+        "example": "Every parent wants the best for their children.",
+        "example_translation": "Mỗi bậc cha mẹ đều muốn những điều tốt nhất cho con cái."
+    },
+    {
+        "id": 82,
+        "word": "part",
+        "example": "This is my favorite part of the movie.",
+        "example_translation": "Đây là phần tôi thích nhất của bộ phim."
+    },
+    {
+        "id": 83,
+        "word": "participant",
+        "example": "Each participant received a small gift today.",
+        "example_translation": "Mỗi người tham gia đã nhận được một món quà nhỏ hôm nay."
+    },
+    {
+        "id": 84,
+        "word": "party",
+        "example": "We are going to a birthday party tonight.",
+        "example_translation": "Chúng tôi sẽ đi dự tiệc sinh nhật tối nay."
+    },
+    {
+        "id": 85,
+        "word": "pass",
+        "example": "Can you pass me the salt, please?",
+        "example_translation": "Bạn có thể chuyền cho tôi lọ muối được không?"
+    },
+    {
+        "id": 86,
+        "word": "past",
+        "example": "We should leave the past behind us.",
+        "example_translation": "Chúng ta nên gác lại quá khứ phía sau."
+    },
+    {
+        "id": 87,
+        "word": "pay",
+        "example": "How do you want to pay for this?",
+        "example_translation": "Bạn muốn thanh toán cho việc này bằng cách nào?"
+    },
+    {
+        "id": 88,
+        "word": "people",
+        "example": "Many people are waiting for the bus.",
+        "example_translation": "Nhiều người đang đợi xe buýt."
+    },
+    {
+        "id": 89,
+        "word": "perform",
+        "example": "The musicians will perform a famous song soon.",
+        "example_translation": "Các nhạc công sẽ biểu diễn một bài hát nổi tiếng sớm thôi."
+    },
+    {
+        "id": 90,
+        "word": "perhaps",
+        "example": "Perhaps we can visit them tomorrow.",
+        "example_translation": "Có lẽ chúng ta có thể đến thăm họ vào ngày mai."
+    },
+    {
+        "id": 91,
+        "word": "person",
+        "example": "She is a very kind person.",
+        "example_translation": "Cô ấy là một người rất tốt bụng."
+    },
+    {
+        "id": 92,
+        "word": "personal",
+        "example": "This is a personal matter.",
+        "example_translation": "Đây là một vấn đề cá nhân."
+    },
+    {
+        "id": 93,
+        "word": "phone",
+        "example": "My phone is ringing on the table.",
+        "example_translation": "Điện thoại của tôi đang đổ chuông trên bàn."
+    },
+    {
+        "id": 94,
+        "word": "physical",
+        "example": "Regular exercise improves your physical health.",
+        "example_translation": "Tập thể dục thường xuyên cải thiện sức khỏe thể chất của bạn."
+    },
+    {
+        "id": 95,
+        "word": "pick",
+        "example": "Please pick an apple from the basket.",
+        "example_translation": "Xin hãy chọn một quả táo từ giỏ."
+    },
+    {
+        "id": 96,
+        "word": "picture",
+        "example": "He took a beautiful picture of the sunset.",
+        "example_translation": "Anh ấy đã chụp một bức ảnh đẹp về hoàng hôn."
+    },
+    {
+        "id": 97,
+        "word": "piece",
+        "example": "Would you like a piece of cake?",
+        "example_translation": "Bạn có muốn một miếng bánh ngọt không?"
+    },
+    {
+        "id": 98,
+        "word": "place",
+        "example": "This is a quiet place to study.",
+        "example_translation": "Đây là một địa điểm yên tĩnh để học tập."
+    },
+    {
+        "id": 99,
+        "word": "plan",
+        "example": "We need to plan our weekend trip.",
+        "example_translation": "Chúng ta cần lên kế hoạch cho chuyến đi cuối tuần."
+    },
+    {
+        "id": 100,
+        "word": "play",
+        "example": "The children love to play in the park.",
+        "example_translation": "Bọn trẻ thích chơi ở công viên."
+    },
+    {
+        "id": 101,
+        "word": "point",
+        "example": "He used a stick to point at the map.",
+        "example_translation": "Anh ấy dùng một chiếc gậy để chỉ vào bản đồ."
+    },
+    {
+        "id": 102,
+        "word": "police",
+        "example": "The police arrived quickly after the call.",
+        "example_translation": "Cảnh sát đã đến nhanh chóng sau cuộc gọi."
+    },
+    {
+        "id": 103,
+        "word": "poor",
+        "example": "The poor family lived in a small cabin.",
+        "example_translation": "Gia đình nghèo khổ sống trong một căn lều nhỏ."
+    },
+    {
+        "id": 104,
+        "word": "popular",
+        "example": "Coffee is a popular drink around the world.",
+        "example_translation": "Cà phê là một thức uống phổ biến trên khắp thế giới."
+    },
+    {
+        "id": 105,
+        "word": "position",
+        "example": "She applied for a new position at work.",
+        "example_translation": "Cô ấy đã ứng tuyển vào một vị trí mới tại nơi làm việc."
+    },
+    {
+        "id": 106,
+        "word": "possible",
+        "example": "It is possible to finish this by tonight.",
+        "example_translation": "Có thể hoàn thành việc này trước tối nay."
+    },
+    {
+        "id": 107,
+        "word": "power",
+        "example": "The storm caused a sudden loss of power.",
+        "example_translation": "Cơn bão đã gây mất điện đột ngột."
+    },
+    {
+        "id": 108,
+        "word": "practice",
+        "example": "You need to practice speaking English every day.",
+        "example_translation": "Bạn cần luyện tập nói tiếng Anh mỗi ngày."
+    },
+    {
+        "id": 109,
+        "word": "prepare",
+        "example": "She started to prepare dinner for her family.",
+        "example_translation": "Cô ấy bắt đầu chuẩn bị bữa tối cho gia đình."
+    },
+    {
+        "id": 110,
+        "word": "present",
+        "example": "He bought a nice birthday present for his friend.",
+        "example_translation": "Anh ấy đã mua một món quà sinh nhật đẹp cho bạn mình."
+    },
+    {
+        "id": 111,
+        "word": "president",
+        "example": "The president gave a speech on television.",
+        "example_translation": "Tổng thống đã có bài phát biểu trên truyền hình."
+    },
+    {
+        "id": 112,
+        "word": "pressure",
+        "example": "He felt a lot of pressure before the exam.",
+        "example_translation": "Anh ấy cảm thấy rất nhiều áp lực trước kỳ thi."
+    },
+    {
+        "id": 113,
+        "word": "pretty",
+        "example": "She wore a pretty dress to the party.",
+        "example_translation": "Cô ấy mặc một chiếc váy xinh đẹp đến buổi tiệc."
+    },
+    {
+        "id": 114,
+        "word": "price",
+        "example": "The price of vegetables has increased this week.",
+        "example_translation": "Giá cả rau củ đã tăng lên trong tuần này."
+    },
+    {
+        "id": 115,
+        "word": "private",
+        "example": "She keeps her diary in a private drawer.",
+        "example_translation": "Cô ấy giữ nhật ký của mình trong một ngăn kéo riêng tư."
+    },
+    {
+        "id": 116,
+        "word": "probably",
+        "example": "It will probably rain later this afternoon.",
+        "example_translation": "Trời có lẽ sẽ mưa vào chiều nay."
+    },
+    {
+        "id": 117,
+        "word": "problem",
+        "example": "We need to solve this difficult math problem.",
+        "example_translation": "Chúng ta cần giải quyết bài toán khó này."
+    },
+    {
+        "id": 118,
+        "word": "process",
+        "example": "Learning a new language is a long process.",
+        "example_translation": "Học một ngôn ngữ mới là một quá trình dài."
+    },
+    {
+        "id": 119,
+        "word": "produce",
+        "example": "This factory can produce thousands of cars daily.",
+        "example_translation": "Nhà máy này có thể sản xuất hàng nghìn chiếc xe hơi mỗi ngày."
+    },
+    {
+        "id": 120,
+        "word": "product",
+        "example": "This skin care product is very popular now.",
+        "example_translation": "Sản phẩm chăm sóc da này hiện rất phổ biến."
+    },
+    {
+        "id": 121,
+        "word": "program",
+        "example": "He watches his favorite television program every night.",
+        "example_translation": "Anh ấy xem chương trình truyền hình yêu thích của mình mỗi tối."
+    },
+    {
+        "id": 122,
+        "word": "project",
+        "example": "Our team finished the marketing project on time.",
+        "example_translation": "Nhóm của chúng tôi đã hoàn thành dự án marketing đúng hạn."
+    },
+    {
+        "id": 123,
+        "word": "protect",
+        "example": "We should wear hats to protect our skin.",
+        "example_translation": "Chúng ta nên đội mũ để bảo vệ làn da của mình."
+    },
+    {
+        "id": 124,
+        "word": "prove",
+        "example": "She worked hard to prove her skills.",
+        "example_translation": "Cô ấy đã làm việc chăm chỉ để chứng minh năng lực của mình."
+    },
+    {
+        "id": 125,
+        "word": "provide",
+        "example": "The hotel will provide free breakfast for guests.",
+        "example_translation": "Khách sạn sẽ cung cấp bữa sáng miễn phí cho khách."
+    },
+    {
+        "id": 126,
+        "word": "public",
+        "example": "Smoking is banned in all public buildings.",
+        "example_translation": "Hút thuốc bị cấm ở tất cả các tòa nhà công cộng."
+    },
+    {
+        "id": 127,
+        "word": "pull",
+        "example": "Please pull the heavy door to open it.",
+        "example_translation": "Làm ơn kéo cánh cửa nặng để mở nó ra."
+    },
+    {
+        "id": 128,
+        "word": "purpose",
+        "example": "What is the main purpose of this meeting?",
+        "example_translation": "Mục đích chính của cuộc họp này là gì?"
+    },
+    {
+        "id": 129,
+        "word": "push",
+        "example": "You need to push the button to start.",
+        "example_translation": "Bạn cần đẩy nút đó để bắt đầu."
+    },
+    {
+        "id": 130,
+        "word": "put",
+        "example": "Please put your books on the shelf.",
+        "example_translation": "Làm ơn đặt sách của bạn lên kệ."
+    },
+    {
+        "id": 132,
+        "word": "question",
+        "example": "The teacher asked a difficult question in class.",
+        "example_translation": "Giáo viên đã đặt một câu hỏi khó trong lớp."
+    },
+    {
+        "id": 133,
+        "word": "quick",
+        "example": "We grabbed a quick lunch before the meeting.",
+        "example_translation": "Chúng tôi ăn nhanh một bữa trưa trước cuộc họp."
+    },
+    {
+        "id": 134,
+        "word": "quickly",
+        "example": "She walked quickly to catch the bus.",
+        "example_translation": "Cô ấy bước đi một cách nhanh chóng để kịp bắt xe buýt."
+    },
+    {
+        "id": 135,
+        "word": "quite",
+        "example": "The weather today is quite warm and sunny.",
+        "example_translation": "Thời tiết hôm nay khá ấm áp và có nắng."
+    },
+    {
+        "id": 137,
+        "word": "radio",
+        "example": "Grandpa listens to the morning news on the radio.",
+        "example_translation": "Ông nghe tin tức buổi sáng trên đài phát thanh."
+    },
+    {
+        "id": 138,
+        "word": "raise",
+        "example": "She wants to raise her hand to answer the question.",
+        "example_translation": "Cô ấy muốn giơ tay để trả lời câu hỏi."
+    },
+    {
+        "id": 139,
+        "word": "range",
+        "example": "The store offers a wide range of shoes.",
+        "example_translation": "Cửa hàng cung cấp một phạm vi rộng các mẫu giày dép."
+    },
+    {
+        "id": 140,
+        "word": "rate",
+        "example": "The car traveled at a high rate of speed.",
+        "example_translation": "Chiếc ô tô di chuyển với tốc độ cao."
+    },
+    {
+        "id": 141,
+        "word": "rather",
+        "example": "I would rather stay home than go out tonight.",
+        "example_translation": "Tôi thà ở nhà còn hơn đi chơi tối nay."
+    },
+    {
+        "id": 142,
+        "word": "reach",
+        "example": "She stood on tiptoe to reach the top shelf.",
+        "example_translation": "Cô ấy kiễng chân lên để với tới cái kệ trên cùng."
+    },
+    {
+        "id": 143,
+        "word": "read",
+        "example": "I like to read a book before sleeping.",
+        "example_translation": "Tôi thích đọc một cuốn sách trước khi ngủ."
+    },
+    {
+        "id": 144,
+        "word": "ready",
+        "example": "Are you ready for the big exam tomorrow?",
+        "example_translation": "Bạn đã sẵn sàng cho kỳ thi lớn vào ngày mai chưa?"
+    },
+    {
+        "id": 145,
+        "word": "real",
+        "example": "Is this necklace made of real gold?",
+        "example_translation": "Chiếc vòng cổ này được làm bằng vàng thật phải không?"
+    },
+    {
+        "id": 146,
+        "word": "reality",
+        "example": "His dream of becoming a pilot finally became reality.",
+        "example_translation": "Ước mơ trở thành phi công của anh ấy cuối cùng đã trở thành hiện thực."
+    },
+    {
+        "id": 147,
+        "word": "realize",
+        "example": "She did not realize how late it was.",
+        "example_translation": "Cô ấy không nhận ra trời đã muộn thế nào."
+    },
+    {
+        "id": 148,
+        "word": "really",
+        "example": "The food at this restaurant is really delicious.",
+        "example_translation": "Đồ ăn ở nhà hàng này thực sự rất ngon."
+    },
+    {
+        "id": 149,
+        "word": "reason",
+        "example": "Can you give me a reason for your absence?",
+        "example_translation": "Bạn có thể cho tôi biết lý do vắng mặt của bạn được không?"
+    },
+    {
+        "id": 150,
+        "word": "receive",
+        "example": "Did you receive my email this morning?",
+        "example_translation": "Bạn đã nhận được email của tôi sáng nay chưa?"
+    },
+    {
+        "id": 151,
+        "word": "recent",
+        "example": "Have you seen any recent movies at the cinema?",
+        "example_translation": "Bạn đã xem bộ phim gần đây nào ở rạp chưa?"
+    },
+    {
+        "id": 152,
+        "word": "recently",
+        "example": "They moved to a new apartment very recently.",
+        "example_translation": "Họ mới chuyển đến một căn hộ mới gần đây."
+    },
+    {
+        "id": 153,
+        "word": "recognize",
+        "example": "I could not recognize him with his new haircut.",
+        "example_translation": "Tôi không thể nhận ra anh ấy với kiểu tóc mới."
+    },
+    {
+        "id": 154,
+        "word": "record",
+        "example": "She set a new world record in swimming.",
+        "example_translation": "Cô ấy đã lập một kỷ lục thế giới mới về bơi lội."
+    },
+    {
+        "id": 155,
+        "word": "red",
+        "example": "She wore a bright red dress to the party.",
+        "example_translation": "Cô ấy mặc một chiếc váy màu đỏ tươi đến bữa tiệc."
+    },
+    {
+        "id": 156,
+        "word": "reduce",
+        "example": "We need to reduce our daily plastic consumption.",
+        "example_translation": "Chúng ta cần giảm bớt mức tiêu thụ nhựa hàng ngày."
+    },
+    {
+        "id": 157,
+        "word": "reflect",
+        "example": "The calm lake can reflect the beautiful sunset.",
+        "example_translation": "Hồ nước yên bình có thể phản chiếu hoàng hôn tuyệt đẹp."
+    },
+    {
+        "id": 158,
+        "word": "region",
+        "example": "This mountainous region is very cold in winter.",
+        "example_translation": "Vùng miền núi này rất lạnh vào mùa đông."
+    },
+    {
+        "id": 159,
+        "word": "relate",
+        "example": "Many young people can relate to his music.",
+        "example_translation": "Nhiều người trẻ có thể đồng cảm với âm nhạc của anh ấy."
+    },
+    {
+        "id": 160,
+        "word": "relationship",
+        "example": "They have a very strong and happy relationship.",
+        "example_translation": "Họ có một mối quan hệ rất bền chặt và hạnh phúc."
+    },
+    {
+        "id": 161,
+        "word": "remain",
+        "example": "Please remain seated until the train stops completely.",
+        "example_translation": "Vui lòng ngồi yên cho đến khi tàu dừng hẳn."
+    },
+    {
+        "id": 162,
+        "word": "remember",
+        "example": "Do you remember where we parked the car?",
+        "example_translation": "Bạn có nhớ chúng ta đã đỗ xe ở đâu không?"
+    },
+    {
+        "id": 163,
+        "word": "remove",
+        "example": "Please remove your shoes before entering the house.",
+        "example_translation": "Vui lòng cởi giày ra trước khi bước vào nhà."
+    },
+    {
+        "id": 164,
+        "word": "report",
+        "example": "The manager asked me to finish the financial report.",
+        "example_translation": "Người quản lý yêu cầu tôi hoàn thành bản báo cáo tài chính."
+    },
+    {
+        "id": 165,
+        "word": "represent",
+        "example": "She was chosen to represent our school in the contest.",
+        "example_translation": "Cô ấy được chọn để đại diện trường chúng tôi tham gia cuộc thi."
+    },
+    {
+        "id": 166,
+        "word": "require",
+        "example": "This job does not require any prior experience.",
+        "example_translation": "Công việc này không yêu cầu bất kỳ kinh nghiệm nào trước đó."
+    },
+    {
+        "id": 167,
+        "word": "research",
+        "example": "She is doing research on renewable energy sources.",
+        "example_translation": "Cô ấy đang thực hiện nghiên cứu về các nguồn năng lượng tái tạo."
+    },
+    {
+        "id": 168,
+        "word": "resource",
+        "example": "Water is a precious natural resource for our planet.",
+        "example_translation": "Nước là một tài nguyên thiên nhiên quý giá cho hành tinh của chúng ta."
+    },
+    {
+        "id": 169,
+        "word": "respond",
+        "example": "Please respond to this email by tomorrow morning.",
+        "example_translation": "Vui lòng phản hồi email này trước sáng mai."
+    },
+    {
+        "id": 170,
+        "word": "response",
+        "example": "We received a positive response from the manager.",
+        "example_translation": "Chúng tôi đã nhận được một phản hồi tích cực từ người quản lý."
+    },
+    {
+        "id": 171,
+        "word": "responsibility",
+        "example": "Taking care of pets is a big responsibility.",
+        "example_translation": "Chăm sóc thú cưng là một trách nhiệm lớn."
+    },
+    {
+        "id": 172,
+        "word": "rest",
+        "example": "You should take a rest after working so hard.",
+        "example_translation": "Bạn nên nghỉ ngơi sau khi làm việc vất vả."
+    },
+    {
+        "id": 173,
+        "word": "result",
+        "example": "Hard work always brings a good result.",
+        "example_translation": "Làm việc chăm chỉ luôn mang lại kết quả tốt."
+    },
+    {
+        "id": 174,
+        "word": "return",
+        "example": "He will return home late tonight.",
+        "example_translation": "Anh ấy sẽ trở lại nhà muộn tối nay."
+    },
+    {
+        "id": 175,
+        "word": "reveal",
+        "example": "The company did not reveal the new product price.",
+        "example_translation": "Công ty không tiết lộ giá sản phẩm mới."
+    },
+    {
+        "id": 176,
+        "word": "rich",
+        "example": "He wants to become a rich businessman someday.",
+        "example_translation": "Anh ấy muốn trở thành một doanh nhân giàu có vào một ngày nào đó."
+    },
+    {
+        "id": 177,
+        "word": "right",
+        "example": "Turn right at the next traffic light.",
+        "example_translation": "Rẽ phải ở đèn giao thông tiếp theo."
+    },
+    {
+        "id": 178,
+        "word": "rise",
+        "example": "The sun will rise early tomorrow morning.",
+        "example_translation": "Mặt trời sẽ mọc sớm vào sáng mai."
+    },
+    {
+        "id": 179,
+        "word": "risk",
+        "example": "Starting a new business always involves some risk.",
+        "example_translation": "Khởi nghiệp kinh doanh luôn bao gồm một chút rủi ro."
+    },
+    {
+        "id": 180,
+        "word": "road",
+        "example": "This road leads directly to the city center.",
+        "example_translation": "Con đường này dẫn thẳng đến trung tâm thành phố."
+    },
+    {
+        "id": 181,
+        "word": "rock",
+        "example": "He sat on a large rock by the river.",
+        "example_translation": "Anh ấy ngồi trên một hòn đá lớn cạnh dòng sông."
+    },
+    {
+        "id": 182,
+        "word": "role",
+        "example": "Teachers play an important role in children's lives.",
+        "example_translation": "Giáo viên đóng một vai trò quan trọng trong cuộc sống của trẻ em."
+    },
+    {
+        "id": 183,
+        "word": "room",
+        "example": "She keeps her room very clean and tidy.",
+        "example_translation": "Cô ấy giữ căn phòng của mình rất sạch sẽ và gọn gàng."
+    },
+    {
+        "id": 184,
+        "word": "rule",
+        "example": "You must follow every safety rule in the lab.",
+        "example_translation": "Bạn phải tuân thủ mọi quy tắc an toàn trong phòng thí nghiệm."
+    },
+    {
+        "id": 185,
+        "word": "run",
+        "example": "She likes to run in the park every morning.",
+        "example_translation": "Cô ấy thích chạy ở công viên mỗi buổi sáng."
+    },
+    {
+        "id": 187,
+        "word": "same",
+        "example": "We wear the same uniform to school.",
+        "example_translation": "Chúng tôi mặc đồng phục giống nhau đến trường."
+    },
+    {
+        "id": 188,
+        "word": "save",
+        "example": "He tries to save money for his future trip.",
+        "example_translation": "Anh ấy cố gắng tiết kiệm tiền cho chuyến đi tương lai của mình."
+    },
+    {
+        "id": 189,
+        "word": "say",
+        "example": "Always say thank you when someone helps you.",
+        "example_translation": "Luôn nói cảm ơn khi ai đó giúp đỡ bạn."
+    },
+    {
+        "id": 190,
+        "word": "scene",
+        "example": "The police quickly arrived at the crime scene.",
+        "example_translation": "Cảnh sát nhanh chóng có mặt tại hiện trường vụ án."
+    },
+    {
+        "id": 191,
+        "word": "school",
+        "example": "Children walk to school together every weekday.",
+        "example_translation": "Trẻ em đi bộ đến trường cùng nhau vào mỗi ngày trong tuần."
+    },
+    {
+        "id": 192,
+        "word": "science",
+        "example": "Physics and chemistry are branches of science.",
+        "example_translation": "Vật lý và hóa học là các nhánh của khoa học."
+    },
+    {
+        "id": 193,
+        "word": "score",
+        "example": "He wants to score a goal in this match.",
+        "example_translation": "Anh ấy muốn ghi một bàn thắng trong trận đấu này."
+    },
+    {
+        "id": 194,
+        "word": "sea",
+        "example": "We love walking along the sandy sea shore.",
+        "example_translation": "Chúng tôi thích đi dạo dọc theo bờ biển đầy cát."
+    },
+    {
+        "id": 195,
+        "word": "season",
+        "example": "Spring is my favorite season of the year.",
+        "example_translation": "Mùa xuân là mùa yêu thích nhất của tôi trong năm."
+    },
+    {
+        "id": 196,
+        "word": "seat",
+        "example": "Please take a seat and wait for your turn.",
+        "example_translation": "Xin vui lòng ngồi vào chỗ và đợi đến lượt."
+    },
+    {
+        "id": 197,
+        "word": "second",
+        "example": "She finished in second place in the race.",
+        "example_translation": "Cô ấy về đích ở vị trí thứ hai trong cuộc đua."
+    },
+    {
+        "id": 198,
+        "word": "section",
+        "example": "This section of the library has science books.",
+        "example_translation": "Khu vực này của thư viện có sách khoa học."
+    },
+    {
+        "id": 199,
+        "word": "security",
+        "example": "Airport security checked our bags before boarding.",
+        "example_translation": "Bộ phận an ninh sân bay đã kiểm tra túi xách trước khi lên máy bay."
+    },
+    {
+        "id": 200,
+        "word": "see",
+        "example": "I can see the mountains from my window.",
+        "example_translation": "Tôi có thể nhìn thấy những quả núi từ cửa sổ nhà mình."
+    },
+    {
+        "id": 201,
+        "word": "seek",
+        "example": "Students often seek advice from their academic advisors.",
+        "example_translation": "Học sinh thường tìm kiếm lời khuyên từ các cố vấn học tập."
+    },
+    {
+        "id": 202,
+        "word": "seem",
+        "example": "Things are not always what they seem.",
+        "example_translation": "Mọi thứ không phải lúc nào cũng như vẻ bề ngoài của chúng."
+    },
+    {
+        "id": 203,
+        "word": "sell",
+        "example": "They plan to sell their old car next week.",
+        "example_translation": "Họ dự định bán chiếc xe cũ vào tuần tới."
+    },
+    {
+        "id": 204,
+        "word": "send",
+        "example": "Please send me the report by email today.",
+        "example_translation": "Vui lòng gửi cho tôi báo cáo qua email trong ngày hôm nay."
+    },
+    {
+        "id": 205,
+        "word": "sense",
+        "example": "Dogs have a very strong sense of smell.",
+        "example_translation": "Loài chó có khứu giác rất mạnh mẽ."
+    },
+    {
+        "id": 206,
+        "word": "serious",
+        "example": "He suffered a serious injury during the match.",
+        "example_translation": "Anh ấy bị một chấn thương nghiêm trọng trong trận đấu."
+    },
+    {
+        "id": 207,
+        "word": "serve",
+        "example": "They serve delicious coffee at this local cafe.",
+        "example_translation": "Họ phục vụ cà phê rất ngon ở quán cà phê địa phương này."
+    },
+    {
+        "id": 208,
+        "word": "service",
+        "example": "The customer service at the hotel was excellent.",
+        "example_translation": "Dịch vụ khách sạn ở đó rất xuất sắc."
+    },
+    {
+        "id": 209,
+        "word": "set",
+        "example": "She bought a new tea set for her kitchen.",
+        "example_translation": "Cô ấy đã mua một bộ ấm chén mới cho phòng bếp."
+    },
+    {
+        "id": 210,
+        "word": "seven",
+        "example": "There are seven days in a full week.",
+        "example_translation": "Có bảy ngày trong một tuần trọn vẹn."
+    },
+    {
+        "id": 211,
+        "word": "several",
+        "example": "Several people waited outside the locked office door.",
+        "example_translation": "Một vài người đã đứng đợi bên ngoài cánh cửa văn phòng khóa."
+    },
+    {
+        "id": 212,
+        "word": "sex",
+        "example": "Applicants are considered regardless of race or sex.",
+        "example_translation": "Các ứng viên được xem xét không phân biệt chủng tộc hay giới tính."
+    },
+    {
+        "id": 213,
+        "word": "shake",
+        "example": "Please shake the medicine bottle before drinking it.",
+        "example_translation": "Làm ơn lắc đều chai thuốc trước khi uống."
+    },
+    {
+        "id": 214,
+        "word": "share",
+        "example": "She decided to share her lunch with me.",
+        "example_translation": "Cô ấy quyết định chia sẻ bữa trưa của mình với tôi."
+    },
+    {
+        "id": 215,
+        "word": "she",
+        "example": "She reads a book before going to sleep.",
+        "example_translation": "Cô ấy đọc sách trước khi đi ngủ."
+    },
+    {
+        "id": 216,
+        "word": "short",
+        "example": "He prefers wearing short sleeves in summer.",
+        "example_translation": "Anh ấy thích mặc áo ngắn tay vào mùa hè."
+    },
+    {
+        "id": 217,
+        "word": "should",
+        "example": "You should wear a jacket in cold weather.",
+        "example_translation": "Bạn nên mặc áo khoác khi thời tiết lạnh."
+    },
+    {
+        "id": 218,
+        "word": "shoulder",
+        "example": "He carried his heavy backpack on one shoulder.",
+        "example_translation": "Anh ấy mang chiếc ba lô nặng trên một bên vai."
+    },
+    {
+        "id": 219,
+        "word": "show",
+        "example": "Can you show me the way to the station?",
+        "example_translation": "Bạn có thể chỉ cho tôi đường ra nhà ga không?"
+    },
+    {
+        "id": 220,
+        "word": "side",
+        "example": "Please wait for me on this side.",
+        "example_translation": "Hãy đợi tôi ở bên này nhé."
+    },
+    {
+        "id": 221,
+        "word": "sign",
+        "example": "You must sign your name at the bottom.",
+        "example_translation": "Bạn phải ký tên của mình ở phần dưới cùng."
+    },
+    {
+        "id": 222,
+        "word": "significant",
+        "example": "There was a significant increase in sales.",
+        "example_translation": "Đã có một sự gia tăng đáng kể về doanh số."
+    },
+    {
+        "id": 223,
+        "word": "similar",
+        "example": "My brother and I have similar interests.",
+        "example_translation": "Tôi và anh trai tôi có những sở thích tương tự nhau."
+    },
+    {
+        "id": 224,
+        "word": "simple",
+        "example": "This math problem is very simple to solve.",
+        "example_translation": "Bài toán này rất đơn giản để giải quyết."
+    },
+    {
+        "id": 225,
+        "word": "since",
+        "example": "I have lived here since last year.",
+        "example_translation": "Tôi đã sống ở đây kể từ năm ngoái."
+    },
+    {
+        "id": 226,
+        "word": "sing",
+        "example": "She loves to sing songs in the shower.",
+        "example_translation": "Cô ấy thích hát các bài hát trong phòng tắm."
+    },
+    {
+        "id": 227,
+        "word": "single",
+        "example": "He is currently single and lives alone.",
+        "example_translation": "Anh ấy hiện đang độc thân và sống một mình."
+    },
+    {
+        "id": 228,
+        "word": "sister",
+        "example": "My younger sister is studying at university.",
+        "example_translation": "Em gái của tôi đang học đại học."
+    },
+    {
+        "id": 229,
+        "word": "sit",
+        "example": "Please sit down and make yourself comfortable.",
+        "example_translation": "Xin mời ngồi xuống và cứ tự nhiên như ở nhà."
+    },
+    {
+        "id": 230,
+        "word": "site",
+        "example": "They visited the historic site on Saturday.",
+        "example_translation": "Họ đã thăm di tích lịch sử vào thứ Bảy."
+    },
+    {
+        "id": 231,
+        "word": "situation",
+        "example": "We need to handle this difficult situation carefully.",
+        "example_translation": "Chúng ta cần xử lý tình huống khó khăn này một cách cẩn thận."
+    },
+    {
+        "id": 232,
+        "word": "six",
+        "example": "There are six people in my family.",
+        "example_translation": "Có sáu người trong gia đình tôi."
+    },
+    {
+        "id": 233,
+        "word": "size",
+        "example": "Do you have this shirt in a larger size?",
+        "example_translation": "Bạn có chiếc áo này với kích thước lớn hơn không?"
+    },
+    {
+        "id": 234,
+        "word": "skill",
+        "example": "Learning a new language is a useful skill.",
+        "example_translation": "Học một ngôn ngữ mới là một kỹ năng hữu ích."
+    },
+    {
+        "id": 235,
+        "word": "skin",
+        "example": "Apply sunscreen to protect your skin from the sun.",
+        "example_translation": "Bôi kem chống nắng để bảo vệ da của bạn khỏi ánh nắng mặt trời."
+    },
+    {
+        "id": 236,
+        "word": "small",
+        "example": "They live in a small house near the park.",
+        "example_translation": "Họ sống trong một ngôi nhà nhỏ gần công viên."
+    },
+    {
+        "id": 237,
+        "word": "smile",
+        "example": "She greeted everyone with a warm smile.",
+        "example_translation": "Cô ấy chào mọi người bằng một nụ cười ấm áp."
+    },
+    {
+        "id": 238,
+        "word": "so",
+        "example": "It was raining, so I took my umbrella.",
+        "example_translation": "Trời đang mưa, vì vậy tôi đã mang theo ô của mình."
+    },
+    {
+        "id": 239,
+        "word": "social",
+        "example": "She enjoys attending social events with friends.",
+        "example_translation": "Cô ấy thích tham gia các sự kiện xã hội với bạn bè."
+    },
+    {
+        "id": 240,
+        "word": "society",
+        "example": "We all share responsibility for our society.",
+        "example_translation": "Tất cả chúng ta đều chia sẻ trách nhiệm đối với xã hội."
+    },
+    {
+        "id": 241,
+        "word": "soldier",
+        "example": "The brave soldier returned home after the war.",
+        "example_translation": "Người lính dũng cảm đã trở về nhà sau chiến tranh."
+    },
+    {
+        "id": 242,
+        "word": "some",
+        "example": "I would like to buy some fresh fruit.",
+        "example_translation": "Tôi muốn mua một ít trái cây tươi."
+    },
+    {
+        "id": 243,
+        "word": "somebody",
+        "example": "Somebody left their keys on the kitchen table.",
+        "example_translation": "Ai đó đã để quên chìa khóa trên bàn bếp."
+    },
+    {
+        "id": 244,
+        "word": "someone",
+        "example": "Can someone help me carry these heavy boxes?",
+        "example_translation": "Ai đó có thể giúp tôi khiêng những chiếc hộp nặng này không?"
+    },
+    {
+        "id": 245,
+        "word": "something",
+        "example": "She wants to eat something delicious for dinner.",
+        "example_translation": "Cô ấy muốn ăn thứ gì đó ngon cho bữa tối."
+    },
+    {
+        "id": 246,
+        "word": "sometimes",
+        "example": "We sometimes walk to school in the morning.",
+        "example_translation": "Chúng tôi thỉnh thoảng đi bộ đến trường vào buổi sáng."
+    },
+    {
+        "id": 247,
+        "word": "son",
+        "example": "Their oldest son is studying medicine at university.",
+        "example_translation": "Con trai lớn của họ đang học y khoa ở trường đại học."
+    },
+    {
+        "id": 248,
+        "word": "song",
+        "example": "This upbeat pop song always makes me happy.",
+        "example_translation": "Bài hát nhạc pop sôi động này luôn làm tôi vui vẻ."
+    },
+    {
+        "id": 249,
+        "word": "soon",
+        "example": "The train will arrive at the station soon.",
+        "example_translation": "Tàu sẽ đến ga sớm thôi."
+    },
+    {
+        "id": 250,
+        "word": "sort",
+        "example": "Please sort these old documents by date.",
+        "example_translation": "Hãy phân loại những tài liệu cũ này theo ngày tháng."
+    },
+    {
+        "id": 251,
+        "word": "sound",
+        "example": "That music makes a very strange sound.",
+        "example_translation": "Âm thanh của bản nhạc đó nghe rất lạ."
+    },
+    {
+        "id": 252,
+        "word": "source",
+        "example": "Water is the main source of life on Earth.",
+        "example_translation": "Nước là nguồn sống chính trên Trái Đất."
+    },
+    {
+        "id": 253,
+        "word": "south",
+        "example": "They decided to move to the warm south.",
+        "example_translation": "Họ quyết định chuyển đến miền nam ấm áp."
+    },
+    {
+        "id": 254,
+        "word": "space",
+        "example": "There is enough space in the trunk for luggage.",
+        "example_translation": "Có đủ không gian trong cốp xe để đựng hành lý."
+    },
+    {
+        "id": 255,
+        "word": "speak",
+        "example": "Can you speak English with our foreign clients?",
+        "example_translation": "Bạn có thể nói tiếng Anh với khách hàng nước ngoài của chúng ta không?"
+    },
+    {
+        "id": 256,
+        "word": "special",
+        "example": "She baked a special cake for his birthday.",
+        "example_translation": "Cô ấy đã nướng một chiếc bánh đặc biệt cho sinh nhật anh ấy."
+    },
+    {
+        "id": 257,
+        "word": "specific",
+        "example": "Could you give me a specific example of this?",
+        "example_translation": "Bạn có thể cho tôi một ví dụ cụ thể về điều này không?"
+    },
+    {
+        "id": 258,
+        "word": "speech",
+        "example": "The principal gave an inspiring speech at graduation.",
+        "example_translation": "Hiệu trưởng đã có một bài phát biểu truyền cảm hứng trong lễ tốt nghiệp."
+    },
+    {
+        "id": 259,
+        "word": "spend",
+        "example": "I like to spend my weekends reading books.",
+        "example_translation": "Tôi thích dành thời gian cuối tuần của mình để đọc sách."
+    },
+    {
+        "id": 260,
+        "word": "sport",
+        "example": "Basketball is a very fast and exciting sport.",
+        "example_translation": "Bóng rổ là một môn thể thao rất nhanh và thú vị."
+    },
+    {
+        "id": 261,
+        "word": "spring",
+        "example": "Many beautiful flowers bloom in the spring.",
+        "example_translation": "Nhiều loài hoa đẹp nở rộ vào mùa xuân."
+    },
+    {
+        "id": 262,
+        "word": "staff",
+        "example": "The hotel staff were very helpful and polite.",
+        "example_translation": "Nhân viên khách sạn rất nhiệt tình và lịch sự."
+    },
+    {
+        "id": 263,
+        "word": "stage",
+        "example": "The young actors walked onto the brightly lit stage.",
+        "example_translation": "Các diễn viên trẻ bước lên sân khấu được thắp sáng rực rỡ."
+    },
+    {
+        "id": 264,
+        "word": "stand",
+        "example": "Please stand up when the teacher enters the room.",
+        "example_translation": "Hãy đứng lên khi giáo viên bước vào phòng."
+    },
+    {
+        "id": 265,
+        "word": "standard",
+        "example": "This hotel offers a very high standard of service.",
+        "example_translation": "Khách sạn này cung cấp chất lượng dịch vụ đạt tiêu chuẩn rất cao."
+    },
+    {
+        "id": 266,
+        "word": "star",
+        "example": "We could see a bright star shining at night.",
+        "example_translation": "Chúng tôi có thể nhìn thấy một ngôi sao sáng lấp lánh vào ban đêm."
+    },
+    {
+        "id": 267,
+        "word": "start",
+        "example": "The meeting will start in ten minutes.",
+        "example_translation": "Cuộc họp sẽ bắt đầu trong mười phút nữa."
+    },
+    {
+        "id": 268,
+        "word": "state",
+        "example": "California is a large state in America.",
+        "example_translation": "California là một tiểu bang lớn ở Mỹ."
+    },
+    {
+        "id": 269,
+        "word": "statement",
+        "example": "The manager released a statement about the new policy.",
+        "example_translation": "Người quản lý đã đưa ra một lời tuyên bố về chính sách mới."
+    },
+    {
+        "id": 270,
+        "word": "station",
+        "example": "We waited for the train at the station.",
+        "example_translation": "Chúng tôi đợi tàu ở nhà ga."
+    },
+    {
+        "id": 271,
+        "word": "stay",
+        "example": "Please stay at home during the heavy rain.",
+        "example_translation": "Hãy ở nhà trong trận mưa lớn."
+    },
+    {
+        "id": 272,
+        "word": "step",
+        "example": "Take one step forward and raise your hands.",
+        "example_translation": "Bước một bước về phía trước và giơ tay lên."
+    },
+    {
+        "id": 273,
+        "word": "still",
+        "example": "She is still working in her office.",
+        "example_translation": "Cô ấy vẫn đang làm việc trong văn phòng của mình."
+    },
+    {
+        "id": 274,
+        "word": "stock",
+        "example": "The supermarket is low on stock today.",
+        "example_translation": "Siêu thị hôm nay sắp hết hàng trong kho."
+    },
+    {
+        "id": 275,
+        "word": "stop",
+        "example": "You must stop when the traffic light turns red.",
+        "example_translation": "Bạn phải dừng lại khi đèn giao thông chuyển sang màu đỏ."
+    },
+    {
+        "id": 276,
+        "word": "store",
+        "example": "She bought some fresh milk at the corner store.",
+        "example_translation": "Cô ấy đã mua ít sữa tươi ở cửa hàng góc phố."
+    },
+    {
+        "id": 277,
+        "word": "story",
+        "example": "Grandpa told us a funny story before bed.",
+        "example_translation": "Ông kể cho chúng tôi nghe một câu chuyện vui trước khi ngủ."
+    },
+    {
+        "id": 278,
+        "word": "strategy",
+        "example": "The team needs a better strategy to win.",
+        "example_translation": "Đội bóng cần một chiến lược tốt hơn để chiến thắng."
+    },
+    {
+        "id": 279,
+        "word": "street",
+        "example": "Children are playing football on the quiet street.",
+        "example_translation": "Lũ trẻ đang đá bóng trên con đường yên tĩnh."
+    },
+    {
+        "id": 280,
+        "word": "strong",
+        "example": "He is strong enough to lift this heavy box.",
+        "example_translation": "Anh ấy đủ mạnh mẽ để nâng chiếc hộp nặng này."
+    },
+    {
+        "id": 281,
+        "word": "structure",
+        "example": "The old bridge has a very strong steel structure.",
+        "example_translation": "Cây cầu cũ có cấu trúc bằng thép rất chắc chắn."
+    },
+    {
+        "id": 282,
+        "word": "student",
+        "example": "Every student must bring a notebook to class.",
+        "example_translation": "Mỗi học sinh phải mang theo một quyển vở đến lớp."
+    },
+    {
+        "id": 283,
+        "word": "study",
+        "example": "She likes to study English in the library.",
+        "example_translation": "Cô ấy thích học tiếng Anh trong thư viện."
+    },
+    {
+        "id": 284,
+        "word": "stuff",
+        "example": "Put your personal stuff in the locker.",
+        "example_translation": "Hãy cất đồ đạc cá nhân của bạn vào tủ khóa."
+    },
+    {
+        "id": 285,
+        "word": "style",
+        "example": "I really like her modern fashion style.",
+        "example_translation": "Tôi rất thích phong cách thời trang hiện đại của cô ấy."
+    },
+    {
+        "id": 286,
+        "word": "subject",
+        "example": "Mathematics is my favorite school subject.",
+        "example_translation": "Toán học là môn học ở trường yêu thích của tôi."
+    },
+    {
+        "id": 287,
+        "word": "successful",
+        "example": "He launched a very successful business last year.",
+        "example_translation": "Anh ấy đã khởi nghiệp một doanh nghiệp rất thành công vào năm ngoái."
+    },
+    {
+        "id": 288,
+        "word": "such",
+        "example": "It was such a wonderful party last night.",
+        "example_translation": "Đó là một bữa tiệc tuyệt vời như vậy vào tối qua."
+    },
+    {
+        "id": 289,
+        "word": "suddenly",
+        "example": "The lights went out suddenly during the storm.",
+        "example_translation": "Đèn vụt tắt đột ngột trong trận bão."
+    },
+    {
+        "id": 290,
+        "word": "suffer",
+        "example": "Many animals suffer during the cold winter months.",
+        "example_translation": "Nhiều loài động vật phải chịu đựng trong những tháng mùa đông lạnh giá."
+    },
+    {
+        "id": 291,
+        "word": "suggest",
+        "example": "Can you suggest a good restaurant nearby?",
+        "example_translation": "Bạn có thể gợi ý một nhà hàng ngon ở gần đây không?"
+    },
+    {
+        "id": 292,
+        "word": "summer",
+        "example": "We always go to the beach every summer.",
+        "example_translation": "Chúng tôi luôn đi biển vào mỗi mùa hè."
+    },
+    {
+        "id": 293,
+        "word": "support",
+        "example": "My friends always support my new business ideas.",
+        "example_translation": "Những người bạn của tôi luôn ủng hộ các ý tưởng kinh doanh mới của tôi."
+    },
+    {
+        "id": 294,
+        "word": "sure",
+        "example": "Are you sure about this decision?",
+        "example_translation": "Bạn có chắc chắn về quyết định này không?"
+    },
+    {
+        "id": 295,
+        "word": "surface",
+        "example": "The water surface is completely calm today.",
+        "example_translation": "Mặt nước hôm nay lặng như tờ."
+    },
+    {
+        "id": 296,
+        "word": "system",
+        "example": "The new security system works very well.",
+        "example_translation": "Hệ thống an ninh mới hoạt động rất tốt."
+    },
+    {
+        "id": 298,
+        "word": "take",
+        "example": "Please take your umbrella before leaving.",
+        "example_translation": "Làm ơn cầm theo ô của bạn trước khi đi."
+    },
+    {
+        "id": 299,
+        "word": "talk",
+        "example": "They like to talk about movies.",
+        "example_translation": "Họ thích nói chuyện về phim ảnh."
+    },
+    {
+        "id": 300,
+        "word": "task",
+        "example": "Completing this task will take two hours.",
+        "example_translation": "Hoàn thành nhiệm vụ này sẽ mất hai tiếng."
+    },
+    {
+        "id": 301,
+        "word": "tax",
+        "example": "Everyone must pay income tax every year.",
+        "example_translation": "Mọi người phải đóng thuế thu nhập hàng năm."
+    },
+    {
+        "id": 302,
+        "word": "teach",
+        "example": "She loves to teach English to children.",
+        "example_translation": "Cô ấy thích dạy tiếng Anh cho trẻ em."
+    },
+    {
+        "id": 303,
+        "word": "teacher",
+        "example": "Our math teacher explains lessons very clearly.",
+        "example_translation": "Giáo viên toán của chúng tôi giảng bài rất dễ hiểu."
+    },
+    {
+        "id": 304,
+        "word": "team",
+        "example": "Our football team won the championship yesterday.",
+        "example_translation": "Đội bóng đá của chúng tôi đã giành chức vô địch ngày hôm qua."
+    },
+    {
+        "id": 305,
+        "word": "technology",
+        "example": "Modern technology makes our lives much easier.",
+        "example_translation": "Công nghệ hiện đại làm cho cuộc sống của chúng ta dễ dàng hơn nhiều."
+    },
+    {
+        "id": 306,
+        "word": "television",
+        "example": "The children are watching cartoons on television.",
+        "example_translation": "Lũ trẻ đang xem hoạt hình trên ti vi."
+    },
+    {
+        "id": 307,
+        "word": "tell",
+        "example": "Can you tell me the right way?",
+        "example_translation": "Bạn có thể chỉ cho tôi đường đi đúng không?"
+    },
+    {
+        "id": 308,
+        "word": "ten",
+        "example": "There are ten students in the room.",
+        "example_translation": "Có mười học sinh trong phòng."
+    },
+    {
+        "id": 309,
+        "word": "tend",
+        "example": "People tend to stay indoors when it rains.",
+        "example_translation": "Mọi người có khuynh hướng ở trong nhà khi trời mưa."
+    },
+    {
+        "id": 310,
+        "word": "term",
+        "example": "School ends after the spring term.",
+        "example_translation": "Trường học nghỉ sau học kỳ mùa xuân."
+    },
+    {
+        "id": 311,
+        "word": "test",
+        "example": "We have a science test tomorrow morning.",
+        "example_translation": "Chúng tôi có một bài kiểm tra khoa học vào sáng mai."
+    },
+    {
+        "id": 312,
+        "word": "than",
+        "example": "My car is faster than yours.",
+        "example_translation": "Xe của tôi nhanh hơn xe của bạn."
+    },
+    {
+        "id": 313,
+        "word": "thank",
+        "example": "I want to thank you for your help.",
+        "example_translation": "Tôi muốn cảm ơn bạn vì sự giúp đỡ của bạn."
+    },
+    {
+        "id": 314,
+        "word": "that",
+        "example": "I really like that blue dress.",
+        "example_translation": "Tôi rất thích chiếc váy màu xanh kia."
+    },
+    {
+        "id": 315,
+        "word": "the",
+        "example": "The sun rises in the east.",
+        "example_translation": "Mặt trời mọc ở hướng đông."
+    },
+    {
+        "id": 316,
+        "word": "their",
+        "example": "They forgot their keys at home.",
+        "example_translation": "Họ quên chìa khóa của họ ở nhà."
+    },
+    {
+        "id": 317,
+        "word": "them",
+        "example": "I saw them at the supermarket yesterday.",
+        "example_translation": "Tôi đã nhìn thấy họ ở siêu thị hôm qua."
+    },
+    {
+        "id": 318,
+        "word": "themselves",
+        "example": "The children cleaned the room by themselves.",
+        "example_translation": "Lũ trẻ đã tự dọn dẹp phòng."
+    },
+    {
+        "id": 319,
+        "word": "then",
+        "example": "We finished dinner and then watched a movie.",
+        "example_translation": "Chúng tôi ăn tối xong và sau đó xem phim."
+    },
+    {
+        "id": 320,
+        "word": "theory",
+        "example": "This scientific theory explains how the universe began.",
+        "example_translation": "Lý thuyết khoa học này giải thích vũ trụ bắt đầu như thế nào."
+    },
+    {
+        "id": 321,
+        "word": "there",
+        "example": "Please put your jacket over there.",
+        "example_translation": "Xin hãy đặt chiếc áo khoác của bạn ở đó."
+    },
+    {
+        "id": 322,
+        "word": "these",
+        "example": "Are these apples fresh and sweet?",
+        "example_translation": "Những quả táo này có tươi và ngọt không?"
+    },
+    {
+        "id": 323,
+        "word": "they",
+        "example": "They are playing football in the park.",
+        "example_translation": "Họ đang chơi bóng đá ở công viên."
+    },
+    {
+        "id": 324,
+        "word": "thing",
+        "example": "The most important thing is to stay calm.",
+        "example_translation": "Điều quan trọng nhất là giữ bình tĩnh."
+    },
+    {
+        "id": 325,
+        "word": "think",
+        "example": "I think we should leave early tomorrow.",
+        "example_translation": "Tôi nghĩ ngày mai chúng ta nên đi sớm."
+    },
+    {
+        "id": 326,
+        "word": "third",
+        "example": "She finished in third place in the race.",
+        "example_translation": "Cô ấy về đích ở vị trí thứ ba trong cuộc đua."
+    },
+    {
+        "id": 327,
+        "word": "this",
+        "example": "I really like this delicious cake.",
+        "example_translation": "Tôi thực sự thích cái bánh ngon này."
+    },
+    {
+        "id": 328,
+        "word": "those",
+        "example": "Can you pass me those books on the shelf?",
+        "example_translation": "Bạn có thể đưa cho tôi những cuốn sách trên kệ kia không?"
+    },
+    {
+        "id": 329,
+        "word": "though",
+        "example": "She went to work though she felt sick.",
+        "example_translation": "Cô ấy vẫn đi làm mặc dù cô ấy thấy ốm."
+    },
+    {
+        "id": 330,
+        "word": "thought",
+        "example": "A sudden thought crossed his mind.",
+        "example_translation": "Một suy nghĩ chợt thoáng qua trong tâm trí anh ấy."
+    },
+    {
+        "id": 331,
+        "word": "thousand",
+        "example": "The ticket costs one thousand yen.",
+        "example_translation": "Vé này có giá một nghìn yên."
+    },
+    {
+        "id": 332,
+        "word": "threat",
+        "example": "Pollution is a serious threat to wildlife.",
+        "example_translation": "Ô nhiễm là một mối đe dọa nghiêm trọng đối với động vật hoang dã."
+    },
+    {
+        "id": 333,
+        "word": "three",
+        "example": "There are three cats in the garden.",
+        "example_translation": "Có ba con mèo ở trong vườn."
+    },
+    {
+        "id": 334,
+        "word": "through",
+        "example": "The train goes through a dark tunnel.",
+        "example_translation": "Chuyến tàu đi xuyên qua một đường hầm tối."
+    },
+    {
+        "id": 335,
+        "word": "throughout",
+        "example": "It rained throughout the entire night.",
+        "example_translation": "Trời mưa xuyên suốt cả đêm."
+    },
+    {
+        "id": 336,
+        "word": "throw",
+        "example": "Please throw the ball to me.",
+        "example_translation": "Xin hãy ném quả bóng cho tôi."
+    },
+    {
+        "id": 337,
+        "word": "thus",
+        "example": "He studied hard and thus passed the exam.",
+        "example_translation": "Anh ấy học chăm chỉ và do đó đã vượt qua kỳ thi."
+    },
+    {
+        "id": 338,
+        "word": "time",
+        "example": "We do not have much time left.",
+        "example_translation": "Chúng ta không còn nhiều thời gian nữa."
+    },
+    {
+        "id": 339,
+        "word": "to",
+        "example": "She goes to school every morning.",
+        "example_translation": "Cô ấy đi đến trường vào mỗi buổi sáng."
+    },
+    {
+        "id": 340,
+        "word": "today",
+        "example": "What are your plans for today?",
+        "example_translation": "Kế hoạch của bạn cho hôm nay là gì?"
+    },
+    {
+        "id": 341,
+        "word": "together",
+        "example": "Let us work together on this project.",
+        "example_translation": "Chúng ta hãy cùng nhau làm việc trong dự án này."
+    },
+    {
+        "id": 342,
+        "word": "tonight",
+        "example": "We are going to a restaurant tonight.",
+        "example_translation": "Chúng tôi sẽ đi đến một nhà hàng vào tối nay."
+    },
+    {
+        "id": 343,
+        "word": "too",
+        "example": "I would love to join you too.",
+        "example_translation": "Tôi cũng rất muốn tham gia cùng bạn."
+    },
+    {
+        "id": 344,
+        "word": "top",
+        "example": "She reached the top of the mountain at noon.",
+        "example_translation": "Cô ấy đã lên đến đỉnh núi vào buổi trưa."
+    },
+    {
+        "id": 345,
+        "word": "total",
+        "example": "The total cost of the groceries was fifty dollars.",
+        "example_translation": "Tổng chi phí mua hàng tạp hóa là năm mươi đô la."
+    },
+    {
+        "id": 346,
+        "word": "tough",
+        "example": "Learning a new language can be really tough sometimes.",
+        "example_translation": "Học một ngôn ngữ mới đôi khi có thể thực sự khó khăn."
+    },
+    {
+        "id": 347,
+        "word": "toward",
+        "example": "He walked slowly toward the old wooden house.",
+        "example_translation": "Anh ấy bước đi chậm chạp hướng về ngôi nhà gỗ cổ."
+    },
+    {
+        "id": 348,
+        "word": "town",
+        "example": "They live in a quiet little town near the coast.",
+        "example_translation": "Họ sống trong một thị trấn nhỏ yên tĩnh gần bờ biển."
+    },
+    {
+        "id": 349,
+        "word": "trade",
+        "example": "Many countries depend heavily on international trade.",
+        "example_translation": "Nhiều quốc gia phụ thuộc nhiều vào thương mại quốc tế."
+    },
+    {
+        "id": 350,
+        "word": "traditional",
+        "example": "We always wear traditional clothes during the New Year.",
+        "example_translation": "Chúng tôi luôn mặc trang phục truyền thống trong dịp năm mới."
+    },
+    {
+        "id": 351,
+        "word": "training",
+        "example": "The new employees are undergoing safety training today.",
+        "example_translation": "Các nhân viên mới đang tham gia đào tạo an toàn hôm nay."
+    },
+    {
+        "id": 352,
+        "word": "travel",
+        "example": "I love to travel and explore new cultures.",
+        "example_translation": "Tôi thích đi du lịch và khám phá những nền văn hóa mới."
+    },
+    {
+        "id": 353,
+        "word": "treat",
+        "example": "Always treat other people with kindness and respect.",
+        "example_translation": "Luôn đối xử với người khác bằng sự tử tế và tôn trọng."
+    },
+    {
+        "id": 354,
+        "word": "treatment",
+        "example": "She is responding very well to her medical treatment.",
+        "example_translation": "Cô ấy đang đáp ứng rất tốt với việc điều trị y tế của mình."
+    },
+    {
+        "id": 355,
+        "word": "tree",
+        "example": "A big green tree provides shade in our yard.",
+        "example_translation": "Một cái cây xanh lớn tạo bóng râm trong sân nhà chúng tôi."
+    },
+    {
+        "id": 356,
+        "word": "trial",
+        "example": "The software is free to use during the trial period.",
+        "example_translation": "Phần mềm được sử dụng miễn phí trong thời gian dùng thử."
+    },
+    {
+        "id": 357,
+        "word": "trip",
+        "example": "Our family is planning a summer trip to Japan.",
+        "example_translation": "Gia đình chúng tôi đang lên kế hoạch cho một chuyến đi mùa hè đến Nhật Bản."
+    },
+    {
+        "id": 358,
+        "word": "trouble",
+        "example": "He ran into trouble when his car broke down.",
+        "example_translation": "Anh ấy gặp rắc rối khi chiếc xe hơi bị hỏng."
+    },
+    {
+        "id": 359,
+        "word": "true",
+        "example": "I hope all your dreams come true this year.",
+        "example_translation": "Tôi hy vọng mọi giấc mơ của bạn sẽ trở thành sự thật trong năm nay."
+    },
+    {
+        "id": 360,
+        "word": "truth",
+        "example": "It is important to always tell the truth.",
+        "example_translation": "Điều quan trọng là luôn luôn nói sự thật."
+    },
+    {
+        "id": 361,
+        "word": "try",
+        "example": "You should always try your best in everything.",
+        "example_translation": "Bạn nên luôn cố gắng hết sức trong mọi việc."
+    },
+    {
+        "id": 362,
+        "word": "turn",
+        "example": "Please turn left at the next traffic light.",
+        "example_translation": "Xin vui lòng rẽ trái ở đèn giao thông tiếp theo."
+    },
+    {
+        "id": 363,
+        "word": "TV",
+        "example": "The children are sitting on the floor watching TV.",
+        "example_translation": "Bọn trẻ đang ngồi trên sàn nhà xem tivi."
+    },
+    {
+        "id": 364,
+        "word": "two",
+        "example": "She bought two cups of coffee for us.",
+        "example_translation": "Cô ấy đã mua hai ly cà phê cho chúng tôi."
+    },
+    {
+        "id": 365,
+        "word": "type",
+        "example": "What type of music do you like to listen to?",
+        "example_translation": "Bạn thích nghe loại nhạc nào?"
+    },
+    {
+        "id": 367,
+        "word": "understand",
+        "example": "I understand the instructions clearly now.",
+        "example_translation": "Tôi đã hiểu rõ các hướng dẫn bây giờ."
+    },
+    {
+        "id": 368,
+        "word": "unit",
+        "example": "This apartment is the corner unit on the floor.",
+        "example_translation": "Căn hộ này là đơn vị góc trên tầng."
+    },
+    {
+        "id": 369,
+        "word": "until",
+        "example": "We waited for the rain to stop until evening.",
+        "example_translation": "Chúng tôi đợi trời ngừng mưa cho đến tối."
+    },
+    {
+        "id": 370,
+        "word": "up",
+        "example": "Please pick up your toys from the floor.",
+        "example_translation": "Xin vui lòng nhặt đồ chơi của bạn lên từ sàn nhà."
+    },
+    {
+        "id": 371,
+        "word": "upon",
+        "example": "A heavy burden rested upon his shoulders.",
+        "example_translation": "Một gánh nặng đè lên vai anh ấy."
+    },
+    {
+        "id": 372,
+        "word": "us",
+        "example": "Can you help us with this heavy box?",
+        "example_translation": "Bạn có thể giúp chúng tôi chiếc hộp nặng này không?"
+    },
+    {
+        "id": 373,
+        "word": "use",
+        "example": "Always use a clean spoon for the sugar.",
+        "example_translation": "Luôn sử dụng một chiếc thìa sạch cho đường."
+    },
+    {
+        "id": 374,
+        "word": "usually",
+        "example": "She usually drinks green tea in the morning.",
+        "example_translation": "Cô ấy thường xuyên uống trà xanh vào buổi sáng."
+    },
+    {
+        "id": 376,
+        "word": "various",
+        "example": "The store sells various fruits and fresh vegetables.",
+        "example_translation": "Cửa hàng bán nhiều loại trái cây và rau tươi khác nhau."
+    },
+    {
+        "id": 377,
+        "word": "very",
+        "example": "The weather is very cold today.",
+        "example_translation": "Hôm nay thời tiết rất lạnh."
+    },
+    {
+        "id": 378,
+        "word": "victim",
+        "example": "The police helped the victim of the theft.",
+        "example_translation": "Cảnh sát đã giúp đỡ nạn nhân của vụ trộm."
+    },
+    {
+        "id": 379,
+        "word": "view",
+        "example": "Our hotel room has a wonderful ocean view.",
+        "example_translation": "Phòng khách sạn của chúng tôi có tầm nhìn ra biển tuyệt vời."
+    },
+    {
+        "id": 380,
+        "word": "violence",
+        "example": "We must stop violence in our schools.",
+        "example_translation": "Chúng ta phải chấm dứt bạo lực trong các trường học."
+    },
+    {
+        "id": 381,
+        "word": "visit",
+        "example": "We plan to visit our grandparents this weekend.",
+        "example_translation": "Chúng tôi dự định thăm ông bà vào cuối tuần này."
+    },
+    {
+        "id": 382,
+        "word": "voice",
+        "example": "She has a very soft and gentle voice.",
+        "example_translation": "Cô ấy có một giọng nói rất nhẹ nhàng."
+    },
+    {
+        "id": 383,
+        "word": "vote",
+        "example": "Every citizen has the right to vote in elections.",
+        "example_translation": "Mọi công dân đều có quyền bầu cử trong các cuộc bầu cử."
+    },
+    {
+        "id": 385,
+        "word": "walk",
+        "example": "We like to walk in the park every evening.",
+        "example_translation": "Chúng tôi thích đi bộ trong công viên mỗi tối."
+    },
+    {
+        "id": 386,
+        "word": "wall",
+        "example": "He painted the living room wall white.",
+        "example_translation": "Anh ấy sơn bức tường phòng khách màu trắng."
+    },
+    {
+        "id": 387,
+        "word": "want",
+        "example": "I want a cup of hot coffee now.",
+        "example_translation": "Tôi muốn một tách cà phê nóng bây giờ."
+    },
+    {
+        "id": 388,
+        "word": "war",
+        "example": "The war brought great suffering to many families.",
+        "example_translation": "Chiến tranh đã mang lại sự đau khổ lớn cho nhiều gia đình."
+    },
+    {
+        "id": 389,
+        "word": "watch",
+        "example": "He looked at his watch to check the time.",
+        "example_translation": "Anh ấy nhìn vào đồng hồ đeo tay để kiểm tra giờ."
+    },
+    {
+        "id": 390,
+        "word": "water",
+        "example": "Please drink enough water during hot summer days.",
+        "example_translation": "Xin hãy uống đủ nước trong những ngày hè nóng nực."
+    },
+    {
+        "id": 391,
+        "word": "way",
+        "example": "Can you show me the way to the station?",
+        "example_translation": "Bạn có thể chỉ cho tôi đường đến nhà ga không?"
+    },
+    {
+        "id": 392,
+        "word": "we",
+        "example": "We are going to the supermarket together.",
+        "example_translation": "Chúng tôi đang cùng nhau đi siêu thị."
+    },
+    {
+        "id": 393,
+        "word": "weapon",
+        "example": "The police found a dangerous weapon hidden outside.",
+        "example_translation": "Cảnh sát tìm thấy một thứ vũ khí nguy hiểm được giấu bên ngoài."
+    },
+    {
+        "id": 394,
+        "word": "wear",
+        "example": "She likes to wear a red dress to parties.",
+        "example_translation": "Cô ấy thích mặc một chiếc váy đỏ đến các bữa tiệc."
+    },
+    {
+        "id": 395,
+        "word": "week",
+        "example": "I will finish this important project next week.",
+        "example_translation": "Tôi sẽ hoàn thành dự án quan trọng này vào tuần tới."
+    },
+    {
+        "id": 396,
+        "word": "weight",
+        "example": "She wants to lose some weight before summer.",
+        "example_translation": "Cô ấy muốn giảm bớt cân nặng trước mùa hè."
+    },
+    {
+        "id": 397,
+        "word": "well",
+        "example": "She speaks English very well after living abroad.",
+        "example_translation": "Cô ấy nói tiếng Anh rất tốt sau khi sống ở nước ngoài."
+    },
+    {
+        "id": 398,
+        "word": "west",
+        "example": "The sun sets in the west every evening.",
+        "example_translation": "Mặt trời lặn ở phía tây vào mỗi buổi tối."
+    },
+    {
+        "id": 399,
+        "word": "western",
+        "example": "They love eating traditional western food on weekends.",
+        "example_translation": "Họ thích ăn đồ ăn thuộc về phương tây truyền thống vào cuối tuần."
+    },
+    {
+        "id": 400,
+        "word": "what",
+        "example": "What do you want to eat for dinner?",
+        "example_translation": "Bạn muốn ăn cái gì cho bữa tối?"
+    },
+    {
+        "id": 401,
+        "word": "whatever",
+        "example": "You can choose whatever you like from the menu.",
+        "example_translation": "Bạn có thể chọn bất cứ điều gì bạn thích từ thực đơn."
+    },
+    {
+        "id": 402,
+        "word": "when",
+        "example": "I will call you when I arrive home.",
+        "example_translation": "Tôi sẽ gọi cho bạn khi tôi về đến nhà."
+    },
+    {
+        "id": 403,
+        "word": "where",
+        "example": "Do you know where my car keys are?",
+        "example_translation": "Bạn có biết chìa khóa xe của tôi ở đâu không?"
+    },
+    {
+        "id": 404,
+        "word": "whether",
+        "example": "I do not know whether it will rain today.",
+        "example_translation": "Tôi không biết liệu rằng hôm nay trời có mưa không."
+    },
+    {
+        "id": 405,
+        "word": "which",
+        "example": "Which shirt looks better on me?",
+        "example_translation": "Cái áo nào trông hợp với tôi hơn?"
+    },
+    {
+        "id": 406,
+        "word": "while",
+        "example": "She listened to music while cleaning her room.",
+        "example_translation": "Cô ấy nghe nhạc trong khi dọn dẹp phòng của mình."
+    },
+    {
+        "id": 407,
+        "word": "white",
+        "example": "He bought a new white shirt for work.",
+        "example_translation": "Anh ấy đã mua một chiếc áo sơ mi màu trắng mới để đi làm."
+    },
+    {
+        "id": 408,
+        "word": "who",
+        "example": "Who is the woman standing by the door?",
+        "example_translation": "Người phụ nữ đang đứng cạnh cửa là ai?"
+    },
+    {
+        "id": 409,
+        "word": "whole",
+        "example": "She ate the whole pizza by herself.",
+        "example_translation": "Cô ấy đã ăn toàn bộ chiếc bánh pizza một mình."
+    },
+    {
+        "id": 410,
+        "word": "whom",
+        "example": "The manager whom you met yesterday is very kind.",
+        "example_translation": "Người quản lý mà bạn gặp hôm qua rất tốt bụng."
+    },
+    {
+        "id": 411,
+        "word": "whose",
+        "example": "Whose jacket is left on the chair?",
+        "example_translation": "Chiếc áo khoác này là của ai để trên ghế?"
+    },
+    {
+        "id": 412,
+        "word": "why",
+        "example": "Why are you always late for the meeting?",
+        "example_translation": "Tại sao bạn luôn đến muộn trong cuộc họp vậy?"
+    },
+    {
+        "id": 413,
+        "word": "wide",
+        "example": "They live on a wide street with many trees.",
+        "example_translation": "Họ sống trên một con đường rộng có nhiều cây xanh."
+    },
+    {
+        "id": 414,
+        "word": "wife",
+        "example": "His wife is a very talented graphic designer.",
+        "example_translation": "Vợ của anh ấy là một nhà thiết kế đồ họa rất tài năng."
+    },
+    {
+        "id": 415,
+        "word": "will",
+        "example": "I will help you finish your homework tonight.",
+        "example_translation": "Tôi sẽ giúp bạn làm xong bài tập về nhà tối nay."
+    },
+    {
+        "id": 416,
+        "word": "win",
+        "example": "Our local football team hopes to win the match.",
+        "example_translation": "Đội bóng địa phương của chúng tôi hy vọng sẽ chiến thắng trận đấu."
+    },
+    {
+        "id": 417,
+        "word": "wind",
+        "example": "The strong wind blew away my hat.",
+        "example_translation": "Cơn gió mạnh đã thổi bay chiếc mũ của tôi."
+    },
+    {
+        "id": 418,
+        "word": "window",
+        "example": "Please open the window to let fresh air in.",
+        "example_translation": "Làm ơn mở cửa sổ ra để cho không khí trong lành vào."
+    },
+    {
+        "id": 419,
+        "word": "wish",
+        "example": "I wish I could travel around the world.",
+        "example_translation": "Tôi ước gì mình có thể đi du lịch vòng quanh thế giới."
+    },
+    {
+        "id": 420,
+        "word": "with",
+        "example": "She enjoys drinking coffee with milk and sugar.",
+        "example_translation": "Cô ấy thích uống cà phê với sữa và đường."
+    },
+    {
+        "id": 421,
+        "word": "within",
+        "example": "Your package will arrive within three business days.",
+        "example_translation": "Bưu phẩm của bạn sẽ đến trong vòng ba ngày làm việc."
+    },
+    {
+        "id": 422,
+        "word": "without",
+        "example": "She drank her coffee without any sugar.",
+        "example_translation": "Cô ấy uống cà phê mà không cho đường."
+    },
+    {
+        "id": 423,
+        "word": "woman",
+        "example": "The woman bought a fresh loaf of bread.",
+        "example_translation": "Người phụ nữ đã mua một ổ bánh mì tươi."
+    },
+    {
+        "id": 424,
+        "word": "wonder",
+        "example": "I wonder if it will rain this afternoon.",
+        "example_translation": "Tôi tự hỏi liệu chiều nay trời có mưa không."
+    },
+    {
+        "id": 425,
+        "word": "word",
+        "example": "Please write down every new word in your notebook.",
+        "example_translation": "Hãy viết lại mọi từ mới vào vở của bạn."
+    },
+    {
+        "id": 426,
+        "word": "work",
+        "example": "My father leaves for work very early every morning.",
+        "example_translation": "Bố tôi đi làm từ rất sớm mỗi sáng."
+    },
+    {
+        "id": 427,
+        "word": "worker",
+        "example": "The factory worker repaired the broken machine quickly.",
+        "example_translation": "Công nhân nhà máy đã sửa chiếc máy hỏng rất nhanh."
+    },
+    {
+        "id": 428,
+        "word": "world",
+        "example": "English is spoken by people all over the world.",
+        "example_translation": "Tiếng Anh được nói bởi mọi người trên khắp thế giới."
+    },
+    {
+        "id": 429,
+        "word": "worry",
+        "example": "Do not worry about the exam results too much.",
+        "example_translation": "Đừng lo lắng quá nhiều về kết quả kỳ thi."
+    },
+    {
+        "id": 430,
+        "word": "would",
+        "example": "She said she would help me with homework.",
+        "example_translation": "Cô ấy nói cô ấy sẽ giúp tôi làm bài tập về nhà."
+    },
+    {
+        "id": 431,
+        "word": "write",
+        "example": "Please write your name at the top of the paper.",
+        "example_translation": "Hãy viết tên của bạn lên đầu tờ giấy."
+    },
+    {
+        "id": 432,
+        "word": "writer",
+        "example": "That famous writer is publishing a new novel soon.",
+        "example_translation": "Nhà văn nổi tiếng đó sắp xuất bản một cuốn tiểu thuyết mới."
+    },
+    {
+        "id": 433,
+        "word": "wrong",
+        "example": "I think you typed the password wrong.",
+        "example_translation": "Tôi nghĩ bạn đã gõ sai mật khẩu."
+    },
+    {
+        "id": 435,
+        "word": "yeah",
+        "example": "Yeah, I would love to go to the movies.",
+        "example_translation": "Ừ, tôi rất thích đi xem phim."
+    },
+    {
+        "id": 436,
+        "word": "year",
+        "example": "They moved to this city last year.",
+        "example_translation": "Họ chuyển đến thành phố này vào năm ngoái."
+    },
+    {
+        "id": 437,
+        "word": "yes",
+        "example": "Yes, I finished the report yesterday.",
+        "example_translation": "Vâng, tôi đã hoàn thành báo cáo ngày hôm qua."
+    },
+    {
+        "id": 438,
+        "word": "yet",
+        "example": "The train has not arrived at the station yet.",
+        "example_translation": "Con tàu vẫn chưa đến nhà ga."
+    },
+    {
+        "id": 439,
+        "word": "you",
+        "example": "Can you help me carry these heavy boxes?",
+        "example_translation": "Bạn có thể giúp tôi khiêng những chiếc hộp nặng này không?"
+    },
+    {
+        "id": 440,
+        "word": "young",
+        "example": "The young boy loves playing soccer in the park.",
+        "example_translation": "Cậu bé trẻ tuổi thích chơi đá bóng ở công viên."
+    },
+    {
+        "id": 441,
+        "word": "your",
+        "example": "Please leave your umbrella by the front door.",
+        "example_translation": "Làm ơn để ô của bạn ở cạnh cửa trước."
+    },
+    {
+        "id": 442,
+        "word": "yourself",
+        "example": "Make yourself comfortable while waiting for the doctor.",
+        "example_translation": "Cứ tự nhiên trong lúc chờ gặp bác sĩ nhé."
+    },
+    {
+        "id": 444,
+        "word": "a",
+        "example": "She bought a new laptop for her studies.",
+        "example_translation": "Cô ấy đã mua một chiếc máy tính xách tay mới để học tập."
+    },
+    {
+        "id": 445,
+        "word": "ability",
+        "example": "He has the ability to learn languages very quickly.",
+        "example_translation": "Anh ấy có khả năng học ngoại ngữ rất nhanh."
+    },
+    {
+        "id": 446,
+        "word": "able",
+        "example": "Are you able to swim across the deep pool?",
+        "example_translation": "Bạn có khả năng bơi qua bể bơi sâu đó không?"
+    },
+    {
+        "id": 447,
+        "word": "about",
+        "example": "We talked about our travel plans for the summer.",
+        "example_translation": "Chúng tôi đã nói chuyện về kế hoạch du lịch cho mùa hè."
+    },
+    {
+        "id": 448,
+        "word": "above",
+        "example": "A bright bird flew high above the tall trees.",
+        "example_translation": "Một chú chim sáng rực bay lượn ở phía trên những ngọn cây cao."
+    },
+    {
+        "id": 449,
+        "word": "accept",
+        "example": "She decided to accept the job offer.",
+        "example_translation": "Cô ấy quyết định chấp nhận lời mời làm việc."
+    },
+    {
+        "id": 450,
+        "word": "according (to)",
+        "example": "According to the weather forecast, it will rain.",
+        "example_translation": "Theo dự báo thời tiết, trời sẽ mưa."
+    },
+    {
+        "id": 451,
+        "word": "account",
+        "example": "Please check your bank account balance.",
+        "example_translation": "Vui lòng kiểm tra số dư tài khoản ngân hàng của bạn."
+    },
+    {
+        "id": 452,
+        "word": "across",
+        "example": "They walked across the busy street carefully.",
+        "example_translation": "Họ cẩn thận đi qua con đường đông đúc."
+    },
+    {
+        "id": 453,
+        "word": "act",
+        "example": "The young actor did a great act in the play.",
+        "example_translation": "Nam diễn viên trẻ đã diễn xuất rất tuyệt vời trong vở kịch."
+    },
+    {
+        "id": 454,
+        "word": "action",
+        "example": "We need immediate action to solve this problem.",
+        "example_translation": "Chúng ta cần hành động ngay lập tức để giải quyết vấn đề này."
+    },
+    {
+        "id": 455,
+        "word": "activity",
+        "example": "Swimming is a very healthy outdoor activity.",
+        "example_translation": "Bơi lội là một hoạt động ngoài trời rất lành mạnh."
+    },
+    {
+        "id": 456,
+        "word": "actually",
+        "example": "I actually enjoyed the boring movie.",
+        "example_translation": "Tôi thực sự đã thích bộ phim nhàm chán đó."
+    },
+    {
+        "id": 457,
+        "word": "add",
+        "example": "Please add some sugar to my coffee.",
+        "example_translation": "Xin vui lòng thêm chút đường vào cà phê của tôi."
+    },
+    {
+        "id": 458,
+        "word": "address",
+        "example": "Could you write down your home address here?",
+        "example_translation": "Bạn có thể viết địa chỉ nhà của mình vào đây được không?"
+    },
+    {
+        "id": 459,
+        "word": "administration",
+        "example": "The new administration plans to lower taxes.",
+        "example_translation": "Chính quyền mới có kế hoạch giảm thuế."
+    },
+    {
+        "id": 460,
+        "word": "admit",
+        "example": "He had to admit that he was wrong.",
+        "example_translation": "Anh ấy đã phải thừa nhận rằng mình đã sai."
+    },
+    {
+        "id": 461,
+        "word": "adult",
+        "example": "Children must be accompanied by an adult.",
+        "example_translation": "Trẻ em phải có người trưởng thành đi kèm."
+    },
+    {
+        "id": 462,
+        "word": "affect",
+        "example": "Pollution can seriously affect our health.",
+        "example_translation": "Ô nhiễm có thể ảnh hưởng nghiêm trọng đến sức khỏe của chúng ta."
+    },
+    {
+        "id": 463,
+        "word": "after",
+        "example": "We will have lunch after the meeting.",
+        "example_translation": "Chúng tôi sẽ ăn trưa sau cuộc họp."
+    },
+    {
+        "id": 464,
+        "word": "again",
+        "example": "Please try to say that word again.",
+        "example_translation": "Vui lòng thử nói từ đó một lần nữa."
+    },
+    {
+        "id": 465,
+        "word": "against",
+        "example": "They are playing against the best team tomorrow.",
+        "example_translation": "Họ sẽ đấu với đội mạnh nhất vào ngày mai."
+    },
+    {
+        "id": 466,
+        "word": "age",
+        "example": "You can get a driving license at the age of eighteen.",
+        "example_translation": "Bạn có thể lấy bằng lái xe ở tuổi mười tám."
+    },
+    {
+        "id": 467,
+        "word": "agency",
+        "example": "She works for a travel agency in downtown.",
+        "example_translation": "Cô ấy làm việc cho một công ty du lịch ở trung tâm thành phố."
+    },
+    {
+        "id": 468,
+        "word": "agent",
+        "example": "Our real estate agent showed us a nice house.",
+        "example_translation": "Người đại diện bất động sản của chúng tôi đã cho chúng xem một ngôi nhà đẹp."
+    },
+    {
+        "id": 469,
+        "word": "ago",
+        "example": "They moved to this city three years ago.",
+        "example_translation": "Họ đã chuyển đến thành phố này từ ba năm trước."
+    },
+    {
+        "id": 470,
+        "word": "agree",
+        "example": "I completely agree with your opinion.",
+        "example_translation": "Tôi hoàn toàn đồng ý với ý kiến của bạn."
+    },
+    {
+        "id": 471,
+        "word": "agreement",
+        "example": "Both companies signed a business agreement today.",
+        "example_translation": "Cả hai công ty đã ký kết một hợp đồng kinh doanh vào hôm nay."
+    },
+    {
+        "id": 472,
+        "word": "ahead",
+        "example": "Look straight ahead when you cross the road.",
+        "example_translation": "Hãy nhìn thẳng về phía trước khi bạn băng qua đường."
+    },
+    {
+        "id": 473,
+        "word": "air",
+        "example": "Open the window to let in some fresh air.",
+        "example_translation": "Hãy mở cửa sổ để đón chút không khí trong lành."
+    },
+    {
+        "id": 474,
+        "word": "all",
+        "example": "All the students passed the final exam.",
+        "example_translation": "Tất cả các học sinh đều vượt qua kỳ thi cuối kỳ."
+    },
+    {
+        "id": 475,
+        "word": "allow",
+        "example": "The teacher does not allow phones in class.",
+        "example_translation": "Giáo viên không cho phép mang điện thoại vào lớp."
+    },
+    {
+        "id": 476,
+        "word": "almost",
+        "example": "I have almost finished reading this thick book.",
+        "example_translation": "Tôi đã gần như đọc xong cuốn sách dày này."
+    },
+    {
+        "id": 477,
+        "word": "alone",
+        "example": "She likes to walk in the park alone.",
+        "example_translation": "Cô ấy thích đi dạo trong công viên một mình."
+    },
+    {
+        "id": 478,
+        "word": "along",
+        "example": "They walked slowly along the sandy beach.",
+        "example_translation": "Họ đi bộ chậm rãi dọc theo bãi cát."
+    },
+    {
+        "id": 479,
+        "word": "already",
+        "example": "We have already eaten dinner before the movie.",
+        "example_translation": "Chúng tôi đã ăn tối trước bộ phim rồi."
+    },
+    {
+        "id": 480,
+        "word": "also",
+        "example": "He speaks Spanish and also learns French.",
+        "example_translation": "Anh ấy nói tiếng Tây Ban Nha và cũng học tiếng Pháp."
+    },
+    {
+        "id": 481,
+        "word": "although",
+        "example": "Although it rained, they went out for a walk.",
+        "example_translation": "Mặc dù trời mưa, họ vẫn đi dạo bên ngoài."
+    },
+    {
+        "id": 482,
+        "word": "always",
+        "example": "My mother always wakes up early in the morning.",
+        "example_translation": "Mẹ tôi luôn luôn thức dậy sớm vào buổi sáng."
+    },
+    {
+        "id": 483,
+        "word": "American",
+        "example": "He is an American tourist visiting Hanoi.",
+        "example_translation": "Anh ấy là một khách du lịch người Mỹ đến thăm Hà Nội."
+    },
+    {
+        "id": 484,
+        "word": "among",
+        "example": "The small house stood among tall green trees.",
+        "example_translation": "Ngôi nhà nhỏ nằm giữa những hàng cây xanh cao."
+    },
+    {
+        "id": 485,
+        "word": "amount",
+        "example": "A large amount of water was wasted today.",
+        "example_translation": "Một số lượng lớn nước đã bị lãng phí hôm nay."
+    },
+    {
+        "id": 486,
+        "word": "analysis",
+        "example": "The scientific analysis showed surprising results.",
+        "example_translation": "Phân tích khoa học đã cho thấy những kết quả bất ngờ."
+    },
+    {
+        "id": 487,
+        "word": "and",
+        "example": "I bought some apples and fresh oranges.",
+        "example_translation": "Tôi đã mua một vài quả táo và cam tươi."
+    },
+    {
+        "id": 488,
+        "word": "animal",
+        "example": "The tiger is a wild animal.",
+        "example_translation": "Con hổ là một loài động vật hoang dã."
+    },
+    {
+        "id": 489,
+        "word": "another",
+        "example": "Would you like another cup of hot tea?",
+        "example_translation": "Bạn có muốn dùng thêm một tách trà nóng khác không?"
+    },
+    {
+        "id": 490,
+        "word": "answer",
+        "example": "Please write down the correct answer on paper.",
+        "example_translation": "Vui lòng viết câu trả lời chính xác ra giấy."
+    },
+    {
+        "id": 491,
+        "word": "any",
+        "example": "Do you have any questions about this lesson?",
+        "example_translation": "Bạn có bất kỳ câu hỏi nào về bài học này không?"
+    },
+    {
+        "id": 492,
+        "word": "anyone",
+        "example": "Does anyone know the answer to this question?",
+        "example_translation": "Có bất kỳ ai biết câu trả lời cho câu hỏi này không?"
+    },
+    {
+        "id": 493,
+        "word": "anything",
+        "example": "Is there anything I can do to help you?",
+        "example_translation": "Có bất cứ điều gì tôi có thể làm để giúp bạn không?"
+    },
+    {
+        "id": 494,
+        "word": "appear",
+        "example": "Stars begin to appear in the night sky.",
+        "example_translation": "Các vì sao bắt đầu xuất hiện trên bầu trời đêm."
+    },
+    {
+        "id": 495,
+        "word": "apply",
+        "example": "She wants to apply for a new job.",
+        "example_translation": "Cô ấy muốn nộp đơn xin một công việc mới."
+    },
+    {
+        "id": 496,
+        "word": "approach",
+        "example": "We need a new approach to solve traffic jams.",
+        "example_translation": "Chúng ta cần một phương pháp mới để giải quyết kẹt xe."
+    },
+    {
+        "id": 497,
+        "word": "area",
+        "example": "This residential area is quiet and safe.",
+        "example_translation": "Khu vực dân cư này rất yên tĩnh và an toàn."
+    },
+    {
+        "id": 498,
+        "word": "argue",
+        "example": "They often argue about small household chores.",
+        "example_translation": "Họ thường tranh luận về những việc nhà nhỏ nhặt."
+    },
+    {
+        "id": 499,
+        "word": "arm",
+        "example": "He held his little daughter in his arm.",
+        "example_translation": "Anh ấy ôm cô con gái nhỏ trong tay."
+    },
+    {
+        "id": 500,
+        "word": "around",
+        "example": "They sat around the campfire to stay warm.",
+        "example_translation": "Họ ngồi xung quanh đống lửa trại để giữ ấm."
+    },
+    {
+        "id": 501,
+        "word": "arrive",
+        "example": "The train will arrive at the station soon.",
+        "example_translation": "Con tàu sẽ đến nhà ga sớm thôi."
+    },
+    {
+        "id": 502,
+        "word": "art",
+        "example": "She loves visiting the local art museum.",
+        "example_translation": "Cô ấy thích đến thăm bảo tàng nghệ thuật địa phương."
+    },
+    {
+        "id": 503,
+        "word": "article",
+        "example": "I read an interesting article about healthy eating.",
+        "example_translation": "Tôi đã đọc một bài báo thú vị về ăn uống lành mạnh."
+    },
+    {
+        "id": 504,
+        "word": "artist",
+        "example": "The talented artist painted a beautiful sunset landscape.",
+        "example_translation": "Người nghệ sĩ tài năng đã vẽ một phong cảnh hoàng hôn đẹp."
+    },
+    {
+        "id": 505,
+        "word": "as",
+        "example": "She worked hard as a teacher for years.",
+        "example_translation": "Cô ấy đã làm việc chăm chỉ như một giáo viên trong nhiều năm."
+    },
+    {
+        "id": 506,
+        "word": "ask",
+        "example": "Feel free to ask if you need help.",
+        "example_translation": "Cứ thoải mái hỏi nếu bạn cần giúp đỡ."
+    },
+    {
+        "id": 507,
+        "word": "assume",
+        "example": "Do not assume things without checking the facts.",
+        "example_translation": "Đừng cho rằng mọi thứ mà không kiểm tra các sự thật."
+    },
+    {
+        "id": 508,
+        "word": "at",
+        "example": "We met at the coffee shop downtown.",
+        "example_translation": "Chúng tôi gặp nhau tại quán cà phê ở trung tâm thành phố."
+    },
+    {
+        "id": 509,
+        "word": "attack",
+        "example": "The stray dog tried to attack the postman.",
+        "example_translation": "Con chó hoang cố gắng tấn công người đưa thư."
+    },
+    {
+        "id": 510,
+        "word": "attention",
+        "example": "Please pay attention to the safety instructions.",
+        "example_translation": "Xin vui lòng chú ý đến các hướng dẫn an toàn."
+    },
+    {
+        "id": 511,
+        "word": "attorney",
+        "example": "The attorney represented his client in court today.",
+        "example_translation": "Luật sư đã đại diện cho thân chủ của mình tại tòa ngày hôm nay."
+    },
+    {
+        "id": 512,
+        "word": "audience",
+        "example": "The audience clapped loudly after the wonderful performance.",
+        "example_translation": "Khán giả vỗ tay lớn sau buổi biểu diễn tuyệt vời."
+    },
+    {
+        "id": 513,
+        "word": "author",
+        "example": "The famous author signed books for her fans.",
+        "example_translation": "Tác giả nổi tiếng đã ký sách cho người hâm mộ của cô ấy."
+    },
+    {
+        "id": 514,
+        "word": "authority",
+        "example": "Local authority issued a warning about the storm.",
+        "example_translation": "Chính quyền địa phương đã đưa ra cảnh báo về cơn bão."
+    },
+    {
+        "id": 515,
+        "word": "available",
+        "example": "Fresh vegetables are available at the local market.",
+        "example_translation": "Rau tươi có sẵn ở chợ địa phương."
+    },
+    {
+        "id": 516,
+        "word": "avoid",
+        "example": "Drive carefully to avoid any traffic accidents.",
+        "example_translation": "Hãy lái xe cẩn thận để tránh mọi tai nạn giao thông."
+    },
+    {
+        "id": 517,
+        "word": "away",
+        "example": "My parents went away for the weekend.",
+        "example_translation": "Bố mẹ tôi đã đi vắng vào cuối tuần."
+    },
+    {
+        "id": 518,
+        "word": "baby",
+        "example": "The newborn baby slept peacefully in her crib.",
+        "example_translation": "Em bé mới sinh ngủ yên bình trong nôi."
+    },
+    {
+        "id": 519,
+        "word": "back",
+        "example": "She put her heavy backpack back on the shelf.",
+        "example_translation": "Cô ấy đặt chiếc ba lô nặng của mình trở lại lên kệ."
+    },
+    {
+        "id": 520,
+        "word": "bad",
+        "example": "Eating too much candy is bad for teeth.",
+        "example_translation": "Ăn quá nhiều kẹo thì không tốt cho răng."
+    },
+    {
+        "id": 521,
+        "word": "bag",
+        "example": "He forgot his shopping bag at the supermarket.",
+        "example_translation": "Anh ấy quên túi mua sắm của mình ở siêu thị."
+    },
+    {
+        "id": 522,
+        "word": "ball",
+        "example": "The dog ran across the yard to catch the ball.",
+        "example_translation": "Con chó chạy ngang qua sân để bắt quả bóng."
+    },
+    {
+        "id": 523,
+        "word": "bank",
+        "example": "I need to go to the bank to withdraw cash.",
+        "example_translation": "Tôi cần đến ngân hàng để rút tiền mặt."
+    },
+    {
+        "id": 524,
+        "word": "bar",
+        "example": "They met for a drink at the local bar.",
+        "example_translation": "Họ gặp nhau để uống nước ở quán bar địa phương."
+    },
+    {
+        "id": 525,
+        "word": "base",
+        "example": "The military base is heavily guarded at night.",
+        "example_translation": "Căn cứ quân sự được canh gác cẩn mật vào ban đêm."
+    },
+    {
+        "id": 526,
+        "word": "be",
+        "example": "She wants to be a doctor in the future.",
+        "example_translation": "Cô ấy muốn trở thành bác sĩ trong tương lai."
+    },
+    {
+        "id": 527,
+        "word": "beat",
+        "example": "Our team managed to beat the champions yesterday.",
+        "example_translation": "Đội của chúng tôi đã đánh bại các nhà vô địch ngày hôm qua."
+    },
+    {
+        "id": 528,
+        "word": "because",
+        "example": "He stayed home because he was feeling sick.",
+        "example_translation": "Anh ấy ở nhà bởi vì anh ấy cảm thấy mệt."
+    },
+    {
+        "id": 529,
+        "word": "become",
+        "example": "The caterpillar will soon become a butterfly.",
+        "example_translation": "Con sâu bướm sẽ sớm trở thành một con bướm."
+    },
+    {
+        "id": 530,
+        "word": "bed",
+        "example": "I like to read a book before going to bed.",
+        "example_translation": "Tôi thích đọc sách trước khi đi ngủ."
+    },
+    {
+        "id": 531,
+        "word": "before",
+        "example": "Please wash your hands before eating dinner.",
+        "example_translation": "Vui lòng rửa tay trước khi ăn tối."
+    },
+    {
+        "id": 532,
+        "word": "begin",
+        "example": "The concert will begin in ten minutes.",
+        "example_translation": "Buổi hòa nhạc sẽ bắt đầu sau mười phút nữa."
+    },
+    {
+        "id": 533,
+        "word": "behavior",
+        "example": "The teacher praised the students for their good behavior.",
+        "example_translation": "Giáo viên khen ngợi học sinh vì hành vi tốt của các em."
+    },
+    {
+        "id": 534,
+        "word": "behind",
+        "example": "The cat is hiding behind the living room sofa.",
+        "example_translation": "Con mèo đang trốn phía sau ghế sofa phòng khách."
+    },
+    {
+        "id": 535,
+        "word": "believe",
+        "example": "I truly believe that things will get better.",
+        "example_translation": "Tôi thực sự tin rằng mọi thứ sẽ tốt hơn."
+    },
+    {
+        "id": 536,
+        "word": "benefit",
+        "example": "Regular exercise provides a great benefit to health.",
+        "example_translation": "Tập thể dục thường xuyên đem lại lợi ích lớn cho sức khỏe."
+    },
+    {
+        "id": 537,
+        "word": "best",
+        "example": "She is my best friend in high school.",
+        "example_translation": "Cô ấy là bạn thân nhất của tôi hồi cấp ba."
+    },
+    {
+        "id": 538,
+        "word": "better",
+        "example": "This hot soup makes me feel much better.",
+        "example_translation": "Món súp nóng này làm tôi cảm thấy tốt hơn nhiều."
+    },
+    {
+        "id": 539,
+        "word": "between",
+        "example": "The bookstore is located between the bank and the cafe.",
+        "example_translation": "Hiệu sách nằm ở giữa ngân hàng và quán cà phê."
+    },
+    {
+        "id": 540,
+        "word": "beyond",
+        "example": "The old bridge lies beyond the green hill.",
+        "example_translation": "Cây cầu cổ nằm ở phía xa ngọn đồi xanh."
+    },
+    {
+        "id": 541,
+        "word": "big",
+        "example": "They live in a big house with a garden.",
+        "example_translation": "Họ sống trong một ngôi nhà lớn có khu vườn."
+    },
+    {
+        "id": 542,
+        "word": "bill",
+        "example": "Could you please bring me the restaurant bill?",
+        "example_translation": "Bạn có thể vui lòng mang cho tôi hóa đơn nhà hàng không?"
+    },
+    {
+        "id": 543,
+        "word": "billion",
+        "example": "The population of the world is over eight billion.",
+        "example_translation": "Dân số thế giới đã vượt quá tám tỷ người."
+    },
+    {
+        "id": 544,
+        "word": "bit",
+        "example": "Could you please give me a little bit more?",
+        "example_translation": "Bạn có thể cho tôi thêm một chút nữa được không?"
+    },
+    {
+        "id": 545,
+        "word": "black",
+        "example": "He wore a black suit to the wedding.",
+        "example_translation": "Anh ấy mặc một bộ vest đen đến đám cưới."
+    },
+    {
+        "id": 546,
+        "word": "blood",
+        "example": "Donating blood can help save many lives.",
+        "example_translation": "Hiến máu có thể giúp cứu sống rất nhiều người."
+    },
+    {
+        "id": 547,
+        "word": "blue",
+        "example": "She looked up at the clear blue sky.",
+        "example_translation": "Cô ấy ngẩng đầu nhìn bầu trời xanh trong."
+    },
+    {
+        "id": 548,
+        "word": "board",
+        "example": "The teacher wrote the new vocabulary on the board.",
+        "example_translation": "Giáo viên viết từ vựng mới lên bảng."
+    },
+    {
+        "id": 549,
+        "word": "body",
+        "example": "Regular exercise keeps your body strong and healthy.",
+        "example_translation": "Tập thể dục thường xuyên giúp cơ thể bạn khỏe mạnh và dẻo dai."
+    },
+    {
+        "id": 550,
+        "word": "book",
+        "example": "She loves to read a good book every evening.",
+        "example_translation": "Cô ấy thích đọc một cuốn sách hay vào mỗi buổi tối."
+    },
+    {
+        "id": 551,
+        "word": "born",
+        "example": "He was born in a small coastal town.",
+        "example_translation": "Anh ấy được sinh ra ở một thị trấn ven biển nhỏ."
+    },
+    {
+        "id": 552,
+        "word": "both",
+        "example": "Both of my brothers play soccer very well.",
+        "example_translation": "Cả hai người anh em của tôi đều đá bóng rất giỏi."
+    },
+    {
+        "id": 553,
+        "word": "box",
+        "example": "He put the old toys inside a cardboard box.",
+        "example_translation": "Anh ấy đặt những món đồ chơi cũ vào bên trong một chiếc hộp các-tông."
+    },
+    {
+        "id": 554,
+        "word": "boy",
+        "example": "The little boy is flying a kite in the park.",
+        "example_translation": "Cậu bé đang thả diều ở công viên."
+    },
+    {
+        "id": 555,
+        "word": "break",
+        "example": "We should take a short break for lunch now.",
+        "example_translation": "Chúng ta nên nghỉ ngơi một chút để ăn trưa ngay bây giờ."
+    },
+    {
+        "id": 556,
+        "word": "bring",
+        "example": "Please remember to bring your umbrella tomorrow morning.",
+        "example_translation": "Hãy nhớ mang theo ô vào sáng mai nhé."
+    },
+    {
+        "id": 557,
+        "word": "brother",
+        "example": "My older brother works as a software engineer.",
+        "example_translation": "Anh trai tôi làm việc như một kỹ sư phần mềm."
+    },
+    {
+        "id": 558,
+        "word": "budget",
+        "example": "We need to plan our monthly budget carefully.",
+        "example_translation": "Chúng ta cần lên kế hoạch cho ngân sách hàng tháng một cách cẩn thận."
+    },
+    {
+        "id": 559,
+        "word": "build",
+        "example": "They want to build a new house next year.",
+        "example_translation": "Họ muốn xây một ngôi nhà mới vào năm tới."
+    },
+    {
+        "id": 560,
+        "word": "building",
+        "example": "That tall office building has twenty floors.",
+        "example_translation": "Tòa nhà văn phòng cao đó có hai mươi tầng."
+    },
+    {
+        "id": 561,
+        "word": "business",
+        "example": "She started her own online clothing business last month.",
+        "example_translation": "Cô ấy đã bắt đầu việc kinh doanh quần áo trực tuyến của riêng mình vào tháng trước."
+    },
+    {
+        "id": 562,
+        "word": "but",
+        "example": "He wanted to go, but he was too tired.",
+        "example_translation": "Anh ấy muốn đi, nhưng anh ấy quá mệt."
+    },
+    {
+        "id": 563,
+        "word": "buy",
+        "example": "I need to buy some fresh fruit and vegetables.",
+        "example_translation": "Tôi cần mua một ít trái cây và rau tươi."
+    },
+    {
+        "id": 564,
+        "word": "by",
+        "example": "She sat by the window and read her novel.",
+        "example_translation": "Cô ấy ngồi bên cửa sổ và đọc tiểu thuyết."
+    },
+    {
+        "id": 565,
+        "word": "call",
+        "example": "I will call you later this evening.",
+        "example_translation": "Tôi sẽ gọi điện cho bạn vào tối nay."
+    },
+    {
+        "id": 566,
+        "word": "camera",
+        "example": "He used his new digital camera to take pictures.",
+        "example_translation": "Anh ấy đã dùng máy ảnh kỹ thuật số mới của mình để chụp ảnh."
+    },
+    {
+        "id": 567,
+        "word": "campaign",
+        "example": "The company launched a new advertising campaign today.",
+        "example_translation": "Công ty đã tung ra một chiến dịch quảng cáo mới vào ngày hôm nay."
+    },
+    {
+        "id": 568,
+        "word": "can",
+        "example": "She can speak three different languages fluently.",
+        "example_translation": "Cô ấy có thể nói ba ngôn ngữ khác nhau một cách trôi chảy."
+    },
+    {
+        "id": 569,
+        "word": "cancer",
+        "example": "Medical researchers are working hard to find a cure for cancer.",
+        "example_translation": "Các nhà nghiên cứu y học đang nỗ lực làm việc để tìm ra phương pháp chữa trị bệnh ung thư."
+    },
+    {
+        "id": 570,
+        "word": "candidate",
+        "example": "Each job candidate must pass a final interview.",
+        "example_translation": "Mỗi ứng viên xin việc phải vượt qua buổi phỏng vấn cuối cùng."
+    },
+    {
+        "id": 571,
+        "word": "capital",
+        "example": "Hanoi is the capital city of Vietnam.",
+        "example_translation": "Hà Nội là thủ đô của Việt Nam."
+    },
+    {
+        "id": 572,
+        "word": "car",
+        "example": "He drives his red car to work every day.",
+        "example_translation": "Anh ấy lái chiếc xe hơi màu đỏ của mình đi làm mỗi ngày."
+    },
+    {
+        "id": 573,
+        "word": "card",
+        "example": "You can pay for your coffee with a credit card.",
+        "example_translation": "Bạn có thể thanh toán tiền cà phê bằng thẻ tín dụng."
+    },
+    {
+        "id": 574,
+        "word": "career",
+        "example": "She wants to build a successful career in marketing.",
+        "example_translation": "Cô ấy muốn xây dựng một sự nghiệp thành công trong ngành tiếp thị."
+    },
+    {
+        "id": 575,
+        "word": "carry",
+        "example": "Can you help me carry this heavy box upstairs?",
+        "example_translation": "Bạn có thể giúp tôi mang chiếc hộp nặng này lên lầu không?"
+    },
+    {
+        "id": 576,
+        "word": "case",
+        "example": "In case of rain, please take an umbrella with you.",
+        "example_translation": "Trong trường hợp trời mưa, vui lòng mang theo ô bên mình."
+    },
+    {
+        "id": 577,
+        "word": "catch",
+        "example": "Try to catch the ball with both hands.",
+        "example_translation": "Hãy cố gắng bắt quả bóng bằng cả hai tay."
+    },
+    {
+        "id": 578,
+        "word": "cause",
+        "example": "Bad weather can cause severe traffic delays during rush hour.",
+        "example_translation": "Thời tiết xấu có thể gây ra sự chậm trễ giao thông nghiêm trọng trong giờ cao điểm."
+    },
+    {
+        "id": 579,
+        "word": "cell",
+        "example": "Every living cell in the body needs water.",
+        "example_translation": "Mọi tế bào sống trong cơ thể đều cần nước."
+    },
+    {
+        "id": 580,
+        "word": "center",
+        "example": "They met at a crowded coffee shop in the city center.",
+        "example_translation": "Họ gặp nhau tại một quán cà phê đông đúc ở trung tâm thành phố."
+    },
+    {
+        "id": 581,
+        "word": "central",
+        "example": "Our office is located in a very central business district.",
+        "example_translation": "Văn phòng của chúng tôi nằm ở một khu thương mại trung tâm."
+    },
+    {
+        "id": 582,
+        "word": "century",
+        "example": "Technology has advanced rapidly over the past century.",
+        "example_translation": "Công nghệ đã tiến bộ nhanh chóng trong suốt thế kỷ qua."
+    },
+    {
+        "id": 583,
+        "word": "certain",
+        "example": "I am certain that she will pass the difficult exam.",
+        "example_translation": "Tôi chắc chắn rằng cô ấy sẽ vượt qua kỳ thi khó khăn đó."
+    },
+    {
+        "id": 584,
+        "word": "certainly",
+        "example": "I will certainly help you finish this project tomorrow.",
+        "example_translation": "Tôi chắc chắn sẽ giúp bạn hoàn thành dự án này vào ngày mai."
+    },
+    {
+        "id": 585,
+        "word": "chair",
+        "example": "Please pull up a chair and sit down with us.",
+        "example_translation": "Làm ơn kéo một chiếc ghế lại và ngồi xuống cùng chúng tôi."
+    },
+    {
+        "id": 586,
+        "word": "challenge",
+        "example": "Learning a new foreign language is always a fun challenge.",
+        "example_translation": "Học một ngoại ngữ mới luôn là một thử thách thú vị."
+    },
+    {
+        "id": 587,
+        "word": "chance",
+        "example": "This is your only chance to win the grand prize.",
+        "example_translation": "Đây là cơ hội duy nhất của bạn để giành giải thưởng lớn."
+    },
+    {
+        "id": 588,
+        "word": "change",
+        "example": "It is never too late to make a positive change.",
+        "example_translation": "Không bao giờ là quá muộn để tạo ra sự thay đổi tích cực."
+    },
+    {
+        "id": 589,
+        "word": "character",
+        "example": "My favorite cartoon character always makes me laugh out loud.",
+        "example_translation": "Nhân vật hoạt hình yêu thích của tôi luôn làm tôi cười lớn."
+    },
+    {
+        "id": 590,
+        "word": "charge",
+        "example": "Do I need to pay an extra charge for this service?",
+        "example_translation": "Tôi có cần phải trả khoản phí phụ thu cho dịch vụ này không?"
+    },
+    {
+        "id": 591,
+        "word": "check",
+        "example": "Please double check your answers before submitting the test paper.",
+        "example_translation": "Vui lòng kiểm tra lại câu trả lời của bạn trước khi nộp bài kiểm tra."
+    },
+    {
+        "id": 592,
+        "word": "child",
+        "example": "The little child was playing happily in the sandy playground.",
+        "example_translation": "Đứa trẻ nhỏ đang chơi đùa vui vẻ ở khu vui chơi cát."
+    },
+    {
+        "id": 593,
+        "word": "choice",
+        "example": "You have to make a tough choice between the two jobs.",
+        "example_translation": "Bạn phải đưa ra một sự lựa chọn khó khăn giữa hai công việc."
+    },
+    {
+        "id": 594,
+        "word": "choose",
+        "example": "Please choose whichever color you like best for your room.",
+        "example_translation": "Hãy chọn bất kỳ màu nào bạn thích nhất cho căn phòng của mình."
+    },
+    {
+        "id": 595,
+        "word": "church",
+        "example": "Many local residents walk to the old stone church on Sundays.",
+        "example_translation": "Nhiều người dân địa phương đi bộ đến nhà thờ đá cổ vào các ngày Chủ nhật."
+    },
+    {
+        "id": 596,
+        "word": "citizen",
+        "example": "Every good citizen should follow the traffic laws carefully.",
+        "example_translation": "Mỗi công dân tốt nên tuân thủ luật giao thông một cách cẩn thận."
+    },
+    {
+        "id": 597,
+        "word": "city",
+        "example": "Tokyo is a very vibrant and crowded modern city.",
+        "example_translation": "Tokyo là một thành phố hiện đại rất sôi động và đông đúc."
+    },
+    {
+        "id": 598,
+        "word": "civil",
+        "example": "The two companies finally reached a peaceful civil agreement.",
+        "example_translation": "Hai công ty cuối cùng đã đạt được một thỏa thuận dân sự hòa bình."
+    },
+    {
+        "id": 599,
+        "word": "claim",
+        "example": "She filled out a form to claim her lost luggage.",
+        "example_translation": "Cô ấy đã điền vào một mẫu đơn để đòi lại hành lý bị mất của mình."
+    },
+    {
+        "id": 600,
+        "word": "class",
+        "example": "All the students in my class passed the final exam.",
+        "example_translation": "Tất cả học sinh trong lớp của tôi đã vượt qua kỳ thi cuối kỳ."
+    },
+    {
+        "id": 601,
+        "word": "clear",
+        "example": "The water in this mountain stream is very clear.",
+        "example_translation": "Nước ở dòng suối trên núi này rất trong sáng."
+    },
+    {
+        "id": 602,
+        "word": "clearly",
+        "example": "Can you speak more clearly so everyone can hear?",
+        "example_translation": "Bạn có thể nói rõ ràng hơn để mọi người đều nghe thấy không?"
+    },
+    {
+        "id": 603,
+        "word": "close",
+        "example": "Please close the door when you leave the room.",
+        "example_translation": "Làm ơn đóng cửa lại khi bạn rời khỏi phòng."
+    },
+    {
+        "id": 604,
+        "word": "coach",
+        "example": "Our basketball coach gave us great advice before the game.",
+        "example_translation": "Huấn luyện viên bóng rổ của chúng tôi đã đưa ra những lời khuyên tuyệt vời trước trận đấu."
+    },
+    {
+        "id": 605,
+        "word": "cold",
+        "example": "Wear a warm jacket because the weather is very cold.",
+        "example_translation": "Hãy mặc áo khoác ấm vì thời tiết rất lạnh."
+    },
+    {
+        "id": 606,
+        "word": "collection",
+        "example": "He has an impressive collection of vintage stamps.",
+        "example_translation": "Anh ấy có một bộ sưu tập tem cổ ấn tượng."
+    },
+    {
+        "id": 607,
+        "word": "college",
+        "example": "My older sister is studying nursing at college.",
+        "example_translation": "Chị gái lớn của tôi đang học ngành điều dưỡng ở trường cao đẳng."
+    },
+    {
+        "id": 608,
+        "word": "color",
+        "example": "Blue is my favorite color for painting the walls.",
+        "example_translation": "Màu xanh dương là màu sắc yêu thích của tôi để sơn tường."
+    },
+    {
+        "id": 609,
+        "word": "come",
+        "example": "Please come to my birthday party this weekend.",
+        "example_translation": "Hãy đến dự tiệc sinh nhật của tôi vào cuối tuần này nhé."
+    },
+    {
+        "id": 610,
+        "word": "commercial",
+        "example": "That funny television commercial always makes me laugh.",
+        "example_translation": "Đoạn quảng cáo truyền hình vui nhộn đó luôn làm tôi cười."
+    },
+    {
+        "id": 611,
+        "word": "common",
+        "example": "Smartphones are very common among teenagers nowadays.",
+        "example_translation": "Điện thoại thông minh rất phổ biến trong giới thiếu niên ngày nay."
+    },
+    {
+        "id": 612,
+        "word": "community",
+        "example": "We should all work together to keep our community clean.",
+        "example_translation": "Tất cả chúng ta nên cùng nhau giữ cho cộng đồng của mình sạch sẽ."
+    },
+    {
+        "id": 613,
+        "word": "company",
+        "example": "My father works for a large technology company downtown.",
+        "example_translation": "Bố tôi làm việc cho một công ty công nghệ lớn ở trung tâm thành phố."
+    },
+    {
+        "id": 614,
+        "word": "compare",
+        "example": "Let us compare the prices before buying a new phone.",
+        "example_translation": "Hãy so sánh giá cả trước khi mua một chiếc điện thoại mới."
+    },
+    {
+        "id": 615,
+        "word": "computer",
+        "example": "She uses her office computer to finish daily reports.",
+        "example_translation": "Cô ấy sử dụng máy tính văn phòng để hoàn thành các báo cáo hàng ngày."
+    },
+    {
+        "id": 616,
+        "word": "concern",
+        "example": "Environmental pollution is a major concern for everyone.",
+        "example_translation": "Ô nhiễm môi trường là một mối quan tâm lớn đối với mọi người."
+    },
+    {
+        "id": 617,
+        "word": "condition",
+        "example": "The used car is still in very good condition.",
+        "example_translation": "Chiếc ô tô cũ vẫn còn trong trạng thái rất tốt."
+    },
+    {
+        "id": 618,
+        "word": "conference",
+        "example": "Doctors will attend an international medical conference next month.",
+        "example_translation": "Các bác sĩ sẽ tham dự một hội nghị y tế quốc tế vào tháng tới."
+    },
+    {
+        "id": 619,
+        "word": "Congress",
+        "example": "The United States Congress passed a new infrastructure bill.",
+        "example_translation": "Quốc hội Hoa Kỳ đã thông qua một dự luật cơ sở hạ tầng mới."
+    },
+    {
+        "id": 620,
+        "word": "consider",
+        "example": "You should seriously consider taking that job offer.",
+        "example_translation": "Bạn nên nghiêm túc cân nhắc việc nhận lời mời làm việc đó."
+    },
+    {
+        "id": 621,
+        "word": "consumer",
+        "example": "Every smart consumer looks for the best product value.",
+        "example_translation": "Mỗi người tiêu dùng thông minh đều tìm kiếm giá trị sản phẩm tốt nhất."
+    },
+    {
+        "id": 622,
+        "word": "contain",
+        "example": "This healthy fruit juice does not contain any sugar.",
+        "example_translation": "Nước ép trái cây lành mạnh này không chứa bất kỳ đường nào."
+    },
+    {
+        "id": 623,
+        "word": "continue",
+        "example": "Please continue reading the story from where you stopped.",
+        "example_translation": "Làm ơn tiếp tục đọc câu chuyện từ chỗ bạn đã dừng lại."
+    },
+    {
+        "id": 624,
+        "word": "control",
+        "example": "She tried to control her dog on the leash.",
+        "example_translation": "Cô ấy đã cố gắng kiểm soát con chó của mình bằng dây xích."
+    },
+    {
+        "id": 625,
+        "word": "cost",
+        "example": "The new laptop is too high in cost.",
+        "example_translation": "Chiếc máy tính xách tay mới có giá quá cao."
+    },
+    {
+        "id": 626,
+        "word": "could",
+        "example": "She could swim across the deep pool easily.",
+        "example_translation": "Cô ấy có thể bơi qua hồ bơi sâu một cách dễ dàng."
+    },
+    {
+        "id": 627,
+        "word": "country",
+        "example": "Vietnam is a beautiful country with rich history.",
+        "example_translation": "Việt Nam là một đất nước tươi đẹp với lịch sử phong phú."
+    },
+    {
+        "id": 628,
+        "word": "couple",
+        "example": "The happy couple walked along the sandy beach.",
+        "example_translation": "Cặp đôi hạnh phúc đi dạo dọc theo bãi biển đầy cát."
+    },
+    {
+        "id": 629,
+        "word": "course",
+        "example": "He enrolled in an online English speaking course.",
+        "example_translation": "Anh ấy đã đăng ký một khóa học nói tiếng Anh trực tuyến."
+    },
+    {
+        "id": 630,
+        "word": "court",
+        "example": "They played a competitive tennis match on the court.",
+        "example_translation": "Họ đã chơi một trận tennis cạnh tranh trên sân."
+    },
+    {
+        "id": 631,
+        "word": "cover",
+        "example": "Please cover the hot food with a lid.",
+        "example_translation": "Vui lòng đậy thức ăn nóng lại bằng nắp."
+    },
+    {
+        "id": 632,
+        "word": "create",
+        "example": "Artists use clay to create unique sculptures.",
+        "example_translation": "Các nghệ sĩ sử dụng đất sét để tạo ra những bức tượng độc đáo."
+    },
+    {
+        "id": 633,
+        "word": "crime",
+        "example": "The police work hard to prevent local crime.",
+        "example_translation": "Cảnh sát làm việc chăm chỉ để ngăn chặn tội phạm địa phương."
+    },
+    {
+        "id": 634,
+        "word": "cultural",
+        "example": "The museum displays many interesting cultural artifacts.",
+        "example_translation": "Bảo tàng trưng bày nhiều hiện vật văn hóa thú vị."
+    },
+    {
+        "id": 635,
+        "word": "culture",
+        "example": "It is important to respect traditional Vietnamese culture.",
+        "example_translation": "Điều quan trọng là phải tôn trọng văn hóa truyền thống của Việt Nam."
+    },
+    {
+        "id": 636,
+        "word": "cup",
+        "example": "She drank a warm cup of coffee this morning.",
+        "example_translation": "Cô ấy đã uống một tách cà phê ấm sáng nay."
+    },
+    {
+        "id": 637,
+        "word": "current",
+        "example": "Please check your current email address.",
+        "example_translation": "Vui lòng kiểm tra địa chỉ email hiện tại của bạn."
+    },
+    {
+        "id": 638,
+        "word": "customer",
+        "example": "The friendly shop assistant greeted every customer warmly.",
+        "example_translation": "Nhân viên bán hàng thân thiện đã chào đón mọi khách hàng một cách nồng nhiệt."
+    },
+    {
+        "id": 639,
+        "word": "cut",
+        "example": "He used sharp scissors to cut the red paper.",
+        "example_translation": "Anh ấy đã dùng chiếc kéo sắc để cắt tờ giấy đỏ."
+    },
+    {
+        "id": 640,
+        "word": "dark",
+        "example": "The bedroom was completely dark at midnight.",
+        "example_translation": "Phòng ngủ hoàn toàn tối vào lúc nửa đêm."
+    },
+    {
+        "id": 641,
+        "word": "data",
+        "example": "The scientist analyzed the experimental data carefully.",
+        "example_translation": "Nhà khoa học đã phân tích dữ liệu thí nghiệm một cách cẩn thận."
+    },
+    {
+        "id": 642,
+        "word": "daughter",
+        "example": "Their young daughter loves reading fairy tales.",
+        "example_translation": "Cô con gái nhỏ của họ rất thích đọc truyện cổ tích."
+    },
+    {
+        "id": 643,
+        "word": "day",
+        "example": "It was a sunny and warm spring day.",
+        "example_translation": "Đó là một ngày mùa xuân nắng ấm."
+    },
+    {
+        "id": 644,
+        "word": "dead",
+        "example": "The old tree in the garden is dead.",
+        "example_translation": "Cây cổ thụ trong vườn đã chết."
+    },
+    {
+        "id": 645,
+        "word": "deal",
+        "example": "They shook hands to close the business deal.",
+        "example_translation": "Họ đã bắt tay nhau để chốt thỏa thuận kinh doanh."
+    },
+    {
+        "id": 646,
+        "word": "death",
+        "example": "His sudden death shocked the whole community.",
+        "example_translation": "Cái chết đột ngột của anh ấy đã làm chấn động cả cộng đồng."
+    },
+    {
+        "id": 647,
+        "word": "debate",
+        "example": "The students had a lively debate in class.",
+        "example_translation": "Học sinh đã có một cuộc tranh luận sôi nổi trong lớp."
+    },
+    {
+        "id": 648,
+        "word": "decade",
+        "example": "Technology has changed dramatically over the past decade.",
+        "example_translation": "Công nghệ đã thay đổi đáng kể trong thập kỷ qua."
+    },
+    {
+        "id": 649,
+        "word": "decide",
+        "example": "She needs to decide which dress to buy.",
+        "example_translation": "Cô ấy cần quyết định chiếc váy nào để mua."
+    },
+    {
+        "id": 650,
+        "word": "decision",
+        "example": "Making this important decision took a long time.",
+        "example_translation": "Đưa ra quyết định quan trọng này mất rất nhiều thời gian."
+    },
+    {
+        "id": 651,
+        "word": "deep",
+        "example": "The children love swimming in the deep pool.",
+        "example_translation": "Bọn trẻ rất thích bơi ở hồ bơi sâu."
+    },
+    {
+        "id": 652,
+        "word": "defense",
+        "example": "The lawyer prepared a strong defense for his client.",
+        "example_translation": "Luật sư đã chuẩn bị một bản biện hộ mạnh mẽ cho thân chủ của mình."
+    },
+    {
+        "id": 653,
+        "word": "degree",
+        "example": "She earned a degree in computer science last year.",
+        "example_translation": "Cô ấy đã lấy một bằng cấp về khoa học máy tính năm ngoái."
+    },
+    {
+        "id": 654,
+        "word": "Democrat",
+        "example": "He has been a proud Democrat for many years.",
+        "example_translation": "Anh ấy đã là một người Dân chủ tự hào trong nhiều năm."
+    },
+    {
+        "id": 655,
+        "word": "democratic",
+        "example": "They live in a free and democratic country.",
+        "example_translation": "Họ sống trong một đất nước tự do và dân chủ."
+    },
+    {
+        "id": 656,
+        "word": "describe",
+        "example": "Can you describe the missing cat to me?",
+        "example_translation": "Bạn có thể mô tả con mèo bị mất tích cho tôi nghe được không?"
+    },
+    {
+        "id": 657,
+        "word": "design",
+        "example": "She loves to design beautiful clothes for women.",
+        "example_translation": "Cô ấy thích thiết kế những bộ quần áo đẹp cho phụ nữ."
+    },
+    {
+        "id": 658,
+        "word": "despite",
+        "example": "They went for a walk despite the heavy rain.",
+        "example_translation": "Họ đã đi dạo bất chấp cơn mưa lớn."
+    },
+    {
+        "id": 659,
+        "word": "detail",
+        "example": "Please check every single detail in this contract.",
+        "example_translation": "Vui lòng kiểm tra từng chi tiết trong bản hợp đồng này."
+    },
+    {
+        "id": 660,
+        "word": "determine",
+        "example": "We need to determine the exact cause of the error.",
+        "example_translation": "Chúng ta cần xác định nguyên nhân chính xác của lỗi này."
+    },
+    {
+        "id": 661,
+        "word": "develop",
+        "example": "Regular exercise helps your body grow and develop properly.",
+        "example_translation": "Tập thể dục đều đặn giúp cơ thể bạn lớn lên và phát triển đúng cách."
+    },
+    {
+        "id": 662,
+        "word": "development",
+        "example": "The rapid economic development surprised many local residents.",
+        "example_translation": "Sự phát triển kinh tế nhanh chóng đã làm ngạc nhiên nhiều người dân địa phương."
+    },
+    {
+        "id": 663,
+        "word": "die",
+        "example": "Plants will quickly die without enough water and sunlight.",
+        "example_translation": "Cây cối sẽ nhanh chóng chết nếu không có đủ nước và ánh sáng mặt trời."
+    },
+    {
+        "id": 664,
+        "word": "difference",
+        "example": "Can you spot the difference between these two pictures?",
+        "example_translation": "Bạn có thể nhận ra sự khác biệt giữa hai bức tranh này không?"
+    },
+    {
+        "id": 665,
+        "word": "different",
+        "example": "My sister and I have completely different hobbies.",
+        "example_translation": "Tôi và em gái có những sở thích hoàn toàn khác nhau."
+    },
+    {
+        "id": 666,
+        "word": "difficult",
+        "example": "Learning a brand new language can be very difficult.",
+        "example_translation": "Học một ngôn ngữ hoàn toàn mới có thể rất khó khăn."
+    },
+    {
+        "id": 667,
+        "word": "dinner",
+        "example": "My mother is cooking a delicious dinner tonight.",
+        "example_translation": "Mẹ tôi đang nấu một bữa tối ngon lành vào tối nay."
+    },
+    {
+        "id": 668,
+        "word": "direction",
+        "example": "She asked a police officer for the right direction.",
+        "example_translation": "Cô ấy đã hỏi một cảnh sát về phương hướng chính xác."
+    },
+    {
+        "id": 669,
+        "word": "director",
+        "example": "The film director won several awards for his movie.",
+        "example_translation": "Đạo diễn bộ phim đã giành được nhiều giải thưởng cho tác phẩm của mình."
+    },
+    {
+        "id": 670,
+        "word": "discover",
+        "example": "Scientists continue to discover new species in the rainforest.",
+        "example_translation": "Các nhà khoa học tiếp tục khám phá ra những loài mới trong rừng mưa nhiệt đới."
+    },
+    {
+        "id": 671,
+        "word": "discuss",
+        "example": "The managers will discuss the new project tomorrow morning.",
+        "example_translation": "Các quản lý sẽ thảo luận về dự án mới vào sáng mai."
+    },
+    {
+        "id": 672,
+        "word": "discussion",
+        "example": "We had a productive discussion about the budget plan.",
+        "example_translation": "Chúng tôi đã có một cuộc thảo luận hiệu quả về kế hoạch ngân sách."
+    },
+    {
+        "id": 673,
+        "word": "disease",
+        "example": "Vaccines help protect children from this dangerous disease.",
+        "example_translation": "Vaccine giúp bảo vệ trẻ em khỏi căn bệnh nguy hiểm này."
+    },
+    {
+        "id": 674,
+        "word": "do",
+        "example": "I need to do my homework tonight.",
+        "example_translation": "Tôi cần làm bài tập về nhà tối nay."
+    },
+    {
+        "id": 675,
+        "word": "doctor",
+        "example": "The doctor told me to rest at home.",
+        "example_translation": "Bác sĩ bảo tôi nên nghỉ ngơi ở nhà."
+    },
+    {
+        "id": 676,
+        "word": "dog",
+        "example": "My cute dog loves playing in the park.",
+        "example_translation": "Con chó dễ thương của tôi thích chơi ở công viên."
+    },
+    {
+        "id": 677,
+        "word": "door",
+        "example": "Please close the front door before leaving.",
+        "example_translation": "Làm ơn đóng cửa trước khi rời đi."
+    },
+    {
+        "id": 678,
+        "word": "down",
+        "example": "She sat down on the comfortable sofa.",
+        "example_translation": "Cô ấy ngồi xuống chiếc ghế sofa thoải mái."
+    },
+    {
+        "id": 679,
+        "word": "draw",
+        "example": "The children love to draw pictures of animals.",
+        "example_translation": "Bọn trẻ thích vẽ tranh các loài động vật."
+    },
+    {
+        "id": 680,
+        "word": "dream",
+        "example": "I had a strange dream last night.",
+        "example_translation": "Tôi có một giấc mơ kỳ lạ đêm qua."
+    },
+    {
+        "id": 681,
+        "word": "drive",
+        "example": "I will drive my children to school tomorrow.",
+        "example_translation": "Ngày mai tôi sẽ lái xe đưa các con đến trường."
+    },
+    {
+        "id": 682,
+        "word": "drop",
+        "example": "Be careful not to drop your phone.",
+        "example_translation": "Hãy cẩn thận kẻo làm rơi điện thoại của bạn."
+    },
+    {
+        "id": 683,
+        "word": "drug",
+        "example": "This powerful drug helps reduce high fever.",
+        "example_translation": "Loại thuốc mạnh này giúp giảm sốt cao."
+    },
+    {
+        "id": 684,
+        "word": "during",
+        "example": "We stayed quiet during the entire movie.",
+        "example_translation": "Chúng tôi giữ im lặng trong suốt bộ phim."
+    },
+    {
+        "id": 685,
+        "word": "each",
+        "example": "Each student received a small gift today.",
+        "example_translation": "Mỗi học sinh nhận được một món quà nhỏ hôm nay."
+    },
+    {
+        "id": 686,
+        "word": "early",
+        "example": "We woke up early to catch the train.",
+        "example_translation": "Chúng tôi thức dậy sớm để kịp chuyến tàu."
+    },
+    {
+        "id": 687,
+        "word": "east",
+        "example": "The sun rises brightly in the east.",
+        "example_translation": "Mặt trời mọc rực rỡ ở phía đông."
+    },
+    {
+        "id": 688,
+        "word": "easy",
+        "example": "This math test is surprisingly easy for everyone.",
+        "example_translation": "Bài kiểm tra toán này dễ một cách đáng ngạc nhiên đối với mọi người."
+    },
+    {
+        "id": 689,
+        "word": "eat",
+        "example": "We like to eat fresh fruit every afternoon.",
+        "example_translation": "Chúng tôi thích ăn trái cây tươi vào mỗi buổi chiều."
+    },
+    {
+        "id": 690,
+        "word": "economic",
+        "example": "The country is facing serious economic challenges.",
+        "example_translation": "Đất nước đang đối mặt với những thách thức kinh tế nghiêm trọng."
+    },
+    {
+        "id": 691,
+        "word": "economy",
+        "example": "Tourism plays a big part in our economy.",
+        "example_translation": "Du lịch đóng một phần lớn trong nền kinh tế của chúng ta."
+    },
+    {
+        "id": 692,
+        "word": "edge",
+        "example": "She sat on the edge of the bed.",
+        "example_translation": "Cô ấy ngồi ở mép giường."
+    },
+    {
+        "id": 693,
+        "word": "education",
+        "example": "Good education opens many doors for young people.",
+        "example_translation": "Giáo dục tốt mở ra nhiều cánh cửa cho người trẻ."
+    },
+    {
+        "id": 694,
+        "word": "effect",
+        "example": "The new medicine had an immediate effect.",
+        "example_translation": "Loại thuốc mới mang lại tác động tức thì."
+    },
+    {
+        "id": 695,
+        "word": "effort",
+        "example": "He put a lot of effort into his project.",
+        "example_translation": "Anh ấy đã bỏ rất nhiều nỗ lực vào dự án của mình."
+    },
+    {
+        "id": 696,
+        "word": "eight",
+        "example": "My little brother is eight years old.",
+        "example_translation": "Em trai tôi tám tuổi."
+    },
+    {
+        "id": 697,
+        "word": "either",
+        "example": "You can choose either coffee or hot tea.",
+        "example_translation": "Bạn có thể chọn hoặc cà phê hoặc trà nóng."
+    },
+    {
+        "id": 698,
+        "word": "election",
+        "example": "Many citizens voted in the national election.",
+        "example_translation": "Nhiều người dân đã bỏ phiếu trong cuộc bầu cử quốc gia."
+    },
+    {
+        "id": 699,
+        "word": "else",
+        "example": "Do you need anything else from the store?",
+        "example_translation": "Bạn có cần thứ gì khác từ cửa hàng không?"
+    },
+    {
+        "id": 700,
+        "word": "employee",
+        "example": "Every employee received a bonus for their hard work.",
+        "example_translation": "Mỗi nhân viên đều nhận được tiền thưởng vì sự chăm chỉ của họ."
+    },
+    {
+        "id": 701,
+        "word": "end",
+        "example": "The movie will end in ten minutes.",
+        "example_translation": "Bộ phim sẽ kết thúc trong mười phút nữa."
+    },
+    {
+        "id": 702,
+        "word": "energy",
+        "example": "Eating healthy food gives you more energy every day.",
+        "example_translation": "Ăn uống lành mạnh giúp bạn có nhiều năng lượng hơn mỗi ngày."
+    },
+    {
+        "id": 703,
+        "word": "enjoy",
+        "example": "I really enjoy reading books in the quiet garden.",
+        "example_translation": "Tôi thực sự thích đọc sách trong khu vườn yên tĩnh."
+    },
+    {
+        "id": 704,
+        "word": "enough",
+        "example": "We have enough time to finish this project.",
+        "example_translation": "Chúng ta có đủ thời gian để hoàn thành dự án này."
+    },
+    {
+        "id": 705,
+        "word": "enter",
+        "example": "Please knock on the door before you enter the room.",
+        "example_translation": "Xin hãy gõ cửa trước khi bạn đi vào phòng."
+    },
+    {
+        "id": 706,
+        "word": "entire",
+        "example": "She spent the entire afternoon cleaning her bedroom.",
+        "example_translation": "Cô ấy đã dành toàn bộ buổi chiều để dọn dẹp phòng ngủ của mình."
+    },
+    {
+        "id": 707,
+        "word": "environment",
+        "example": "We must protect the environment from plastic pollution.",
+        "example_translation": "Chúng ta phải bảo vệ môi trường khỏi ô nhiễm nhựa."
+    },
+    {
+        "id": 708,
+        "word": "environmental",
+        "example": "The students joined an environmental cleanup campaign today.",
+        "example_translation": "Các học sinh đã tham gia chiến dịch dọn dẹp môi trường vào hôm nay."
+    },
+    {
+        "id": 709,
+        "word": "especially",
+        "example": "I love all fruits, especially fresh sweet mangoes.",
+        "example_translation": "Tôi thích tất cả các loại trái cây, nhất là xoài ngọt tươi."
+    },
+    {
+        "id": 710,
+        "word": "establish",
+        "example": "They plan to establish a new cafe downtown.",
+        "example_translation": "Họ có kế hoạch thành lập một quán cà phê mới ở trung tâm."
+    },
+    {
+        "id": 711,
+        "word": "even",
+        "example": "It was cold outside, even with a thick jacket.",
+        "example_translation": "Trời rất lạnh bên ngoài, ngay cả với một chiếc áo khoác dày."
+    },
+    {
+        "id": 712,
+        "word": "evening",
+        "example": "We like to take a walk together every evening.",
+        "example_translation": "Chúng tôi thích đi dạo cùng nhau vào mỗi buổi tối."
+    },
+    {
+        "id": 713,
+        "word": "event",
+        "example": "The charity concert is a very successful community event.",
+        "example_translation": "Buổi hòa nhạc từ thiện là một sự kiện cộng đồng rất thành công."
+    },
+    {
+        "id": 714,
+        "word": "ever",
+        "example": "Have you ever traveled to a foreign country?",
+        "example_translation": "Bạn đã từng đi du lịch đến một đất nước nước ngoài chưa?"
+    },
+    {
+        "id": 715,
+        "word": "every",
+        "example": "She drinks a glass of warm milk every morning.",
+        "example_translation": "Cô ấy uống một ly sữa ấm mỗi buổi sáng."
+    },
+    {
+        "id": 716,
+        "word": "everybody",
+        "example": "Everybody cheered loudly when the band came on stage.",
+        "example_translation": "Tất cả mọi người đã hò reo lớn khi ban nhạc bước lên sân khấu."
+    },
+    {
+        "id": 717,
+        "word": "everyone",
+        "example": "Everyone enjoyed the delicious food at the party.",
+        "example_translation": "Mọi người đều thưởng thức món ăn ngon tại bữa tiệc."
+    },
+    {
+        "id": 718,
+        "word": "everything",
+        "example": "She packed everything she needed into one suitcase.",
+        "example_translation": "Cô ấy đã đóng gói tất cả mọi thứ cô cần vào một chiếc vali."
+    },
+    {
+        "id": 719,
+        "word": "evidence",
+        "example": "The police found clear evidence at the crime scene.",
+        "example_translation": "Cảnh sát đã tìm thấy bằng chứng rõ ràng tại hiện trường vụ án."
+    },
+    {
+        "id": 720,
+        "word": "exactly",
+        "example": "That is exactly what I wanted to tell you.",
+        "example_translation": "Đó chính xác là những gì tôi muốn nói với bạn."
+    },
+    {
+        "id": 721,
+        "word": "example",
+        "example": "Can you give me an example of this grammar rule?",
+        "example_translation": "Bạn có thể cho tôi một ví dụ về quy tắc ngữ pháp này không?"
+    },
+    {
+        "id": 722,
+        "word": "executive",
+        "example": "The company executive announced a new business strategy today.",
+        "example_translation": "Giám đốc điều hành công ty đã công bố một chiến lược kinh doanh mới hôm nay."
+    },
+    {
+        "id": 723,
+        "word": "exist",
+        "example": "Many unique animal species still exist in the deep forest.",
+        "example_translation": "Nhiều loài động vật độc đáo vẫn tồn tại trong khu rừng sâu."
+    },
+    {
+        "id": 724,
+        "word": "expect",
+        "example": "We expect to finish the project tomorrow.",
+        "example_translation": "Chúng tôi mong đợi hoàn thành dự án vào ngày mai."
+    },
+    {
+        "id": 725,
+        "word": "experience",
+        "example": "Traveling gives you a wonderful life experience.",
+        "example_translation": "Du lịch mang lại cho bạn một trải nghiệm sống tuyệt vời."
+    },
+    {
+        "id": 726,
+        "word": "expert",
+        "example": "She is an expert in computer science.",
+        "example_translation": "Cô ấy là một chuyên gia trong lĩnh vực khoa học máy tính."
+    },
+    {
+        "id": 727,
+        "word": "explain",
+        "example": "Can you explain this math problem to me?",
+        "example_translation": "Bạn có thể giải thích bài toán này cho tôi được không?"
+    },
+    {
+        "id": 728,
+        "word": "eye",
+        "example": "A speck of dust got into my eye.",
+        "example_translation": "Một hạt bụi bay vào mắt tôi."
+    },
+    {
+        "id": 729,
+        "word": "face",
+        "example": "She had a big smile on her face.",
+        "example_translation": "Cô ấy nở một nụ cười tươi trên khuôn mặt."
+    },
+    {
+        "id": 730,
+        "word": "fact",
+        "example": "It is a known fact that water boils at 100 degrees.",
+        "example_translation": "Đó là một sự thật được biết đến rằng nước sôi ở 100 độ."
+    },
+    {
+        "id": 731,
+        "word": "factor",
+        "example": "Price is an important factor when buying a car.",
+        "example_translation": "Giá cả là một yếu tố quan trọng khi mua ô tô."
+    },
+    {
+        "id": 732,
+        "word": "fail",
+        "example": "If you do not study hard, you might fail the test.",
+        "example_translation": "Nếu bạn không học chăm chỉ, bạn có thể trượt bài kiểm tra."
+    },
+    {
+        "id": 733,
+        "word": "fall",
+        "example": "Leaves fall from the trees in autumn.",
+        "example_translation": "Lá rơi từ trên cây xuống vào mùa thu."
+    },
+    {
+        "id": 734,
+        "word": "family",
+        "example": "My family loves having dinner together on Sundays.",
+        "example_translation": "Gia đình tôi thích ăn tối cùng nhau vào các ngày Chủ nhật."
+    },
+    {
+        "id": 735,
+        "word": "far",
+        "example": "The supermarket is too far to walk.",
+        "example_translation": "Siêu thị ở quá xa để đi bộ."
+    },
+    {
+        "id": 736,
+        "word": "fast",
+        "example": "He drives his car very fast on the highway.",
+        "example_translation": "Anh ấy lái xe rất nhanh trên đường cao tốc."
+    },
+    {
+        "id": 737,
+        "word": "father",
+        "example": "My father works as an engineer in a factory.",
+        "example_translation": "Cha tôi làm kỹ sư trong một nhà máy."
+    },
+    {
+        "id": 738,
+        "word": "fear",
+        "example": "She had a deep fear of dark places.",
+        "example_translation": "Cô ấy có sự sợ hãi sâu sắc đối với những nơi tối tăm."
+    },
+    {
+        "id": 739,
+        "word": "federal",
+        "example": "The federal government passed a new tax law.",
+        "example_translation": "Chính phủ liên bang đã thông qua một đạo luật thuế mới."
+    },
+    {
+        "id": 740,
+        "word": "feel",
+        "example": "I feel much better after taking a short nap.",
+        "example_translation": "Tôi cảm thấy khá hơn nhiều sau khi chợp mắt một lúc."
+    },
+    {
+        "id": 741,
+        "word": "feeling",
+        "example": "She had a strange feeling that someone was watching her.",
+        "example_translation": "Cô ấy có cảm giác lạ lùng rằng ai đó đang theo dõi mình."
+    },
+    {
+        "id": 742,
+        "word": "few",
+        "example": "There are only a few apples left in the basket.",
+        "example_translation": "Chỉ còn vài quả táo trong giỏ."
+    },
+    {
+        "id": 743,
+        "word": "field",
+        "example": "Cows are grazing peacefully in the green field.",
+        "example_translation": "Những con bò đang thong thả gặm cỏ trên cánh đồng xanh."
+    },
+    {
+        "id": 744,
+        "word": "fight",
+        "example": "The two dogs began to fight over a bone.",
+        "example_translation": "Hai con chó bắt đầu đánh nhau vì một khúc xương."
+    },
+    {
+        "id": 745,
+        "word": "figure",
+        "example": "Can you check this sales figure for me?",
+        "example_translation": "Bạn có thể kiểm tra số liệu bán hàng này giúp tôi không?"
+    },
+    {
+        "id": 746,
+        "word": "fill",
+        "example": "Please fill this bottle with cold drinking water.",
+        "example_translation": "Làm ơn hãy đổ đầy nước uống lạnh vào cái chai này."
+    },
+    {
+        "id": 747,
+        "word": "film",
+        "example": "We watched a very funny comedy film last night.",
+        "example_translation": "Chúng tôi đã xem một bộ phim hài rất vui nhộn tối qua."
+    },
+    {
+        "id": 748,
+        "word": "final",
+        "example": "Tomorrow is the final exam of the semester.",
+        "example_translation": "Ngày mai là kỳ thi cuối cùng của học kỳ."
+    },
+    {
+        "id": 749,
+        "word": "finally",
+        "example": "She finally passed her driving test after three attempts.",
+        "example_translation": "Cô ấy cuối cùng đã vượt qua kỳ thi lái xe sau ba lần thử."
+    },
+    {
+        "id": 750,
+        "word": "financial",
+        "example": "The company is facing severe financial difficulties this year.",
+        "example_translation": "Công ty đang đối mặt với những khó khăn tài chính nghiêm trọng trong năm nay."
+    },
+    {
+        "id": 751,
+        "word": "find",
+        "example": "Can you help me find my keys?",
+        "example_translation": "Bạn có thể giúp tôi tìm chìa khóa của tôi không?"
+    },
+    {
+        "id": 752,
+        "word": "fine",
+        "example": "I had a fine day at the beach.",
+        "example_translation": "Tôi đã có một ngày tuyệt vời ở bãi biển."
+    },
+    {
+        "id": 753,
+        "word": "finger",
+        "example": "He cut his finger while slicing vegetables.",
+        "example_translation": "Anh ấy đã cắt vào ngón tay khi đang thái rau củ."
+    },
+    {
+        "id": 754,
+        "word": "finish",
+        "example": "Please finish your homework before watching television.",
+        "example_translation": "Vui lòng hoàn thành bài tập về nhà trước khi xem TV."
+    },
+    {
+        "id": 755,
+        "word": "fire",
+        "example": "The firefighters quickly put out the big fire.",
+        "example_translation": "Lực lượng cứu hỏa đã nhanh chóng dập tắt đám cháy lớn."
+    },
+    {
+        "id": 756,
+        "word": "firm",
+        "example": "She works as a lawyer at a local law firm.",
+        "example_translation": "Cô ấy làm luật sư tại một công ty luật địa phương."
+    },
+    {
+        "id": 757,
+        "word": "first",
+        "example": "He was the first person to arrive at the office.",
+        "example_translation": "Anh ấy là người đầu tiên đến văn phòng."
+    },
+    {
+        "id": 758,
+        "word": "fish",
+        "example": "They went to the lake to catch some fish.",
+        "example_translation": "Họ đã ra hồ để câu cá."
+    },
+    {
+        "id": 759,
+        "word": "five",
+        "example": "There are five apples left in the basket.",
+        "example_translation": "Còn lại năm quả táo trong giỏ."
+    },
+    {
+        "id": 760,
+        "word": "floor",
+        "example": "Please sweep the kitchen floor after dinner.",
+        "example_translation": "Hãy quét sàn nhà bếp sau bữa tối."
+    },
+    {
+        "id": 761,
+        "word": "fly",
+        "example": "Birds can fly high up in the sky.",
+        "example_translation": "Những chú chim có thể bay cao trên bầu trời."
+    },
+    {
+        "id": 762,
+        "word": "focus",
+        "example": "You need to focus on your studies right now.",
+        "example_translation": "Bạn cần tập trung vào việc học ngay bây giờ."
+    },
+    {
+        "id": 763,
+        "word": "follow",
+        "example": "Please follow me to the conference room.",
+        "example_translation": "Xin vui lòng đi theo tôi đến phòng hội nghị."
+    },
+    {
+        "id": 764,
+        "word": "food",
+        "example": "She loves cooking traditional food for her family.",
+        "example_translation": "Cô ấy thích nấu thức ăn truyền thống cho gia đình."
+    },
+    {
+        "id": 765,
+        "word": "foot",
+        "example": "He hurt his foot while playing soccer.",
+        "example_translation": "Anh ấy bị đau bàn chân khi đang đá bóng."
+    },
+    {
+        "id": 766,
+        "word": "for",
+        "example": "I bought this lovely gift for my mother.",
+        "example_translation": "Tôi đã mua món quà dễ thương này cho mẹ tôi."
+    },
+    {
+        "id": 767,
+        "word": "force",
+        "example": "The strong wind has great force during the storm.",
+        "example_translation": "Gió mạnh có lực rất lớn trong cơn bão."
+    },
+    {
+        "id": 768,
+        "word": "foreign",
+        "example": "He can speak two foreign languages fluently.",
+        "example_translation": "Anh ấy có thể nói trôi chảy hai ngoại ngữ."
+    },
+    {
+        "id": 769,
+        "word": "forget",
+        "example": "Do not forget to lock the door before leaving.",
+        "example_translation": "Đừng quên khóa cửa trước khi rời đi."
+    },
+    {
+        "id": 770,
+        "word": "form",
+        "example": "Please fill out this registration form completely.",
+        "example_translation": "Vui lòng điền hoàn chỉnh vào form đăng ký này."
+    },
+    {
+        "id": 771,
+        "word": "former",
+        "example": "The former president visited the school yesterday.",
+        "example_translation": "Vị cựu tổng thống đã đến thăm trường học vào ngày hôm qua."
+    },
+    {
+        "id": 772,
+        "word": "forward",
+        "example": "Step forward so everyone can see you clearly.",
+        "example_translation": "Bước lên phía trước để mọi người có thể nhìn rõ bạn."
+    },
+    {
+        "id": 773,
+        "word": "four",
+        "example": "She has four cats living in her house.",
+        "example_translation": "Cô ấy nuôi bốn con mèo trong nhà của mình."
+    },
+    {
+        "id": 774,
+        "word": "free",
+        "example": "Admission to the museum is completely free today.",
+        "example_translation": "Vé vào bảo tàng hoàn toàn miễn phí hôm nay."
+    },
+    {
+        "id": 775,
+        "word": "friend",
+        "example": "She invited her best friend to the birthday party.",
+        "example_translation": "Cô ấy đã mời người bạn thân nhất của mình đến dự tiệc sinh nhật."
+    },
+    {
+        "id": 776,
+        "word": "from",
+        "example": "They walked home from school together.",
+        "example_translation": "Họ cùng nhau đi bộ từ trường về nhà."
+    },
+    {
+        "id": 777,
+        "word": "front",
+        "example": "Please wait for me in front of the station.",
+        "example_translation": "Hãy đợi tôi ở phía trước nhà ga nhé."
+    },
+    {
+        "id": 778,
+        "word": "full",
+        "example": "The glass is full of fresh orange juice.",
+        "example_translation": "Cốc nước đầy ắp nước cam tươi."
+    },
+    {
+        "id": 779,
+        "word": "fund",
+        "example": "The charity organization raised a large fund for the poor.",
+        "example_translation": "Tổ chức từ thiện đã quyên góp một quỹ lớn cho người nghèo."
+    },
+    {
+        "id": 780,
+        "word": "future",
+        "example": "Students are preparing for their bright future.",
+        "example_translation": "Học sinh đang chuẩn bị cho tương lai tươi sáng của mình."
+    },
+    {
+        "id": 781,
+        "word": "game",
+        "example": "We played a fun board game last night.",
+        "example_translation": "Chúng tôi đã chơi một trò chơi cờ bàn vui nhộn tối qua."
+    },
+    {
+        "id": 782,
+        "word": "garden",
+        "example": "My grandmother grows beautiful flowers in her garden.",
+        "example_translation": "Bà tôi trồng rất nhiều hoa đẹp trong khu vườn của mình."
+    },
+    {
+        "id": 783,
+        "word": "gas",
+        "example": "We need to turn off the gas stove after cooking.",
+        "example_translation": "Chúng ta cần tắt bếp gas sau khi nấu ăn."
+    },
+    {
+        "id": 784,
+        "word": "general",
+        "example": "He gave us a general overview of the project.",
+        "example_translation": "Anh ấy đã đưa cho chúng tôi cái nhìn tổng quát về dự án."
+    },
+    {
+        "id": 785,
+        "word": "generation",
+        "example": "This young generation is very tech-savvy.",
+        "example_translation": "Thế hệ trẻ này rất am hiểu công nghệ."
+    },
+    {
+        "id": 786,
+        "word": "get",
+        "example": "I need to get some groceries from the supermarket.",
+        "example_translation": "Tôi cần mua một ít thực phẩm từ siêu thị."
+    },
+    {
+        "id": 787,
+        "word": "girl",
+        "example": "The little girl is reading a picture book.",
+        "example_translation": "Cô bé đang đọc một cuốn sách tranh."
+    },
+    {
+        "id": 788,
+        "word": "give",
+        "example": "Please give this letter to your teacher.",
+        "example_translation": "Hãy đưa bức thư này cho giáo viên của bạn nhé."
+    },
+    {
+        "id": 789,
+        "word": "glass",
+        "example": "He drank a glass of cold water.",
+        "example_translation": "Anh ấy uống một cốc nước lạnh."
+    },
+    {
+        "id": 790,
+        "word": "go",
+        "example": "We usually go to the park on weekends.",
+        "example_translation": "Chúng tôi thường đi đến công viên vào các ngày cuối tuần."
+    },
+    {
+        "id": 791,
+        "word": "goal",
+        "example": "Her main goal is to speak fluent English.",
+        "example_translation": "Mục tiêu chính của cô ấy là nói tiếng Anh trôi chảy."
+    },
+    {
+        "id": 792,
+        "word": "good",
+        "example": "It is a good idea to start studying early.",
+        "example_translation": "Đó là một ý hay khi bắt đầu học sớm."
+    },
+    {
+        "id": 793,
+        "word": "government",
+        "example": "The government announced a new policy for education.",
+        "example_translation": "Chính phủ đã công bố một chính sách mới về giáo dục."
+    },
+    {
+        "id": 794,
+        "word": "great",
+        "example": "We had a great time at the beach yesterday.",
+        "example_translation": "Chúng tôi đã có một khoảng thời gian tuyệt vời ở bãi biển ngày hôm qua."
+    },
+    {
+        "id": 795,
+        "word": "green",
+        "example": "The trees look very green in the spring.",
+        "example_translation": "Những cái cây trông rất xanh vào mùa xuân."
+    },
+    {
+        "id": 796,
+        "word": "ground",
+        "example": "The children sat on the ground to eat lunch.",
+        "example_translation": "Bọn trẻ ngồi xuống mặt đất để ăn trưa."
+    },
+    {
+        "id": 797,
+        "word": "group",
+        "example": "Our study group meets every Tuesday afternoon.",
+        "example_translation": "Nhóm học tập của chúng tôi họp vào mỗi chiều thứ Ba."
+    },
+    {
+        "id": 798,
+        "word": "grow",
+        "example": "Plants need sunlight and water to grow well.",
+        "example_translation": "Cây cối cần ánh sáng mặt trời và nước để phát triển tốt."
+    },
+    {
+        "id": 799,
+        "word": "growth",
+        "example": "Economic growth is essential for creating new jobs.",
+        "example_translation": "Sự tăng trưởng kinh tế là rất cần thiết để tạo ra việc làm mới."
+    },
+    {
+        "id": 800,
+        "word": "guess",
+        "example": "Can you guess what is inside this box?",
+        "example_translation": "Bạn có thể đoán xem có cái gì bên trong chiếc hộp này không?"
+    },
+    {
+        "id": 801,
+        "word": "gun",
+        "example": "Police officers are trained to safely handle a gun.",
+        "example_translation": "Các sĩ quan cảnh sát được đào tạo cách sử dụng súng an toàn."
+    },
+    {
+        "id": 802,
+        "word": "guy",
+        "example": "That guy over there helped me fix my bicycle.",
+        "example_translation": "Chàng trai đằng kia đã giúp tôi sửa chiếc xe đạp."
+    },
+    {
+        "id": 803,
+        "word": "hair",
+        "example": "She has long and shiny black hair.",
+        "example_translation": "Cô ấy có mái tóc đen dài và óng ả."
+    },
+    {
+        "id": 804,
+        "word": "half",
+        "example": "Please give me half of that delicious apple.",
+        "example_translation": "Hãy cho tôi một nửa quả táo ngon đó nhé."
+    },
+    {
+        "id": 805,
+        "word": "hand",
+        "example": "Raise your hand if you know the answer.",
+        "example_translation": "Hãy giơ tay lên nếu bạn biết câu trả lời."
+    },
+    {
+        "id": 806,
+        "word": "hang",
+        "example": "Hang your jacket on the hook behind the door.",
+        "example_translation": "Treo áo khoác của bạn lên cái móc sau cửa."
+    },
+    {
+        "id": 807,
+        "word": "happen",
+        "example": "Accidents can happen when people drive too fast.",
+        "example_translation": "Tai nạn có thể xảy ra khi mọi người lái xe quá nhanh."
+    },
+    {
+        "id": 808,
+        "word": "happy",
+        "example": "They look very happy on their wedding day.",
+        "example_translation": "Họ trông rất hạnh phúc vào ngày cưới của mình."
+    },
+    {
+        "id": 809,
+        "word": "hard",
+        "example": "Learning a new language can be quite hard sometimes.",
+        "example_translation": "Học một ngôn ngữ mới đôi khi có thể khá khó khăn."
+    },
+    {
+        "id": 810,
+        "word": "have",
+        "example": "We have two cats and a friendly dog.",
+        "example_translation": "Chúng tôi có hai con mèo và một con chó thân thiện."
+    },
+    {
+        "id": 811,
+        "word": "he",
+        "example": "He goes to the gym every single morning.",
+        "example_translation": "Anh ấy đến phòng tập thể dục vào mỗi buổi sáng."
+    },
+    {
+        "id": 812,
+        "word": "head",
+        "example": "Wear a helmet to protect your head while riding.",
+        "example_translation": "Hãy đội mũ bảo hiểm để bảo vệ phần đầu của bạn khi lái xe."
+    },
+    {
+        "id": 813,
+        "word": "health",
+        "example": "Eating fresh vegetables is good for your health.",
+        "example_translation": "Ăn rau tươi rất tốt cho sức khỏe của bạn."
+    },
+    {
+        "id": 814,
+        "word": "hear",
+        "example": "Can you hear the birds singing outside the window?",
+        "example_translation": "Bạn có nghe thấy tiếng chim hót ngoài cửa sổ không?"
+    },
+    {
+        "id": 815,
+        "word": "heart",
+        "example": "Regular exercise is beneficial for your heart.",
+        "example_translation": "Tập thể dục thường xuyên rất có lợi cho trái tim của bạn."
+    },
+    {
+        "id": 816,
+        "word": "heat",
+        "example": "The heat from the sun makes the room warm.",
+        "example_translation": "Hơi nóng từ mặt trời làm căn phòng trở nên ấm áp."
+    },
+    {
+        "id": 817,
+        "word": "heavy",
+        "example": "This wooden box is too heavy to lift alone.",
+        "example_translation": "Chiếc hộp gỗ này quá nặng để nhấc một mình."
+    },
+    {
+        "id": 818,
+        "word": "help",
+        "example": "Can you help me carry these heavy bags?",
+        "example_translation": "Bạn có thể giúp tôi xách những chiếc túi nặng này không?"
+    },
+    {
+        "id": 819,
+        "word": "her",
+        "example": "I gave her a beautiful bouquet of flowers.",
+        "example_translation": "Tôi đã tặng cô ấy một bó hoa đẹp."
+    },
+    {
+        "id": 820,
+        "word": "here",
+        "example": "Please wait for me right here by the entrance.",
+        "example_translation": "Xin hãy đợi tôi ở ngay đây cạnh lối ra vào."
+    },
+    {
+        "id": 821,
+        "word": "herself",
+        "example": "She baked a delicious chocolate cake by herself.",
+        "example_translation": "Cô ấy đã tự tay nướng một chiếc bánh sô-cô-la ngon."
+    },
+    {
+        "id": 822,
+        "word": "high",
+        "example": "That mountain has a very high snowy peak.",
+        "example_translation": "Ngọn núi đó có đỉnh phủ tuyết rất cao."
+    },
+    {
+        "id": 823,
+        "word": "him",
+        "example": "I saw him walking down the street earlier.",
+        "example_translation": "Tôi đã nhìn thấy anh ấy đi bộ xuống phố lúc trước."
+    },
+    {
+        "id": 824,
+        "word": "himself",
+        "example": "He looked at himself in the mirror.",
+        "example_translation": "Anh ấy nhìn chính bản thân mình trong gương."
+    },
+    {
+        "id": 825,
+        "word": "his",
+        "example": "He left his car in the garage.",
+        "example_translation": "Anh ấy để chiếc xe của mình trong gara."
+    },
+    {
+        "id": 826,
+        "word": "history",
+        "example": "She loves reading books about world history.",
+        "example_translation": "Cô ấy thích đọc sách về lịch sử thế giới."
+    },
+    {
+        "id": 827,
+        "word": "hit",
+        "example": "The baseball player hit the ball very far.",
+        "example_translation": "Cầu thủ bóng chày đã đánh quả bóng bay rất xa."
+    },
+    {
+        "id": 828,
+        "word": "hold",
+        "example": "Please hold my bag for a moment.",
+        "example_translation": "Làm ơn giữ túi của tôi một lát."
+    },
+    {
+        "id": 829,
+        "word": "home",
+        "example": "After a long day, I want to go home.",
+        "example_translation": "Sau một ngày dài, tôi muốn về nhà."
+    },
+    {
+        "id": 830,
+        "word": "hope",
+        "example": "I hope you have a wonderful birthday.",
+        "example_translation": "Tôi hy vọng bạn có một sinh nhật tuyệt vời."
+    },
+    {
+        "id": 831,
+        "word": "hospital",
+        "example": "The injured man was rushed to the hospital.",
+        "example_translation": "Người đàn ông bị thương đã được đưa gấp đến bệnh viện."
+    },
+    {
+        "id": 832,
+        "word": "hot",
+        "example": "Be careful, the coffee is very hot.",
+        "example_translation": "Hãy cẩn thận, cà phê rất nóng."
+    },
+    {
+        "id": 833,
+        "word": "hotel",
+        "example": "They stayed at a luxury hotel downtown.",
+        "example_translation": "Họ đã ở tại một khách sạn sang trọng ở trung tâm thành phố."
+    },
+    {
+        "id": 834,
+        "word": "hour",
+        "example": "We waited for the bus for an hour.",
+        "example_translation": "Chúng tôi đã đợi xe buýt suốt một giờ đồng hồ."
+    },
+    {
+        "id": 835,
+        "word": "house",
+        "example": "They painted their new house white and blue.",
+        "example_translation": "Họ đã sơn ngôi nhà mới của mình màu trắng và xanh."
+    },
+    {
+        "id": 836,
+        "word": "how",
+        "example": "Can you show me how to bake bread?",
+        "example_translation": "Bạn có thể chỉ cho tôi cách làm bánh mì không?"
+    },
+    {
+        "id": 837,
+        "word": "however",
+        "example": "It was raining; however, they still went hiking.",
+        "example_translation": "Trời đang mưa; tuy nhiên, họ vẫn đi leo núi."
+    },
+    {
+        "id": 838,
+        "word": "huge",
+        "example": "An elephant is a huge animal.",
+        "example_translation": "Voi là một loài động vật khổng lồ."
+    },
+    {
+        "id": 839,
+        "word": "human",
+        "example": "Water is essential for human survival.",
+        "example_translation": "Nước là yếu tố cần thiết cho sự sinh tồn của con người."
+    },
+    {
+        "id": 840,
+        "word": "hundred",
+        "example": "There are one hundred students in the hall.",
+        "example_translation": "Có một trăm học sinh trong hội trường."
+    },
+    {
+        "id": 841,
+        "word": "husband",
+        "example": "Her husband bought her flowers for anniversary.",
+        "example_translation": "Chồng cô ấy đã mua hoa cho cô ấy nhân dịp kỷ niệm."
+    },
+    {
+        "id": 843,
+        "word": "idea",
+        "example": "That sounds like a brilliant idea.",
+        "example_translation": "Điều đó nghe có vẻ là một ý tưởng tuyệt vời."
+    },
+    {
+        "id": 844,
+        "word": "identify",
+        "example": "Can you identify the owner of this jacket?",
+        "example_translation": "Bạn có thể xác định chủ nhân của chiếc áo khoác này không?"
+    },
+    {
+        "id": 845,
+        "word": "if",
+        "example": "We will go to the park if it stops raining.",
+        "example_translation": "Chúng ta sẽ đi công viên nếu trời ngừng mưa."
+    },
+    {
+        "id": 846,
+        "word": "image",
+        "example": "The website has a clear background image.",
+        "example_translation": "Trang web có một hình nền rõ nét."
+    },
+    {
+        "id": 847,
+        "word": "imagine",
+        "example": "Can you imagine living on another planet?",
+        "example_translation": "Bạn có thể tưởng tượng việc sống trên một hành tinh khác không?"
+    },
+    {
+        "id": 848,
+        "word": "impact",
+        "example": "Plastic waste has a huge impact on nature.",
+        "example_translation": "Rác thải nhựa có tác động rất lớn đến tự nhiên."
+    },
+    {
+        "id": 849,
+        "word": "important",
+        "example": "Drinking enough water every day is important.",
+        "example_translation": "Uống đủ nước mỗi ngày là rất quan trọng."
+    },
+    {
+        "id": 850,
+        "word": "improve",
+        "example": "She practices English daily to improve her speaking skills.",
+        "example_translation": "Cô ấy luyện tiếng Anh hàng ngày để cải thiện kỹ năng nói của mình."
+    },
+    {
+        "id": 851,
+        "word": "in",
+        "example": "The keys are sitting in the small kitchen drawer.",
+        "example_translation": "Chìa khóa đang nằm ở trong ngăn kéo nhỏ của nhà bếp."
+    },
+    {
+        "id": 852,
+        "word": "include",
+        "example": "The monthly rent prices include electricity and water bills.",
+        "example_translation": "Giá thuê nhà hàng tháng bao gồm cả tiền điện và tiền nước."
+    },
+    {
+        "id": 853,
+        "word": "including",
+        "example": "Many tourists visited the museum, including several foreign students.",
+        "example_translation": "Nhiều du khách đã đến thăm bảo tàng, kể cả một số học sinh nước ngoài."
+    },
+    {
+        "id": 854,
+        "word": "increase",
+        "example": "The company plans to increase production next month.",
+        "example_translation": "Công ty có kế hoạch tăng sản lượng vào tháng tới."
+    },
+    {
+        "id": 855,
+        "word": "indeed",
+        "example": "That was indeed a wonderful performance by the choir.",
+        "example_translation": "Đó quả thật là một buổi biểu diễn tuyệt vời của dàn hợp xướng."
+    },
+    {
+        "id": 856,
+        "word": "indicate",
+        "example": "The dark clouds indicate that a heavy storm is coming.",
+        "example_translation": "Những đám mây đen chỉ ra rằng một cơn giông lớn sắp đến."
+    },
+    {
+        "id": 857,
+        "word": "individual",
+        "example": "Every individual has the right to express their opinion.",
+        "example_translation": "Mỗi cá nhân đều có quyền bày tỏ ý kiến của mình."
+    },
+    {
+        "id": 858,
+        "word": "industry",
+        "example": "The technology industry grows rapidly every single year.",
+        "example_translation": "Ngành công nghiệp công nghệ phát triển nhanh chóng mỗi năm."
+    },
+    {
+        "id": 859,
+        "word": "information",
+        "example": "Please give me more information about the morning tour.",
+        "example_translation": "Vui lòng cung cấp cho tôi thêm thông tin về chuyến tham quan buổi sáng."
+    },
+    {
+        "id": 860,
+        "word": "inside",
+        "example": "It started to rain, so we went inside the café.",
+        "example_translation": "Trời bắt đầu mưa, vì vậy chúng tôi đã đi vào bên trong quán cà phê."
+    },
+    {
+        "id": 861,
+        "word": "instead",
+        "example": "I drank black coffee instead of sweet milk tea.",
+        "example_translation": "Tôi uống cà phê đen thay vì trà sữa ngọt."
+    },
+    {
+        "id": 862,
+        "word": "institution",
+        "example": "The local bank is a trusted financial institution.",
+        "example_translation": "Ngân hàng địa phương là một tổ chức tài chính đáng tin cậy."
+    },
+    {
+        "id": 863,
+        "word": "interest",
+        "example": "He showed a deep interest in ancient history books.",
+        "example_translation": "Anh ấy thể hiện sự quan tâm sâu sắc đến những cuốn sách lịch sử cổ đại."
+    },
+    {
+        "id": 864,
+        "word": "interesting",
+        "example": "We read an interesting story about wildlife conservation.",
+        "example_translation": "Chúng tôi đã đọc một câu chuyện thú vị về việc bảo tồn động vật hoang dã."
+    },
+    {
+        "id": 865,
+        "word": "international",
+        "example": "They travel to different countries for international business meetings.",
+        "example_translation": "Họ đi du lịch đến các quốc gia khác nhau cho các cuộc họp kinh doanh quốc tế."
+    },
+    {
+        "id": 866,
+        "word": "interview",
+        "example": "She wore a formal suit for her job interview.",
+        "example_translation": "Cô ấy mặc một bộ đồ lịch sự cho cuộc phỏng vấn xin việc của mình."
+    },
+    {
+        "id": 867,
+        "word": "into",
+        "example": "The playful cat jumped quickly into the cardboard box.",
+        "example_translation": "Con mèo tinh nghịch nhảy nhanh vào trong chiếc hộp các-tông."
+    },
+    {
+        "id": 868,
+        "word": "investment",
+        "example": "Buying property in this area is a smart investment.",
+        "example_translation": "Mua bất động sản ở khu vực này là một khoản đầu tư thông minh."
+    },
+    {
+        "id": 869,
+        "word": "involve",
+        "example": "Many local residents involve themselves in community cleanup projects.",
+        "example_translation": "Nhiều người dân địa phương tham gia vào các dự án dọn dẹp cộng đồng."
+    },
+    {
+        "id": 870,
+        "word": "issue",
+        "example": "The team met yesterday to discuss the delivery issue.",
+        "example_translation": "Nhóm đã họp ngày hôm qua để thảo luận về vấn đề giao hàng."
+    },
+    {
+        "id": 871,
+        "word": "it",
+        "example": "The old bicycle works fine once you fix it.",
+        "example_translation": "Chiếc xe đạp cũ chạy tốt một khi bạn sửa nó."
+    },
+    {
+        "id": 872,
+        "word": "item",
+        "example": "Each grocery item on the shelf has a price tag.",
+        "example_translation": "Mỗi mặt hàng tạp hóa trên kệ đều có nhãn giá."
+    },
+    {
+        "id": 873,
+        "word": "its",
+        "example": "The restaurant is famous for its delicious seafood soup.",
+        "example_translation": "Nhà hàng nổi tiếng với món súp hải sản ngon tuyệt của nó."
+    },
+    {
+        "id": 874,
+        "word": "itself",
+        "example": "The washing machine stops automatically when it finishes itself.",
+        "example_translation": "Máy giặt tự động dừng lại khi nó tự hoàn thành chu trình."
+    },
+    {
+        "id": 875,
+        "word": "job",
+        "example": "She found a new job in the city.",
+        "example_translation": "Cô ấy đã tìm được một công việc mới ở thành phố."
+    },
+    {
+        "id": 876,
+        "word": "join",
+        "example": "Would you like to join our club?",
+        "example_translation": "Bạn có muốn tham gia câu lạc bộ của chúng tôi không?"
+    },
+    {
+        "id": 877,
+        "word": "just",
+        "example": "I just finished my homework.",
+        "example_translation": "Tôi vừa mới làm xong bài tập về nhà."
+    },
+    {
+        "id": 878,
+        "word": "keep",
+        "example": "Please keep this room clean and tidy.",
+        "example_translation": "Vui lòng giữ căn phòng này sạch sẽ và ngăn nắp."
+    },
+    {
+        "id": 879,
+        "word": "key",
+        "example": "Hard work is the key to success.",
+        "example_translation": "Làm việc chăm chỉ là chìa khóa của thành công."
+    },
+    {
+        "id": 880,
+        "word": "kid",
+        "example": "The little kid is playing with a ball.",
+        "example_translation": "Đứa trẻ nhỏ đang chơi với một quả bóng."
+    },
+    {
+        "id": 881,
+        "word": "kill",
+        "example": "Pollution can kill many wild animals.",
+        "example_translation": "Ô nhiễm có thể giết chết nhiều loài động vật hoang dã."
+    },
+    {
+        "id": 882,
+        "word": "kind",
+        "example": "She is a very kind person to everyone.",
+        "example_translation": "Cô ấy là một người rất tử tế với mọi người."
+    },
+    {
+        "id": 883,
+        "word": "kitchen",
+        "example": "Mom is cooking dinner in the kitchen.",
+        "example_translation": "Mẹ đang nấu bữa tối trong nhà bếp."
+    },
+    {
+        "id": 884,
+        "word": "know",
+        "example": "Do you know the answer to this question?",
+        "example_translation": "Bạn có biết câu trả lời cho câu hỏi này không?"
+    },
+    {
+        "id": 885,
+        "word": "knowledge",
+        "example": "Reading books helps expand your knowledge.",
+        "example_translation": "Đọc sách giúp mở rộng kiến thức của bạn."
+    },
+    {
+        "id": 886,
+        "word": "land",
+        "example": "They bought a piece of land to build a house.",
+        "example_translation": "Họ đã mua một mảnh đất để xây nhà."
+    },
+    {
+        "id": 887,
+        "word": "language",
+        "example": "English is a very popular international language.",
+        "example_translation": "Tiếng Anh là một ngôn ngữ quốc tế rất phổ biến."
+    },
+    {
+        "id": 888,
+        "word": "large",
+        "example": "They live in a house with a large garden.",
+        "example_translation": "Họ sống trong một ngôi nhà có khu vườn rộng."
+    },
+    {
+        "id": 889,
+        "word": "last",
+        "example": "December is the last month of the year.",
+        "example_translation": "Tháng mười hai là tháng cuối cùng trong năm."
+    },
+    {
+        "id": 890,
+        "word": "late",
+        "example": "I am sorry for being late today.",
+        "example_translation": "Tôi xin lỗi vì đã đến muộn hôm nay."
+    },
+    {
+        "id": 891,
+        "word": "later",
+        "example": "I will call you back later this afternoon.",
+        "example_translation": "Tôi sẽ gọi lại cho bạn vào chiều nay."
+    },
+    {
+        "id": 892,
+        "word": "laugh",
+        "example": "The funny movie made everyone laugh loudly.",
+        "example_translation": "Bộ phim hài hước đã làm mọi người cười lớn."
+    },
+    {
+        "id": 893,
+        "word": "law",
+        "example": "Everyone must follow the law of the country.",
+        "example_translation": "Mọi người phải tuân theo luật pháp của đất nước."
+    },
+    {
+        "id": 894,
+        "word": "lawyer",
+        "example": "The lawyer helped her win the court case.",
+        "example_translation": "Người luật sư đã giúp cô ấy thắng vụ kiện."
+    },
+    {
+        "id": 895,
+        "word": "lay",
+        "example": "Please lay the book on the wooden table.",
+        "example_translation": "Xin vui lòng đặt cuốn sách lên bàn gỗ."
+    },
+    {
+        "id": 896,
+        "word": "lead",
+        "example": "This path will lead you to the station.",
+        "example_translation": "Con đường này sẽ dẫn bạn đến nhà ga."
+    },
+    {
+        "id": 897,
+        "word": "leader",
+        "example": "He is a great team leader.",
+        "example_translation": "Anh ấy là một người trưởng nhóm tuyệt vời."
+    },
+    {
+        "id": 898,
+        "word": "learn",
+        "example": "Children learn new things every single day.",
+        "example_translation": "Trẻ em học những điều mới mẻ mỗi ngày."
+    },
+    {
+        "id": 899,
+        "word": "least",
+        "example": "This option requires the least amount of effort.",
+        "example_translation": "Lựa chọn này đòi hỏi ít nỗ lực nhất."
+    },
+    {
+        "id": 900,
+        "word": "leave",
+        "example": "I need to leave for work right now.",
+        "example_translation": "Tôi cần rời đi để đi làm ngay bây giờ."
+    },
+    {
+        "id": 901,
+        "word": "left",
+        "example": "Turn left at the traffic light.",
+        "example_translation": "Rẽ trái ở đèn giao thông."
+    },
+    {
+        "id": 902,
+        "word": "leg",
+        "example": "He hurt his leg during the football match.",
+        "example_translation": "Anh ấy bị đau chân trong trận đấu bóng đá."
+    },
+    {
+        "id": 903,
+        "word": "legal",
+        "example": "We need legal advice for this new contract.",
+        "example_translation": "Chúng tôi cần tư vấn pháp lý cho hợp đồng mới này."
+    },
+    {
+        "id": 904,
+        "word": "less",
+        "example": "Please eat less sugar for better health.",
+        "example_translation": "Hãy ăn ít đường hơn để có sức khỏe tốt hơn."
+    },
+    {
+        "id": 905,
+        "word": "let",
+        "example": "Let me help you carry those heavy bags.",
+        "example_translation": "Để tôi giúp bạn xách những chiếc túi nặng đó."
+    },
+    {
+        "id": 906,
+        "word": "letter",
+        "example": "She wrote a long letter to her grandmother.",
+        "example_translation": "Cô ấy đã viết một bức thư dài cho bà của mình."
+    },
+    {
+        "id": 907,
+        "word": "level",
+        "example": "His English is at an advanced level now.",
+        "example_translation": "Trình độ tiếng Anh của anh ấy hiện ở mức nâng cao."
+    },
+    {
+        "id": 908,
+        "word": "lie",
+        "example": "Do not lie to your parents about your grades.",
+        "example_translation": "Đừng nói dối bố mẹ về điểm số của bạn."
+    },
+    {
+        "id": 909,
+        "word": "life",
+        "example": "Country life is very peaceful and quiet.",
+        "example_translation": "Cuộc sống ở làng quê rất yên bình và tĩnh lặng."
+    },
+    {
+        "id": 910,
+        "word": "light",
+        "example": "Turn on the light so you can read.",
+        "example_translation": "Bật đèn lên để bạn có thể đọc sách."
+    },
+    {
+        "id": 911,
+        "word": "like",
+        "example": "Children like eating sweet chocolate very much.",
+        "example_translation": "Trẻ em rất thích ăn sô cô la ngọt."
+    },
+    {
+        "id": 912,
+        "word": "likely",
+        "example": "It is likely to rain this afternoon.",
+        "example_translation": "Trời có khả năng sẽ mưa vào chiều nay."
+    },
+    {
+        "id": 913,
+        "word": "line",
+        "example": "Stand in a straight line, please.",
+        "example_translation": "Xin hãy đứng thành một hàng thẳng."
+    },
+    {
+        "id": 914,
+        "word": "list",
+        "example": "Write down everything on your shopping list.",
+        "example_translation": "Hãy viết ra mọi thứ trong danh sách mua sắm của bạn."
+    },
+    {
+        "id": 915,
+        "word": "listen",
+        "example": "Please listen carefully to the teacher's instructions.",
+        "example_translation": "Xin hãy lắng nghe kỹ hướng dẫn của giáo viên."
+    },
+    {
+        "id": 916,
+        "word": "little",
+        "example": "She put a little sugar in her coffee.",
+        "example_translation": "Cô ấy cho một ít đường vào cà phê của mình."
+    },
+    {
+        "id": 917,
+        "word": "live",
+        "example": "They live in a small house near Hanoi.",
+        "example_translation": "Họ sống trong một ngôi nhà nhỏ gần Hà Nội."
+    },
+    {
+        "id": 918,
+        "word": "local",
+        "example": "We bought fresh vegetables at the local market.",
+        "example_translation": "Chúng tôi đã mua rau tươi ở chợ địa phương."
+    },
+    {
+        "id": 919,
+        "word": "long",
+        "example": "The river is very long and wide.",
+        "example_translation": "Con sông rất dài và rộng."
+    },
+    {
+        "id": 920,
+        "word": "look",
+        "example": "Look at the beautiful birds in the tree.",
+        "example_translation": "Hãy nhìn những chú chim xinh đẹp trên cây."
+    },
+    {
+        "id": 921,
+        "word": "lose",
+        "example": "Try not to lose your house keys again.",
+        "example_translation": "Cố gắng đừng làm mất chìa khóa nhà của bạn nữa."
+    },
+    {
+        "id": 922,
+        "word": "loss",
+        "example": "The company suffered a huge financial loss.",
+        "example_translation": "Công ty đã gánh chịu một tổn thất tài chính lớn."
+    },
+    {
+        "id": 923,
+        "word": "lot",
+        "example": "I have a lot of work to do.",
+        "example_translation": "Tôi có rất nhiều việc phải làm."
+    },
+    {
+        "id": 924,
+        "word": "love",
+        "example": "Parents love their children more than anything.",
+        "example_translation": "Cha mẹ yêu con cái của họ hơn bất cứ điều gì."
+    },
+    {
+        "id": 925,
+        "word": "low",
+        "example": "The table has a very low height.",
+        "example_translation": "Cái bàn có chiều cao rất thấp."
+    },
+    {
+        "id": 926,
+        "word": "machine",
+        "example": "She bought a new washing machine yesterday.",
+        "example_translation": "Cô ấy đã mua một chiếc máy giặt mới ngày hôm qua."
+    },
+    {
+        "id": 927,
+        "word": "magazine",
+        "example": "She loves reading this fashion magazine every month.",
+        "example_translation": "Cô ấy thích đọc tạp chí thời trang này mỗi tháng."
+    },
+    {
+        "id": 928,
+        "word": "main",
+        "example": "This is the main entrance to the building.",
+        "example_translation": "Đây là lối vào chính của tòa nhà."
+    },
+    {
+        "id": 929,
+        "word": "maintain",
+        "example": "They work hard to maintain the old house.",
+        "example_translation": "Họ làm việc chăm chỉ để bảo quản ngôi nhà cổ."
+    },
+    {
+        "id": 930,
+        "word": "major",
+        "example": "English is her major at the university.",
+        "example_translation": "Tiếng Anh là chuyên ngành của cô ấy ở trường đại học."
+    },
+    {
+        "id": 931,
+        "word": "majority",
+        "example": "The majority of students passed the final exam.",
+        "example_translation": "Đa số học sinh đã vượt qua kỳ thi cuối kỳ."
+    },
+    {
+        "id": 932,
+        "word": "make",
+        "example": "She wants to make a delicious cake today.",
+        "example_translation": "Cô ấy muốn làm một chiếc bánh ngon vào ngày hôm nay."
+    },
+    {
+        "id": 933,
+        "word": "man",
+        "example": "The tall man is waiting at the bus stop.",
+        "example_translation": "Người đàn ông cao lớn đang đợi ở trạm xe buýt."
+    },
+    {
+        "id": 934,
+        "word": "manage",
+        "example": "Can you manage this difficult project by yourself?",
+        "example_translation": "Bạn có thể tự mình điều hành dự án khó khăn này không?"
+    },
+    {
+        "id": 935,
+        "word": "management",
+        "example": "Good management is essential for any successful business.",
+        "example_translation": "Sự quản lý tốt là điều thiết yếu cho bất kỳ doanh nghiệp thành công nào."
+    },
+    {
+        "id": 936,
+        "word": "manager",
+        "example": "The manager will check our reports this afternoon.",
+        "example_translation": "Người quản lý sẽ kiểm tra các báo cáo của chúng tôi vào chiều nay."
+    },
+    {
+        "id": 937,
+        "word": "many",
+        "example": "There are many books on the wooden shelf.",
+        "example_translation": "Có rất nhiều sách trên kệ gỗ."
+    },
+    {
+        "id": 938,
+        "word": "market",
+        "example": "My mother goes to the local market every morning.",
+        "example_translation": "Mẹ tôi đi chợ địa phương vào mỗi buổi sáng."
+    },
+    {
+        "id": 939,
+        "word": "marriage",
+        "example": "They celebrated their tenth wedding marriage anniversary.",
+        "example_translation": "Họ kỷ niệm mười năm ngày cưới của cuộc hôn nhân họ."
+    },
+    {
+        "id": 940,
+        "word": "material",
+        "example": "Cotton is a soft material for summer clothes.",
+        "example_translation": "Cotton là một chất liệu mềm cho quần áo mùa hè."
+    },
+    {
+        "id": 941,
+        "word": "matter",
+        "example": "It does not matter if we miss the train.",
+        "example_translation": "Không vấn đề gì nếu chúng ta lỡ chuyến tàu."
+    },
+    {
+        "id": 942,
+        "word": "may",
+        "example": "It may rain later this afternoon.",
+        "example_translation": "Trời có thể sẽ mưa vào chiều nay."
+    },
+    {
+        "id": 943,
+        "word": "maybe",
+        "example": "Maybe we can visit the museum tomorrow.",
+        "example_translation": "Có lẽ chúng ta có thể thăm bảo tàng vào ngày mai."
+    },
+    {
+        "id": 944,
+        "word": "me",
+        "example": "Please give that red pen to me.",
+        "example_translation": "Xin hãy đưa chiếc bút đỏ đó cho tôi."
+    },
+    {
+        "id": 945,
+        "word": "mean",
+        "example": "What does this difficult English word mean?",
+        "example_translation": "Từ tiếng Anh khó này có nghĩa là gì?"
+    },
+    {
+        "id": 946,
+        "word": "measure",
+        "example": "You need to measure the windows before buying curtains.",
+        "example_translation": "Bạn cần đo lường các cửa sổ trước khi mua rèm."
+    },
+    {
+        "id": 947,
+        "word": "media",
+        "example": "The story was widely covered by the local media.",
+        "example_translation": "Câu chuyện được đưa tin rộng rãi bởi truyền thông địa phương."
+    },
+    {
+        "id": 948,
+        "word": "medical",
+        "example": "She needs to see a doctor for medical advice.",
+        "example_translation": "Cô ấy cần gặp bác sĩ để nhận lời khuyên y tế."
+    },
+    {
+        "id": 949,
+        "word": "meet",
+        "example": "I will meet my old friends at a coffee shop.",
+        "example_translation": "Tôi sẽ gặp những người bạn cũ của mình tại một quán cà phê."
+    },
+    {
+        "id": 950,
+        "word": "meeting",
+        "example": "The manager called an emergency meeting for this afternoon.",
+        "example_translation": "Người quản lý đã triệu tập một cuộc họp khẩn cấp cho chiều nay."
+    },
+    {
+        "id": 951,
+        "word": "member",
+        "example": "Every club member must pay the annual fee.",
+        "example_translation": "Mỗi thành viên câu lạc bộ phải đóng hội phí hàng năm."
+    },
+    {
+        "id": 952,
+        "word": "memory",
+        "example": "That old photograph brings back a happy childhood memory.",
+        "example_translation": "Bức ảnh cũ đó gợi lại một kỷ niệm tuổi thơ hạnh phúc."
+    },
+    {
+        "id": 953,
+        "word": "mention",
+        "example": "Did he mention anything about the new project?",
+        "example_translation": "Anh ấy có đề cập gì về dự án mới không?"
+    },
+    {
+        "id": 954,
+        "word": "message",
+        "example": "She left a text message on my phone.",
+        "example_translation": "Cô ấy đã để lại một tin nhắn văn bản trên điện thoại của tôi."
+    },
+    {
+        "id": 955,
+        "word": "method",
+        "example": "This teaching method helps students learn English faster.",
+        "example_translation": "Phương pháp giảng dạy này giúp học sinh học tiếng Anh nhanh hơn."
+    },
+    {
+        "id": 956,
+        "word": "middle",
+        "example": "The cat is sleeping in the middle of the room.",
+        "example_translation": "Con mèo đang ngủ ở giữa phòng."
+    },
+    {
+        "id": 957,
+        "word": "might",
+        "example": "It might rain later, so take an umbrella.",
+        "example_translation": "Trời có thể sẽ mưa sau đó, nên hãy mang theo ô."
+    },
+    {
+        "id": 958,
+        "word": "military",
+        "example": "His father served in the military for twenty years.",
+        "example_translation": "Cha anh ấy đã phục vụ trong quân đội hai mươi năm."
+    },
+    {
+        "id": 959,
+        "word": "milk",
+        "example": "Children should drink a glass of fresh milk every day.",
+        "example_translation": "Trẻ em nên uống một ly sữa tươi mỗi ngày."
+    },
+    {
+        "id": 960,
+        "word": "million",
+        "example": "The city has a population of over two million.",
+        "example_translation": "Thành phố này có dân số hơn hai triệu người."
+    },
+    {
+        "id": 961,
+        "word": "mind",
+        "example": "Would you mind closing the window for me?",
+        "example_translation": "Bạn có phiền đóng hộ tôi cái cửa sổ không?"
+    },
+    {
+        "id": 962,
+        "word": "minute",
+        "example": "Please wait a minute while I check my schedule.",
+        "example_translation": "Vui lòng đợi một phút trong lúc tôi kiểm tra lịch trình."
+    },
+    {
+        "id": 963,
+        "word": "name",
+        "example": "What is your dog's name?",
+        "example_translation": "Tên con chó của bạn là gì?"
+    },
+    {
+        "id": 964,
+        "word": "page",
+        "example": "Please open your history book to page forty.",
+        "example_translation": "Xin vui lòng mở sách lịch sử ra trang bốn mươi."
+    },
+    {
+        "id": 965,
+        "word": "quality",
+        "example": "This store sells clothes of very high quality.",
+        "example_translation": "Cửa hàng này bán quần áo có chất lượng rất cao."
+    },
+    {
+        "id": 966,
+        "word": "race",
+        "example": "Athletes from around the world joined the marathon race.",
+        "example_translation": "Các vận động viên từ khắp nơi trên thế giới đã tham gia cuộc đua marathon."
+    },
+    {
+        "id": 967,
+        "word": "safe",
+        "example": "Always wear your seatbelt to stay safe while driving.",
+        "example_translation": "Luôn thắt dây an toàn để giữ an toàn khi lái xe."
+    },
+    {
+        "id": 968,
+        "word": "table",
+        "example": "We sat around the wooden table to eat dinner.",
+        "example_translation": "Chúng tôi ngồi quanh chiếc bàn bằng gỗ để ăn tối."
+    },
+    {
+        "id": 969,
+        "word": "under",
+        "example": "The keys are hidden under the doormat.",
+        "example_translation": "Chìa khóa được giấu ở dưới tấm thảm chùi chân."
+    },
+    {
+        "id": 970,
+        "word": "value",
+        "example": "Old family photos have great sentimental value.",
+        "example_translation": "Những bức ảnh gia đình cũ có giá trị tinh thần lớn."
+    },
+    {
+        "id": 971,
+        "word": "wait",
+        "example": "Please wait here until the bus arrives.",
+        "example_translation": "Vui lòng chờ ở đây cho đến khi xe buýt đến."
+    },
+    {
+        "id": 972,
+        "word": "yard",
+        "example": "The children are playing football in the back yard.",
+        "example_translation": "Bọn trẻ đang chơi bóng đá ở cái sân phía sau."
+    },
+    {
+        "id": 973,
+        "word": "zone",
+        "example": "Parking is strictly prohibited in this red zone.",
+        "example_translation": "Đỗ xe bị cấm nghiêm ngặt trong khu vực màu đỏ này."
+    },
+    {
+        "id": 974,
+        "word": "I",
+        "example": "I love reading interesting books on rainy weekends.",
+        "example_translation": "Tôi thích đọc những cuốn sách thú vị vào những ngày cuối tuần mưa."
+    }
+]
