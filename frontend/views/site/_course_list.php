@@ -53,6 +53,9 @@ use yii\helpers\Url;
                     'learned' => Yii::$app->formatter->asInteger($learnedCount),
                     'total' => Yii::$app->formatter->asInteger($totalWordCount),
                 ]);
+                $actionLabel = $dueCount > 0
+                    ? Yii::t('app', 'Review now')
+                    : Yii::t('app', 'Learn more new words');
                 ?>
                 <article class="home-course-row">
                     <div class="home-course-name">
@@ -78,7 +81,7 @@ use yii\helpers\Url;
 
                     <span class="home-due-badge"><?= Html::encode(Yii::t('app', '{count} due', ['count' => $dueCount])) ?></span>
                     <a href="<?= Url::to(['/lesson/index', 'course_id' => (int)$course->id]) ?>" class="home-secondary-button">
-                        <?= Html::encode(Yii::t('app', 'Review now')) ?>
+                        <?= Html::encode($actionLabel) ?>
                     </a>
                 </article>
             <?php endforeach; ?>
