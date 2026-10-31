@@ -12,7 +12,7 @@ $this->title = Yii::t('app', 'Contact EnglishWithHai');
 $inputClass = 'w-full rounded-xl border border-outline-variant bg-white px-4 py-3 text-on-background outline-none transition focus:border-[#c99a00] focus:ring-2 focus:ring-[#ffcb05]/20';
 ?>
 
-<main class="bg-[#f8f5ec] px-margin-mobile py-14 md:px-gutter md:py-20">
+<main class="site-editorial-page site-contact-page bg-[#f8f5ec] px-margin-mobile py-14 md:px-gutter md:py-20">
     <section class="mx-auto grid max-w-container-max grid-cols-1 gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
         <div class="lg:pt-8">
             <span class="inline-flex items-center gap-2 rounded-full bg-primary-container px-4 py-2 text-xs font-bold text-on-primary-container"><span class="material-symbols-outlined text-base" aria-hidden="true">forum</span><?= Html::encode(Yii::t('app', 'Contact us')) ?></span>

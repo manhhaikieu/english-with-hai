@@ -1,5 +1,7 @@
 <?php
 return [
+    'Switch to dark mode' => 'Chuyển sang chế độ tối',
+    'Switch to light mode' => 'Chuyển sang chế độ sáng',
     'Audio' => 'Âm thanh',
     'Play pronunciation' => 'Phát âm',
     'Play pronunciation for {word}' => 'Phát âm từ {word}',

@@ -65,6 +65,387 @@
   --writing-warning: 180 83 9;
 }
 
+/* Global light/dark appearance */
+.site-theme-toggle {
+  display: inline-flex;
+  width: 58px;
+  height: 34px;
+  flex: 0 0 58px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid #d8cba9;
+  border-radius: 999px;
+  color: #766b4c;
+  background: #fffdf8;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(63, 50, 14, 0.05);
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.site-theme-toggle:hover,
+.site-theme-toggle:focus-visible {
+  border-color: #d2ae24;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 200, 0, 0.18);
+}
+
+.theme-toggle-track {
+  position: relative;
+  display: flex;
+  width: 50px;
+  height: 26px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5px;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #f1eee5;
+}
+
+.theme-toggle-track .material-symbols-outlined {
+  position: relative;
+  z-index: 1;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.theme-toggle-sun {
+  color: #a87600;
+}
+
+.theme-toggle-moon {
+  color: #667085;
+}
+
+.theme-toggle-thumb {
+  position: absolute;
+  z-index: 2;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #ffc800;
+  box-shadow: 0 2px 6px rgba(63, 50, 14, 0.2);
+  transition: transform 0.22s ease, background 0.22s ease;
+}
+
+.site-theme-toggle--mobile {
+  position: fixed;
+  z-index: 51;
+  top: 12px;
+  left: 12px;
+  display: none;
+}
+
+html[data-theme=dark] {
+  color-scheme: dark;
+  --site-background: 17 24 32;
+  --site-on-background: 238 235 222;
+  --site-surface: 23 33 43;
+  --site-surface-bright: 31 43 55;
+  --site-surface-dim: 14 21 29;
+  --site-surface-container-lowest: 28 39 50;
+  --site-surface-container-low: 24 35 46;
+  --site-surface-container: 31 43 55;
+  --site-surface-container-high: 38 51 64;
+  --site-surface-container-highest: 45 59 73;
+  --site-surface-variant: 42 54 66;
+  --site-on-surface: 242 238 224;
+  --site-on-surface-variant: 202 195 174;
+  --site-text-main: 242 238 224;
+  --site-text-muted: 175 181 186;
+  --site-border-soft: 61 73 84;
+  --site-outline: 157 148 121;
+  --site-outline-variant: 76 75 65;
+  --site-primary-container: 255 200 0;
+  --site-on-primary-container: 49 38 0;
+  --site-primary-fixed: 255 226 109;
+  --site-secondary-container: 221 179 28;
+  --grammar-accent: #f28ab4;
+  --grammar-accent-dark: #ffaccd;
+  --grammar-soft: #512b3e;
+  --grammar-border: #654254;
+}
+
+html[data-theme=dark] .site-theme-toggle {
+  border-color: #526272;
+  background: #1c2935;
+}
+
+html[data-theme=dark] .theme-toggle-track {
+  background: #0d1c27;
+}
+
+html[data-theme=dark] .theme-toggle-sun {
+  color: #8f8671;
+}
+
+html[data-theme=dark] .theme-toggle-moon {
+  color: #ffe333;
+}
+
+html[data-theme=dark] .theme-toggle-thumb {
+  background: #f5f7fa;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  transform: translateX(24px);
+}
+
+html[data-theme=dark] .site-body {
+  color: #eeeade;
+  background: #111820;
+}
+
+html[data-theme=dark] .site-desktop-header.site-desktop-header {
+  border-bottom-color: #35424d;
+  background: #17212b;
+}
+
+html[data-theme=dark] .site-brand.site-brand,
+html[data-theme=dark] .site-nav-link.site-nav-link,
+html[data-theme=dark] .course-nav-menu .course-nav-toggle.course-nav-toggle,
+html[data-theme=dark] .site-header-login-link {
+  color: #e9e4d5;
+}
+
+html[data-theme=dark] .site-nav-link.site-nav-link:hover,
+html[data-theme=dark] .site-nav-link.site-nav-link.is-active,
+html[data-theme=dark] .course-nav-menu .course-nav-toggle.course-nav-toggle:hover,
+html[data-theme=dark] .course-nav-menu .course-nav-toggle.course-nav-toggle.is-active {
+  color: #fff4c2;
+  background: #4a401d;
+}
+
+html[data-theme=dark] .site-golden-time-link {
+  color: #f2ead1;
+  border-color: #665b3d;
+  background: #202c36;
+}
+
+html[data-theme=dark] .site-header-actions form[aria-label] {
+  background: #202c36 !important;
+}
+
+html[data-theme=dark] .site-account-link {
+  border-color: #70633d;
+  background: #2c302b;
+}
+
+html[data-theme=dark] .course-nav-menu .course-nav-dropdown {
+  border-color: #42505c;
+  background: #1d2a35;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.34);
+}
+
+html[data-theme=dark] .course-nav-menu .course-nav-item {
+  color: #e7e2d5;
+  border-color: #35424d;
+}
+
+html[data-theme=dark] .course-nav-menu .course-nav-item:hover,
+html[data-theme=dark] .course-nav-menu .course-nav-item.is-active {
+  color: #fff3ba;
+  background: #41391e;
+}
+
+html[data-theme=dark] :is(.home-dashboard,
+.grammar-page,
+.practice-page,
+.course-catalog-page,
+.history-page,
+.attempt-detail-page,
+.writing-page,
+.lesson-srs-body) {
+  color: #eeeade;
+  background-color: #111820;
+  background-image: radial-gradient(circle at 10% 0%, rgba(255, 200, 0, 0.06), transparent 32%);
+}
+
+html[data-theme=dark] :is(.home-golden-card,
+.home-achievement-card,
+.home-insight-panel,
+.home-course-list,
+.home-empty-card,
+.learner-summary-card,
+.learner-insight-panel,
+.learner-errors-panel,
+.learner-attempt-section,
+.learner-history-filters,
+.learner-history-item,
+.grammar-resume-card,
+.grammar-topic-card,
+.grammar-topic-hero,
+.grammar-progress-summary,
+.grammar-lesson-list,
+.grammar-topic-aside section,
+.grammar-rule-card,
+.grammar-formula-grid > section,
+.grammar-rule-table,
+.grammar-example-list > div,
+.grammar-result-answer,
+.grammar-result-details,
+.grammar-result-sidebar section,
+.grammar-catalog-stats > div,
+.grammar-catalog-actions article,
+.practice-skill-card,
+.practice-activity-card,
+.reading-navigation-card,
+.reading-topic-card,
+.reading-generate-card,
+.reading-question,
+.reading-result,
+.writing-prompt-panel,
+.writing-skill-form,
+.writing-card,
+.listening-player-card,
+.listening-dictation-card,
+.listening-generate-card,
+.speaking-prompt-panel,
+.speaking-recorder-card,
+.speaking-transcript-card,
+.speaking-result,
+.course-owned-card,
+.course-explore-card,
+.srs-header,
+.srs-main-card) {
+  color: #eeeade;
+  border-color: #40505d;
+  background: #1b2732;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
+}
+
+html[data-theme=dark] :is(.home-dashboard,
+.grammar-page,
+.practice-page,
+.course-catalog-page,
+.history-page,
+.attempt-detail-page) :is(h1, h2, h3, h4, strong, legend) {
+  color: #f4f0e5;
+}
+
+html[data-theme=dark] :is(.home-dashboard,
+.grammar-page,
+.practice-page,
+.course-catalog-page,
+.history-page,
+.attempt-detail-page) :is(p, small, .help-block) {
+  color: #b8b6ae;
+}
+
+html[data-theme=dark] :is(input, textarea, select) {
+  color: #f1ede1;
+  border-color: #4a5a67;
+  background-color: #131e28;
+}
+
+html[data-theme=dark] :is(input, textarea)::placeholder {
+  color: #89939b;
+}
+
+html[data-theme=dark] :is(.grammar-search-form,
+.grammar-group-filter-form select:not(.select2-hidden-accessible),
+.grammar-group-filter-form > .select2-container.select2-container--default .select2-selection--single,
+.grammar-option-list label,
+.grammar-answer-input,
+.grammar-word-bank button,
+.reading-option,
+.reading-generate-form input,
+.speaking-transcript-card textarea) {
+  color: #eeeade;
+  border-color: #4b5a66;
+  background: #17232e;
+}
+
+html[data-theme=dark] .grammar-learning-header {
+  color: #eeeade;
+  border-color: #3c4954;
+  background: #17212b;
+}
+
+html[data-theme=dark] :is(.grammar-lesson-item.is-active,
+.grammar-rule-note,
+.grammar-error-explanation,
+.grammar-result-sidebar section.is-next-step) {
+  color: #f4e8bb;
+  border-color: #8a7423;
+  background: #39341f;
+}
+
+html[data-theme=dark] .grammar-topic-card.is-strong {
+  color: #e4f5eb;
+  border-color: #3b9f75;
+  background: #172f2a;
+}
+
+html[data-theme=dark] .home-course-row {
+  border-color: #394650;
+}
+
+html[data-theme=dark] .home-course-name h3 {
+  color: #f0ecdf;
+}
+
+html[data-theme=dark] .home-course-name span,
+html[data-theme=dark] .home-level-legend,
+html[data-theme=dark] .home-course-review-summary span {
+  color: #b1ada2;
+}
+
+html[data-theme=dark] .home-course-column-chart::before {
+  background: #55616a;
+}
+
+html[data-theme=dark] .home-primary-button,
+html[data-theme=dark] .grammar-primary-button,
+html[data-theme=dark] .course-primary-button {
+  color: #342800;
+}
+
+html[data-theme=dark] .home-mobile-nav {
+  border-color: #40505d;
+  background: rgba(24, 35, 45, 0.96);
+}
+
+html[data-theme=dark] .site-flash {
+  color: #f4f0e5;
+}
+
+html[data-theme=dark] .user-profile-dialog,
+html[data-theme=dark] .course-enrollment-modal > section {
+  color: #eeeade;
+  border-color: #40505d;
+  background: #1b2732;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+}
+
+html[data-theme=dark] .user-profile-label {
+  color: #d9d6cc;
+}
+
+html[data-theme=dark] .user-profile-close:hover {
+  color: #fff;
+  background: #34424e;
+}
+
+html[data-theme=dark] .select2-container--default .select2-dropdown,
+html[data-theme=dark] .select2-container--default .select2-results__option {
+  color: #eeeade;
+  border-color: #4b5a66;
+  background: #17232e;
+}
+
+html[data-theme=dark] .select2-container--default .select2-results__option--highlighted[aria-selected] {
+  color: #312600;
+  background: #ffc800;
+}
+
+@media (max-width: 767px) {
+  .site-theme-toggle--mobile {
+    display: inline-flex;
+  }
+}
 /* Grammar learning */
 :root {
   --grammar-accent: #a8265c;
@@ -7641,13 +8022,6 @@
 .course-nav-menu .course-nav-dropdown .course-nav-item:last-child {
   border-bottom: 0;
 }
-.course-nav-menu .course-nav-dropdown .course-nav-item--writing {
-  color: #705d00;
-  background: #fff7d6;
-}
-.course-nav-menu .course-nav-dropdown .course-nav-item--writing:hover, .course-nav-menu .course-nav-dropdown .course-nav-item--writing:focus-visible {
-  background: #ffed9d;
-}
 .course-nav-menu .course-nav-dropdown .course-nav-icon {
   flex: 0 0 1.125rem;
   width: 1.125rem;
@@ -10700,4 +11074,556 @@ button.course-primary-button {
   .lesson-srs-body .action-btn {
     max-width: none;
   }
+}
+
+/* Final desktop-header sizing override: intentionally placed after legacy
+   header declarations so the navigation can use the wide screen gutters. */
+@media (min-width: 1081px) {
+  .site-header-inner.site-header-inner {
+    width: min(100% - 32px, 1520px);
+    max-width: 1520px;
+    justify-content: flex-start;
+    gap: clamp(12px, 1.5vw, 28px);
+    padding-inline: clamp(8px, 1.25vw, 20px);
+  }
+  .site-header-actions.site-header-actions {
+    margin-left: auto;
+  }
+  .site-brand.site-brand,
+  .site-main-nav.site-main-nav,
+  .site-header-actions.site-header-actions,
+  .site-nav-link.site-nav-link,
+  .course-nav-menu .course-nav-toggle.course-nav-toggle,
+  .site-golden-time-link {
+    flex-shrink: 0;
+  }
+  .site-main-nav.site-main-nav,
+  .site-header-actions.site-header-actions,
+  .site-nav-link.site-nav-link,
+  .course-nav-menu .course-nav-toggle.course-nav-toggle,
+  .site-golden-time-link {
+    white-space: nowrap;
+  }
+}
+/* Home dashboard controls and recommendation need explicit dark surfaces.
+   Their light-theme declarations are intentionally late in this stylesheet. */
+html[data-theme=dark] .home-dashboard-controls .learner-level-form label {
+  color: #f4f0e5;
+}
+
+html[data-theme=dark] .home-dashboard-controls .learner-level-select,
+html[data-theme=dark] .home-dashboard-controls .learner-history-link {
+  color: #f4f0e5;
+  border-color: #52616d;
+  background-color: #1b2732;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+html[data-theme=dark] .home-dashboard-controls .learner-level-select {
+  color-scheme: dark;
+}
+
+html[data-theme=dark] .home-dashboard-controls .learner-level-select option {
+  color: #f4f0e5;
+  background: #1b2732;
+}
+
+html[data-theme=dark] .home-dashboard-shell > .learner-recommendation {
+  color: #eeeade;
+  border-color: #40505d;
+  background: #1b2732;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+}
+
+html[data-theme=dark] .home-dashboard-shell > .learner-recommendation h3 {
+  color: #f4f0e5;
+}
+
+html[data-theme=dark] .home-dashboard-shell > .learner-recommendation p {
+  color: #bfc1bb;
+}
+
+html[data-theme=dark] .home-dashboard-shell > .learner-recommendation .learner-recommendation-copy > span {
+  color: #f2c94c;
+}
+
+html[data-theme=dark] .home-dashboard-shell > .learner-recommendation .practice-primary-button {
+  color: #f4f0e5;
+  border-color: #66727b;
+  background: #263541;
+}
+
+html[data-theme=dark] .home-dashboard-shell > .learner-recommendation .practice-primary-button:hover {
+  color: #342800;
+  border-color: #ffc800;
+  background: #ffc800;
+}
+
+/* Dark-mode contrast audit.
+   Several feature styles are declared after the base theme rules, so keep these
+   final overrides together to prevent a light panel from being paired with
+   light text on secondary pages. */
+html[data-theme=dark] :is(.practice-hero,
+.practice-index-shell .practice-skill-card,
+.practice-index-shell > .learner-recommendation,
+.practice-activity-card,
+.practice-source-text,
+.practice-foundation-note,
+.practice-placeholder-panel,
+.practice-question-preview,
+.reading-navigation-card,
+.reading-topic-card,
+.reading-generate-card,
+.reading-question,
+.reading-result,
+.writing-prompt-panel,
+.writing-skill-form,
+.writing-card,
+.writing-submitted-answer,
+.writing-rubric-grid > div,
+.writing-feedback-section article,
+.listening-player-card,
+.listening-dictation-card,
+.listening-generate-card,
+.listening-result,
+.listening-score-breakdown > span,
+.listening-dictation-result,
+.speaking-recorder-card,
+.speaking-transcript-card,
+.speaking-result,
+.speaking-rubric-grid article,
+.speaking-feedback-grid section,
+.speaking-confirmed-transcript,
+.learner-summary-card,
+.learner-insight-panel,
+.learner-errors-panel,
+.learner-attempt-section,
+.learner-history-filters,
+.learner-history-item,
+.learner-attempt-facts div,
+.course-owned-card,
+.course-explore-card,
+.course-catalog-tabs,
+.course-filter-list,
+.course-catalog-empty,
+.history-filters,
+.history-table,
+.history-row,
+.history-table-footer,
+.attempt-detail-card,
+.attempt-score-card,
+.attempt-info-card,
+.grammar-resume-card,
+.grammar-topic-card,
+.grammar-topic-hero,
+.grammar-progress-summary,
+.grammar-lesson-list,
+.grammar-topic-aside section,
+.grammar-rule-card,
+.grammar-formula-grid > section,
+.grammar-rule-table,
+.grammar-example-list > div,
+.grammar-result-answer,
+.grammar-result-details,
+.grammar-result-sidebar section,
+.grammar-catalog-stats > div,
+.grammar-catalog-actions article,
+.srs-header,
+.srs-main-card,
+.flashcard,
+.finish-screen) {
+  color: #eeeade;
+  border-color: #40505d;
+  background: #1b2732;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
+}
+
+html[data-theme=dark] :is(.practice-page,
+.writing-page,
+.course-catalog-page,
+.history-page,
+.attempt-detail-page) {
+  color: #eeeade;
+  background: #111820;
+}
+
+html[data-theme=dark] :is(.practice-page,
+.writing-page,
+.course-catalog-page,
+.history-page,
+.attempt-detail-page,
+.grammar-page) :is(h1, h2, h3, h4, h5, legend, strong) {
+  color: #f4f0e5;
+}
+
+html[data-theme=dark] :is(.practice-page,
+.writing-page,
+.course-catalog-page,
+.history-page,
+.attempt-detail-page,
+.grammar-page) :is(p, small, .help-block) {
+  color: #b8b6ae;
+}
+
+/* Practice overview: the stat tiles were the most visible light-on-light case. */
+html[data-theme=dark] .practice-index-shell .practice-card-stats > div {
+  border: 1px solid #465562;
+  background: #263541;
+}
+
+html[data-theme=dark] .practice-index-shell .practice-card-stats strong {
+  color: #fff7df;
+}
+
+html[data-theme=dark] .practice-index-shell .practice-card-stats span,
+html[data-theme=dark] .practice-index-shell .practice-card-description,
+html[data-theme=dark] .practice-index-shell .practice-section-note,
+html[data-theme=dark] .practice-index-shell .practice-level-picker label,
+html[data-theme=dark] .practice-section-note,
+html[data-theme=dark] .practice-skill-description,
+html[data-theme=dark] .practice-activity-description {
+  color: #bdc2c4;
+}
+
+html[data-theme=dark] .practice-index-shell .practice-card-title,
+html[data-theme=dark] .practice-index-shell .practice-section-title,
+html[data-theme=dark] :is(.practice-skill-title, .practice-activity-title, .practice-empty-title) {
+  color: #f4f0e5;
+}
+
+html[data-theme=dark] :is(.practice-level-select,
+.practice-card-level-select,
+.reading-topic-form select,
+.writing-generate-form select,
+.speaking-generate-form select,
+.history-filter-field select,
+.course-enroll-form input) {
+  color: #f1ede1;
+  border-color: #52616d;
+  background-color: #131e28;
+  color-scheme: dark;
+}
+
+html[data-theme=dark] :is(.practice-level-select,
+.practice-card-level-select,
+.reading-topic-form select,
+.writing-generate-form select,
+.speaking-generate-form select,
+.history-filter-field select) option {
+  color: #f1ede1;
+  background: #131e28;
+}
+
+html[data-theme=dark] .practice-index-shell > .learner-recommendation h3,
+html[data-theme=dark] .practice-index-shell > .learner-recommendation strong {
+  color: #f4f0e5;
+}
+
+html[data-theme=dark] .practice-index-shell > .learner-recommendation p {
+  color: #b8b6ae;
+}
+
+/* Reading, listening, writing and speaking workspaces. */
+html[data-theme=dark] :is(.reading-option,
+.reading-nav-button,
+.reading-generate-form input,
+.writing-answer-field textarea,
+.writing-revise-button,
+.listening-stop-button,
+.listening-rate-control,
+.listening-rate-control select,
+.listening-dictation-card textarea,
+.speaking-secondary-button,
+.speaking-transcript-card textarea) {
+  color: #eeeade;
+  border-color: #4b5a66;
+  background: #17232e;
+}
+
+html[data-theme=dark] :is(.reading-navigation-card,
+.reading-result,
+.writing-submitted-answer,
+.writing-rubric-grid > div,
+.writing-feedback-section article,
+.listening-player-content h3,
+.listening-dictation-heading h3,
+.speaking-recorder-heading h3,
+.speaking-transcript-heading h3,
+.speaking-result-header h3) {
+  color: #f4f0e5;
+}
+
+html[data-theme=dark] :is(.reading-result-header,
+.reading-result-item,
+.listening-dictation-result) {
+  border-color: #40505d;
+  background: #202e3a;
+}
+
+html[data-theme=dark] :is(.reading-result-item strong,
+.reading-result-item p span,
+.reading-score-ring > span,
+.listening-dictation-result p,
+.listening-score-breakdown > span strong,
+.speaking-confirmed-transcript p) {
+  color: #eeeade;
+}
+
+html[data-theme=dark] :is(.listening-player-content > p,
+.listening-play-count,
+.listening-dictation-card > p,
+.speaking-consent-row,
+.speaking-check-row,
+.speaking-recorder-status,
+.speaking-fluency-summary,
+.speaking-result-disclaimer) {
+  color: #b8bfc4;
+}
+
+/* Learner dashboard/detail cards. */
+html[data-theme=dark] :is(.learner-summary-card,
+.learner-insight-panel,
+.learner-errors-panel,
+.learner-attempt-section,
+.learner-history-filters,
+.learner-history-item,
+.learner-attempt-facts div) :is(h2, h3, h4, strong) {
+  color: #f4f0e5;
+}
+
+html[data-theme=dark] :is(.learner-summary-card,
+.learner-insight-panel,
+.learner-errors-panel,
+.learner-attempt-section,
+.learner-history-filters,
+.learner-history-item,
+.learner-attempt-facts div) :is(p, span, small, label) {
+  color: #b8b6ae;
+}
+
+/* Course catalogue, history and attempt details. */
+html[data-theme=dark] :is(.course-owned-stats span,
+.history-table-head,
+.history-pagination .page-link,
+.history-empty-state) {
+  color: #c5c1b5;
+  border-color: #40505d;
+  background: #263541;
+}
+
+html[data-theme=dark] :is(.course-owned-card,
+.course-explore-card,
+.course-catalog-empty,
+.history-row,
+.attempt-detail-card,
+.attempt-score-card,
+.attempt-info-card) :is(h1, h2, h3, h4, strong) {
+  color: #f4f0e5;
+}
+
+html[data-theme=dark] :is(.course-owned-card,
+.course-explore-card,
+.course-catalog-empty,
+.history-row,
+.attempt-detail-card,
+.attempt-score-card,
+.attempt-info-card) :is(p, span, small) {
+  color: #b8b6ae;
+}
+
+html[data-theme=dark] .history-table-head,
+html[data-theme=dark] .history-row,
+html[data-theme=dark] .history-table-footer {
+  border-color: #40505d;
+}
+
+html[data-theme=dark] :is(.history-activity-cell strong,
+.history-score-cell strong,
+.history-level-cell,
+.history-date-cell) {
+  color: #eeeade;
+}
+
+html[data-theme=dark] :is(.history-detail-link,
+.history-pagination .page-link) {
+  color: #eeeade;
+  border-color: #52616d;
+  background: #263541;
+}
+
+/* Grammar has semantic yellow/pink panels; only neutral surfaces are darkened. */
+html[data-theme=dark] :is(.grammar-search-form,
+.grammar-group-filter-form select:not(.select2-hidden-accessible),
+.grammar-group-filter-form > .select2-container.select2-container--default .select2-selection--single,
+.grammar-option-list label,
+.grammar-answer-input,
+.grammar-word-bank button) {
+  color: #eeeade;
+  border-color: #4b5a66;
+  background: #17232e;
+}
+
+html[data-theme=dark] :is(.grammar-topic-card,
+.grammar-topic-hero,
+.grammar-lesson-list,
+.grammar-topic-aside section,
+.grammar-rule-card,
+.grammar-formula-grid > section,
+.grammar-rule-table,
+.grammar-example-list > div,
+.grammar-result-answer,
+.grammar-result-details,
+.grammar-result-sidebar section,
+.grammar-catalog-stats > div,
+.grammar-catalog-actions article) :is(h1, h2, h3, h4, strong) {
+  color: #f4f0e5;
+}
+
+html[data-theme=dark] .grammar-example-illustration {
+  border-color: #52616d;
+  background: #263541;
+}
+
+/* SRS views also contain late light declarations. */
+html[data-theme=dark] :is(.srs-header, .srs-main-card, .flashcard, .finish-screen) {
+  color: #eeeade;
+  border-color: #40505d;
+  background: #1b2732;
+}
+
+html[data-theme=dark] :is(.srs-header, .srs-main-card, .flashcard, .finish-screen) :is(h1, h2, h3, strong) {
+  color: #f4f0e5;
+}
+
+html[data-theme=dark] :is(.srs-header, .srs-main-card, .flashcard, .finish-screen) :is(p, small) {
+  color: #b8b6ae;
+}
+
+/* Public editorial pages use a complete dark palette.  These views contain
+   literal Tailwind-like light colours, so theme variables alone cannot darken
+   them. */
+html[data-theme=dark] .site-editorial-page :is([class~="bg-[#fffdf7]"],
+[class~="bg-[#f8f5ec]"]) {
+  color: #eeeade !important;
+  border-color: #33434f !important;
+  background: #101820 !important;
+}
+
+html[data-theme=dark] .site-editorial-page :is([class~="bg-[#fffdf7]"],
+[class~="bg-[#f8f5ec]"]) :is(.text-on-background, .text-on-surface) {
+  color: #f4f0e5 !important;
+}
+
+html[data-theme=dark] .site-editorial-page :is([class~="bg-[#fffdf7]"],
+[class~="bg-[#f8f5ec]"]) :is(.text-text-muted, .text-on-surface-variant) {
+  color: #b8b6ae !important;
+}
+
+html[data-theme=dark] .site-editorial-page :is(.bg-white, [class~="bg-white/70"]) {
+  color: #eeeade !important;
+  border-color: #40505d !important;
+  background: #1b2732 !important;
+}
+
+html[data-theme=dark] .site-editorial-page :is(.bg-white, [class~="bg-white/70"]):is(.text-on-background, .text-on-surface),
+html[data-theme=dark] .site-editorial-page :is(.bg-white, [class~="bg-white/70"]) :is(.text-on-background, .text-on-surface) {
+  color: #f4f0e5 !important;
+}
+
+html[data-theme=dark] .site-editorial-page :is(.bg-white, [class~="bg-white/70"]) :is(.text-text-muted, .text-on-surface-variant) {
+  color: #b8b6ae !important;
+}
+
+html[data-theme=dark] .site-editorial-page :is([class~="bg-[#f2eee2]"],
+[class~="bg-[#f4f1e8]"]) {
+  color: #eeeade !important;
+  background: #263541 !important;
+}
+
+html[data-theme=dark] .site-editorial-page :is(.bg-white,
+[class~="bg-white/70"],
+[class~="bg-[#f2eee2]"],
+[class~="bg-[#f4f1e8]"]) :is(h1, h2, h3, h4, strong) {
+  color: #f4f0e5 !important;
+}
+
+html[data-theme=dark] .site-editorial-page [class~="text-[#9b7600]"] {
+  color: #e8c34a !important;
+}
+
+html[data-theme=dark] .site-editorial-page a[class~="text-[#705800]"] {
+  color: #f0cc52 !important;
+}
+
+/* Remaining late-declared neutral grammar and SRS surfaces. */
+html[data-theme=dark] :is(.grammar-empty-state,
+.grammar-learning-header,
+.grammar-option-list label,
+.grammar-answer-input,
+.grammar-word-bank button,
+.grammar-result-score,
+.grammar-review-card,
+.card-face) {
+  color: #eeeade;
+  border-color: #40505d;
+  background: #1b2732;
+}
+
+html[data-theme=dark] :is(.grammar-empty-state,
+.grammar-review-card,
+.grammar-question-card,
+.card-face) :is(h1, h2, h3, h4, strong) {
+  color: #f4f0e5;
+}
+
+html[data-theme=dark] :is(.grammar-empty-state,
+.grammar-review-card,
+.grammar-question-card,
+.card-face) :is(p, span, small) {
+  color: #b8b6ae;
+}
+
+/* Native controls must not inherit a light browser palette in dark mode. */
+html[data-theme=dark] .site-body :is(input, textarea, select):not([type=checkbox]):not([type=radio]) {
+  color-scheme: dark;
+}
+
+/* Final pass for outline buttons, generated-exercise controls and empty states
+   whose light declarations live below the original theme block. */
+html[data-theme=dark] :is(.home-empty-card,
+.home-review-panel .learner-review-actions button,
+.reading-focus-words,
+.practice-option-preview,
+.reading-option,
+.reading-nav-button,
+.reading-generate-form input,
+.user-profile-dialog,
+.course-catalog-tabs a.is-active,
+.course-outline-button,
+.course-filter-list a,
+.history-detail-link,
+.attempt-secondary-action,
+.practice-workspace-nav-button,
+.practice-skill-page .listening-question-form,
+.practice-skill-page .speaking-generate-form .form-select,
+.practice-skill-page .reading-generate-form button) {
+  color: #eeeade;
+  border-color: #4b5a66;
+  background: #1b2732;
+}
+
+html[data-theme=dark] :is(.home-empty-card,
+.reading-focus-words,
+.practice-option-preview,
+.user-profile-dialog,
+.practice-skill-page .listening-question-form) :is(h1, h2, h3, h4, strong) {
+  color: #f4f0e5;
+}
+
+html[data-theme=dark] :is(.home-empty-card,
+.reading-focus-words,
+.practice-option-preview,
+.user-profile-dialog,
+.practice-skill-page .listening-question-form) :is(p, span, small, label) {
+  color: #b8b6ae;
 }

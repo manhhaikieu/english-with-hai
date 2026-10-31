@@ -28,8 +28,22 @@ $accountInitial = $isGuest
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta content="#fbf9f2" name="theme-color"/>
     <title><?= Html::encode($this->title) ?></title>
     <?php $this->registerCsrfMetaTags() ?>
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('englishWithHaiTheme');
+                var preferredTheme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+                    ? 'dark'
+                    : 'light';
+                document.documentElement.setAttribute('data-theme', savedTheme || preferredTheme);
+            } catch (error) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        }());
+    </script>
     <?php $this->head() ?>
 </head>
 <body class="<?= Html::encode(trim('site-body ' . ($this->params['bodyClass'] ?? ''))) ?>">
@@ -69,6 +83,7 @@ $accountInitial = $isGuest
         
         <div class="site-header-actions">
             <?php if ($isGuest): ?>
+                <?= $this->render('_theme_toggle', ['mobile' => false]) ?>
                 <?= $this->render('_language_switcher', ['mobile' => false]) ?>
                 <a href="<?= Url::to(['/site/login']) ?>" class="site-header-login-link"><?= Html::encode(Yii::t('app', 'Login')) ?></a>
             <?php else: ?>
@@ -77,6 +92,7 @@ $accountInitial = $isGuest
                     <span><?= Html::encode(Yii::t('app', 'Golden Time')) ?></span>
                     <strong class="js-golden-time-count" hidden>0</strong>
                 </a>
+                <?= $this->render('_theme_toggle', ['mobile' => false]) ?>
                 <?= $this->render('_language_switcher', ['mobile' => false]) ?>
                 <a href="#" class="site-account-link js-user-modal-open" title="<?= Html::encode(Yii::t('app', 'Account')) ?>">
                     <?php if (Yii::$app->user->identity->avatar): ?>
@@ -91,6 +107,7 @@ $accountInitial = $isGuest
 </header>
 
 <?= $this->render('_language_switcher', ['mobile' => true]) ?>
+<?= $this->render('_theme_toggle', ['mobile' => true]) ?>
 <?php endif; ?>
 
 <?php foreach (Yii::$app->session->getAllFlashes() as $type => $message): ?>

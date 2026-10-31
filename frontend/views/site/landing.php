@@ -2,7 +2,7 @@
 use yii\helpers\Html;
 use yii\helpers\Url;
 ?>
-<main class="flex-grow flex flex-col items-center w-full px-margin-mobile md:px-gutter max-w-container-max mx-auto py-section-gap gap-section-gap">
+<main class="site-editorial-page site-landing-page flex-grow flex flex-col items-center w-full px-margin-mobile md:px-gutter max-w-container-max mx-auto py-section-gap gap-section-gap">
     <!-- Hero Section -->
     <section class="flex flex-col md:flex-row items-center justify-between w-full gap-8">
         <div class="flex-1 flex flex-col gap-6 items-start">

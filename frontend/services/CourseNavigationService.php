@@ -27,12 +27,6 @@ class CourseNavigationService
                 'route' => ['/course/index'],
                 'class' => '',
             ],
-            [
-                'icon'  => '✍️',
-                'label' => Yii::t('app', 'Writing'),
-                'route' => ['/writing/index'],
-                'class' => 'course-nav-item--writing',
-            ],
         ];
 
         foreach ($this->getCategoryConfig() as $category => $icon) {

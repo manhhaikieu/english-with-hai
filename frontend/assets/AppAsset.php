@@ -16,6 +16,7 @@ class AppAsset extends AssetBundle
         'css/site-custom.css',
     ];
     public $js = [
+        'js/theme-toggle.js',
         'js/site-navigation.js',
         'js/reading-practice.js',
         'js/listening-practice.js',

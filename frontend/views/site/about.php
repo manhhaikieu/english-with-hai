@@ -42,7 +42,7 @@ $faqs = [
 ];
 ?>
 
-<main class="w-full overflow-hidden pb-0">
+<main class="site-editorial-page site-about-page w-full overflow-hidden pb-0">
     <section class="relative bg-[#fffdf7] px-margin-mobile py-14 md:px-gutter md:py-20">
         <div class="absolute right-0 top-0 h-full w-2/5 bg-[radial-gradient(circle_at_70%_22%,rgba(255,200,0,.22),transparent_45%)]"></div>
         <div class="relative mx-auto grid max-w-container-max grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_.95fr]">
