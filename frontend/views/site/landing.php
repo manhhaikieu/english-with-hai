@@ -259,7 +259,7 @@ use yii\helpers\Url;
 </footer>
 
 <!-- BottomNavBar (Mobile Only) -->
-<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-2 md:hidden bg-surface shadow-[0_-10px_30px_rgba(0,0,0,0.05)] rounded-t-xl">
+<nav class="site-bottom-mobile-nav fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-2 md:hidden bg-surface shadow-[0_-10px_30px_rgba(0,0,0,0.05)] rounded-t-xl">
     <a href="<?= Url::to(['/site/index']) ?>" class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl p-2 active:scale-90 transition-all duration-150 w-16" style="text-decoration: none;">
         <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
         <span class="font-label-sm text-label-sm mt-1"><?= Html::encode(Yii::t('app', 'Home')) ?></span>
