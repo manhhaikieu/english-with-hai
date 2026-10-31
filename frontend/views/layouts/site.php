@@ -65,7 +65,7 @@ $accountInitial = $isGuest
             <?php endif; ?>
         </a>
         
-        <nav class="site-main-nav">
+        <nav class="site-main-nav" id="site-main-navigation" aria-label="<?= Html::encode(Yii::t('app', 'Main navigation')) ?>">
             <?php if ($isGuest): ?>
                 <a class="site-nav-link" href="<?= Url::to(['/site/index']) ?>"><?= Html::encode(Yii::t('app', 'Home')) ?></a>
                 <?= CourseNavigation::widget(['currentRoute' => $currentRoute]) ?>
@@ -79,6 +79,25 @@ $accountInitial = $isGuest
                 <a class="site-nav-link <?= strpos($currentRoute, 'grammar/') === 0 ? 'is-active' : '' ?>" href="<?= Url::to(['/grammar/index']) ?>"><?= Html::encode(Yii::t('app', 'Grammar')) ?></a>
                 <a class="site-nav-link <?= in_array($currentRoute, ['practice/history', 'practice/attempt'], true) ? 'is-active' : '' ?>" href="<?= Url::to(['/practice/history']) ?>"><?= Html::encode(Yii::t('app', 'History')) ?></a>
             <?php endif; ?>
+
+            <div class="site-mobile-nav-actions">
+                <?php if ($isGuest): ?>
+                    <a href="<?= Url::to(['/site/login']) ?>" class="site-mobile-nav-account-link">
+                        <span class="material-symbols-outlined notranslate" translate="no">login</span>
+                        <span><?= Html::encode(Yii::t('app', 'Login')) ?></span>
+                    </a>
+                <?php else: ?>
+                    <a href="<?= Url::to(['/site/index']) ?>#golden-time" class="site-mobile-nav-account-link js-golden-time-link">
+                        <span class="material-symbols-outlined notranslate" translate="no">bolt</span>
+                        <span><?= Html::encode(Yii::t('app', 'Golden Time')) ?></span>
+                        <strong class="js-golden-time-count" hidden>0</strong>
+                    </a>
+                    <a href="#" class="site-mobile-nav-account-link js-user-modal-open">
+                        <span class="material-symbols-outlined notranslate" translate="no">account_circle</span>
+                        <span><?= Html::encode(Yii::t('app', 'Account')) ?></span>
+                    </a>
+                <?php endif; ?>
+            </div>
         </nav>
         
         <div class="site-header-actions">
@@ -103,11 +122,22 @@ $accountInitial = $isGuest
                 </a>
             <?php endif; ?>
         </div>
+
+        <div class="site-mobile-header-actions">
+            <?= $this->render('_theme_toggle', ['mobile' => false]) ?>
+            <?= $this->render('_language_switcher', ['mobile' => false]) ?>
+            <button
+                type="button"
+                class="site-mobile-menu-toggle js-site-mobile-menu-toggle"
+                aria-controls="site-main-navigation"
+                aria-expanded="false"
+                aria-label="<?= Html::encode(Yii::t('app', 'Main navigation')) ?>"
+            >
+                <span class="material-symbols-outlined notranslate" translate="no">menu</span>
+            </button>
+        </div>
     </div>
 </header>
-
-<?= $this->render('_language_switcher', ['mobile' => true]) ?>
-<?= $this->render('_theme_toggle', ['mobile' => true]) ?>
 <?php endif; ?>
 
 <?php foreach (Yii::$app->session->getAllFlashes() as $type => $message): ?>

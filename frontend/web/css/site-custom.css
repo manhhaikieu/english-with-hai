@@ -11627,3 +11627,303 @@ html[data-theme=dark] :is(.home-empty-card,
 .practice-skill-page .listening-question-form) :is(p, span, small, label) {
   color: #b8b6ae;
 }
+
+/* --------------------------------------------------------------------------
+   Responsive shell
+
+   Keep the shared navigation and every module inside the physical viewport.
+   This block intentionally lives last because several feature stylesheets
+   contain older fixed desktop dimensions.
+   -------------------------------------------------------------------------- */
+.site-mobile-header-actions,
+.site-mobile-nav-actions {
+  display: none;
+}
+
+.site-body {
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.site-body :is(img, video, canvas, svg) {
+  max-width: 100%;
+}
+
+.site-body :is(input, textarea, select, button) {
+  max-width: 100%;
+}
+
+@media (max-width: 767px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  .site-body {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+  .site-desktop-header.site-desktop-header {
+    display: block;
+    width: 100%;
+    background: rgb(var(--site-surface));
+  }
+  .site-header-inner.site-header-inner {
+    position: relative;
+    display: grid;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: 62px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 8px 12px;
+  }
+  .site-brand.site-brand {
+    min-width: 0;
+    gap: 6px;
+    overflow: hidden;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  .site-brand-logo.site-brand-logo {
+    width: min(190px, 40vw);
+    max-width: 100%;
+    height: 46px;
+    object-fit: cover;
+    object-position: center;
+  }
+  .site-header-actions {
+    display: none;
+  }
+  .site-mobile-header-actions {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .site-mobile-header-actions > div,
+  .site-mobile-header-actions form {
+    position: static !important;
+    min-width: 0;
+    margin: 0;
+  }
+  .site-mobile-header-actions form {
+    padding: 2px;
+    box-shadow: none;
+  }
+  .site-mobile-header-actions form button {
+    min-width: 30px;
+    padding: 4px 6px;
+  }
+  .site-mobile-header-actions .site-theme-toggle {
+    position: static;
+    display: inline-flex;
+    width: 50px;
+    min-width: 50px;
+    height: 36px;
+  }
+  .site-mobile-menu-toggle {
+    display: inline-flex;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: rgb(var(--site-text));
+    border: 1px solid rgb(var(--site-border));
+    border-radius: 12px;
+    background: rgb(var(--site-surface));
+  }
+  .site-main-nav.site-main-nav {
+    position: absolute;
+    z-index: 1001;
+    top: 100%;
+    right: 10px;
+    left: 10px;
+    display: none;
+    max-height: calc(100dvh - 76px);
+    align-items: stretch;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px;
+    overflow-y: auto;
+    border: 1px solid rgb(var(--site-border));
+    border-radius: 0 0 18px 18px;
+    background: rgb(var(--site-surface));
+    box-shadow: 0 18px 36px rgba(24, 20, 9, 0.16);
+  }
+  .site-desktop-header.is-mobile-menu-open .site-main-nav {
+    display: flex;
+  }
+  .site-main-nav .site-nav-link,
+  .course-nav-menu .course-nav-toggle.course-nav-toggle {
+    width: 100%;
+    min-height: 44px;
+    justify-content: flex-start;
+    padding: 11px 13px;
+    text-align: left;
+  }
+  .course-nav-menu,
+  .course-nav-toggle,
+  .course-nav-primary-link {
+    width: 100%;
+    min-width: 0;
+  }
+  .course-nav-toggle {
+    justify-content: space-between;
+  }
+  .course-nav-primary-link {
+    flex: 1;
+  }
+  .course-nav-dropdown.course-nav-dropdown {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    max-height: min(48dvh, 340px);
+    margin-top: 4px;
+    overflow-y: auto;
+    transform: none;
+    box-shadow: none;
+  }
+  .site-mobile-nav-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid rgb(var(--site-border));
+  }
+  .site-mobile-nav-actions:has(> :only-child) {
+    grid-template-columns: 1fr;
+  }
+  .site-mobile-nav-account-link {
+    display: flex;
+    min-width: 0;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 10px;
+    color: rgb(var(--site-text));
+    border-radius: 12px;
+    background: rgb(var(--site-surface-container-low));
+    font-weight: 700;
+    text-decoration: none;
+  }
+  /* The previous floating controls are superseded by the compact header. */
+  body > .site-theme-toggle--mobile,
+  body > div:has(> form[aria-label="Switch language"]) {
+    display: none !important;
+  }
+  /* Generic layout guardrails shared by landing, dashboard and modules. */
+  .site-body :is(main,
+  section,
+  article,
+  aside,
+  form,
+  fieldset,
+  div) {
+    min-width: 0;
+  }
+  .site-body :is(.site-editorial-page,
+  .home-dashboard,
+  .practice-shell,
+  .grammar-shell,
+  .grammar-catalog-shell,
+  .course-catalog-shell,
+  .history-shell,
+  .attempt-shell,
+  .srs-shell) {
+    width: 100%;
+    max-width: 100%;
+  }
+  .site-editorial-page.site-editorial-page {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+  .site-editorial-page :is(h1, .text-display-xl) {
+    max-width: 100%;
+    font-size: clamp(32px, 9vw, 44px) !important;
+    line-height: 1.08 !important;
+    overflow-wrap: anywhere;
+  }
+  .site-landing-page.site-landing-page {
+    gap: 56px;
+    padding-top: 32px;
+    padding-bottom: 48px;
+  }
+  .site-landing-page > section:first-child {
+    gap: 24px;
+  }
+  .site-landing-page > section:first-child > div:first-child {
+    gap: 18px;
+  }
+  .site-landing-page > section:first-child > div:last-child {
+    width: min(100%, 360px);
+    margin-inline: auto;
+  }
+  .site-landing-page > section:first-child a {
+    width: auto;
+    max-width: 100%;
+    padding: 13px 22px;
+  }
+  .site-editorial-page :is(.grid, [class*=grid-cols-]) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .site-editorial-page :is([class*=px-], [class*=pl-], [class*=pr-]) {
+    max-width: 100%;
+  }
+  .home-dashboard,
+  .practice-shell,
+  .grammar-shell,
+  .grammar-catalog-shell,
+  .course-catalog-shell,
+  .history-shell,
+  .attempt-shell {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+  .home-dashboard :is(.home-hero-grid, .home-dashboard-grid, .home-profile-grid),
+  .practice-shell :is(.practice-skills-grid, .practice-dashboard-grid),
+  .grammar-shell :is(.grammar-topic-layout, .grammar-result-layout),
+  .grammar-catalog-shell :is(.grammar-catalog-hero, .grammar-topic-grid),
+  .course-catalog-shell :is(.course-grid, .course-catalog-grid) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .site-body :is(.table-responsive, .grammar-table-wrap, .course-table-wrap) {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+  .site-body :is(.btn, button, [class*=button]) {
+    white-space: normal;
+  }
+  .site-body :is(h1, h2, h3, h4, p, a, span, strong, label) {
+    overflow-wrap: break-word;
+  }
+}
+@media (max-width: 390px) {
+  .site-header-inner.site-header-inner {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+  .site-brand-logo.site-brand-logo {
+    width: min(142px, 39vw);
+    max-width: 100%;
+    height: 40px;
+  }
+  .site-mobile-header-actions {
+    gap: 4px;
+  }
+  .site-mobile-header-actions .site-theme-toggle {
+    width: 44px;
+    min-width: 44px;
+  }
+  .site-mobile-header-actions form button {
+    min-width: 28px;
+    padding-right: 4px;
+    padding-left: 4px;
+  }
+}
