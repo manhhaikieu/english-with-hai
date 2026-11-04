@@ -14,6 +14,7 @@ class AppAsset extends AssetBundle
     public $css = [
         'css/site.css',
         'css/site-custom.css',
+        'css/vocab-battle.css?v=20261104-25',
     ];
     public $js = [
         'js/theme-toggle.js',
@@ -23,6 +24,7 @@ class AppAsset extends AssetBundle
         'js/writing-skill-practice.js',
         'js/speaking-practice.js',
         'js/learner-dashboard.js',
+        'js/vocab-battle.js?v=20261104-10',
     ];
     public $depends = [
         'yii\web\YiiAsset',

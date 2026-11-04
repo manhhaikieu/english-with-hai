@@ -35,7 +35,7 @@ class SiteController extends Controller
                 'class' => AccessControl::class,
                 'rules' => [
                     [
-                        'actions' => ['error', 'language'],
+                        'actions' => ['error', 'language', 'logo'],
                         'allow'   => true,
                     ],
                     [
@@ -44,7 +44,7 @@ class SiteController extends Controller
                         'roles'   => ['?'],
                     ],
                     [
-                        'actions'       => ['logout', 'index', 'avatar', 'logo', 'update-logo'],
+                        'actions'       => ['logout', 'index', 'avatar', 'update-logo'],
                         'allow'         => true,
                         'roles'         => ['@'],
                         'matchCallback' => static function () {
@@ -204,8 +204,13 @@ class SiteController extends Controller
 
         $model->password = '';
 
+        $brandLogo = (new BrandLogoStorage())->current();
+
         return $this->render('login', [
             'model' => $model,
+            'brandLogoUrl' => $brandLogo === null
+                ? ''
+                : Url::to(['/site/logo', 'v' => $brandLogo['key']]),
         ]);
     }
 

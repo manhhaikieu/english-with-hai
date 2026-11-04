@@ -13,10 +13,10 @@ class AppAsset extends AssetBundle
     public $baseUrl = '@web';
     public $css = [
         'https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap',
-        'css/admin.css',
+        'css/admin.css?v=20261104-5',
     ];
     public $js = [
-        'js/admin.js',
+        'js/admin.js?v=20261104-1',
     ];
     public $depends = [
         'yii\web\YiiAsset',

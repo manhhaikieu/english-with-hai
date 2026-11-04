@@ -1,0 +1,20 @@
+{
+  "name": "english-with-hai-realtime",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "start:local": "PORT=3001 REDIS_URL=memory:// YII_INTERNAL_BASE_URL=http://127.0.0.1:8085 VOCAB_BATTLE_ALLOWED_ORIGIN=true node --env-file=../.env src/server.js",
+    "check": "node --check src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "redis": "^4.7.0",
+    "socket.io": "^4.8.1"
+  }
+}

@@ -11,6 +11,9 @@ services:
       - ~/.composer-docker/cache:/root/.composer/cache:delegated
       # Mount source-code for development
       - ./:/app
+    environment:
+      - VOCAB_BATTLE_REALTIME_URL=http://localhost:23001
+      - VOCAB_BATTLE_INTERNAL_SECRET=local-vocab-battle-secret-change-me
 
   backend:
     build: backend
@@ -30,9 +33,32 @@ services:
       - MYSQL_USER=yii2advanced
       - MYSQL_PASSWORD=secret
 
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - vocab-battle-redis:/data
+
+  realtime:
+    build: realtime
+    ports:
+      - 23001:3001
+    environment:
+      - PORT=3001
+      - REDIS_URL=redis://redis:6379
+      - YII_INTERNAL_BASE_URL=http://frontend
+      - VOCAB_BATTLE_INTERNAL_SECRET=local-vocab-battle-secret-change-me
+      - VOCAB_BATTLE_ALLOWED_ORIGIN=http://localhost:20080
+    depends_on:
+      - frontend
+      - redis
+
   #pgsql:
   #  image: postgres:9.5
   #  environment:
   #    - POSTGRES_DB=yii2advanced
   #    - POSTGRES_USER=yii2advanced
   #    - POSTGRES_PASSWORD=secret
+
+volumes:
+  vocab-battle-redis:

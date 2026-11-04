@@ -10,6 +10,7 @@ use common\widgets\Alert;
 use yii\bootstrap5\Breadcrumbs;
 use yii\bootstrap5\Html;
 use yii\helpers\Url;
+use yii\helpers\Json;
 
 AppAsset::register($this);
 $controllerId = Yii::$app->controller->id;
@@ -270,6 +271,16 @@ $breadcrumbsInTopbar = !empty($this->params['breadcrumbsInTopbar'])
     <?= Alert::widget() ?>
     <?= $content ?>
 <?php endif; ?>
+
+<script type="application/json" id="admin-i18n"><?= Json::htmlEncode([
+    'attempts14' => Yii::t('app', 'Attempts over the last 14 days'),
+    'attempts7' => Yii::t('app', 'Attempts over the last 7 days'),
+    'noneSelected' => Yii::t('app', 'No activities selected'),
+    'codeRequired' => Yii::t('app', 'Code required'),
+    'free' => Yii::t('app', 'Free'),
+    'unsaved' => Yii::t('app', 'Unsaved changes'),
+    'saved' => Yii::t('app', 'No unsaved changes'),
+]) ?></script>
 
 <?php $this->endBody() ?>
 </body>

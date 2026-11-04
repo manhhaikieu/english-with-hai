@@ -72,4 +72,15 @@ return [
         'dictionaryEndpoint' => getenv('VOCABULARY_DICTIONARY_ENDPOINT') ?: 'https://api.dictionaryapi.dev/api/v2/entries/en/',
         'timeout' => max(2, min(15, (int)(getenv('VOCABULARY_SOURCE_TIMEOUT') ?: 6))),
     ],
+    'vocabBattle' => [
+        'enabled' => getenv('VOCAB_BATTLE_ENABLED') === false
+            ? true
+            : filter_var(getenv('VOCAB_BATTLE_ENABLED'), FILTER_VALIDATE_BOOLEAN),
+        'realtimeUrl' => trim((string)(getenv('VOCAB_BATTLE_REALTIME_URL') ?: '')),
+        'internalSecret' => trim((string)(getenv('VOCAB_BATTLE_INTERNAL_SECRET') ?: '')),
+        // Comma-separated courses explicitly approved as Battle question sources.
+        'courseIds' => array_values(array_filter(array_map('intval', explode(',',
+            getenv('VOCAB_BATTLE_COURSE_IDS') ?: '1,6'
+        )))),
+    ],
 ];

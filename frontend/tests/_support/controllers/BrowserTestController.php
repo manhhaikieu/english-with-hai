@@ -282,6 +282,18 @@ class BrowserTestController extends Controller
     }
 
     /**
+     * Signs in the deterministic learner and opens the Vocabulary Battle lobby.
+     *
+     * @return \yii\web\Response
+     */
+    public function actionBattle()
+    {
+        $user = $this->getOrCreateUser();
+        Yii::$app->user->login($user);
+        return $this->redirect(['/vocab-battle/index']);
+    }
+
+    /**
      * Deletes the dedicated E2E user and its cascaded learning records.
      *
      * @return string

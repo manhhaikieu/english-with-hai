@@ -150,3 +150,33 @@ frontend
 vendor/                  contains dependent 3rd-party packages
 environments/            contains environment-based overrides
 ```
+# Vocabulary Battle realtime
+
+The vocabulary battle UI and persistence live in Yii, while `realtime/` owns WebSocket presence,
+matchmaking, friend challenges, private rooms, 20-second typed-answer rounds, timed letter hints,
+presence, and reconnect snapshots. Yii also stores friend requests and detailed per-round results.
+Battle questions only use words from approved courses that have reviewed Vietnamese definitions
+and frequency levels.
+
+For local Docker development:
+
+```bash
+docker compose up --build frontend mysql redis realtime
+php yii migrate
+```
+
+When the Yii frontend already runs directly at `http://127.0.0.1:8085`, Battle can run without
+Docker or Redis by using the in-memory development store:
+
+```bash
+cd realtime
+npm run start:local
+```
+
+The in-memory queue is intentionally local-only and is cleared whenever the Node process stops.
+
+Production must provide the same long random `VOCAB_BATTLE_INTERNAL_SECRET` to Yii and the realtime
+service, a private `REDIS_URL`, the browser-facing `VOCAB_BATTLE_REALTIME_URL` (WSS), and a strict
+`VOCAB_BATTLE_ALLOWED_ORIGIN`. `VOCAB_BATTLE_COURSE_IDS` is the comma-separated allowlist of courses
+whose words may appear in Battle (defaults to the core vocabulary courses `1,6`). Set
+`VOCAB_BATTLE_ENABLED=false` to hide the feature during rollout.

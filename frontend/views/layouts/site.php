@@ -4,6 +4,7 @@ use frontend\assets\SiteThemeAsset;
 use frontend\widgets\CourseNavigation;
 use frontend\widgets\ProfileModal;
 use common\components\BrandLogoStorage;
+use common\widgets\Alert;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
@@ -70,12 +71,14 @@ $accountInitial = $isGuest
                 <a class="site-nav-link" href="<?= Url::to(['/site/index']) ?>"><?= Html::encode(Yii::t('app', 'Home')) ?></a>
                 <?= CourseNavigation::widget(['currentRoute' => $currentRoute]) ?>
                 <a class="site-nav-link" href="<?= Url::to(['/practice/index']) ?>"><?= Html::encode(Yii::t('app', 'Practice skills')) ?></a>
+                <a class="site-nav-link" href="<?= Url::to(['/vocab-battle/index']) ?>"><?= Html::encode(Yii::t('app', 'Battle')) ?></a>
                 <a class="site-nav-link" href="<?= Url::to(['/grammar/index']) ?>"><?= Html::encode(Yii::t('app', 'Grammar')) ?></a>
                 <a class="site-nav-link <?= $currentRoute === 'site/about' ? 'is-active' : '' ?>" href="<?= Url::to(['/site/about']) ?>"><?= Html::encode(Yii::t('app', 'About')) ?></a>
             <?php else: ?>
                 <a class="site-nav-link <?= $currentRoute === 'site/index' ? 'is-active' : '' ?>" href="<?= Url::to(['/site/index']) ?>"><?= Html::encode(Yii::t('app', 'Home')) ?></a>
                 <?= CourseNavigation::widget(['currentRoute' => $currentRoute]) ?>
                 <a class="site-nav-link <?= strpos($currentRoute, 'practice/') === 0 && !in_array($currentRoute, ['practice/history', 'practice/attempt'], true) ? 'is-active' : '' ?>" href="<?= Url::to(['/practice/index']) ?>"><?= Html::encode(Yii::t('app', 'Practice skills')) ?></a>
+                <a class="site-nav-link <?= strpos($currentRoute, 'vocab-battle/') === 0 ? 'is-active' : '' ?>" href="<?= Url::to(['/vocab-battle/index']) ?>"><?= Html::encode(Yii::t('app', 'Battle')) ?></a>
                 <a class="site-nav-link <?= strpos($currentRoute, 'grammar/') === 0 ? 'is-active' : '' ?>" href="<?= Url::to(['/grammar/index']) ?>"><?= Html::encode(Yii::t('app', 'Grammar')) ?></a>
                 <a class="site-nav-link <?= in_array($currentRoute, ['practice/history', 'practice/attempt'], true) ? 'is-active' : '' ?>" href="<?= Url::to(['/practice/history']) ?>"><?= Html::encode(Yii::t('app', 'History')) ?></a>
             <?php endif; ?>
@@ -140,20 +143,7 @@ $accountInitial = $isGuest
 </header>
 <?php endif; ?>
 
-<?php foreach (Yii::$app->session->getAllFlashes() as $type => $message): ?>
-    <?php
-        $flashClass = $type === 'error'
-            ? 'site-flash--error'
-            : ($type === 'success'
-                ? 'site-flash--success'
-                : 'site-flash--info');
-    ?>
-    <div class="site-flash-container">
-        <div class="site-flash <?= $flashClass ?>" role="alert">
-            <?= Html::encode($message) ?>
-        </div>
-    </div>
-<?php endforeach; ?>
+<?= Alert::widget() ?>
 
 <?= $content ?>
 

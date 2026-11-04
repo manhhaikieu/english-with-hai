@@ -1,10 +1,21 @@
 (function ($) {
     'use strict';
+    var adminMessages = {};
+    try { adminMessages = JSON.parse(document.getElementById('admin-i18n').textContent || '{}'); } catch (error) { adminMessages = {}; }
+    function adminText(key, fallback) { return adminMessages[key] || fallback; }
 
     var $shell = $('#admin-shell');
     var $toggle = $('[data-admin-sidebar-toggle]');
     var $collapseToggle = $('[data-admin-sidebar-collapse]');
     var sidebarStorageKey = 'englishWithHai.adminSidebarCollapsed';
+
+    function showGrowl(message, type) {
+        if (typeof window.appGrowl === 'function') {
+            window.appGrowl(String(message || ''), type || 'info');
+            return;
+        }
+        window.console.error(String(message || ''));
+    }
 
     if (!$shell.length) {
         return;
@@ -55,7 +66,7 @@
 
         function rejectUpload(message) {
             input.value = '';
-            window.alert(String(message || 'Unable to update brand logo.'));
+            showGrowl(message || 'Unable to update brand logo.', 'error');
         }
 
         function submitUpload() {
@@ -207,8 +218,8 @@
                 $(this).find('[data-chart-skill-count]').text(count);
             });
             $('[data-chart-title]').text(days === 14
-                ? $('html').attr('lang') === 'vi-VN' ? 'Lượt làm bài trong 14 ngày qua' : 'Attempts over the last 14 days'
-                : $('html').attr('lang') === 'vi-VN' ? 'Lượt làm bài trong 7 ngày qua' : 'Attempts over the last 7 days');
+                ? adminText('attempts14', 'Attempts over the last 14 days')
+                : adminText('attempts7', 'Attempts over the last 7 days'));
         });
     }
 
@@ -270,7 +281,7 @@
             var template = String($selectionLabel.data('template') || '{count} activities selected');
 
             $selectionLabel.text(count === 0
-                ? ($('html').attr('lang') === 'vi-VN' ? 'Chưa chọn bài nào' : 'No activities selected')
+                ? adminText('noneSelected', 'No activities selected')
                 : template.replace('{count}', count));
             $bulkActions.prop('disabled', count === 0);
             $selectAll.prop('checked', $checkboxes.length > 0 && count === $checkboxes.length);
@@ -310,7 +321,7 @@
                     });
                 }).fail(function () {
                     $button.prop('disabled', false).attr('aria-busy', 'false');
-                    window.alert(String($button.data('error-message') || 'Unable to update activity status.'));
+                    showGrowl($button.data('error-message') || 'Unable to update activity status.', 'error');
                 });
             })
             .on('click.adminContent', '[data-clear-selection]', function () {
@@ -362,7 +373,7 @@
                     });
                 }).fail(function (xhr) {
                     var response = xhr.responseJSON || {};
-                    window.alert(String(response.message || $button.data('error-message') || 'Unable to update learner status.'));
+                    showGrowl(response.message || $button.data('error-message') || 'Unable to update learner status.', 'error');
                     $button.prop('disabled', false).attr('aria-busy', 'false');
                 });
             });
@@ -558,8 +569,8 @@
             });
             $courseEditor.find('[data-editor-code-field]').prop('hidden', access !== 'code');
             $courseEditor.find('[data-editor-preview-access]').text(access === 'code'
-                ? ($('html').attr('lang') === 'vi-VN' ? 'Cần mã' : 'Code required')
-                : ($('html').attr('lang') === 'vi-VN' ? 'Miễn phí' : 'Free'));
+                ? adminText('codeRequired', 'Code required')
+                : adminText('free', 'Free'));
         }
 
         function updateEditorDirtyState() {
@@ -567,8 +578,8 @@
             var dirty = editorHasErrors || hasFile || $editorForm.serialize() !== initialEditorState;
             $editorSave.prop('disabled', !dirty);
             $editorStatus.text(dirty
-                ? ($('html').attr('lang') === 'vi-VN' ? 'Có thay đổi chưa lưu' : 'Unsaved changes')
-                : ($('html').attr('lang') === 'vi-VN' ? 'Không có thay đổi' : 'No unsaved changes'));
+                ? adminText('unsaved', 'Unsaved changes')
+                : adminText('saved', 'No unsaved changes'));
             $courseEditor.find('.admin-course-editor-actions').toggleClass('has-changes', dirty);
         }
 

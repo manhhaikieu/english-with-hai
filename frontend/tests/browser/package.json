@@ -8,7 +8,8 @@
     "test:dashboard": "node learner-dashboard.e2e.js",
     "test:admin": "node admin-dashboard.e2e.js",
     "test:grammar": "node grammar-pathway.e2e.js",
-    "test:responsive": "node public-responsive.e2e.js"
+    "test:responsive": "node public-responsive.e2e.js",
+    "test:battle": "node vocab-battle.e2e.js"
   },
   "devDependencies": {
     "playwright-core": "^1.56.1"
