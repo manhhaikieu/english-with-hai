@@ -16,7 +16,7 @@ class AppAsset extends AssetBundle
         'css/admin.css?v=20261104-5',
     ];
     public $js = [
-        'js/admin.js?v=20261104-1',
+        'js/admin.js?v=20261104-4',
     ];
     public $depends = [
         'yii\web\YiiAsset',

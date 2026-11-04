@@ -169,7 +169,20 @@ class Word extends ActiveRecord
     public function getRecordedAudioUrl(): string
     {
         $audio = trim((string)$this->audio);
-        return $this->usesSynthesizedAudio() ? '' : $audio;
+        if ($this->usesSynthesizedAudio()) {
+            return '';
+        }
+
+        if (preg_match('#^https://api\.dictionaryapi\.dev/media/pronunciations/en/#i', $audio)
+            && preg_match('/^[a-z][a-z\'’-]*$/iu', trim((string)$this->word))) {
+            $slug = strtolower(trim((string)$this->word));
+            $slug = str_replace(['’', "'"], '', $slug);
+            return 'https://ssl.gstatic.com/dictionary/static/sounds/20200429/'
+                . rawurlencode($slug)
+                . '--_us_1.mp3';
+        }
+
+        return $audio;
     }
 
     /**

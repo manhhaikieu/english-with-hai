@@ -99,12 +99,13 @@ $levelIcons = ['A1'=>'looks_one','A2'=>'looks_two','B1'=>'filter_3','B2'=>'filte
       <div class="battle-round-layout">
         <div class="battle-round-main">
           <div class="battle-question-card">
-            <div class="battle-question-heading"><div><span class="battle-step-label"><?= Yii::t('app','GUESS THE ENGLISH WORD') ?></span><h2><?= Yii::t('app','Which word matches the clues?') ?></h2></div><span class="battle-audio-badge"><span class="material-symbols-outlined notranslate">volume_up</span> <?= Yii::t('app','Pronunciation in the final 5 seconds') ?></span></div>
+            <div class="battle-question-heading"><div><span class="battle-step-label"><?= Yii::t('app','GUESS THE ENGLISH WORD') ?></span><h2><?= Yii::t('app','Which word matches the clues?') ?></h2></div><button type="button" class="battle-audio-badge" data-battle-audio-trigger disabled><span class="material-symbols-outlined notranslate">volume_up</span> <?= Yii::t('app','Pronunciation in the final 5 seconds') ?></button></div>
             <div class="battle-timer"><span data-battle-timer></span></div>
-            <div class="battle-hint-row"><span><span class="material-symbols-outlined notranslate">lightbulb</span><b data-battle-hint-status><?= Yii::t('app','First hint in 5 seconds') ?></b></span><strong data-battle-seconds><?= Yii::t('app','{count} seconds',['count'=>20]) ?></strong></div>
-            <div class="battle-letter-boxes" data-battle-letters></div>
+            <div class="battle-hint-row"><span><span class="material-symbols-outlined notranslate">lightbulb</span><b data-battle-hint-status><?= Yii::t('app','First hint in 5 seconds') ?></b></span></div>
+            <div class="battle-word-result"><div class="battle-letter-boxes" data-battle-letters></div><span class="battle-result-mark material-symbols-outlined notranslate" data-battle-result-mark hidden aria-label="<?= Yii::t('app','Correct') ?>">check</span></div>
             <div class="battle-clue" data-battle-clue></div>
             <div class="battle-answer-dock">
+              <div class="battle-round-feedback" data-battle-feedback role="status" aria-live="polite"></div>
               <form class="battle-answer-form" data-battle-answer-form><div><input id="battle-answer-input" type="text" autocomplete="off" maxlength="60" placeholder="<?= Yii::t('app','Type an English word…') ?>" aria-label="<?= Yii::t('app','Enter an English answer; capitalization is ignored') ?>" data-battle-answer><button type="submit"><?= Yii::t('app','Send') ?> <span class="material-symbols-outlined notranslate">arrow_forward</span></button></div></form>
               <div class="battle-input-tip"><span class="material-symbols-outlined notranslate">info</span> <?= Yii::t('app','You can guess multiple times before time runs out.') ?></div>
             </div>
@@ -113,7 +114,6 @@ $levelIcons = ['A1'=>'looks_one','A2'=>'looks_two','B1'=>'filter_3','B2'=>'filte
             <div class="battle-guesses"><div class="battle-guesses-heading"><span class="material-symbols-outlined notranslate">history</span><div><span class="battle-step-label"><?= Yii::t('app','GUESS HISTORY') ?></span><strong><?= Yii::t('app','Entered words') ?></strong></div></div><div data-battle-guesses><p class="battle-no-guesses"><?= Yii::t('app','No guesses yet.') ?></p></div></div>
             <button type="button" class="battle-exit-button" data-battle-exit><span class="material-symbols-outlined notranslate">logout</span><?= Yii::t('app','Leave match') ?></button>
           </aside>
-          <div class="battle-round-feedback" data-battle-feedback></div>
         </div>
       </div>
       </div>

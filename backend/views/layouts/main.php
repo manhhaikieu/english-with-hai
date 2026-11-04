@@ -280,6 +280,7 @@ $breadcrumbsInTopbar = !empty($this->params['breadcrumbsInTopbar'])
     'free' => Yii::t('app', 'Free'),
     'unsaved' => Yii::t('app', 'Unsaved changes'),
     'saved' => Yii::t('app', 'No unsaved changes'),
+    'pronunciationUnavailable' => Yii::t('app', 'Unable to play pronunciation. Please try again.'),
 ]) ?></script>
 
 <?php $this->endBody() ?>

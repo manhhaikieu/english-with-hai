@@ -812,51 +812,94 @@
         var text = String($button.attr('data-course-word-text') || '').trim();
         if (!text || !window.speechSynthesis || !window.SpeechSynthesisUtterance) {
             resetCourseWordAudio();
+            showGrowl(adminText('pronunciationUnavailable', 'Unable to play pronunciation. Please try again.'), 'error');
             return;
         }
+
+        var speech = window.speechSynthesis;
+        var language = String($button.attr('data-course-word-language') || 'en-US');
+        var voices = speech.getVoices();
+        var normalizedLanguage = language.toLowerCase();
+        var preferredVoiceNames = normalizedLanguage.indexOf('zh') === 0
+            ? ['Ting-Ting', 'Meijia', 'Sinji', 'Google 普通话']
+            : ['Samantha', 'Daniel', 'Google US English', 'Microsoft Aria Online'];
+        var voice = null;
+
+        preferredVoiceNames.some(function (name) {
+            voice = voices.find(function (candidate) {
+                return String(candidate.name || '').indexOf(name) !== -1;
+            }) || null;
+            return voice !== null;
+        });
+        if (!voice) {
+            voice = voices.find(function (candidate) {
+                return String(candidate.lang || '').toLowerCase() === normalizedLanguage;
+            }) || voices.find(function (candidate) {
+                return String(candidate.lang || '').toLowerCase().indexOf(normalizedLanguage.split('-')[0]) === 0;
+            }) || null;
+        }
+
+        speech.cancel();
         courseWordAudio = null;
         courseWordUtterance = new window.SpeechSynthesisUtterance(text);
-        courseWordUtterance.lang = String($button.attr('data-course-word-language') || 'en-US');
+        courseWordUtterance.lang = language;
         courseWordUtterance.rate = 0.88;
+        courseWordUtterance.pitch = 1;
+        courseWordUtterance.volume = 1;
+        if (voice) {
+            courseWordUtterance.voice = voice;
+        }
         courseWordUtterance.onend = resetCourseWordAudio;
-        courseWordUtterance.onerror = resetCourseWordAudio;
+        courseWordUtterance.onerror = function (event) {
+            var error = String(event && event.error || '');
+            resetCourseWordAudio();
+            if (error !== 'canceled' && error !== 'interrupted') {
+                showGrowl(adminText('pronunciationUnavailable', 'Unable to play pronunciation. Please try again.'), 'error');
+            }
+        };
         $button.addClass('is-playing').attr('aria-pressed', 'true');
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(courseWordUtterance);
+        speech.resume();
+        speech.speak(courseWordUtterance);
+    }
+
+    function playCourseWordAudio($button) {
+        var source = String($button.attr('data-course-word-audio') || '').trim();
+        if (!source) {
+            speakCourseWord($button);
+            return;
+        }
+
+        var fallbackStarted = false;
+        var useSpeechFallback = function () {
+            if (fallbackStarted || !$courseWordAudioButton.is($button)) {
+                return;
+            }
+            fallbackStarted = true;
+            if (courseWordAudio) {
+                courseWordAudio.pause();
+            }
+            speakCourseWord($button);
+        };
+
+        courseWordAudio = new window.Audio(source);
+        courseWordAudio.preload = 'auto';
+        courseWordAudio.addEventListener('ended', resetCourseWordAudio, {once: true});
+        courseWordAudio.addEventListener('error', useSpeechFallback, {once: true});
+        courseWordAudio.play().then(function () {
+            $button.addClass('is-playing').attr('aria-pressed', 'true');
+        }).catch(useSpeechFallback);
     }
 
     $(document)
         .on('click.adminCourseWordAudio', '[data-course-word-audio]', function () {
             var $button = $(this);
-            var source = String($button.attr('data-course-word-audio') || '').trim();
             if ($courseWordAudioButton.is($button) && (courseWordAudio || courseWordUtterance)) {
                 resetCourseWordAudio();
                 return;
             }
             resetCourseWordAudio();
             $courseWordAudioButton = $button;
-            if (!source) {
-                speakCourseWord($button);
-                return;
-            }
-            var fallbackStarted = false;
-            var useSpeechFallback = function () {
-                if (fallbackStarted || !$courseWordAudioButton.is($button)) {
-                    return;
-                }
-                fallbackStarted = true;
-                if (courseWordAudio) {
-                    courseWordAudio.pause();
-                }
-                speakCourseWord($button);
-            };
-            courseWordAudio = new window.Audio(source);
-            courseWordAudio.preload = 'none';
-            courseWordAudio.addEventListener('ended', resetCourseWordAudio, {once: true});
-            courseWordAudio.addEventListener('error', useSpeechFallback, {once: true});
-            courseWordAudio.play().then(function () {
-                $button.addClass('is-playing').attr('aria-pressed', 'true');
-            }).catch(useSpeechFallback);
+            playCourseWordAudio($button);
         })
         .on('pjax:beforeSend', '#activity-library-results', function () {
             $(this).addClass('is-loading').attr('aria-busy', 'true');
