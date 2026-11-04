@@ -289,7 +289,7 @@ return [
 
     // Writing practice
     'Practice skills' => 'Luyện kỹ năng',
-    'Battle' => 'Thử thách',
+    'Battle' => 'Thách đấu',
     'Topic' => 'Chủ đề',
     'Target: {seconds} seconds' => 'Mục tiêu: {seconds} giây',
     'Daily Life' => 'Cuộc sống hằng ngày',
@@ -1949,8 +1949,8 @@ return [
     'Medium' => 'Vừa',
     'Hard' => 'Khó',
     'Friend list updated.' => 'Đã cập nhật danh sách bạn bè.',
-    'Vocab Battle' => 'Thử thách từ vựng',
-    'Vocabulary Battle is currently unavailable.' => 'Thử thách từ vựng hiện không khả dụng.',
+    'Vocab Battle' => 'Thách đấu từ vựng',
+    'Vocabulary Battle is currently unavailable.' => 'Thách đấu từ vựng hiện không khả dụng.',
     'Invalid review answer.' => 'Câu trả lời ôn tập không hợp lệ.',
     'The friend request does not exist.' => 'Lời mời kết bạn không tồn tại.',
     'You cannot accept this friend request.' => 'Bạn không thể chấp nhận lời mời này.',
