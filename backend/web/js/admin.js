@@ -862,15 +862,9 @@
         speech.speak(courseWordUtterance);
     }
 
-    function playCourseWordAudio($button) {
-        var source = String($button.attr('data-course-word-audio') || '').trim();
-        if (!source) {
-            speakCourseWord($button);
-            return;
-        }
-
+    function playCourseWordAudioSource($button, source, onFailure) {
         var fallbackStarted = false;
-        var useSpeechFallback = function () {
+        var useFallback = function () {
             if (fallbackStarted || !$courseWordAudioButton.is($button)) {
                 return;
             }
@@ -878,16 +872,51 @@
             if (courseWordAudio) {
                 courseWordAudio.pause();
             }
-            speakCourseWord($button);
+            onFailure();
         };
 
         courseWordAudio = new window.Audio(source);
         courseWordAudio.preload = 'auto';
         courseWordAudio.addEventListener('ended', resetCourseWordAudio, {once: true});
-        courseWordAudio.addEventListener('error', useSpeechFallback, {once: true});
+        courseWordAudio.addEventListener('error', useFallback, {once: true});
         courseWordAudio.play().then(function () {
             $button.addClass('is-playing').attr('aria-pressed', 'true');
-        }).catch(useSpeechFallback);
+        }).catch(useFallback);
+    }
+
+    function playGeneratedCourseWordAudio($button) {
+        var text = String($button.attr('data-course-word-text') || '').trim();
+        if (!text) {
+            speakCourseWord($button);
+            return;
+        }
+
+        var language = String($button.attr('data-course-word-language') || 'en-US');
+        var generatedLanguage = language.toLowerCase().indexOf('zh') === 0 ? 'zh-CN' : 'en';
+        var generatedSource = 'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl='
+            + encodeURIComponent(generatedLanguage)
+            + '&q=' + encodeURIComponent(text);
+        playCourseWordAudioSource($button, generatedSource, function () {
+            speakCourseWord($button);
+        });
+    }
+
+    function playCourseWordAudio($button) {
+        var source = String($button.attr('data-course-word-audio') || '').trim();
+        if (!source) {
+            playGeneratedCourseWordAudio($button);
+            return;
+        }
+
+        playCourseWordAudioSource($button, source, function () {
+            if (/--_us_1\.mp3(?:\?.*)?$/i.test(source)) {
+                playCourseWordAudioSource($button, source.replace(/--_us_1\.mp3/i, '--_gb_1.mp3'), function () {
+                    playGeneratedCourseWordAudio($button);
+                });
+                return;
+            }
+            playGeneratedCourseWordAudio($button);
+        });
     }
 
     $(document)
